@@ -21,6 +21,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # The trimmed build is rebuilt from the committed plan, which names entries by their affix
+      # classes. Keep the current one to tell afterwards whether an entry hunspell-sk changed
+      # dropped out of the trim.
+      - name: Keep the current trimmed build
+        run: |
+          mkdir -p old
+          cp data/trimmed/dictionary.dict data/annotations.json old/
+
       - name: Fetch hunspell-sk and rebuild
         run: |
           make fetch
@@ -44,6 +52,18 @@ jobs:
             echo '```'
           } 2>&1 | tee checks.md
 
+      - name: Check that the trimmed build lost nothing
+        run: |
+          if python3 scripts/check_data.py trimloss \
+               --old-dict old/dictionary.dict --old-annotations old/annotations.json \
+               --dict data/trimmed/dictionary.dict --annotations data/annotations.json \
+               --full-dict data/dictionary.dict > trimloss.txt 2>&1; then
+            echo "TRIMLOSS=" >> "$GITHUB_ENV"
+          else
+            echo "TRIMLOSS=1" >> "$GITHUB_ENV"
+          fi
+          cat trimloss.txt
+
       - name: Open a pull request if the data changed
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -61,15 +81,32 @@ jobs:
 
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          TITLE="Rebuild data from hunspell-sk ${REV}"
+          TRIM_NOTE=""
+          if [ -n "$TRIMLOSS" ]; then
+            TITLE="${TITLE} (trim needs a re-plan)"
+            TRIM_NOTE="**Do not merge as it is: the trimmed build lost word forms.** Some entries
+          hunspell-sk changed no longer match the trim plan, so they dropped out of
+          \`data/trimmed/\`. Run \`make trim\` against this revision with the frequency
+          lists and open a pull request with the new plan that replaces this one. Do not push
+          to this branch: the next weekly run force-pushes it again.
+
+          \`\`\`
+          $(cat trimloss.txt)
+          \`\`\`
+
+          "
+          fi
+
           git checkout -b "$BRANCH"
           git add data/
           git commit -m "Rebuild data from hunspell-sk ${REV}"
           git push -f -u origin "$BRANCH"
 
           gh pr create \
-            --title "Rebuild data from hunspell-sk ${REV}" \
+            --title "$TITLE" \
             --body "$(cat <<EOF
-          Automated rebuild: \`sk-spell/hunspell-sk\` moved to \`${REV}\`, and
+          ${TRIM_NOTE}Automated rebuild: \`sk-spell/hunspell-sk\` moved to \`${REV}\`, and
           regenerating the data produces a different result.
 
           The trimmed build is rebuilt from the committed selection
