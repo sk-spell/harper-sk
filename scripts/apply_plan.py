@@ -37,14 +37,23 @@ Affix classes are named by a *class code*, a short hash of the class description
 annotations.json, not by their flag character. With `--morphology full` the converter numbers
 the sub-classes into the private-use area, and that numbering may shift when the affix file
 changes; the description (`sk affix class z — case: Genitive, …`) does not. The entry id is
-the hash of the codes of all the entry's affix classes, which tells homographs apart. Entries
-the source no longer has, or whose classes changed, simply drop — as with the old keep list,
-a later `make trim` picks them up again.
+the hash of the codes of all the entry's affix classes, which tells homographs apart.
+
+When hunspell-sk changes an entry's flags, its id changes too. An entry that no longer matches
+its id is then matched by its word alone, as long as that is unambiguous: the word has exactly
+one entry left unmatched in the source and exactly one left unmatched in the plan. Its kept
+classes are those the plan lists that the entry still has; a class new to the entry stays out of
+a `+` entry and in a `-` entry. Anything else, such as homographs that were merged or split,
+cannot be matched and drops out of the trimmed build. `--lost FILE` lists those planned entries
+whose word the source still has, so the weekly rebuild can say that the trim needs `make trim`
+again instead of losing words silently. Entries whose word the source no longer has are not
+listed: hunspell-sk removed them.
 
 Usage: apply_plan.py data/dictionary.dict data/annotations.json data/trimmed/keep_entries.tsv \
-           -o data/trimmed/dictionary.dict
+           -o data/trimmed/dictionary.dict [--lost lost.txt]
 """
 import argparse
+import collections
 import hashlib
 import json
 import sys
@@ -76,45 +85,86 @@ def read_lines(path):
     return header, body
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("dictionary")
-    ap.add_argument("annotations")
-    ap.add_argument("plan")
-    ap.add_argument("-o", "--out", required=True)
-    a = ap.parse_args()
-
-    codes = class_codes(a.annotations)
+def read_plan(path):
+    """(word, entry id) -> None for a whole entry, else (mode, set of class codes)."""
     plan = {}
-    with open(a.plan, encoding="utf-8") as f:
+    with open(path, encoding="utf-8") as f:
         for line in f:
             if not line.strip() or line.startswith("#"):
                 continue
             word, eid, mode, keep = (line.rstrip("\n").split("\t") + [""])[:4]
             listed = set(filter(None, keep.split(",")))
             plan[(word, eid)] = None if mode == "*" else (mode, listed)
+    return plan
 
-    header, body = read_lines(a.dictionary)
-    header = [("# GENERATED FILE — do not edit by hand. Trimmed from data/dictionary.dict by "
-               "scripts/apply_plan.py (make trim / make retrim).") if l.startswith("# GENERATED FILE")
-              else l for l in header]
+
+def apply(body, plan, codes):
+    """Cut the source lines down to the plan; returns (kept lines, by-word matches, lost).
+
+    `lost` lists the planned (word, entry id) pairs that matched no entry although the
+    source still has the word."""
+    entries = [line.partition("/")[::2] for line in body]
+    ids = [entry_id(flags, codes) for _, flags in entries]
+    matched = {(word, eid) for (word, _), eid in zip(entries, ids) if (word, eid) in plan}
+
+    # Entries whose classes changed: match them by word when the pairing is unambiguous.
+    planned_by_word = collections.defaultdict(list)
+    for word, eid in plan:
+        if (word, eid) not in matched:
+            planned_by_word[word].append(eid)
+    unmatched_by_word = collections.defaultdict(list)
+    for i, ((word, _), eid) in enumerate(zip(entries, ids)):
+        if (word, eid) not in plan and word in planned_by_word:
+            unmatched_by_word[word].append(i)
+    by_word = {}
+    for word, idx in unmatched_by_word.items():
+        if len(idx) == 1 and len(planned_by_word[word]) == 1:
+            by_word[idx[0]] = (word, planned_by_word[word][0])
+    matched |= set(by_word.values())
+
     out = []
-    for line in body:
-        word, _, flags = line.partition("/")
-        keep = plan.get((word, entry_id(flags, codes)), False)
-        if keep is False:
+    for i, ((word, flags), eid) in enumerate(zip(entries, ids)):
+        key = by_word.get(i, (word, eid))
+        if key not in plan:
             continue
+        keep = plan[key]
         if keep is not None:
             mode, listed = keep
             flags = "".join(c for c in flags if c not in codes
                             or (codes[c] in listed) == (mode == "+"))
         out.append(f"{word}/{flags}" if flags else word)
 
+    words = {word for word, _ in entries}
+    lost = sorted(k for k in plan if k not in matched and k[0] in words)
+    return out, len(by_word), lost
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("dictionary")
+    ap.add_argument("annotations")
+    ap.add_argument("plan")
+    ap.add_argument("-o", "--out", required=True)
+    ap.add_argument("--lost", help="write the planned entries that could not be matched here")
+    a = ap.parse_args()
+
+    codes = class_codes(a.annotations)
+    plan = read_plan(a.plan)
+    header, body = read_lines(a.dictionary)
+    header = [("# GENERATED FILE — do not edit by hand. Trimmed from data/dictionary.dict by "
+               "scripts/apply_plan.py (make trim / make retrim).") if l.startswith("# GENERATED FILE")
+              else l for l in header]
+    out, by_word, lost = apply(body, plan, codes)
+
     with open(a.out, "w", encoding="utf-8") as f:
         f.write(f"{len(out)}\n")
         f.write("\n".join(header) + "\n")
         f.write("\n".join(out) + "\n")
-    print(f"{len(out):,} of {len(plan):,} planned entries found in the source → {a.out}",
+    if a.lost:
+        with open(a.lost, "w", encoding="utf-8") as f:
+            f.writelines(f"{word}\t{eid}\n" for word, eid in lost)
+    print(f"{len(out):,} entries kept from {len(plan):,} planned → {a.out}; "
+          f"{by_word:,} matched by word, {len(lost):,} lost although the source has the word",
           file=sys.stderr)
 
 

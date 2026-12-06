@@ -42,7 +42,18 @@ A third check guards the trimmed build's memory rather than its translation:
 
     check_data.py budget --dict data/trimmed/dictionary.dict --annotations data/annotations.json
 
-Exit code 1 when a threshold is exceeded.
+And one guards the trimmed build against the weekly rebuild, which applies the committed plan
+(`make retrim`) without re-planning:
+
+  trimloss   Which forms did the trimmed build have before that it no longer has, although the
+             full data still has them? An entry whose flags hunspell-sk changed may no longer
+             match the plan, and then it drops out. Any loss means the trim needs `make trim`.
+
+    check_data.py trimloss --old-dict old/trimmed.dict --old-annotations old/annotations.json \
+                           --dict data/trimmed/dictionary.dict --annotations data/annotations.json \
+                           --full-dict data/dictionary.dict
+
+Exit code 1 when a threshold is exceeded, or when trimloss finds a loss.
 """
 import argparse
 import os
@@ -168,6 +179,21 @@ def cmd_budget(a):
     return 0
 
 
+def cmd_trimloss(a):
+    old = expand_all(a.old_dict, a.old_annotations)
+    lost = (old - expand_all(a.dict, a.annotations)) & expand_all(a.full_dict, a.annotations)
+    if not lost:
+        print(f"trimmed build keeps all {len(old):,} forms it had that the full data still has")
+        return 0
+    print(f"LOSS: {len(lost):,} forms of the old trimmed build are missing from the new one, "
+          f"although the full data has them — re-plan the trim (make trim)")
+    for form in sorted(lost)[:a.show]:
+        print(f"   {form}")
+    if len(lost) > a.show:
+        print(f"   … and {len(lost) - a.show:,} more")
+    return 1
+
+
 def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -178,6 +204,14 @@ def main():
     p.add_argument("--max-words", type=int, default=910_000,
                    help="fail above this many words as Harper counts them "
                         f"(default 910 000, below the {HASHMAP_LIMIT:,} at which memory doubles)")
+
+    p = sub.add_parser("trimloss")
+    p.add_argument("--old-dict", required=True, help="the trimmed word list before the rebuild")
+    p.add_argument("--old-annotations", required=True, help="the annotations it was built with")
+    p.add_argument("--dict", required=True, help="the trimmed word list after the rebuild")
+    p.add_argument("--annotations", required=True)
+    p.add_argument("--full-dict", required=True, help="the full word list after the rebuild")
+    p.add_argument("--show", type=int, default=40, help="list at most this many lost forms")
 
     for name in ("precision", "coverage"):
         p = sub.add_parser(name)
@@ -197,6 +231,8 @@ def main():
     a = ap.parse_args()
     if a.cmd == "budget":
         return cmd_budget(a)
+    if a.cmd == "trimloss":
+        return cmd_trimloss(a)
     return cmd_precision(a) if a.cmd == "precision" else cmd_coverage(a)
 
 

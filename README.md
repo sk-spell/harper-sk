@@ -21,7 +21,7 @@ command.
 | `scripts/aff2annotations.py` | `sk_SK.aff` → `annotations.json` |
 | `scripts/gen_superlatives.py` | the `naj-` forms Harper's format cannot express |
 | `scripts/expand.py` | expand the data into word forms, without building Harper |
-| `scripts/check_data.py` | precision and coverage checks against hunspell, memory budget of the trim |
+| `scripts/check_data.py` | precision and coverage checks against hunspell, memory budget of the trim, losses of the trim |
 | `scripts/freq_join.py`, `plan_partial.py`, `apply_plan.py` | the trim |
 | `Makefile` | fetch the source, rebuild, trim |
 
@@ -158,6 +158,13 @@ sub-class flags. A trim can therefore be reproduced without the frequency lists:
 `make retrim` applies the plan to the current data, and the weekly rebuild does
 exactly that. It does not re-plan, so entries hunspell-sk adds later stay out of
 the trimmed build until someone runs `make trim` with the lists again.
+
+When hunspell-sk changes an entry's flags, its classes no longer match the plan.
+`apply_plan.py` then matches the entry by its word, as long as the word has one
+such entry in the source and one in the plan. Homographs that were merged or split
+cannot be matched that way and drop out, so the weekly rebuild compares the new
+trimmed build with the old one (`check_data.py trimloss`). If it lost forms the
+full data still has, the pull request says so in its title and asks for a re-plan.
 
 **The frequency lists are a selection criterion only.** Not one word from them
 enters the data: every word still comes from hunspell-sk, and the lists merely
