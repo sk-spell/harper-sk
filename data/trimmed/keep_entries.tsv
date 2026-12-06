@@ -151,7 +151,6 @@ aby	da39a3ee	*
 abych	da39a3ee	*	
 abyže	da39a3ee	*	
 AC	da39a3ee	*	
-AC	da39a3ee	*	
 acetaldehyd	da39a3ee	*	
 acetát	da39a3ee	*	
 acetón	f4ea5ec8	-	0db359,f0263c
@@ -762,7 +761,7 @@ aktivizovať	ee0d99b6	-	5ce68d
 aktívnosť	7316c74d	-	4a9d3e,7106e0,d12ff6
 aktívny	eb865548	*	
 aktivovanie	a9934be9	-	2812ee,a009ee,c366f2
-aktivovaný	eb865548	-	56c040,b15cfa,e1f34e,e6f627,f3d622
+aktivovaný	eb865548	-	56c040,8d1c6b,b15cfa,e1f34e,e6f627,f3d622
 aktivovať	ee0d99b6	-	5ce68d
 aktívum	27dd2776	*	
 aktovka	8f80e7d0	*	
@@ -965,6 +964,7 @@ Alexovým	da39a3ee	*
 Alexyho	da39a3ee	*	
 aleže	da39a3ee	*	
 álf	da39a3ee	*	
+alfa	99189cdc	*	
 alfa	8f80e7d0	*	
 alfabetický	eb865548	+	3259f8,6536cf,7a1808
 alfabetizácia	c41a798e	+	0cc441,126e2d,60a033,76db4e
@@ -1431,7 +1431,6 @@ anektovať	ee0d99b6	-	5ce68d,bb4e95
 anémia	c41a798e	-	32d6d5,eea6ce
 anemický	bcc4ccc0	+	12cf68,3259f8,3d2d75,6536cf,7a1808,9cb7fe,a8bc80,b81456,cc1b76,ceb9e7
 anemik	da39a3ee	*	
-anemometer	da39a3ee	*	
 aneroid	f4ea5ec8	+	3b5a88,a0698b
 anestetický	bcc4ccc0	-	005209,0845ea,210dbb,24205d,2c41e3,43be3f,52690d,56c040,654883,70d1f6,72d62e,8d1c6b,d04d1c,e1f34e,ee7309,f3d622
 anestetikum	27dd2776	-	3ed424,928dd3
@@ -1712,7 +1711,7 @@ antisemita	16ba2291	-	6e7134
 antisemitizmus	f4ea5ec8	*	
 antisemitov	bcc4ccc0	+	0845ea,0e56fd,210dbb,24205d,389cf1,3d2d75,43be3f,51d1f2,6536cf,654883,7a1808,a4871b,c0e899,d04d1c
 antisemitský	eb865548	-	56c040,b15cfa,e1f34e,e6f627,f3d622
-antisepsa	eb172c2f	+	3c2f46,95b57c
+antisepsa	eb172c2f	-	112ea9
 antisepticky	da39a3ee	*	
 antiseptický	bcc4ccc0	-	43be3f,51d1f2,52690d,56c040,5f4716,60c164,654883,70d1f6,8d1c6b,b15cfa,c0e899,dd4dd9,e1f34e,e6f627,ee7309,f3d622
 antiseptikum	27dd2776	-	3ed424,5d4f2b,881371,928dd3,e5dc25
@@ -1977,6 +1976,7 @@ arcivojvodov	bcc4ccc0	+	0845ea,0e56fd,210dbb,24205d,389cf1,3d2d75,43be3f,51d1f2,
 arcivojvodstvo	27dd2776	+	1abdd8,75d22d
 Ardanovce	da39a3ee	*	
 ardente	da39a3ee	*	
+ardo	99189cdc	*	
 area	da39a3ee	*	
 Area	da39a3ee	*	
 areál	f4ea5ec8	*	
@@ -2025,7 +2025,7 @@ archaicky	da39a3ee	*
 archaický	bcc4ccc0	-	56c040,b15cfa,e1f34e,e6f627,f3d622
 archaizmus	f4ea5ec8	-	0db359,f0263c
 archaizovať	ee0d99b6	+	311d7c
-archangelika	8f80e7d0	+	3c2f46,95b57c,a6fe96,de112e,fe93c3
+archangelika	8f80e7d0	-	112ea9,a21c70,d724be,f5ed3c
 archangeľský	eb865548	+	3259f8,3d2d75,6536cf,7a1808,a8bc80
 archanjel	08849159	-	161d7b
 archanjelov	bcc4ccc0	-	005209,12cf68,2c41e3,3259f8,52690d,65bbca,70d1f6,72d62e,8d1c6b,9cb7fe,a8bc80,b15cfa,b81456,cc1b76,ceb9e7,d7206d,e6f627,ee7309
@@ -2107,7 +2107,7 @@ Arkádia	da39a3ee	*
 arkádový	eb865548	+	0e56fd,12cf68,3259f8,389cf1,3d2d75,6536cf,65bbca,7a1808,9cb7fe,a4871b,a8bc80,b81456,cc1b76,ceb9e7,d04d1c,d7206d
 arkebuza	da39a3ee	*	
 arkebúza	da39a3ee	*	
-arkier	99189cdc	+	04f362,425db0,7774f9,b7cdb0,fcf89e
+arkier	99189cdc	+	04f362,425db0,b7cdb0,fcf89e
 arkierový	bcc4ccc0	+	005209,0845ea,210dbb,24205d,2c41e3,3259f8,3d2d75,6536cf,72d62e,7a1808,9cb7fe,a8bc80,b81456,cc1b76,ceb9e7
 Arkom	da39a3ee	*	
 arkticky	da39a3ee	*	
@@ -2519,10 +2519,9 @@ AUD	da39a3ee	*
 audícia	da39a3ee	*	
 audiencia	c41a798e	*	
 audienčný	eb865548	+	0e56fd,12cf68,3259f8,389cf1,3d2d75,43be3f,52690d,6536cf,654883,65bbca,7a1808,9cb7fe,a4871b,a8bc80,b81456,cc1b76,ceb9e7,d7206d
-audio	da39a3ee	*	
+audio	99189cdc	*	
 audiofón	da39a3ee	*	
-audiokazeta	8f80e7d0	-	a21c70,d724be,f5ed3c
-audiometer	da39a3ee	*	
+audiokazeta	8f80e7d0	-	112ea9,a21c70,d724be,f5ed3c
 audiometria	da39a3ee	*	
 audiotechnika	8f80e7d0	-	112ea9,a21c70,d724be,f5ed3c
 audiotex	f4ea5ec8	+	3b5a88,4490f3,a0698b
@@ -2939,7 +2938,7 @@ Bačkovík	da39a3ee	*
 bačov	bcc4ccc0	-	56c040,8d1c6b,b15cfa,e1f34e,e6f627,f3d622
 Bačová	bcc4ccc0	-	52690d,8d1c6b
 bačovanie	a9934be9	+	2e6dfd,62125d,8c360c,c4f195,c67035,f4c022
-bačovať	ee0d99b6	-	2de010,5a05f2,5ce68d,ae967a,b92fb9,bb4e95,c19e3c
+bačovať	ee0d99b6	+	1dc7e2,311d7c,36dfcf,568775,6ed63b,8389b7,c362c2,f06a6b
 bačovka	8f80e7d0	+	3c2f46,95b57c,a6fe96,de112e,fe93c3
 bačovský	eb865548	+	0e56fd,12cf68,3259f8,389cf1,3d2d75,6536cf,65bbca,7a1808,9cb7fe,a4871b,a8bc80,b81456,cc1b76,ceb9e7,d04d1c,d7206d
 báčsky	da39a3ee	*	
@@ -3215,7 +3214,7 @@ Bandura	da39a3ee	*
 Banduru	da39a3ee	*	
 Bang	da39a3ee	*	
 Bangkok	f4ea5ec8	-	0db359,f0263c
-Bangladéš	99189cdc	-	0f5511
+Bangladéš	99189cdc	*	
 Bangladéšan	1e6d4b6f	+	2c0db1,f3c631
 bangladéšsky	bcc4ccc0	-	51d1f2,56c040,5f4716,60c164,70d1f6,8d1c6b,b15cfa,c0e899,dd4dd9,e1f34e,e6f627,ee7309,f3d622
 baní	da39a3ee	*	
@@ -3501,6 +3500,7 @@ batist	f4ea5ec8	-	0db359,f0263c
 batistový	bcc4ccc0	+	12cf68,3259f8,389cf1,3d2d75,43be3f,52690d,6536cf,654883,7a1808,9cb7fe,a4871b,a8bc80,b81456,cc1b76,ceb9e7,d7206d
 batizovský	bcc4ccc0	+	0e56fd,12cf68,3259f8,389cf1,3d2d75,6536cf,65bbca,7a1808,9cb7fe,a4871b,a8bc80,b81456,cc1b76,ceb9e7,d04d1c,d7206d
 baťko	1e6d4b6f	-	264d87,98c57e
+bato	99189cdc	+	04f362,b7cdb0,fa69d9
 batoh	f4ea5ec8	*	
 batoha	da39a3ee	*	
 batoľa	d18fc89e	-	0cf667,321a8c
@@ -3519,6 +3519,7 @@ batôžku	da39a3ee	*
 batôžok	f4ea5ec8	-	0db359,f0263c
 batôžtek	f4ea5ec8	-	0db359,f0263c
 báťuška	da39a3ee	*	
+baty	99189cdc	+	04f362,b7cdb0
 batysféra	8f80e7d0	+	1609fd,bf1f9d
 batyskaf	da39a3ee	*	
 baud	da39a3ee	*	
@@ -4557,7 +4558,6 @@ bľabotavý	eb865548	+	12cf68,3259f8,6536cf,7a1808,ceb9e7
 bľačať	983ad7c9	-	0b0f9c,1e75dc,2d09ec,3d8ba9,496fc2,c3d4ed,c83998
 blafák	f4ea5ec8	*	
 blafovať	ee0d99b6	-	5ce68d,ae967a,b92fb9,bb4e95
-bláhať	983ad7c9	+	54196f,6d72bf
 bláhať	e37dc362	+	1ee80f,6bfa87,7b6096,fa40c7
 blaho	27dd2776	*	
 blahobyt	f4ea5ec8	*	
@@ -5659,7 +5659,6 @@ brnenie	be2646b4	-	2812ee
 brnenský	eb865548	-	51d1f2,56c040,5f4716,60c164,70d1f6,8d1c6b,b15cfa,c0e899,dd4dd9,e1f34e,e6f627,ee7309,f3d622
 brnený	eb865548	+	3259f8,7a1808,d04d1c
 brniansky	bcc4ccc0	-	b15cfa,e6f627
-brnieť	983ad7c9	+	017c5e,2d09ec,2efce3,54196f,5a05f2,6d72bf,9ba87e,d86434
 brnieť	e37dc362	-	03c941,5a05f2,64677c,6d89dc,78a31e,8db44b,91e5e4,a844e0
 brnk	da39a3ee	*	
 brnkací	198a111a	+	da1610
@@ -5668,7 +5667,6 @@ brnkanie	be2646b4	-	0ef3d1,2812ee,a009ee,c366f2
 brnkať	931a5a74	-	a382dd,d2b062
 brnknúť	ee0d99b6	-	5ce68d,bb4e95
 Brno	27dd2776	*	
-Bro	da39a3ee	*	
 brod	f4ea5ec8	*	
 brodenie	be2646b4	-	0ef3d1,2812ee,a009ee,c366f2
 brodiť	931a5a74	-	a382dd,d2b062
@@ -5730,7 +5728,7 @@ brožúra	8f80e7d0	*
 brožúrach	da39a3ee	*	
 brožúrka	8f80e7d0	-	a21c70
 brr	da39a3ee	*	
-bršlen	f4ea5ec8	+	3b5a88,4490f3,85b98a,a0698b
+bršlen	f4ea5ec8	+	3b5a88,4490f3,a0698b
 Bru	da39a3ee	*	
 brucelóza	da39a3ee	*	
 brucelózu	da39a3ee	*	
@@ -6375,7 +6373,6 @@ casus	da39a3ee	*
 catering	da39a3ee	*	
 causa	da39a3ee	*	
 causerie	da39a3ee	*	
-CB	da39a3ee	*	
 CB	da39a3ee	*	
 CBK	da39a3ee	*	
 CBS	da39a3ee	*	
@@ -7035,7 +7032,7 @@ cnieť	e37dc362	-	03c941,64677c
 CNN	da39a3ee	*	
 cnosť	9c1ab26e	*	
 cnostne	1e4ddb6f	+	
-cnostný	bcc4ccc0	-	b15cfa,e6f627
+cnostný	bcc4ccc0	-	8d1c6b,b15cfa,e6f627
 CNY	da39a3ee	*	
 CO	da39a3ee	*	
 COBOL	da39a3ee	*	
@@ -7080,16 +7077,11 @@ conquistador	da39a3ee	*
 consommé	da39a3ee	*	
 contradictio	da39a3ee	*	
 cookie	da39a3ee	*	
-cookie	da39a3ee	*	
-cookies	da39a3ee	*	
 cookies	da39a3ee	*	
 cooler	da39a3ee	*	
 copyright	da39a3ee	*	
-cor	da39a3ee	*	
-Cordoba	da39a3ee	*	
-córdoba	da39a3ee	*	
 Córdoba	8f80e7d0	-	112ea9,a21c70,d724be,f5ed3c
-Cordoby	da39a3ee	*	
+córdobský	eb865548	+	3259f8,6536cf,7a1808
 cordon	da39a3ee	*	
 Corel	da39a3ee	*	
 corgoň	08849159	-	161d7b
@@ -7338,6 +7330,7 @@ cyklistika	8f80e7d0	*
 cyklistka	8f80e7d0	-	a21c70
 cyklistov	bcc4ccc0	+	0845ea,0e56fd,210dbb,24205d,3259f8,389cf1,3d2d75,43be3f,51d1f2,6536cf,654883,7a1808,a4871b,c0e899,d04d1c
 cykliť	931a5a74	+	
+cyklo	99189cdc	-	0f5511,ab1700,bbcd8a,d2722a
 cykloch	da39a3ee	*	
 cyklokros	f4ea5ec8	-	0db359
 cyklom	da39a3ee	*	
@@ -7408,7 +7401,7 @@ CZV	da39a3ee	*
 ČA	da39a3ee	*	
 Čab	da39a3ee	*	
 Čaba	da39a3ee	*	
-čabajka	8f80e7d0	+	3c2f46,95b57c,a6fe96,de112e,fe93c3
+čabajka	8f80e7d0	-	112ea9,a21c70,d724be,f5ed3c
 čabiansky	eb865548	+	005209,2c41e3,3259f8,3d2d75,6536cf,654883,72d62e,7a1808,9cb7fe,a8bc80,cc1b76,ceb9e7,d04d1c
 čabrak	f4ea5ec8	-	0db359,4a3e3d,5c92c3,d23d19,f0263c
 čabraka	8f80e7d0	+	3c2f46,95b57c,a6fe96,de112e,fe93c3
@@ -8088,7 +8081,7 @@ CZV	da39a3ee	*
 čln	f4ea5ec8	*	
 člna	da39a3ee	*	
 člnkár	08849159	+	3f2d93,42ffa6,5ead63,8264a5,c08616
-člnkovanie	a9934be9	-	2812ee,5a05f2,a009ee,c366f2
+člnkovanie	a9934be9	-	0ef3d1,2812ee,5a05f2,a009ee,c366f2
 člnkovať	ee0d99b6	-	2de010,568775,5a05f2,5ce68d,ae967a,bb4e95,c19e3c
 člnkový	eb865548	+	3259f8,3d2d75,6536cf,7a1808,9cb7fe,a8bc80,b81456,cc1b76,ceb9e7
 člnok	4bdebdc4	-	0e0167
@@ -8184,7 +8177,7 @@ CZV	da39a3ee	*
 čried	da39a3ee	*	
 črieda	8f80e7d0	-	a21c70
 črienka	8f80e7d0	-	112ea9,a21c70,d724be,f5ed3c
-čriepok	4bdebdc4	-	0e0167,39f8b7
+čriepok	4bdebdc4	-	0e0167
 čriev	da39a3ee	*	
 črievica	c41a798e	-	32d6d5,eea6ce
 črievička	8f80e7d0	-	a21c70
@@ -8232,7 +8225,6 @@ CZV	da39a3ee	*
 čudáčka	8f80e7d0	-	112ea9,a21c70,d724be,f5ed3c
 čudák	08849159	*	
 čudákov	bcc4ccc0	+	0845ea,0e56fd,210dbb,24205d,389cf1,3d2d75,43be3f,51d1f2,6536cf,654883,7a1808,a4871b,a8bc80,c0e899,ceb9e7,d04d1c
-čudesne	da39a3ee	*	
 čudesne	1e4ddb6f	+	
 čudesný	eb865548	-	b15cfa,e6f627
 čudne	1e4ddb6f	*	
@@ -8586,7 +8578,7 @@ dávkovo	da39a3ee	*
 dávkový	bcc4ccc0	+	0e56fd,12cf68,3259f8,389cf1,3d2d75,43be3f,52690d,6536cf,654883,65bbca,7a1808,9cb7fe,a4871b,a8bc80,b81456,cc1b76,ceb9e7,d04d1c,d7206d
 dávnominulý	eb865548	+	3259f8,3d2d75,6536cf,7a1808,9cb7fe,a8bc80,b81456,cc1b76,ceb9e7
 dávnovek	f4ea5ec8	*	
-dávnoveký	eb865548	+	0e56fd,12cf68,3259f8,389cf1,3d2d75,43be3f,52690d,6536cf,654883,65bbca,7a1808,9cb7fe,a4871b,a8bc80,b81456,cc1b76,ceb9e7,d04d1c,d7206d
+dávnoveký	eb865548	+	0e56fd,12cf68,3259f8,389cf1,3d2d75,6536cf,65bbca,7a1808,9cb7fe,a4871b,a8bc80,b81456,cc1b76,ceb9e7,d04d1c,d7206d
 dávny	eb865548	*	
 Davos	da39a3ee	*	
 Davose	da39a3ee	*	
@@ -8874,6 +8866,7 @@ dejový	eb865548	-	b15cfa,e6f627
 dejstvo	27dd2776	*	
 dejstvovať	ee0d99b6	+	311d7c
 dek	da39a3ee	*	
+deka	99189cdc	*	
 deka	8f80e7d0	*	
 dekabrista	16ba2291	-	6e7134,73a082,a229c2
 dekád	da39a3ee	*	
@@ -8966,7 +8959,7 @@ delegátka	8f80e7d0	-	a21c70,d724be,f5ed3c
 delegátov	bcc4ccc0	+	0845ea,0e56fd,210dbb,24205d,389cf1,3d2d75,43be3f,51d1f2,6536cf,654883,7a1808,a4871b,c0e899,d04d1c
 delegátsky	eb865548	+	005209,2c41e3,6536cf,654883,72d62e,7a1808
 delegatúr	da39a3ee	*	
-delegatúra	8f80e7d0	+	3c2f46,95b57c,a6fe96,de112e,fe93c3
+delegatúra	8f80e7d0	-	112ea9,a21c70,d724be,f5ed3c
 delegovanie	a9934be9	-	2812ee,a009ee,c366f2
 delegovaný	eb865548	-	b15cfa,e6f627
 delegovať	ee0d99b6	-	5ce68d
@@ -9206,7 +9199,7 @@ depozita	da39a3ee	*
 depozitá	da39a3ee	*	
 depozitár	99189cdc	*	
 depozitne	da39a3ee	*	
-depozitný	bcc4ccc0	-	56c040,b15cfa,e1f34e,e6f627,f3d622
+depozitný	bcc4ccc0	-	56c040,8d1c6b,b15cfa,e1f34e,e6f627,f3d622
 depozitum	da39a3ee	*	
 depreciácia	c41a798e	+	0cc441,126e2d,60a033,76db4e
 depresia	c41a798e	*	
@@ -9233,7 +9226,7 @@ deratizér	da39a3ee	*
 deravieť	e37dc362	+	1ee80f,6bfa87,7b6096
 deravý	eb865548	*	
 derby	da39a3ee	*	
-deregulácia	c41a798e	-	32d6d5,eea6ce
+deregulácia	c41a798e	-	eea6ce
 dereš	99189cdc	*	
 derivácia	c41a798e	-	32d6d5,c6b8b1,eea6ce
 derivačne	da39a3ee	*	
@@ -9818,6 +9811,7 @@ dezorientovať	ee0d99b6	-	2de010,568775,5a05f2,5ce68d,ae967a,bb4e95,c19e3c
 dežma	8f80e7d0	+	3c2f46,a6fe96,de112e,fe93c3
 DF	da39a3ee	*	
 dharma	da39a3ee	*	
+dia	99189cdc	-	0f5511
 diabetes	f4ea5ec8	*	
 diabetický	bcc4ccc0	-	56c040,8d1c6b,e1f34e,f3d622
 diabetička	8f80e7d0	-	112ea9,a21c70,d724be,f5ed3c
@@ -9879,7 +9873,7 @@ diakon	08849159	*
 diakonia	c41a798e	-	32d6d5,c6b8b1,eea6ce
 diakonický	bcc4ccc0	+	3259f8,389cf1,3d2d75,6536cf,7a1808,9cb7fe,a4871b,a8bc80,b81456,cc1b76,ceb9e7,d7206d
 diakonisa	8f80e7d0	+	3c2f46,95b57c,a6fe96,de112e,fe93c3
-diakonka	8f80e7d0	+	3c2f46,95b57c,a6fe96,de112e,fe93c3
+diakonka	8f80e7d0	-	112ea9,a21c70,d724be,f5ed3c
 diakonov	bcc4ccc0	+	0845ea,0e56fd,210dbb,24205d,389cf1,3d2d75,43be3f,51d1f2,6536cf,654883,7a1808,a4871b,c0e899,d04d1c
 diakonský	eb865548	+	0e56fd,12cf68,3259f8,389cf1,3d2d75,6536cf,65bbca,7a1808,9cb7fe,a4871b,a8bc80,b81456,cc1b76,ceb9e7,d04d1c,d7206d
 diakovský	eb865548	+	3259f8,3d2d75,6536cf,7a1808,a8bc80
@@ -9933,7 +9927,6 @@ dialyzovať	ee0d99b6	+	311d7c
 diamant	f4ea5ec8	*	
 diamantmi	da39a3ee	*	
 diamantový	bcc4ccc0	-	b15cfa,e6f627
-diameter	da39a3ee	*	
 diametrálny	eb865548	-	43be3f,51d1f2,52690d,56c040,5a05f2,5f4716,60c164,65bbca,70d1f6,8d1c6b,b15cfa,c0e899,d7206d,dd4dd9,e1f34e,e6f627,ee7309,f3d622
 Dián	da39a3ee	*	
 Diana	8f80e7d0	*	
@@ -10114,7 +10107,6 @@ diktovať	ee0d99b6	-	5ce68d
 dilatácia	c41a798e	-	32d6d5,c6b8b1,eea6ce
 dilatačný	eb865548	-	43be3f,51d1f2,52690d,56c040,5a05f2,5f4716,60c164,654883,70d1f6,8d1c6b,b15cfa,c0e899,dd4dd9,e1f34e,e6f627,ee7309,f3d622
 dilatátor	da39a3ee	*	
-dilatometer	da39a3ee	*	
 dilatovať	ee0d99b6	+	311d7c
 dilem	da39a3ee	*	
 dilema	8f80e7d0	*	
@@ -10673,6 +10665,7 @@ dobromyseľný	eb865548	-	56c040,8d1c6b,b15cfa,e1f34e,e6f627,f3d622
 dobronivský	bcc4ccc0	+	0e56fd,12cf68,3259f8,389cf1,3d2d75,6536cf,65bbca,7a1808,9cb7fe,a4871b,a8bc80,b81456,cc1b76,ceb9e7,d7206d
 dobronzova	da39a3ee	*	
 dobropis	f4ea5ec8	-	0db359,f0263c
+dobropisovať	ee0d99b6	+	311d7c
 dobroprajne	1e4ddb6f	+	
 dobroprajník	08849159	+	355fac,3f2d93,42ffa6,5ead63,8264a5
 dobroprajnosť	9c1ab26e	-	4a9d3e,7106e0,d12ff6
@@ -11125,7 +11118,7 @@ dokým	da39a3ee	*
 dol	f4ea5ec8	-	0db359
 doladenie	be2646b4	-	2812ee,a009ee,c366f2
 doladiť	931a5a74	-	a382dd,d2b062
-dolaďovanie	a9934be9	-	2812ee,5a05f2,a009ee
+dolaďovanie	a9934be9	-	0ef3d1,2812ee,5a05f2,a009ee
 dolaďovať	ee0d99b6	-	5ce68d,bb4e95
 doľahnúť	ee0d99b6	-	5ce68d
 dolám	da39a3ee	*	
@@ -13593,10 +13586,8 @@ ebenový	bcc4ccc0	-	51d1f2,56c040,5f4716,60c164,70d1f6,8d1c6b,b15cfa,c0e899,dd4d
 EBRD	da39a3ee	*	
 EC	da39a3ee	*	
 ECAV	da39a3ee	*	
-ECAV	da39a3ee	*	
 ECB	da39a3ee	*	
 ecce	da39a3ee	*	
-ECM	da39a3ee	*	
 ECM	da39a3ee	*	
 ECU	da39a3ee	*	
 éčka	8f80e7d0	-	112ea9,a21c70,d724be,f5ed3c
@@ -13607,7 +13598,6 @@ Eddy	da39a3ee	*
 Ede	da39a3ee	*	
 edém	f4ea5ec8	-	0db359,f0263c
 eden	f4ea5ec8	*	
-Edge	da39a3ee	*	
 Edge	da39a3ee	*	
 edícia	c41a798e	*	
 edične	da39a3ee	*	
@@ -13773,7 +13763,7 @@ ekosféra	da39a3ee	*
 ekosystém	f4ea5ec8	*	
 ekotoxikológia	da39a3ee	*	
 ekoturistika	8f80e7d0	+	3c2f46,95b57c,a6fe96,de112e,fe93c3
-ekoturizmus	f4ea5ec8	-	0db359,1c59b0,4a3e3d,712e0c,f0263c
+ekoturizmus	f4ea5ec8	+	3b5a88,4490f3,5c92c3,a0698b,d23d19
 ekotyp	da39a3ee	*	
 ekran	da39a3ee	*	
 Ekran	da39a3ee	*	
@@ -13895,7 +13885,7 @@ elektrokardiografia	da39a3ee	*
 elektrokardiogram	f4ea5ec8	-	0db359,4a3e3d,5c92c3,d23d19,f0263c
 elektrokinetika	8f80e7d0	+	95b57c
 elektrokoagulácia	c41a798e	-	32d6d5,456be8,accc0a,c6b8b1,eea6ce
-elektroliečba	eb172c2f	*	
+elektroliečba	eb172c2f	-	112ea9
 elektrolyt	f4ea5ec8	-	f0263c
 elektrolyticky	da39a3ee	*	
 elektrolytický	eb865548	+	12cf68,3259f8,389cf1,3d2d75,6536cf,7a1808,9cb7fe,a4871b,a8bc80,b81456,cc1b76,ceb9e7,d7206d
@@ -13908,8 +13898,9 @@ elektromechanický	bcc4ccc0	+	12cf68,3259f8,389cf1,3d2d75,43be3f,52690d,56c040,6
 elektromechanik	08849159	-	0b93bf,161d7b,8a6722
 elektromer	f4ea5ec8	-	0db359,f0263c
 elektromera	da39a3ee	*	
-elektrometer	da39a3ee	*	
+elektrometer	99189cdc	+	04f362,b7cdb0
 elektromobil	f4ea5ec8	*	
+elektromobilita	8f80e7d0	-	a21c70,f5ed3c
 elektromontér	08849159	-	0b93bf,161d7b,355fac,8a6722
 elektromotor	f4ea5ec8	*	
 elektromyografia	da39a3ee	*	
@@ -14539,7 +14530,7 @@ etnikum	27dd2776	-	3ed424
 etnocentrizmus	f4ea5ec8	-	0db359,4a3e3d,f0263c
 etnogenéza	8f80e7d0	-	112ea9,a21c70,d724be,f5ed3c
 etnograf	08849159	-	161d7b
-etnografia	c41a798e	-	32d6d5,c6b8b1,eea6ce
+etnografia	c41a798e	-	32d6d5,eea6ce
 etnografický	bcc4ccc0	-	b15cfa,e6f627
 etnografka	8f80e7d0	-	a21c70,d724be,f5ed3c
 etnológ	1e6d4b6f	-	98c57e
@@ -15063,7 +15054,7 @@ Fahrenheit	da39a3ee	*
 fach	f4ea5ec8	-	0db359
 fachman	08849159	-	161d7b
 fair	da39a3ee	*	
-fajansa	8f80e7d0	-	a21c70,d724be,f5ed3c
+fajansa	8f80e7d0	-	112ea9,a21c70,d724be,f5ed3c
 fajansový	bcc4ccc0	+	3259f8,3d2d75,6536cf,7a1808,9cb7fe,a8bc80,b81456,cc1b76,ceb9e7
 fajčenie	a9934be9	*	
 fajčiaci	da39a3ee	*	
@@ -15105,7 +15096,7 @@ faktický	eb865548	*
 faktmi	da39a3ee	*	
 faktografia	c41a798e	-	32d6d5,c6b8b1,eea6ce
 faktograficky	da39a3ee	*	
-faktografický	bcc4ccc0	-	56c040,b15cfa,e1f34e,e6f627,f3d622
+faktografický	bcc4ccc0	-	56c040,8d1c6b,b15cfa,e1f34e,e6f627,f3d622
 faktor	f4ea5ec8	*	
 faktoriál	f4ea5ec8	+	1c59b0,3b5a88,4490f3,712e0c,a0698b
 faktoring	da39a3ee	*	
@@ -15227,7 +15218,6 @@ Fany	da39a3ee	*
 far	da39a3ee	*	
 fár	da39a3ee	*	
 fara	8f80e7d0	*	
-Farage	da39a3ee	*	
 Farage	da39a3ee	*	
 fáranie	be2646b4	-	0ef3d1,2812ee,6587bb,a009ee,c366f2
 faraón	f4ea5ec8	*	
@@ -16003,7 +15993,7 @@ fluoróza	da39a3ee	*
 fluóru	da39a3ee	*	
 flutter	da39a3ee	*	
 fluviálny	eb865548	+	005209,2c41e3,3259f8,3d2d75,6536cf,654883,72d62e,7a1808,9cb7fe,a8bc80,cc1b76,d04d1c
-flyš	99189cdc	+	04f362,425db0,7774f9,b7cdb0,fcf89e
+flyš	99189cdc	+	04f362,425db0,b7cdb0,fcf89e
 flyšový	bcc4ccc0	+	0e56fd,12cf68,3259f8,389cf1,3d2d75,6536cf,65bbca,7a1808,9cb7fe,a4871b,a8bc80,b81456,cc1b76,ceb9e7,d04d1c,d7206d
 FM	da39a3ee	*	
 FN	da39a3ee	*	
@@ -16193,6 +16183,7 @@ fotelka	8f80e7d0	-	a21c70,f5ed3c
 fotenie	be2646b4	-	2812ee,a009ee
 fotiť	931a5a74	-	d2b062
 fotka	8f80e7d0	*	
+foto	99189cdc	*	
 foto	27dd2776	*	
 fotoalbum	f4ea5ec8	-	0db359,f0263c
 fotoamatér	08849159	-	0b93bf,161d7b,355fac,8a6722
@@ -16203,7 +16194,6 @@ fotoateliér	f4ea5ec8	*
 fotoateliéri	da39a3ee	*	
 fotoateliéru	da39a3ee	*	
 fotobunka	8f80e7d0	-	a21c70,d724be,f5ed3c
-fotočlánok	4bdebdc4	+	56051c,9df5e6
 fotodióda	da39a3ee	*	
 fotoefekt	da39a3ee	*	
 fotoelektrický	eb865548	+	12cf68,3259f8,389cf1,3d2d75,6536cf,7a1808,9cb7fe,a4871b,a8bc80,b81456,cc1b76,ceb9e7,d7206d
@@ -16233,7 +16223,6 @@ fotokópia	c41a798e	-	eea6ce
 fotokrúžok	4bdebdc4	+	56051c,9df5e6,a65949,fd1c05
 fotolaborant	08849159	+	355fac,42ffa6,8264a5
 fotolaboratórium	27dd2776	+	1abdd8,75d22d,bc3268
-fotometer	da39a3ee	*	
 fotometria	c41a798e	+	0cc441,126e2d,60a033,76db4e
 fotometrický	bcc4ccc0	+	3259f8,3d2d75,6536cf,7a1808,a8bc80
 fotomodelka	8f80e7d0	-	112ea9,a21c70,d724be,f5ed3c
@@ -16812,7 +16801,6 @@ galvanizácia	c41a798e	+	0cc441,60a033,76db4e
 galvanizmus	f4ea5ec8	+	3b5a88,4490f3,85b98a,a0698b
 galvanizovaný	eb865548	+	3259f8,3d2d75,6536cf,7a1808,a8bc80,ceb9e7
 galvanizovať	ee0d99b6	+	311d7c,36dfcf
-galvanometer	da39a3ee	*	
 gama	8f80e7d0	-	a21c70
 gamaglobulín	f4ea5ec8	+	3b5a88,4490f3,a0698b
 gamagrafia	da39a3ee	*	
@@ -17089,7 +17077,7 @@ genetička	8f80e7d0	+	3c2f46,95b57c,a6fe96,de112e,fe93c3
 genetik	08849159	-	161d7b
 genetika	8f80e7d0	*	
 genetikov	bcc4ccc0	+	0845ea,0e56fd,210dbb,24205d,389cf1,3d2d75,43be3f,51d1f2,6536cf,654883,7a1808,a4871b,c0e899,d04d1c
-genéza	8f80e7d0	-	a21c70
+genéza	8f80e7d0	*	
 Genezis	da39a3ee	*	
 genialita	8f80e7d0	-	a21c70
 geniálnosť	9c1ab26e	-	19daca,4a9d3e,7106e0,a95ef0,d12ff6
@@ -17335,7 +17323,7 @@ glgy	da39a3ee	*
 glia	da39a3ee	*	
 gliadín	da39a3ee	*	
 glo	da39a3ee	*	
-globál	d4ce377e	-	449d07,75bc1b
+globál	d4ce377e	-	75bc1b
 globalizácia	c41a798e	*	
 globalizačný	bcc4ccc0	-	51d1f2,56c040,5f4716,60c164,70d1f6,8d1c6b,b15cfa,c0e899,dd4dd9,e1f34e,e6f627,ee7309,f3d622
 globálnosť	9c1ab26e	-	19daca,4a9d3e,7106e0,a95ef0,d12ff6
@@ -17362,7 +17350,6 @@ glotový	bcc4ccc0	+	3259f8,3d2d75,6536cf,7a1808,a8bc80
 gloxínia	da39a3ee	*	
 glukagón	da39a3ee	*	
 glukokortikoid	da39a3ee	*	
-glukometer	da39a3ee	*	
 glukóza	8f80e7d0	*	
 glukózový	bcc4ccc0	+	0e56fd,12cf68,3259f8,389cf1,3d2d75,6536cf,65bbca,7a1808,9cb7fe,a4871b,a8bc80,b81456,cc1b76,ceb9e7,d04d1c,d7206d
 gluón	da39a3ee	*	
@@ -17448,7 +17435,6 @@ gong	f4ea5ec8	*
 gongom	da39a3ee	*	
 gongu	da39a3ee	*	
 gongy	da39a3ee	*	
-goniometer	da39a3ee	*	
 goniometrický	bcc4ccc0	+	3259f8,6536cf,7a1808
 gonokok	da39a3ee	*	
 gonorea	da39a3ee	*	
@@ -17596,7 +17582,6 @@ gratulovať	ee0d99b6	-	5ce68d
 grave	da39a3ee	*	
 gravidita	8f80e7d0	-	a21c70
 gravidný	bcc4ccc0	-	43be3f,51d1f2,52690d,56c040,5f4716,60c164,654883,70d1f6,8d1c6b,b15cfa,c0e899,dd4dd9,e1f34e,e6f627,ee7309,f3d622
-gravimeter	da39a3ee	*	
 gravimetrický	bcc4ccc0	-	0e56fd,12cf68,389cf1,56c040,65bbca,a4871b,b15cfa,d04d1c,d7206d,e1f34e,e6f627,f3d622
 gravírovací	da39a3ee	*	
 gravírovanie	a9934be9	-	0ef3d1,2812ee,5a05f2,a009ee,c366f2
@@ -17841,6 +17826,7 @@ Gustava	da39a3ee	*
 Gustave	da39a3ee	*	
 Gustávov	bcc4ccc0	+	0845ea,0e56fd,210dbb,24205d,389cf1,3d2d75,43be3f,51d1f2,6536cf,654883,7a1808,a4871b,c0e899,d04d1c
 gustiózny	eb865548	+	005209,2c41e3,3259f8,6536cf,654883,72d62e,7a1808
+gusto	99189cdc	*	
 gusto	27dd2776	-	30a19d,3ed424
 guvernantka	8f80e7d0	-	a21c70
 guvernér	08849159	*	
@@ -17878,6 +17864,7 @@ gynogenéza	da39a3ee	*
 gyps	f4ea5ec8	-	0db359,4a3e3d,5c92c3,f0263c
 gypsomilka	8f80e7d0	+	3c2f46,a6fe96,de112e,fe93c3
 gypsový	bcc4ccc0	+	3259f8,3d2d75,6536cf,7a1808,a8bc80,ceb9e7
+gyro	99189cdc	+	04f362,b7cdb0
 gyros	da39a3ee	*	
 gyroskop	da39a3ee	*	
 gyroskopy	da39a3ee	*	
@@ -18155,7 +18142,7 @@ Hamzu	da39a3ee	*
 Han	da39a3ee	*	
 Hán	da39a3ee	*	
 Haná	bcc4ccc0	-	12cf68,2c41e3,3d2d75,52690d,60c164,cc1b76,f3d622
-hana	8f80e7d0	-	a21c70,f5ed3c
+hana	8f80e7d0	-	a21c70
 Hana	8f80e7d0	*	
 hanácky	eb865548	+	005209,2c41e3,3259f8,3d2d75,6536cf,654883,72d62e,7a1808,9cb7fe,a8bc80,cc1b76,d04d1c
 Hanák	08849159	-	161d7b
@@ -18892,7 +18879,7 @@ hláskovanie	a9934be9	-	2812ee,5a05f2,a009ee,c366f2
 hláskovaný	eb865548	+	3259f8,3d2d75,6536cf,7a1808,9cb7fe,a8bc80,b81456,cc1b76,d04d1c
 hláskovať	ee0d99b6	-	5ce68d,ae967a,b92fb9,bb4e95
 hláskovo	da39a3ee	*	
-hláskový	eb865548	-	51d1f2,56c040,5f4716,60c164,70d1f6,8d1c6b,b15cfa,c0e899,dd4dd9,e1f34e,e6f627,ee7309,f3d622
+hláskový	eb865548	-	51d1f2,56c040,5a05f2,5f4716,60c164,70d1f6,8d1c6b,b15cfa,c0e899,dd4dd9,e1f34e,e6f627,ee7309,f3d622
 hlasne	1e4ddb6f	*	
 hlásnik	08849159	*	
 hlásnikov	bcc4ccc0	+	0845ea,0e56fd,210dbb,24205d,389cf1,3d2d75,43be3f,51d1f2,6536cf,654883,7a1808,a4871b,c0e899,d04d1c
@@ -19546,7 +19533,7 @@ honosný	eb865548	-	b15cfa,e6f627
 Honšú	da39a3ee	*	
 Hont	f4ea5ec8	-	0db359,f0263c
 hontiansky	eb865548	-	b15cfa,e6f627
-honvéd	08849159	-	161d7b
+honvéd	08849159	-	0b93bf,161d7b,8a6722
 honvédsky	eb865548	+	005209,2c41e3,3259f8,3d2d75,6536cf,654883,72d62e,7a1808,9cb7fe,a8bc80,cc1b76,ceb9e7,d04d1c
 hóó	da39a3ee	*	
 hop	da39a3ee	*	
@@ -19714,7 +19701,6 @@ Hospodine	da39a3ee	*
 Hospodinov	bcc4ccc0	-	12cf68,52690d,56c040,5f4716,60c164,8d1c6b,b15cfa,dd4dd9,e1f34e,e6f627,f3d622
 hospody	da39a3ee	*	
 Hossa	da39a3ee	*	
-Hossa	da39a3ee	*	
 Hossov	bcc4ccc0	-	12cf68,52690d,56c040,5f4716,60c164,65bbca,70d1f6,b15cfa,d7206d,dd4dd9,e1f34e,e6f627,ee7309,f3d622
 hosť	08849159	*	
 Hoste	da39a3ee	*	
@@ -19813,7 +19799,7 @@ hra	8f80e7d0	*
 hrab	08849159	-	161d7b
 hrabáč	08849159	-	0b93bf,161d7b,34be16,72988e,8a6722
 hrabačka	8f80e7d0	-	112ea9,a21c70,d724be,f5ed3c
-hrabáčka	8f80e7d0	+	3c2f46,95b57c,a6fe96,de112e,fe93c3
+hrabáčka	8f80e7d0	-	112ea9,a21c70,d724be,f5ed3c
 hrabanie	be2646b4	-	0ef3d1,2812ee,a009ee,c366f2
 hrabať	766be873	-	1c4bab
 hrabavý	eb865548	+	12cf68,3259f8,389cf1,3d2d75,6536cf,7a1808,9cb7fe,a4871b,a8bc80,b81456,cc1b76,ceb9e7,d7206d
@@ -19944,7 +19930,7 @@ hrboľ	99189cdc	*
 hrboľatý	eb865548	-	56c040,b15cfa,e1f34e,e6f627,f3d622
 hrbolček	f4ea5ec8	-	0db359,f0263c
 hrboľček	f4ea5ec8	+	3b5a88,85b98a,a0698b
-hrbolec	99189cdc	+	04f362,425db0,7774f9,b7cdb0,fcf89e
+hrbolec	99189cdc	+	04f362,425db0,b7cdb0,fcf89e
 Hrboltová	bcc4ccc0	-	8d1c6b
 hŕč	da39a3ee	*	
 hrča	c41a798e	-	eea6ce
@@ -20000,7 +19986,7 @@ Hrebenár	da39a3ee	*
 hrebeňovitý	eb865548	+	3259f8,3d2d75,6536cf,7a1808,9cb7fe,a8bc80,b81456,cc1b76
 hrebeňovka	8f80e7d0	-	a21c70,f5ed3c
 hrebeňový	eb865548	-	51d1f2,56c040,5f4716,60c164,70d1f6,8d1c6b,b15cfa,c0e899,dd4dd9,e1f34e,e6f627,ee7309,f3d622
-hrebienok	4bdebdc4	-	ee2727
+hrebienok	4bdebdc4	*	
 hrej	da39a3ee	*	
 hreje	1e4ddb6f	*	
 hrejeme	da39a3ee	*	
@@ -20063,7 +20049,7 @@ hrkútajúci	eb865548	+	0e56fd,3259f8,389cf1,6536cf,654883,b81456,f3d622
 hrkútanie	be2646b4	-	0ef3d1,2812ee,a009ee,c366f2
 hrkútať	e37dc362	-	03c941,64677c,a844e0
 hrm	da39a3ee	*	
-hrmavica	c41a798e	-	32d6d5,accc0a,c6b8b1,eea6ce
+hrmavica	c41a798e	-	32d6d5,c6b8b1,eea6ce
 hrmenie	be2646b4	-	2812ee,a009ee,c366f2
 hrmený	eb865548	-	51d1f2,56c040,5a05f2,5f4716,60c164,70d1f6,8d1c6b,b15cfa,c0e899,dd4dd9,e1f34e,e6f627,ee7309,f3d622
 hrmi	da39a3ee	*	
@@ -20581,6 +20567,7 @@ hydraulicky	da39a3ee	*
 hydraulický	eb865548	-	56c040,e1f34e,f3d622
 hydraulika	8f80e7d0	-	a21c70,d724be,f5ed3c
 hydrid	da39a3ee	*	
+hydro	99189cdc	+	04f362,425db0,b7cdb0,fa69d9,fcf89e
 hydrobiológ	1e6d4b6f	+	2c0db1,f3c631
 hydrobiológia	c41a798e	-	32d6d5,456be8,accc0a,c6b8b1,eea6ce
 hydrobiologický	eb865548	+	3259f8,3d2d75,6536cf,7a1808,a8bc80
@@ -20611,7 +20598,6 @@ hydrolýza	8f80e7d0	-	a21c70,d724be,f5ed3c
 hydrolyzovaný	eb865548	+	3259f8,6536cf,7a1808
 hydrolyzovať	ee0d99b6	+	311d7c
 hydrometeorologický	eb865548	-	b15cfa,e6f627
-hydrometer	da39a3ee	*	
 hydroplán	f4ea5ec8	-	0db359,f0263c
 hydropónia	da39a3ee	*	
 hydropóniu	da39a3ee	*	
@@ -20964,6 +20950,7 @@ chimérizmus	f4ea5ec8	+	3b5a88,4490f3,a0698b
 chinín	f4ea5ec8	-	0db359,f0263c
 chinínovník	f4ea5ec8	+	3b5a88,a0698b
 chinínový	eb865548	+	3259f8,3d2d75,6536cf,7a1808,9cb7fe,a8bc80,b81456,cc1b76
+chino	99189cdc	+	04f362,b7cdb0,fa69d9
 chinolín	da39a3ee	*	
 chinón	da39a3ee	*	
 chinook	da39a3ee	*	
@@ -21047,8 +21034,7 @@ chľastačka	8f80e7d0	-	112ea9,a21c70,d724be,f5ed3c
 chlastanie	be2646b4	-	2812ee,a009ee,c366f2
 chľastanie	be2646b4	-	0ef3d1,2812ee,a009ee,c366f2
 chlastať	931a5a74	-	1bbf02,a382dd,d2b062,ed6838
-chľastať	01435da2	-	1c4bab,4fe3bd,621bb6,699c67,a382dd,c82ffd,d2b062,daf828,ed6838
-chlastať	766be873	-	1c4bab,4fe3bd,621bb6,699c67,839e72,c82ffd
+chľastať	931a5a74	-	a382dd,d2b062,ed6838
 chleba	da39a3ee	*	
 chlebáreň	35eb6e6f	-	155c73,530ad3,72ae36,8cac13
 chlebe	da39a3ee	*	
@@ -21393,7 +21379,6 @@ chromatín	da39a3ee	*
 chromatografia	da39a3ee	*	
 chromatografie	da39a3ee	*	
 chromatografiu	da39a3ee	*	
-Chrome	da39a3ee	*	
 Chrome	da39a3ee	*	
 chromit	da39a3ee	*	
 chromitý	eb865548	+	0e56fd,3259f8,389cf1,43be3f,51d1f2,52690d,5f4716,60c164,6536cf,654883,65bbca,7a1808,c0e899,d7206d,dd4dd9
@@ -21894,7 +21879,7 @@ ilustračný	eb865548	*
 ilustratívnosť	9c1ab26e	-	19daca,4a9d3e,7106e0,a95ef0,d12ff6
 ilustratívny	eb865548	-	43be3f,51d1f2,52690d,56c040,5a05f2,5f4716,60c164,65bbca,70d1f6,8d1c6b,b15cfa,c0e899,d7206d,dd4dd9,e1f34e,e6f627,ee7309,f3d622
 ilustrátor	08849159	*	
-ilustrátorka	8f80e7d0	-	a21c70,d724be,f5ed3c
+ilustrátorka	8f80e7d0	-	a21c70,f5ed3c
 ilustrátorský	eb865548	+	0e56fd,12cf68,3259f8,389cf1,3d2d75,6536cf,65bbca,7a1808,9cb7fe,a4871b,a8bc80,b81456,cc1b76,ceb9e7,d04d1c,d7206d
 ilustrovaný	eb865548	-	b15cfa,e6f627
 ilustrovať	ee0d99b6	-	5ce68d
@@ -22014,7 +21999,7 @@ implementovať	ee0d99b6	-	5ce68d
 implicit	f4ea5ec8	+	1c59b0,3b5a88,4490f3,a0698b,d23d19
 implicitne	da39a3ee	*	
 implicitnosť	9c1ab26e	-	19daca,4a9d3e,7106e0,a95ef0,d12ff6
-implicitný	eb865548	-	56c040,b15cfa,e1f34e,e6f627,f3d622
+implicitný	eb865548	-	56c040,8d1c6b,b15cfa,e1f34e,e6f627,f3d622
 implikácia	c41a798e	-	32d6d5,c6b8b1,eea6ce
 implikačný	bcc4ccc0	+	3259f8,6536cf,7a1808
 implikovaný	eb865548	+	12cf68,3259f8,389cf1,3d2d75,6536cf,7a1808,9cb7fe,a4871b,a8bc80,b81456,cc1b76,ceb9e7,d7206d
@@ -22307,7 +22292,7 @@ ingerencia	da39a3ee	*
 ingerencie	da39a3ee	*	
 ingescia	da39a3ee	*	
 ingolstadtský	eb865548	+	3259f8,43be3f,52690d,6536cf,654883,7a1808
-ingot	f4ea5ec8	-	0db359,5c92c3,712e0c,f0263c
+ingot	f4ea5ec8	-	0db359,5c92c3,712e0c,85b98a,f0263c
 ingrediencia	c41a798e	*	
 ingres	da39a3ee	*	
 Ingrid	da39a3ee	*	
@@ -22996,7 +22981,7 @@ islandský	eb865548	-	b15cfa,e6f627
 ISO	da39a3ee	*	
 ísť	1e4ddb6f	*	
 Istanbul	f4ea5ec8	*	
-istanbulský	eb865548	-	56c040,b15cfa,e1f34e,e6f627,f3d622
+istanbulský	eb865548	-	56c040,8d1c6b,b15cfa,e1f34e,e6f627,f3d622
 iste	da39a3ee	*	
 Istebník	da39a3ee	*	
 istenie	be2646b4	-	2812ee,a009ee,c366f2
@@ -23434,7 +23419,7 @@ jaskyniarov	bcc4ccc0	+	0845ea,0e56fd,210dbb,24205d,389cf1,3d2d75,43be3f,51d1f2,6
 jaskyniarsky	1e4ddb6f	+	
 jaskyniarsky	eb865548	-	43be3f,51d1f2,52690d,56c040,5a05f2,5f4716,60c164,65bbca,8d1c6b,b15cfa,c0e899,d7206d,dd4dd9,e1f34e,e6f627,f3d622
 jaskyniarstvo	27dd2776	-	30a19d,3ed424,928dd3
-jaskynka	8f80e7d0	-	a21c70,d724be,f5ed3c
+jaskynka	8f80e7d0	-	a21c70,f5ed3c
 jaskynný	bcc4ccc0	*	
 jasle	3be50ab7	*	
 jasličiek	da39a3ee	*	
@@ -23512,7 +23497,6 @@ jatriť	931a5a74	-	a382dd,d2b062,ed6838
 jatrivý	eb865548	+	3259f8,3d2d75,6536cf,7a1808,a8bc80
 jav	f4ea5ec8	*	
 Java	da39a3ee	*	
-Java	da39a3ee	*	
 Jáva	8f80e7d0	-	112ea9,a21c70,d724be,f5ed3c
 javajka	8f80e7d0	+	3c2f46,a6fe96,de112e,fe93c3
 Javascript	f4ea5ec8	-	0db359,4a3e3d,5c92c3,712e0c,f0263c
@@ -23583,7 +23567,7 @@ jazýčkový	eb865548	+	12cf68,3259f8,3d2d75,6536cf,7a1808,9cb7fe,a8bc80,b81456,
 jazyčnatý	eb865548	+	3259f8,3d2d75,6536cf,7a1808,a8bc80
 jazyčnica	c41a798e	-	32d6d5,456be8,accc0a,c6b8b1,eea6ce
 jazyčný	eb865548	+	3259f8,6536cf,7a1808,ceb9e7
-jazyk	f4ea5ec8	*	
+jazyk	d4ce377e	*	
 jazyka	da39a3ee	*	
 jazykoveda	8f80e7d0	-	a21c70
 jazykovedcov	bcc4ccc0	+	0845ea,0e56fd,210dbb,24205d,389cf1,3d2d75,43be3f,51d1f2,6536cf,654883,7a1808,a4871b,c0e899,d04d1c
@@ -23593,7 +23577,6 @@ jazykovedný	eb865548	-	b15cfa,e6f627
 jazykovitý	eb865548	+	3259f8,3d2d75,6536cf,7a1808,a8bc80
 jazykovo	da39a3ee	*	
 jazykový	eb865548	*	
-jazyku	da39a3ee	*	
 jazylka	8f80e7d0	+	3c2f46,95b57c,a6fe96,de112e,fe93c3
 jazz	f4ea5ec8	*	
 jazzový	eb865548	*	
@@ -24416,6 +24399,7 @@ kalašnikov	da39a3ee	*
 kálať	e37dc362	+	1ee80f,39a702,6bfa87,7b6096,a91e04,fa40c7
 Kaľava	da39a3ee	*	
 Kaľavský	eb865548	+	0e56fd,12cf68,3259f8,389cf1,3d2d75,6536cf,65bbca,7a1808,9cb7fe,a4871b,a8bc80,b81456,cc1b76,ceb9e7,d04d1c,d7206d
+kalci	99189cdc	+	04f362,ab1700,b7cdb0,bbcd8a,fa69d9
 kalcifikácia	c41a798e	+	0cc441,126e2d,456be8,60a033,76db4e
 kalcinovaný	eb865548	+	3259f8,43be3f,52690d,654883,7a1808
 kalciový	eb865548	+	0e56fd,12cf68,3259f8,389cf1,3d2d75,6536cf,65bbca,7a1808,9cb7fe,a4871b,a8bc80,b81456,cc1b76,ceb9e7,d7206d
@@ -24442,6 +24426,7 @@ kalenie	be2646b4	-	0ef3d1,2812ee,6587bb,a009ee,c366f2
 kalený	eb865548	+	12cf68,3259f8,3d2d75,43be3f,52690d,6536cf,654883,7a1808,9cb7fe,a8bc80,b81456,cc1b76,ceb9e7,d04d1c
 kaleráb	f4ea5ec8	*	
 kalerábový	eb865548	+	3259f8,3d2d75,6536cf,7a1808,a8bc80
+kali	99189cdc	+	04f362,425db0,b7cdb0,fa69d9,fcf89e
 kaliaci	eb865548	+	0e56fd,3259f8,389cf1,6536cf,654883,b81456,f3d622
 kaliareň	35eb6e6f	+	16d35f,2a4ddd,eabf1b,f9c044
 kaliber	99189cdc	*	
@@ -24516,10 +24501,10 @@ kalný	eb865548	-	56c040,b15cfa,e1f34e,e6f627,f3d622
 kalo	da39a3ee	*	
 kalokagatia	da39a3ee	*	
 Kalonda	da39a3ee	*	
+kalori	99189cdc	+	425db0,7774f9,b7cdb0,fcf89e
 kalória	c41a798e	-	eea6ce
 kaloricky	1e4ddb6f	+	
 kalorický	eb865548	-	51d1f2,5f4716,60c164,b15cfa,c0e899,dd4dd9,e6f627
-kalorimeter	da39a3ee	*	
 kalotypia	da39a3ee	*	
 kalový	eb865548	+	0e56fd,12cf68,3259f8,389cf1,3d2d75,43be3f,52690d,6536cf,654883,65bbca,7a1808,9cb7fe,a4871b,a8bc80,b81456,cc1b76,ceb9e7,d04d1c,d7206d
 Kalša	da39a3ee	*	
@@ -24683,7 +24668,7 @@ Kandahár	da39a3ee	*
 Kandaháre	da39a3ee	*	
 kandel	da39a3ee	*	
 kandela	8f80e7d0	+	3c2f46,a6fe96,de112e,fe93c3
-kandeláber	99189cdc	+	04f362,425db0,7774f9,b7cdb0,fcf89e
+kandeláber	99189cdc	-	0f5511,ab1700,bbcd8a,d2722a,fa69d9
 kandidácia	c41a798e	+	126e2d,60a033
 kandidačný	eb865548	-	56c040,b15cfa,e1f34e,e6f627,f3d622
 kandidát	08849159	*	
@@ -24714,7 +24699,7 @@ kanoe	da39a3ee	*
 kanoista	16ba2291	-	6e7134
 kanoistický	eb865548	-	51d1f2,56c040,5f4716,60c164,70d1f6,8d1c6b,b15cfa,c0e899,dd4dd9,e1f34e,e6f627,ee7309,f3d622
 kanoistika	8f80e7d0	*	
-kanoistka	8f80e7d0	-	a21c70,d724be,f5ed3c
+kanoistka	8f80e7d0	-	112ea9,a21c70,d724be,f5ed3c
 kanón	f4ea5ec8	*	
 kaňon	f4ea5ec8	*	
 kánon	f4ea5ec8	*	
@@ -24742,7 +24727,7 @@ kantáta	8f80e7d0	-	a21c70,d724be,f5ed3c
 kantátový	eb865548	+	3259f8,6536cf,7a1808
 kantilén	da39a3ee	*	
 kantiléna	8f80e7d0	-	112ea9,a21c70,d724be,f5ed3c
-kantína	8f80e7d0	-	a21c70,d724be,f5ed3c
+kantína	8f80e7d0	-	a21c70,f5ed3c
 Kantom	da39a3ee	*	
 kanton	da39a3ee	*	
 Kanton	da39a3ee	*	
@@ -25640,7 +25625,7 @@ Kimov	da39a3ee	*
 kín	da39a3ee	*	
 kináza	da39a3ee	*	
 Kinčeš	da39a3ee	*	
-kindžal	99189cdc	+	04f362,425db0,7774f9,b7cdb0,fcf89e
+kindžal	99189cdc	+	04f362,425db0,b7cdb0,fcf89e
 kinematický	eb865548	+	005209,0845ea,12cf68,210dbb,24205d,2c41e3,3259f8,389cf1,3d2d75,6536cf,72d62e,7a1808,9cb7fe,a4871b,a8bc80,b81456,cc1b76,ceb9e7,d7206d
 kinematika	8f80e7d0	-	112ea9,a21c70,d724be,f5ed3c
 kinematograf	da39a3ee	*	
@@ -26196,7 +26181,7 @@ knihovník	08849159	-	161d7b
 knihovníkov	bcc4ccc0	+	0845ea,0e56fd,210dbb,24205d,389cf1,3d2d75,43be3f,51d1f2,6536cf,654883,7a1808,a4871b,c0e899,d04d1c
 kníhtlač	35eb6e6f	-	155c73,530ad3,8cac13
 kníhtlačiar	08849159	-	0b93bf,161d7b,355fac,8a6722
-kníhtlačiareň	99189cdc	-	0f5511,ab1700,bbcd8a,d2722a
+kníhtlačiareň	99189cdc	-	0f5511,ab1700,bbcd8a
 kníhtlačiarsky	eb865548	+	005209,2c41e3,3259f8,3d2d75,6536cf,654883,72d62e,7a1808,9cb7fe,a8bc80,cc1b76,ceb9e7,d04d1c
 kníhtlačiarstvo	27dd2776	+	1abdd8,75d22d,bc3268
 kníhviazačský	bcc4ccc0	+	3259f8,3d2d75,6536cf,7a1808,a8bc80
@@ -26628,7 +26613,6 @@ kolonoskopia	da39a3ee	*
 kolor	da39a3ee	*	
 koloratúra	8f80e7d0	-	a21c70,d724be,f5ed3c
 koloratúrny	eb865548	+	005209,2c41e3,3259f8,3d2d75,6536cf,654883,72d62e,7a1808,9cb7fe,a8bc80,cc1b76,ceb9e7,d04d1c
-kolorimeter	da39a3ee	*	
 kolorista	16ba2291	+	4b1486,5e5a9d,9fc4f6
 kolorit	f4ea5ec8	*	
 kolorovanie	a9934be9	+	2e6dfd,62125d,8c360c,c4f195,c67035,f4c022
@@ -26647,10 +26631,7 @@ kolotočiarov	bcc4ccc0	+	0845ea,0e56fd,210dbb,24205d,389cf1,3d2d75,43be3f,51d1f2
 kolovanie	a9934be9	+	2e6dfd,62125d,c4f195,c67035
 kolovať	ee0d99b6	-	5ce68d
 kolovrat	f4ea5ec8	-	0db359,f0263c
-kolovrátka	da39a3ee	*	
-kolovrátkom	da39a3ee	*	
-kolovrátky	da39a3ee	*	
-kolovrátok	f4ea5ec8	-	0db359,f0263c
+kolovrátok	4bdebdc4	-	0e0167,ee2727
 kolový	eb865548	-	51d1f2,56c040,5f4716,60c164,70d1f6,8d1c6b,b15cfa,c0e899,dd4dd9,e1f34e,e6f627,ee7309,f3d622
 kolozub	da39a3ee	*	
 koložvársky	eb865548	+	005209,2c41e3,3259f8,3d2d75,6536cf,654883,72d62e,7a1808,9cb7fe,a8bc80,cc1b76,d04d1c
@@ -26771,8 +26752,7 @@ komisionársky	bcc4ccc0	+	005209,2c41e3,3259f8,3d2d75,6536cf,654883,72d62e,7a180
 komisne	1e4ddb6f	+	
 komisný	eb865548	+	3259f8,3d2d75,6536cf,70d1f6,7a1808,a8bc80,ee7309
 komitát	da39a3ee	*	
-komitent	da39a3ee	*	
-komitentov	da39a3ee	*	
+komitent	08849159	+	355fac,42ffa6,8264a5,c08616
 komitét	f4ea5ec8	-	0db359,f0263c
 Komjatná	da39a3ee	*	
 komkoľvek	da39a3ee	*	
@@ -26930,7 +26910,7 @@ komu	da39a3ee	*
 komukoľvek	da39a3ee	*	
 komun	da39a3ee	*	
 komúna	8f80e7d0	-	a21c70,f5ed3c
-komunál	d4ce377e	-	449d07,75bc1b,afc86e,cb71fa,e850cf
+komunál	d4ce377e	-	449d07,75bc1b,99a998,cb71fa
 komunálka	8f80e7d0	-	112ea9,a21c70,d724be,f5ed3c
 komunálny	eb865548	*	
 komunard	08849159	+	355fac,42ffa6,8264a5,c08616
@@ -27073,6 +27053,8 @@ kondotiér	08849159	+	42ffa6,8264a5
 konduktivita	8f80e7d0	-	112ea9,a21c70,d724be,f5ed3c
 konduktor	08849159	+	42ffa6,8264a5,c08616
 kone	da39a3ee	*	
+konečne	da39a3ee	*	
+konečne	da39a3ee	*	
 konečník	f4ea5ec8	*	
 konečníkový	eb865548	+	3259f8,6536cf,7a1808
 konečno	27dd2776	-	30a19d,3ed424,928dd3
@@ -27157,6 +27139,7 @@ kongruencia	c41a798e	-	32d6d5,c6b8b1,eea6ce
 kongruentný	eb865548	+	005209,0845ea,210dbb,24205d,2c41e3,3259f8,3d2d75,6536cf,72d62e,7a1808,9cb7fe,a8bc80,b81456,cc1b76,ceb9e7
 koní	da39a3ee	*	
 koni	da39a3ee	*	
+koni	99189cdc	+	04f362,425db0,b7cdb0,fcf89e
 koniar	08849159	-	161d7b
 koniareň	35eb6e6f	-	155c73,530ad3,8cac13
 kónický	eb865548	+	12cf68,3259f8,389cf1,3d2d75,6536cf,7a1808,9cb7fe,a4871b,a8bc80,b81456,cc1b76,ceb9e7,d7206d
@@ -27807,6 +27790,7 @@ kortikosteroid	da39a3ee	*
 kortizol	da39a3ee	*	
 kortizon	da39a3ee	*	
 koru	da39a3ee	*	
+koruhva	8f80e7d0	-	112ea9,a21c70,d724be,f5ed3c
 korumpovanie	a9934be9	-	0ef3d1,2812ee,5a05f2,a009ee,c366f2
 korumpovaný	eb865548	+	3259f8,3d2d75,6536cf,7a1808,9cb7fe,a8bc80,b81456,cc1b76,ceb9e7,d04d1c
 korumpovať	ee0d99b6	-	5ce68d,bb4e95
@@ -27833,7 +27817,7 @@ korutina	da39a3ee	*
 korveta	8f80e7d0	-	a21c70,d724be,f5ed3c
 korvetný	eb865548	+	0e56fd,12cf68,3259f8,389cf1,3d2d75,43be3f,52690d,6536cf,654883,65bbca,7a1808,9cb7fe,a4871b,a8bc80,b81456,cc1b76,ceb9e7,d04d1c,d7206d
 kory	da39a3ee	*	
-koryfej	99189cdc	+	04f362,425db0,7774f9,b7cdb0,fcf89e
+koryfej	99189cdc	+	04f362,425db0,b7cdb0,fcf89e
 korýt	da39a3ee	*	
 korytár	08849159	-	0b93bf,161d7b,355fac,8a6722
 korytársky	da39a3ee	*	
@@ -28295,6 +28279,7 @@ kramársky	da39a3ee	*
 krámik	f4ea5ec8	-	0db359,4a3e3d,f0263c
 kramľa	c41a798e	-	32d6d5,accc0a,c6b8b1,eea6ce
 krampus	da39a3ee	*	
+kranio	99189cdc	+	04f362,b7cdb0
 kraniotómia	c41a798e	+	0cc441,126e2d,60a033,76db4e,accc0a
 krás	da39a3ee	*	
 kras	f4ea5ec8	*	
@@ -28873,7 +28858,6 @@ krstný	bcc4ccc0	*
 Kršteňany	da39a3ee	*	
 krštenie	be2646b4	-	0ef3d1,2812ee,6587bb,a009ee,c366f2
 krt	08849159	-	161d7b
-krtí	198a111a	+	da1610
 krtí	7c1b60d3	+	da1610
 krtica	c41a798e	+	0cc441,126e2d,60a033,76db4e
 krtinec	99189cdc	-	0f5511,ab1700,bbcd8a,d2722a
@@ -29032,7 +29016,6 @@ krytmi	da39a3ee	*
 krytosemenný	eb865548	+	3259f8,3d2d75,6536cf,7a1808,9cb7fe,a8bc80,b81456,cc1b76
 krytý	eb865548	*	
 ks	da39a3ee	*	
-KS	da39a3ee	*	
 KS	da39a3ee	*	
 KSČ	da39a3ee	*	
 ksicht	f4ea5ec8	*	
@@ -29215,7 +29198,7 @@ kultivácia	c41a798e	-	eea6ce
 kultivačne	da39a3ee	*	
 kultivačný	eb865548	-	56c040,70d1f6,8d1c6b,b15cfa,e1f34e,e6f627,ee7309,f3d622
 kultivar	f4ea5ec8	-	0db359,f0263c
-kultivátor	d4ce377e	+	168324,99a998,b75b66,e4da26
+kultivátor	d4ce377e	+	168324,afc86e,b75b66,e4da26,e850cf
 kultivátora	da39a3ee	*	
 kultivovane	da39a3ee	*	
 kultivovanie	a9934be9	-	2812ee,a009ee,c366f2
@@ -29608,7 +29591,7 @@ kvartál	99189cdc	*
 kvartálny	eb865548	-	56c040,8d1c6b,b15cfa,e1f34e,e6f627,f3d622
 kvartály	da39a3ee	*	
 kvartán	08849159	+	355fac,42ffa6,8264a5
-kvartér	99189cdc	+	04f362,425db0,7774f9,b7cdb0,fcf89e
+kvartér	99189cdc	+	04f362,425db0,b7cdb0,fcf89e
 kvartérny	da39a3ee	*	
 kvartet	f4ea5ec8	-	0db359,f0263c
 kvarteto	27dd2776	*	
@@ -29851,7 +29834,6 @@ kývu	da39a3ee	*
 kýže	da39a3ee	*	
 kýžený	eb865548	+	3259f8,3d2d75,6536cf,7a1808,a8bc80
 KZ	da39a3ee	*	
-KZ	da39a3ee	*	
 l	da39a3ee	*	
 L	da39a3ee	*	
 ĺ	da39a3ee	*	
@@ -30010,6 +29992,7 @@ lahôdkarstvo	27dd2776	+	1abdd8,75d22d,bc3268
 lahôdkárstvo	27dd2776	+	1abdd8,5d4f2b,75d22d,bc3268
 lahôdkový	eb865548	-	51d1f2,56c040,5a05f2,5f4716,60c164,70d1f6,8d1c6b,b15cfa,c0e899,dd4dd9,e1f34e,e6f627,ee7309,f3d622
 ľahší	bd597f7f	-	705059,7a2370,9e4819,f10e27
+ľahšie	1e4ddb6f	+	
 Lahti	da39a3ee	*	
 ľahtikár	08849159	-	0b93bf,161d7b,355fac,8a6722
 ľahtikársky	eb865548	+	005209,2c41e3,3259f8,3d2d75,6536cf,654883,72d62e,7a1808,9cb7fe,a8bc80,cc1b76,ceb9e7,d04d1c
@@ -30176,7 +30159,7 @@ lanáriť	e37dc362	-	03c941,64677c,78a31e,a844e0
 Lančár	da39a3ee	*	
 lančmít	f4ea5ec8	-	0db359,4a3e3d,712e0c,85b98a,f0263c
 landsmanšaft	da39a3ee	*	
-langoš	99189cdc	-	0f5511,ab1700,bbcd8a,d2722a
+langoš	99189cdc	-	0f5511,ab1700,bbcd8a
 langusta	8f80e7d0	-	112ea9,a21c70,d724be,f5ed3c
 laní	198a111a	+	358788,63ffc6,74f8e1,7f4f57,c5a25f,da1610,f9c236
 lanka	8f80e7d0	-	112ea9,a21c70,f5ed3c
@@ -30188,7 +30171,6 @@ lanolín	f4ea5ec8	+	3b5a88,4490f3,5c92c3,a0698b,d23d19
 lanovka	8f80e7d0	*	
 lanovkový	eb865548	+	3259f8,3d2d75,6536cf,7a1808,a8bc80,ceb9e7
 ľanovo	da39a3ee	*	
-ľanový	bcc4ccc0	-	b15cfa,e6f627
 lanový	eb865548	-	56c040,b15cfa,e1f34e,e6f627,f3d622
 ľanový	eb865548	-	b15cfa,e6f627
 Lánsky	da39a3ee	*	
@@ -30358,7 +30340,6 @@ laváž	da39a3ee	*
 lavica	c41a798e	*	
 ľavica	c41a798e	*	
 ľavicovo	1e4ddb6f	*	
-ľavicový	bcc4ccc0	*	
 lavicový	eb865548	+	3259f8,3d2d75,6536cf,7a1808,a8bc80,d04d1c
 ľavicový	eb865548	*	
 ľavičiar	08849159	-	161d7b
@@ -30624,7 +30605,6 @@ Leonidovi	da39a3ee	*
 Leonou	da39a3ee	*	
 Leony	da39a3ee	*	
 leopard	08849159	*	
-leopardí	198a111a	-	18ed5e,2c24bc,358788,7f4f57,999459,b467ae,baa7be
 leopardí	7c1b60d3	-	18ed5e,2c24bc,358788,5a05f2,7f4f57,999459,b467ae,baa7be
 leoparďom	da39a3ee	*	
 leoparďou	da39a3ee	*	
@@ -31506,7 +31486,7 @@ lomenica	c41a798e	+	0cc441,126e2d,60a033,76db4e
 lomeno	da39a3ee	*	
 lomený	eb865548	-	56c040,70d1f6,8d1c6b,b15cfa,e1f34e,e6f627,ee7309,f3d622
 lomidrevo	1e6d4b6f	+	2c0db1,6c5bac,7729a0,7c9500,f3c631
-lomikameň	99189cdc	+	04f362,425db0,7774f9,b7cdb0,fcf89e
+lomikameň	99189cdc	+	04f362,425db0,b7cdb0,fcf89e
 lomiť	931a5a74	-	a382dd,d2b062,ed6838
 lomka	8f80e7d0	-	112ea9,a21c70,d724be,f5ed3c
 Lomnica	da39a3ee	*	
@@ -31969,6 +31949,7 @@ lutna	8f80e7d0	-	a21c70,d724be,f5ed3c
 lutz	f4ea5ec8	-	0db359,f0263c
 lutza	da39a3ee	*	
 lux	f4ea5ec8	*	
+lux	99189cdc	*	
 luxácia	c41a798e	+	0cc441,60a033,76db4e
 Luxembourg	da39a3ee	*	
 Luxemburčan	1e6d4b6f	+	2c0db1,7729a0,7c9500,f3c631
@@ -31976,7 +31957,6 @@ Luxemburg	f4ea5ec8	*
 Luxemburgu	da39a3ee	*	
 Luxembursko	27dd2776	-	30a19d,3ed424
 luxemburský	eb865548	-	b15cfa,e6f627
-luxmeter	da39a3ee	*	
 Luxor	da39a3ee	*	
 Luxore	da39a3ee	*	
 Luxoru	da39a3ee	*	
@@ -32241,10 +32221,9 @@ magnetizovanie	a9934be9	+	2e6dfd,62125d,c4f195,c67035
 magnetizovať	ee0d99b6	+	1dc7e2,2de010,311d7c,568775,6ed63b,c362c2,f06a6b
 magnetizujúci	da39a3ee	*	
 magnetka	8f80e7d0	-	a21c70,f5ed3c
-magneto	da39a3ee	*	
+magneto	99189cdc	+	04f362,b7cdb0
 magnetofón	f4ea5ec8	*	
 magnetofónový	eb865548	-	56c040,8d1c6b,b15cfa,e1f34e,e6f627,f3d622
-magnetometer	da39a3ee	*	
 magnetometria	da39a3ee	*	
 magnetosféra	da39a3ee	*	
 magnetoterapia	c41a798e	-	32d6d5,456be8,accc0a,c6b8b1,eea6ce
@@ -32346,7 +32325,7 @@ majiteľka	8f80e7d0	*
 majiteľov	bcc4ccc0	-	56c040,5f4716,60c164,70d1f6,b15cfa,dd4dd9,e1f34e,e6f627,ee7309,f3d622
 majiteľský	eb865548	+	3259f8,3d2d75,6536cf,7a1808,a8bc80
 Majka	8f80e7d0	-	a21c70,d724be,f5ed3c
-májka	8f80e7d0	+	3c2f46,95b57c,a6fe96,de112e,fe93c3
+májka	8f80e7d0	-	112ea9,a21c70,d724be,f5ed3c
 majme	1e4ddb6f	*	
 majolika	8f80e7d0	-	a21c70,d724be,f5ed3c
 majolikový	eb865548	+	3259f8,3d2d75,6536cf,7a1808,a8bc80
@@ -32411,7 +32390,7 @@ makovička	8f80e7d0	-	112ea9,a21c70,d724be,f5ed3c
 makovník	f4ea5ec8	-	0db359,f0263c
 makovský	bcc4ccc0	+	0e56fd,12cf68,3259f8,389cf1,3d2d75,6536cf,65bbca,7a1808,9cb7fe,a4871b,a8bc80,b81456,cc1b76,ceb9e7,d04d1c,d7206d
 Makovský	eb865548	+	3259f8,6536cf,7a1808
-makový	eb865548	-	56c040,b15cfa,e1f34e,e6f627,f3d622
+makový	eb865548	-	56c040,8d1c6b,b15cfa,e1f34e,e6f627,f3d622
 makramé	da39a3ee	*	
 makrel	da39a3ee	*	
 makrela	8f80e7d0	-	a21c70,d724be
@@ -32463,7 +32442,7 @@ malarický	eb865548	+	3259f8,3d2d75,6536cf,7a1808,a8bc80
 Málaš	da39a3ee	*	
 malátnieť	e37dc362	+	1ee80f,6bfa87,7b6096
 malátnosť	9c1ab26e	-	4a9d3e,7106e0
-malátny	eb865548	-	56c040,5f4716,60c164,8d1c6b,dd4dd9,e1f34e,f3d622
+malátny	eb865548	-	56c040,5f4716,60c164,70d1f6,8d1c6b,dd4dd9,e1f34e,ee7309,f3d622
 Malawi	da39a3ee	*	
 maľba	8f80e7d0	*	
 Malcov	da39a3ee	*	
@@ -32724,7 +32703,7 @@ mangalica	c41a798e	-	32d6d5,456be8,accc0a,c6b8b1,eea6ce
 mangán	f4ea5ec8	-	0db359,f0263c
 manganistan	f4ea5ec8	+	3b5a88,4490f3,a0698b
 mangánový	eb865548	+	0e56fd,3259f8,389cf1,3d2d75,6536cf,65bbca,7a1808,9cb7fe,a8bc80,b81456,cc1b76,ceb9e7,d7206d
-mangeľ	99189cdc	-	0f5511,57f74b,d2722a,fa69d9
+mangeľ	99189cdc	-	0f5511,57f74b,7774f9,d2722a,fa69d9
 mangľovanie	a9934be9	+	8c360c,c4f195,f4c022
 mangľovať	ee0d99b6	+	311d7c
 mangľovňa	c41a798e	+	0cc441,456be8,60a033,76db4e
@@ -34471,7 +34450,6 @@ Milka	8f80e7d0	-	a21c70,f5ed3c
 milkovať	ee0d99b6	+	311d7c
 míľnik	f4ea5ec8	*	
 míľnikový	bcc4ccc0	+	3259f8,6536cf,7a1808
-milo	da39a3ee	*	
 milo	1e4ddb6f	*	
 milodar	f4ea5ec8	*	
 Milochov	da39a3ee	*	
@@ -34482,7 +34460,6 @@ milosrdenstvo	27dd2776	*
 milosrdne	1e4ddb6f	*	
 milosrdnosť	9c1ab26e	-	19daca,4a9d3e,7106e0,d12ff6
 milosrdný	eb865548	*	
-milosť	9c1ab26e	*	
 milosť	7316c74d	*	
 milostiplný	eb865548	+	0e56fd,12cf68,3259f8,389cf1,3d2d75,6536cf,65bbca,7a1808,9cb7fe,a4871b,a8bc80,b81456,cc1b76,ceb9e7,d04d1c,d7206d
 milostivo	1e4ddb6f	*	
@@ -35077,7 +35054,7 @@ mód	da39a3ee	*
 móda	8f80e7d0	*	
 modalita	8f80e7d0	-	a21c70
 modálnosť	9c1ab26e	-	19daca,4a9d3e,7106e0,a95ef0,d12ff6
-modálny	eb865548	-	56c040,b15cfa,e1f34e,e6f627,f3d622
+modálny	eb865548	-	56c040,8d1c6b,b15cfa,e1f34e,e6f627,f3d622
 mode	da39a3ee	*	
 Mode	da39a3ee	*	
 model	f4ea5ec8	*	
@@ -35641,6 +35618,7 @@ motivický	eb865548	-	56c040,8d1c6b,b15cfa,e1f34e,e6f627,f3d622
 motivovanie	a9934be9	-	2812ee,5a05f2,a009ee,c366f2
 motivovaný	eb865548	*	
 motivovať	ee0d99b6	*	
+motívy	da39a3ee	*	
 motkať	931a5a74	-	5a05f2,a382dd,d2b062,ed6838
 motocross	da39a3ee	*	
 motocykel	99189cdc	*	
@@ -35775,7 +35753,6 @@ mravenísk	da39a3ee	*
 mravenisko	27dd2776	-	3ed424
 mravne	1e4ddb6f	*	
 mravno	da39a3ee	*	
-mravnosť	9c1ab26e	*	
 mravnosť	7316c74d	*	
 mravnostný	eb865548	-	005209,0845ea,210dbb,24205d,2c41e3,56c040,5a05f2,72d62e,8d1c6b,b15cfa,e1f34e,e6f627,f3d622
 mravný	eb865548	*	
@@ -36074,7 +36051,7 @@ Murina	da39a3ee	*
 murivo	27dd2776	-	3ed424
 Murka	da39a3ee	*	
 Murko	da39a3ee	*	
-murovanie	a9934be9	-	2812ee,5a05f2,a009ee,c366f2
+murovanie	a9934be9	-	0ef3d1,2812ee,5a05f2,a009ee,c366f2
 murovaný	eb865548	*	
 murovať	ee0d99b6	-	2de010,5a05f2,5ce68d,bb4e95
 múrový	eb865548	+	3259f8,6536cf,7a1808
@@ -36758,9 +36735,7 @@ nádržka	8f80e7d0	-	a21c70,f5ed3c
 nadržovať	ee0d99b6	+	311d7c
 nadsadenie	be2646b4	-	0ef3d1,2812ee,a009ee,c366f2
 nadsadený	eb865548	-	51d1f2,56c040,5a05f2,5f4716,60c164,70d1f6,8d1c6b,b15cfa,c0e899,dd4dd9,e1f34e,e6f627,ee7309,f3d622
-nadsadil	da39a3ee	*	
-nadsadili	da39a3ee	*	
-nadsadiť	da39a3ee	*	
+nadsadiť	931a5a74	+	3d3195,974d54,9cc452,9e37d8,d81bec
 nadsádzka	8f80e7d0	-	a21c70,d724be,f5ed3c
 nadsadzovanie	a9934be9	+	2e6dfd,62125d,c4f195,c67035
 nadsadzovať	ee0d99b6	+	1dc7e2,2de010,311d7c,5a05f2,c362c2,f06a6b
@@ -36961,7 +36936,7 @@ nahnutý	eb865548	-	51d1f2,56c040,5f4716,60c164,70d1f6,8d1c6b,b15cfa,c0e899,dd4d
 naho	da39a3ee	*	
 náhod	da39a3ee	*	
 náhoda	8f80e7d0	*	
-nahodenie	be2646b4	-	2812ee,a009ee
+nahodenie	be2646b4	-	0ef3d1,2812ee,a009ee
 nahodený	eb865548	-	51d1f2,56c040,5f4716,60c164,70d1f6,8d1c6b,b15cfa,c0e899,dd4dd9,e1f34e,e6f627,ee7309,f3d622
 náhodile	da39a3ee	*	
 náhodilo	da39a3ee	*	
@@ -37158,14 +37133,10 @@ nájomníčka	8f80e7d0	-	a21c70,d724be,f5ed3c
 nájomník	08849159	*	
 nájomníkov	bcc4ccc0	+	0845ea,0e56fd,12cf68,210dbb,24205d,389cf1,3d2d75,43be3f,51d1f2,52690d,6536cf,654883,7a1808,a4871b,a8bc80,c0e899,d04d1c
 nájomný	bcc4ccc0	*	
-najprv	da39a3ee	*	
 najradšej	da39a3ee	*	
 najsamprv	da39a3ee	*	
-najskorej	da39a3ee	*	
 nájsť	983ad7c9	*	
 najtiaž	da39a3ee	*	
-najvhodnej	da39a3ee	*	
-najviacej	da39a3ee	*	
 nakašlať	766be873	+	4339bc,a6d814,c17752
 nakašľať	766be873	+	a6d814,c17752
 nákaz	da39a3ee	*	
@@ -37327,7 +37298,7 @@ nalakovaný	eb865548	-	51d1f2,56c040,5f4716,60c164,70d1f6,8d1c6b,b15cfa,c0e899,d
 nalakovať	ee0d99b6	-	2de010,568775,5a05f2,5ce68d,b92fb9,bb4e95
 nalám	da39a3ee	*	
 nalámaný	eb865548	+	3259f8,3d2d75,6536cf,7a1808,9cb7fe,a8bc80,b81456,cc1b76,ceb9e7
-nalámať	766be873	+	1967f1,4339bc,44ac7e,7a4a6b,9aaf6e,a6d814,c17752
+nalámať	766be873	+	1967f1,4339bc,7a4a6b,9aaf6e,a6d814,c17752
 nalapať	766be873	+	4fe3bd
 nalátať	e37dc362	+	1ee80f,6bfa87,a91e04
 naľavo	da39a3ee	*	
@@ -37691,7 +37662,7 @@ Nape	da39a3ee	*
 napečené	da39a3ee	*	
 napenený	eb865548	+	3259f8,3d2d75,51d1f2,5f4716,60c164,6536cf,7a1808,9cb7fe,a8bc80,b81456,c0e899,cc1b76,ceb9e7,dd4dd9
 napeniť	da39a3ee	*	
-nápev	f4ea5ec8	*	
+nápev	f4ea5ec8	-	0db359
 napevno	da39a3ee	*	
 napchanie	be2646b4	+	2e6dfd,62125d,c4f195,c67035
 napchať	931a5a74	-	a382dd,d2b062
@@ -38269,12 +38240,10 @@ násobok	4bdebdc4	*
 nasolený	eb865548	-	005209,0845ea,210dbb,24205d,2c41e3,43be3f,52690d,56c040,5a05f2,654883,70d1f6,72d62e,8d1c6b,b15cfa,e1f34e,e6f627,ee7309,f3d622
 nasoliť	931a5a74	-	1bbf02,5a05f2,9e6309,a382dd,adb818,d2b062,ed6838
 násoska	8f80e7d0	+	3c2f46,95b57c,a6fe96,de112e,fe93c3
-naspal	da39a3ee	*	
 naspamäť	da39a3ee	*	
-naspať	da39a3ee	*	
+naspať	983ad7c9	-	0b0f9c,1e75dc,2d09ec,3d8ba9,496fc2,c83998
 naspäť	da39a3ee	*	
 naspi	da39a3ee	*	
-naspí	da39a3ee	*	
 naspievanie	be2646b4	+	2e6dfd,62125d,c4f195,c67035
 naspievaný	eb865548	+	0e56fd,12cf68,3259f8,389cf1,3d2d75,6536cf,65bbca,7a1808,9cb7fe,a4871b,a8bc80,b81456,cc1b76,ceb9e7,d7206d
 naspievať	e37dc362	-	03c941,64677c
@@ -38659,7 +38628,6 @@ navážanie	be2646b4	-	0ef3d1,2812ee,a009ee,c366f2
 navážať	e37dc362	-	03c941,64677c,78a31e,a844e0
 navážiť	e37dc362	+	1ee80f,39a702,5fa114,6bfa87,6d89dc,7b6096,a91e04,fa40c7
 navážka	8f80e7d0	-	112ea9,a21c70,d724be,f5ed3c
-návažok	4bdebdc4	+	56051c,9df5e6
 náväznosť	9c1ab26e	-	4a9d3e,7106e0,d12ff6
 naväzovanie	a9934be9	+	2e6dfd,62125d,c4f195,c67035
 naväzovať	ee0d99b6	-	2de010,568775,5a05f2,5ce68d,ae967a,bb4e95
@@ -39088,7 +39056,7 @@ nedočkavec	08849159	-	161d7b,355fac,8a6722
 nedočkavo	1e4ddb6f	*	
 nedočkavosť	9c1ab26e	-	7106e0
 nedočkavý	bcc4ccc0	-	56c040,b15cfa,e1f34e,e6f627,f3d622
-nedodržanie	be2646b4	-	2812ee
+nedodržanie	be2646b4	-	2812ee,a009ee
 nedohľadno	27dd2776	-	3ed424
 nedochôdča	d18fc89e	+	09f10b,58fb60
 nedok	da39a3ee	*	
@@ -39112,7 +39080,7 @@ nedopovedá	da39a3ee	*
 nedopusti	da39a3ee	*	
 nedopustime	da39a3ee	*	
 nedopustite	da39a3ee	*	
-nedorobok	4bdebdc4	-	0e0167,973c7c,e57872,ee2727
+nedorobok	4bdebdc4	-	0e0167,ee2727
 nedorozumenie	be2646b4	*	
 nedoručenie	be2646b4	-	0ef3d1,2812ee,a009ee,c366f2
 nedoručiteľnosť	9c1ab26e	-	19daca,4a9d3e,7106e0,a95ef0,d12ff6
@@ -39124,7 +39092,7 @@ nedospelosť	9c1ab26e	-	19daca,4a9d3e,7106e0,a95ef0,d12ff6
 nedostato	da39a3ee	*	
 nedostatočne	1e4ddb6f	*	
 nedostatok	4bdebdc4	*	
-nedostavenie	be2646b4	-	2812ee,a009ee,c366f2
+nedostavenie	be2646b4	-	0ef3d1,2812ee,a009ee,c366f2
 nedostižne	da39a3ee	*	
 nedostižný	bcc4ccc0	-	51d1f2,56c040,5f4716,60c164,70d1f6,8d1c6b,b15cfa,c0e899,dd4dd9,e1f34e,e6f627,ee7309,f3d622
 nedostupne	1e4ddb6f	+	
@@ -39641,7 +39609,7 @@ neovulkanit	da39a3ee	*
 neoznačenie	be2646b4	-	0ef3d1,2812ee,6587bb,a009ee,c366f2
 neoznámenie	be2646b4	-	0ef3d1,2812ee,a009ee,c366f2
 nepál	da39a3ee	*	
-Nepál	d4ce377e	-	449d07,75bc1b
+Nepál	d4ce377e	-	75bc1b
 Nepálčan	1e6d4b6f	+	2c0db1,f3c631
 nepálčina	8f80e7d0	+	3c2f46,a6fe96,de112e,fe93c3
 Nepálec	08849159	-	355fac,3f2d93,72988e,8a6722
@@ -40129,7 +40097,7 @@ neurastenický	bcc4ccc0	+	3259f8,6536cf,7a1808
 neurastenik	08849159	+	355fac,42ffa6,8264a5
 neurčitkový	bcc4ccc0	+	3259f8,3d2d75,6536cf,7a1808,a8bc80
 neurčito	da39a3ee	*	
-neurčitok	4bdebdc4	-	0e0167,39f8b7,ee2727
+neurčitok	4bdebdc4	-	0e0167,ee2727
 neurčitosť	9c1ab26e	*	
 neúrekom	da39a3ee	*	
 neurit	da39a3ee	*	
@@ -40793,6 +40761,7 @@ Nitrica	da39a3ee	*
 nitrid	da39a3ee	*	
 nitridu	da39a3ee	*	
 nitrit	da39a3ee	*	
+nitro	99189cdc	+	04f362,425db0,b7cdb0,fcf89e
 nitrobenzén	da39a3ee	*	
 nitrocelulóza	8f80e7d0	+	112ea9,3c2f46,a6fe96,de112e,fe93c3
 nitrocelulózový	eb865548	+	3259f8,3d2d75,6536cf,7a1808,a8bc80
@@ -40801,7 +40770,6 @@ nitroglycerín	f4ea5ec8	-	0db359,f0263c
 nitroglycerínový	eb865548	+	3259f8,7a1808,ceb9e7
 nív	da39a3ee	*	
 niva	8f80e7d0	*	
-nivea	b5272092	+	a6fe96,de112e,fe93c3
 nivea	8f80e7d0	-	a21c70,d724be,f5ed3c
 niveau	da39a3ee	*	
 nivelácia	c41a798e	-	32d6d5,456be8,accc0a,c6b8b1,eea6ce
@@ -41205,7 +41173,6 @@ novozriadený	eb865548	-	56c040,8d1c6b,b15cfa,e1f34e,e6f627,f3d622
 novozrodený	eb865548	+	3259f8,3d2d75,6536cf,7a1808,a8bc80
 novozvolený	eb865548	*	
 novší	bd597f7f	*	
-novší	bd597f7f	*	
 novučičký	eb865548	-	56c040,8d1c6b,b15cfa,e1f34e,e6f627,f3d622
 novučký	eb865548	+	0e56fd,12cf68,3259f8,389cf1,3d2d75,6536cf,65bbca,7a1808,9cb7fe,a4871b,a8bc80,b81456,cc1b76,ceb9e7,d7206d
 novum	da39a3ee	*	
@@ -41322,7 +41289,6 @@ nutria	c41a798e	-	32d6d5,456be8,accc0a,c6b8b1,eea6ce
 nutričný	eb865548	-	b15cfa,e6f627
 nuž	da39a3ee	*	
 NV	da39a3ee	*	
-Nvidia	da39a3ee	*	
 Nvidia	da39a3ee	*	
 NW	da39a3ee	*	
 NX	da39a3ee	*	
@@ -41905,7 +41871,7 @@ obodrovať	ee0d99b6	+	311d7c
 obohacovanie	a9934be9	-	2812ee,a009ee,c366f2
 obohacovaný	eb865548	+	3259f8,3d2d75,6536cf,7a1808,a8bc80,ceb9e7,d04d1c
 obohacovať	ee0d99b6	-	5ce68d
-obohatenie	a9934be9	-	2812ee
+obohatenie	a9934be9	-	2812ee,a009ee
 obohatený	eb865548	*	
 obohatiť	931a5a74	-	d2b062
 obohnaný	eb865548	-	51d1f2,56c040,5f4716,60c164,8d1c6b,b15cfa,c0e899,dd4dd9,e1f34e,e6f627,f3d622
@@ -42096,7 +42062,6 @@ obryňa	c41a798e	-	32d6d5,456be8,c6b8b1,eea6ce
 obrys	f4ea5ec8	*	
 obrysový	eb865548	+	0e56fd,12cf68,3259f8,389cf1,3d2d75,6536cf,65bbca,7a1808,9cb7fe,a4871b,a8bc80,b81456,cc1b76,ceb9e7,d04d1c,d7206d
 obsadene	da39a3ee	*	
-obsadenie	be2646b4	*	
 obsadenie	a9934be9	*	
 obsadenosť	7316c74d	-	7106e0
 obsadený	eb865548	*	
@@ -42456,7 +42421,6 @@ očistite	da39a3ee	*
 očistne	1e4ddb6f	+	
 očistný	eb865548	-	56c040,e1f34e,f3d622
 očistom	da39a3ee	*	
-očisťovací	198a111a	+	238b24,7bc2d6,bd28a2,da1610,f97c82
 očisťovací	7c1b60d3	+	238b24,7bc2d6,bd28a2,da1610,f97c82
 očisťovanie	a9934be9	-	2812ee,a009ee,c366f2
 očisťovaný	eb865548	+	3259f8,6536cf,7a1808,d04d1c
@@ -42549,9 +42513,7 @@ odborárov	bcc4ccc0	+	0845ea,0e56fd,210dbb,24205d,389cf1,3d2d75,43be3f,51d1f2,65
 odborársky	eb865548	*	
 odborne	1e4ddb6f	*	
 odbornícky	eb865548	+	005209,2c41e3,3259f8,6536cf,654883,72d62e,7a1808
-odborníčka	8f80e7d0	*	
 odborníčka	7a1d902f	*	
-odborník	08849159	*	
 odborník	7e3abf82	*	
 odborníkov	bcc4ccc0	+	0845ea,0e56fd,210dbb,24205d,3259f8,389cf1,3d2d75,43be3f,51d1f2,6536cf,654883,7a1808,a4871b,c0e899,d04d1c
 odborno	da39a3ee	*	
@@ -43440,7 +43402,6 @@ odporovať	ee0d99b6	*
 odporovateľnosť	9c1ab26e	-	19daca,4a9d3e,7106e0,a95ef0,d12ff6
 odporový	eb865548	+	0e56fd,12cf68,3259f8,389cf1,3d2d75,56c040,6536cf,65bbca,7a1808,9cb7fe,a4871b,a8bc80,b81456,cc1b76,ceb9e7,d04d1c,d7206d,e1f34e,f3d622
 odporúčajúci	da39a3ee	*	
-odporúčanie	be2646b4	*	
 odporúčanie	a9934be9	*	
 odporúčaný	eb865548	*	
 odporúčať	e37dc362	*	
@@ -43580,7 +43541,7 @@ odrezaný	eb865548	*
 odrezať	766be873	*	
 odrezávanie	be2646b4	-	0ef3d1,2812ee,6587bb,a009ee,c366f2
 odrezávať	e37dc362	-	03c941,64677c,a844e0
-odrezok	4bdebdc4	-	ee2727
+odrezok	4bdebdc4	*	
 odŕhať	e37dc362	+	1ee80f,6bfa87,7b6096
 odrhnúť	ee0d99b6	+	36dfcf,8389b7,c362c2
 odrhovačka	8f80e7d0	-	a21c70,d724be,f5ed3c
@@ -43596,7 +43557,7 @@ odrieknutý	eb865548	+	12cf68,3259f8,389cf1,3d2d75,6536cf,7a1808,9cb7fe,a4871b,a
 odrieť	e37dc362	-	03c941,64677c,a844e0,dc0191
 odrobený	eb865548	-	51d1f2,56c040,5a05f2,5f4716,60c164,70d1f6,8d1c6b,b15cfa,c0e899,d04d1c,dd4dd9,e1f34e,e6f627,ee7309,f3d622
 odrobina	8f80e7d0	-	112ea9,a21c70,d724be,f5ed3c
-odrobinka	8f80e7d0	-	a21c70,d724be,f5ed3c
+odrobinka	8f80e7d0	-	a21c70,f5ed3c
 odrobiť	931a5a74	-	a382dd,d2b062
 odročenie	be2646b4	-	2812ee,a009ee
 odročený	eb865548	-	51d1f2,56c040,5f4716,60c164,8d1c6b,b15cfa,c0e899,dd4dd9,e1f34e,e6f627,f3d622
@@ -43984,7 +43945,7 @@ odviť	ee0d99b6	+	6ed63b
 odvláčať	e37dc362	+	1ee80f,6bfa87
 odvláčiť	e37dc362	+	1ee80f,6bfa87
 odvlečenie	be2646b4	-	0ef3d1,2812ee,a009ee,c366f2
-odvlečený	eb865548	-	51d1f2,56c040,5f4716,60c164,8d1c6b,b15cfa,c0e899,dd4dd9,e1f34e,e6f627,f3d622
+odvlečený	eb865548	-	51d1f2,56c040,5f4716,60c164,70d1f6,8d1c6b,b15cfa,c0e899,dd4dd9,e1f34e,e6f627,ee7309,f3d622
 odvliecť	983ad7c9	-	1e75dc,3d8ba9
 odvod	f4ea5ec8	*	
 odvodene	da39a3ee	*	
@@ -44006,7 +43967,6 @@ odvodzovací	da39a3ee	*
 odvodzovanie	a9934be9	-	2812ee,5a05f2,a009ee,c366f2
 odvodzovaný	eb865548	+	3259f8,3d2d75,6536cf,7a1808,9cb7fe,a8bc80,b81456,cc1b76,ceb9e7,d04d1c
 odvodzovať	ee0d99b6	-	5ce68d
-odvolací	198a111a	-	18ed5e,2c24bc,7f4f57,b467ae
 odvolací	7c1b60d3	-	18ed5e,2c24bc,7f4f57,b467ae
 odvolanie	a9934be9	*	
 odvolaný	eb865548	*	
@@ -44545,6 +44505,8 @@ okolkovať	ee0d99b6	+	1dc7e2,311d7c,36dfcf,c362c2,f06a6b
 okolky	3be50ab7	*	
 okolní	da39a3ee	*	
 okolnosť	9c1ab26e	*	
+okolo	da39a3ee	*	
+okolo	da39a3ee	*	
 okolo	da39a3ee	*	
 okoloidúci	eb865548	*	
 okolostojaci	eb865548	-	51d1f2,56c040,8d1c6b,b15cfa,c0e899,e1f34e,e6f627
@@ -45101,7 +45063,7 @@ opálka	8f80e7d0	-	112ea9,a21c70,d724be,f5ed3c
 opaľovací	198a111a	-	1a61ca,2412fd,358788,613fda,7bc2d6,7e244e,7f4f57,999459,9c6a65,b5d5e9,baa7be,bd28a2,cffee5,e4a7c1,e4d762,f97c82
 opaľovanie	a9934be9	-	2812ee,a009ee,c366f2
 opaľovať	ee0d99b6	-	5ce68d,bb4e95
-opálový	eb865548	+	0e56fd,12cf68,3259f8,389cf1,3d2d75,43be3f,52690d,6536cf,654883,65bbca,7a1808,9cb7fe,a4871b,a8bc80,b81456,cc1b76,ceb9e7,d04d1c,d7206d
+opálový	eb865548	+	0e56fd,12cf68,3259f8,389cf1,3d2d75,6536cf,65bbca,7a1808,9cb7fe,a4871b,a8bc80,b81456,cc1b76,ceb9e7,d04d1c,d7206d
 opancierovanie	a9934be9	+	2e6dfd,62125d,8c360c,c4f195,c67035,f4c022
 opancierovaný	eb865548	-	43be3f,51d1f2,52690d,56c040,5a05f2,5f4716,60c164,654883,70d1f6,8d1c6b,b15cfa,c0e899,dd4dd9,e1f34e,e6f627,ee7309,f3d622
 opanovať	ee0d99b6	-	5ce68d,bb4e95
@@ -45182,8 +45144,6 @@ opelenie	be2646b4	-	2812ee,a009ee,c366f2
 opeliť	931a5a74	+	222702,3d3195,974d54,9cc452,9e37d8,adb818,d81bec,f4c35d
 opeľovanie	a9934be9	-	2812ee,5a05f2,a009ee,c366f2
 opeľovať	ee0d99b6	-	2de010,568775,5a05f2,5ce68d,ae967a,bb4e95
-open	da39a3ee	*	
-Open	da39a3ee	*	
 OpenAI	da39a3ee	*	
 opera	8f80e7d0	*	
 operácia	c41a798e	*	
@@ -45195,7 +45155,7 @@ operadlo	27dd2776	-	3ed424
 operand	f4ea5ec8	+	1c59b0,3b5a88,712e0c,a0698b
 operát	da39a3ee	*	
 operatér	08849159	-	161d7b,355fac
-operatíva	da39a3ee	*	
+operatíva	8f80e7d0	-	a21c70,d724be,f5ed3c
 operatívnosť	9c1ab26e	-	4a9d3e,7106e0,d12ff6
 operatívny	eb865548	*	
 operátor	08849159	*	
@@ -45345,7 +45305,7 @@ oponent	08849159	*
 oponentka	8f80e7d0	-	a21c70,d724be,f5ed3c
 oponentov	bcc4ccc0	+	0845ea,0e56fd,210dbb,24205d,389cf1,3d2d75,43be3f,51d1f2,6536cf,654883,7a1808,a4871b,c0e899,d04d1c
 oponentský	eb865548	+	0e56fd,12cf68,3259f8,389cf1,3d2d75,6536cf,65bbca,7a1808,9cb7fe,a4871b,a8bc80,b81456,cc1b76,ceb9e7,d04d1c,d7206d
-oponentúra	8f80e7d0	-	a21c70,d724be,f5ed3c
+oponentúra	8f80e7d0	-	a21c70,f5ed3c
 oponovanie	a9934be9	-	0ef3d1,2812ee,5a05f2,a009ee,c366f2
 oponovaný	eb865548	+	3259f8,3d2d75,6536cf,7a1808,a8bc80,d04d1c
 oponovať	ee0d99b6	-	5ce68d
@@ -46290,7 +46250,7 @@ osočovať	ee0d99b6	-	bb4e95
 osočovateľ	1e6d4b6f	+	2c0db1,f3c631
 osočujúci	da39a3ee	*	
 osoh	f4ea5ec8	*	
-osol	4bdebdc4	-	ee2727
+osol	4bdebdc4	*	
 osolený	eb865548	-	56c040,b15cfa,e1f34e,e6f627,f3d622
 osoliť	931a5a74	-	a382dd,d2b062
 osopiť	931a5a74	-	a382dd,d2b062
@@ -46856,7 +46816,7 @@ ovácie	3be50ab7	*
 ovad	f4ea5ec8	-	0db359,f0263c
 ovada	da39a3ee	*	
 oval	d4ce377e	-	449d07,75bc1b
-ovál	d4ce377e	-	75bc1b
+ovál	d4ce377e	*	
 ovále	da39a3ee	*	
 ovále	da39a3ee	*	
 ovalený	eb865548	+	3259f8,3d2d75,6536cf,7a1808,a8bc80
@@ -46993,11 +46953,11 @@ oxidant	da39a3ee	*
 oxidovaný	eb865548	+	12cf68,3259f8,389cf1,3d2d75,6536cf,7a1808,9cb7fe,a4871b,a8bc80,b81456,cc1b76,ceb9e7,d7206d
 oxidovať	ee0d99b6	-	5a05f2,5ce68d,ae967a,bb4e95
 oxidujúci	eb865548	+	0e56fd,3259f8,389cf1,6536cf,654883,b81456,f3d622
+oxy	99189cdc	+	04f362,b7cdb0
 oxygén	f4ea5ec8	+	3b5a88,4490f3,a0698b
 oxygenácia	c41a798e	-	32d6d5,456be8,accc0a,c6b8b1,eea6ce
 oxygenium	da39a3ee	*	
 oxygenoterapia	da39a3ee	*	
-oxymeter	da39a3ee	*	
 oxymoron	f4ea5ec8	-	0db359,f0263c
 oxytocín	f4ea5ec8	-	0db359,f0263c
 OZ	da39a3ee	*	
@@ -47057,9 +47017,7 @@ označiť	931a5a74	*
 označkovanie	a9934be9	-	0ef3d1,2812ee,5a05f2,a009ee,c366f2
 označkovaný	eb865548	-	0e56fd,43be3f,51d1f2,52690d,56c040,5f4716,60c164,654883,65bbca,70d1f6,8d1c6b,b15cfa,c0e899,dd4dd9,e1f34e,e6f627,ee7309,f3d622
 označkovať	ee0d99b6	-	2de010,5ce68d,ae967a,bb4e95
-označovacej	da39a3ee	*	
-označovací	eb865548	-	5a05f2
-označovacie	da39a3ee	*	
+označovací	198a111a	+	63ffc6,74f8e1,7bc2d6,bd28a2,da1610,f97c82
 označovanie	a9934be9	-	2812ee,a009ee
 označovaný	eb865548	*	
 označovať	ee0d99b6	*	
@@ -47085,6 +47043,7 @@ ozón	f4ea5ec8	*
 ozonosféra	da39a3ee	*	
 ozónový	eb865548	-	56c040,8d1c6b,b15cfa,e1f34e,e6f627,f3d622
 ozrejmenie	be2646b4	-	0ef3d1,2812ee,a009ee,c366f2
+ozrejmený	eb865548	+	3259f8,6536cf,7a1808,d04d1c
 ozrejmi	da39a3ee	*	
 ozrejmime	da39a3ee	*	
 ozrejmiť	931a5a74	-	d2b062
@@ -47354,7 +47313,7 @@ Palát	da39a3ee	*
 palatín	08849159	-	161d7b
 palatínov	bcc4ccc0	-	12cf68,52690d,56c040,5f4716,60c164,65bbca,70d1f6,8d1c6b,b15cfa,d7206d,dd4dd9,e1f34e,e6f627,ee7309,f3d622
 Palau	da39a3ee	*	
-páľava	8f80e7d0	-	a21c70
+páľava	8f80e7d0	*	
 paľba	8f80e7d0	*	
 palcát	f4ea5ec8	-	0db359,4a3e3d,f0263c
 palcový	eb865548	-	b15cfa,e6f627
@@ -47404,7 +47363,6 @@ paleto	da39a3ee	*
 paletový	eb865548	+	005209,0845ea,210dbb,24205d,2c41e3,3259f8,3d2d75,6536cf,72d62e,7a1808,9cb7fe,a8bc80,b81456,cc1b76,ceb9e7
 Pálffy	1e6d4b6f	-	98c57e
 Pálffyho	da39a3ee	*	
-Pálffyho	da39a3ee	*	
 pálí	da39a3ee	*	
 páliacemu	da39a3ee	*	
 páliaci	da39a3ee	*	
@@ -47413,14 +47371,13 @@ paliatívny	eb865548	-	56c040,5f4716,60c164,8d1c6b,b15cfa,dd4dd9,e1f34e,e6f627,f
 palica	c41a798e	*	
 palicovať	ee0d99b6	+	311d7c
 palicový	eb865548	+	3259f8,3d2d75,6536cf,7a1808,9cb7fe,a8bc80,b81456,cc1b76,ceb9e7
-palič	da39a3ee	*	
+palič	08849159	-	0b93bf,161d7b,8a6722
 palička	8f80e7d0	*	
 paličkovanie	a9934be9	-	2812ee,5a05f2,a009ee,c366f2
 paličkovaný	eb865548	-	56c040,8d1c6b,b15cfa,e1f34e,e6f627,f3d622
 paličkovať	ee0d99b6	+	1dc7e2,311d7c,36dfcf,6ed63b,8389b7,c362c2,f06a6b
 paličkovitý	eb865548	+	3259f8,3d2d75,6536cf,7a1808,9cb7fe,a8bc80,b81456,cc1b76
 paličkový	eb865548	-	51d1f2,5f4716,60c164,70d1f6,8d1c6b,b15cfa,c0e899,d04d1c,dd4dd9,e6f627,ee7309
-paličov	da39a3ee	*	
 paličský	eb865548	+	005209,0845ea,210dbb,24205d,2c41e3,3259f8,72d62e,7a1808,b81456
 paliem	da39a3ee	*	
 palier	da39a3ee	*	
@@ -48049,7 +48006,7 @@ partiový	eb865548	+	3259f8,6536cf,7a1808
 partitúr	da39a3ee	*	
 partitúra	8f80e7d0	-	a21c70
 partizán	08849159	*	
-partizánčina	8f80e7d0	+	3c2f46,95b57c,a6fe96,de112e,fe93c3
+partizánčina	8f80e7d0	-	112ea9,a21c70,d724be,f5ed3c
 partizánčiť	e37dc362	+	1ee80f,6bfa87
 partizánka	8f80e7d0	-	112ea9,a21c70,d724be,f5ed3c
 partizánov	bcc4ccc0	+	0845ea,0e56fd,210dbb,24205d,389cf1,3d2d75,43be3f,51d1f2,6536cf,654883,7a1808,a4871b,c0e899,d04d1c
@@ -48829,6 +48786,7 @@ pedikér	08849159	+	42ffa6,8264a5,c08616
 pedikérka	8f80e7d0	-	112ea9,a21c70,d724be,f5ed3c
 pedikulóza	da39a3ee	*	
 pedikúra	8f80e7d0	-	a21c70,d724be
+pedo	99189cdc	+	04f362,b7cdb0
 pedofil	08849159	*	
 pedofília	c41a798e	-	32d6d5,eea6ce
 pedofilný	eb865548	-	51d1f2,5f4716,60c164,b15cfa,c0e899,dd4dd9,e6f627
@@ -48984,9 +48942,9 @@ penny	da39a3ee	*
 penológia	da39a3ee	*	
 penový	eb865548	-	b15cfa,e6f627
 Pensylvánia	c41a798e	-	32d6d5,456be8,accc0a,c6b8b1,eea6ce
+penta	99189cdc	*	
 pentagón	f4ea5ec8	*	
 pentalógia	c41a798e	-	32d6d5,456be8,accc0a,c6b8b1,eea6ce
-pentameter	da39a3ee	*	
 Pentium	27dd2776	-	30a19d,3ed424,881371,928dd3,e5dc25
 pentrit	da39a3ee	*	
 penumbra	8f80e7d0	+	3c2f46,a6fe96,de112e,fe93c3
@@ -49004,7 +48962,6 @@ penzum	f4ea5ec8	-	0db359,f0263c
 penzum	27dd2776	-	30a19d,3ed424,928dd3
 Penzy	da39a3ee	*	
 peón	da39a3ee	*	
-peoplemeter	da39a3ee	*	
 pepermint	da39a3ee	*	
 pepita	da39a3ee	*	
 pepito	da39a3ee	*	
@@ -49066,6 +49023,7 @@ pergamenový	eb865548	-	005209,0845ea,210dbb,24205d,2c41e3,51d1f2,56c040,5a05f2,
 pergol	da39a3ee	*	
 pergola	da39a3ee	*	
 pergoly	da39a3ee	*	
+peri	99189cdc	-	0f5511,ab1700,bbcd8a,d2722a
 perianálny	eb865548	+	005209,2c41e3,43be3f,52690d,654883,72d62e,7a1808
 perička	8f80e7d0	+	3c2f46,95b57c,a6fe96,de112e,fe93c3
 perie	be2646b4	-	2812ee
@@ -49080,7 +49038,6 @@ perigeum	27dd2776	+	1abdd8,5d4f2b,75d22d,bc3268
 perikard	da39a3ee	*	
 perikarditída	da39a3ee	*	
 perikopa	8f80e7d0	+	3c2f46,95b57c,a6fe96,de112e,fe93c3
-perimeter	da39a3ee	*	
 perimetri	da39a3ee	*	
 perina	8f80e7d0	*	
 perinák	f4ea5ec8	*	
@@ -49527,7 +49484,7 @@ pikolo	27dd2776	+	1abdd8,5d4f2b,75d22d,bc3268,e5dc25
 pikový	eb865548	-	005209,0845ea,210dbb,24205d,2c41e3,5a05f2,70d1f6,72d62e,b15cfa,e6f627,ee7309
 piksľa	c41a798e	-	32d6d5,accc0a,c6b8b1,eea6ce
 piktograf	da39a3ee	*	
-piktogram	f4ea5ec8	-	0db359
+piktogram	f4ea5ec8	-	0db359,f0263c
 pikulík	da39a3ee	*	
 píl	da39a3ee	*	
 píla	8f80e7d0	*	
@@ -49896,6 +49853,7 @@ planétka	8f80e7d0	-	a21c70,f5ed3c
 planetoid	da39a3ee	*	
 planetológia	da39a3ee	*	
 planétový	eb865548	+	3259f8,6536cf,7a1808,ceb9e7,d04d1c
+plani	99189cdc	+	425db0,b7cdb0,fcf89e
 planieť	e37dc362	-	03c941,5a05f2,64677c,6d89dc,78a31e,8db44b,91e5e4,a844e0
 plánik	f4ea5ec8	-	0db359,f0263c
 planimetria	da39a3ee	*	
@@ -50024,7 +49982,6 @@ platňa	c41a798e	*
 plátnach	da39a3ee	*	
 platnička	8f80e7d0	*	
 plátno	27dd2776	*	
-platnosť	9c1ab26e	*	
 platnosť	7316c74d	*	
 platňový	eb865548	+	3259f8,3d2d75,43be3f,52690d,6536cf,654883,7a1808,a8bc80,ceb9e7
 platný	eb865548	*	
@@ -51299,7 +51256,7 @@ podstenie	be2646b4	-	0ef3d1,2812ee,a009ee,c366f2
 podstielať	e37dc362	+	1ee80f,6bfa87
 podstielka	8f80e7d0	-	a21c70,d724be,f5ed3c
 podstienka	8f80e7d0	-	112ea9,a21c70,d724be,f5ed3c
-podstienok	4bdebdc4	-	0e0167,39f8b7,973c7c,e57872,ee2727
+podstienok	4bdebdc4	-	0e0167,39f8b7,ee2727
 podstlať	ee0d99b6	+	311d7c
 podstrčená	da39a3ee	*	
 podstrčené	da39a3ee	*	
@@ -51397,7 +51354,7 @@ podvečerný	eb865548	-	b15cfa,e6f627
 podvedenie	be2646b4	-	0ef3d1,2812ee,6587bb,a009ee,c366f2
 podvedený	eb865548	-	56c040,8d1c6b,b15cfa,e1f34e,e6f627,f3d622
 podvedome	bd597f7f	*	
-podvedomie	be2646b4	-	2812ee
+podvedomie	be2646b4	-	2812ee,a009ee
 podvedomo	da39a3ee	*	
 podvedomý	eb865548	-	b15cfa,e6f627
 podves	da39a3ee	*	
@@ -51923,7 +51880,7 @@ pokles	f4ea5ec8	*
 poklesnúť	ee0d99b6	-	5ce68d
 poklesnutie	be2646b4	-	0ef3d1,2812ee,6587bb,a009ee,c366f2
 poklesnutý	eb865548	-	51d1f2,56c040,5f4716,60c164,70d1f6,8d1c6b,b15cfa,c0e899,dd4dd9,e1f34e,e6f627,ee7309,f3d622
-poklesok	4bdebdc4	-	0e0167,ee2727
+poklesok	4bdebdc4	*	
 poklona	8f80e7d0	*	
 pokloniť	931a5a74	-	d2b062
 poklonkovanie	a9934be9	-	0ef3d1,2812ee,5a05f2,a009ee,c366f2
@@ -51942,7 +51899,6 @@ pokĺznutie	be2646b4	-	2812ee,6587bb,a009ee,c366f2
 pokmásať	766be873	+	1c4bab,daf828
 pokmásať	e37dc362	+	1ee80f,6bfa87
 pokochať	931a5a74	-	a382dd,d2b062
-pokoj	99189cdc	*	
 pokoj	861da9e1	*	
 pokojamilovný	eb865548	+	3259f8,3d2d75,6536cf,7a1808,9cb7fe,a4871b,a8bc80,b81456,cc1b76,ceb9e7
 pokojne	1e4ddb6f	*	
@@ -52104,6 +52060,7 @@ pokyvkať	931a5a74	+	0b853c,222702,3d3195,974d54,9cc452,9e37d8,f4c35d
 pokyvkávať	e37dc362	-	03c941,5a05f2,64677c,78a31e,a844e0
 pokývnuť	ee0d99b6	+	1dc7e2,311d7c,36dfcf,8389b7,c362c2,f06a6b
 pokyvovať	ee0d99b6	-	5ce68d,bb4e95
+pol	da39a3ee	*	
 pól	f4ea5ec8	*	
 poľa	da39a3ee	*	
 polabský	eb865548	+	3259f8,3d2d75,6536cf,7a1808,9cb7fe,a8bc80,b81456,cc1b76,ceb9e7
@@ -52222,7 +52179,6 @@ polezú	da39a3ee	*
 poležať	983ad7c9	-	1e75dc,2d09ec,3d8ba9,496fc2,c83998
 poležiačky	da39a3ee	*	
 polguľa	c41a798e	-	32d6d5,456be8,accc0a,c6b8b1,eea6ce
-polhárok	4bdebdc4	+	56051c,9df5e6
 polhodina	8f80e7d0	*	
 polhodinka	8f80e7d0	-	a21c70
 polhodinový	bcc4ccc0	-	56c040,b15cfa,e1f34e,e6f627,f3d622
@@ -52504,7 +52460,7 @@ polrovina	da39a3ee	*
 Poľsko	27dd2776	*	
 poľsky	1e4ddb6f	*	
 poľský	eb865548	*	
-polstoročie	be2646b4	-	2812ee
+polstoročie	be2646b4	-	2812ee,a009ee
 polstoročnica	c41a798e	-	32d6d5,456be8,accc0a,c6b8b1,eea6ce
 polstoročný	eb865548	-	51d1f2,56c040,5f4716,60c164,70d1f6,8d1c6b,b15cfa,c0e899,dd4dd9,e1f34e,e6f627,ee7309,f3d622
 polstrana	da39a3ee	*	
@@ -52541,7 +52497,7 @@ poľutovanie	a9934be9	-	2812ee,a009ee,c366f2
 poľutovať	ee0d99b6	-	5ce68d,bb4e95
 polverš	99189cdc	+	04f362,425db0,b7cdb0,fcf89e
 polveršový	eb865548	+	3259f8,3d2d75,6536cf,7a1808,a8bc80
-poly	da39a3ee	*	
+poly	99189cdc	-	0f5511
 polyakrylát	da39a3ee	*	
 polyamid	f4ea5ec8	+	3b5a88,4490f3,85b98a,a0698b
 polyamidový	eb865548	+	3259f8,3d2d75,43be3f,52690d,6536cf,654883,7a1808,9cb7fe,a8bc80,b81456,cc1b76
@@ -52860,12 +52816,11 @@ poničené	da39a3ee	*
 poničenej	da39a3ee	*	
 poničiť	931a5a74	-	1bbf02,2bffca,9e6309,a382dd,adb818,d2b062
 poniektorý	eb865548	-	56c040,b15cfa,e1f34e,e6f627,f3d622
-poník	08849159	*	
 poník	c31bc80a	*	
-poniklec	99189cdc	-	0f5511
+poniklec	f4ea5ec8	-	0db359,f0263c
 poniklovaný	eb865548	+	3259f8,3d2d75,6536cf,7a1808,9cb7fe,a8bc80,b81456,cc1b76,ceb9e7
 poníkov	bcc4ccc0	+	0845ea,0e56fd,210dbb,24205d,389cf1,3d2d75,43be3f,51d1f2,6536cf,654883,7a1808,a4871b,c0e899,d04d1c
-Poniky	da39a3ee	*	
+Poniky	3be50ab7	*	
 ponímanie	be2646b4	-	2812ee
 ponímaný	eb865548	-	51d1f2,56c040,5f4716,60c164,70d1f6,8d1c6b,b15cfa,c0e899,dd4dd9,e1f34e,e6f627,ee7309,f3d622
 ponímať	e37dc362	-	64677c,a844e0
@@ -53399,7 +53354,6 @@ poriadkový	eb865548	-	b15cfa,e6f627
 poriadkumilovnosť	9c1ab26e	-	19daca,4a9d3e,7106e0,d12ff6
 poriadkumilovný	eb865548	+	0e56fd,12cf68,3259f8,389cf1,3d2d75,6536cf,65bbca,7a1808,9cb7fe,a4871b,a8bc80,b81456,cc1b76,ceb9e7,d04d1c,d7206d
 poriadny	eb865548	*	
-poriadok	4bdebdc4	*	
 poriadok	59845b19	*	
 poriečie	be2646b4	-	0ef3d1,2812ee,6587bb,a009ee,c366f2
 poriečny	eb865548	+	005209,2c41e3,3259f8,3d2d75,6536cf,654883,72d62e,7a1808,9cb7fe,a8bc80,cc1b76,d04d1c
@@ -53483,7 +53437,6 @@ porozsýpať	e37dc362	+	1ee80f,39a702,6bfa87
 porozťahovať	ee0d99b6	+	311d7c
 poroztĺkať	e37dc362	+	1ee80f,6bfa87
 poroztvárať	e37dc362	+	1ee80f,6bfa87
-porozumenie	be2646b4	*	
 porozumenie	a9934be9	*	
 porozumený	eb865548	+	3259f8,5a05f2,6536cf,7a1808,ceb9e7,d04d1c
 porozumieť	e37dc362	-	03c941
@@ -53495,7 +53448,7 @@ port	f4ea5ec8	*
 porta	8f80e7d0	-	a21c70
 portable	da39a3ee	*	
 portál	f4ea5ec8	*	
-portálový	bcc4ccc0	+	0e56fd,12cf68,3259f8,389cf1,3d2d75,43be3f,52690d,6536cf,654883,65bbca,7a1808,9cb7fe,a4871b,a8bc80,b81456,cc1b76,ceb9e7,d04d1c,d7206d
+portálový	bcc4ccc0	+	0e56fd,12cf68,3259f8,389cf1,3d2d75,6536cf,65bbca,7a1808,9cb7fe,a4871b,a8bc80,b81456,cc1b76,ceb9e7,d04d1c,d7206d
 portefeuille	da39a3ee	*	
 Porter	da39a3ee	*	
 portfej	da39a3ee	*	
@@ -53741,10 +53694,8 @@ poslucháčstvo	27dd2776	+	1abdd8,5d4f2b,75d22d,bc3268
 poslucháreň	35eb6e6f	-	155c73,530ad3,8cac13
 poslúchať	e37dc362	-	03c941
 poslúchnuť	ee0d99b6	-	5ce68d
-posluchová	da39a3ee	*	
-Posluchová	bcc4ccc0	-	12cf68,3d2d75,52690d,8d1c6b,cc1b76
+posluchová	eb865548	-	52690d,5a05f2,8d1c6b
 poslušne	1e4ddb6f	*	
-poslušnosť	9c1ab26e	*	
 poslušnosť	7316c74d	*	
 poslušný	eb865548	*	
 poslúžiť	e37dc362	*	
@@ -53919,7 +53870,7 @@ postrehnutie	be2646b4	-	0ef3d1,2812ee,6587bb,a009ee,c366f2
 postrehovať	ee0d99b6	+	311d7c
 postrek	f4ea5ec8	*	
 postrekovací	198a111a	+	63ffc6,74f8e1,da1610
-postrekovač	99189cdc	-	ab1700,bbcd8a,d2722a
+postrekovač	99189cdc	-	ab1700,bbcd8a
 postrekovanie	a9934be9	-	0ef3d1,2812ee,5a05f2,a009ee,c366f2
 postrekovať	ee0d99b6	-	2de010,5a05f2,5ce68d,ae967a,bb4e95
 postrekový	eb865548	+	3259f8,389cf1,3d2d75,6536cf,7a1808,9cb7fe,a4871b,a8bc80,b81456,cc1b76,ceb9e7,d7206d
@@ -54826,7 +54777,7 @@ pozavierať	e37dc362	+	1ee80f,39a702,6bfa87,cc181d
 pozažíhať	e37dc362	+	1ee80f,6bfa87
 pozažívať	da39a3ee	*	
 Pozba	da39a3ee	*	
-pozbavenie	be2646b4	-	2812ee,a009ee,c366f2
+pozbavenie	be2646b4	-	0ef3d1,2812ee,a009ee,c366f2
 pozbavený	eb865548	-	51d1f2,56c040,5f4716,60c164,8d1c6b,b15cfa,c0e899,dd4dd9,e1f34e,e6f627,f3d622
 pozbaviť	931a5a74	-	a382dd,d2b062,ed6838
 pozbavovať	ee0d99b6	+	1dc7e2,311d7c,c362c2
@@ -54846,7 +54797,7 @@ pozdĺžny	eb865548	-	56c040,b15cfa,e1f34e,e6f627,f3d622
 pozdne	da39a3ee	*	
 pozdný	eb865548	-	43be3f,51d1f2,52690d,56c040,5a05f2,5f4716,60c164,654883,70d1f6,8d1c6b,b15cfa,c0e899,dd4dd9,e1f34e,e6f627,ee7309,f3d622
 pozdrav	f4ea5ec8	*	
-pozdravenie	be2646b4	-	2812ee,a009ee,c366f2
+pozdravenie	be2646b4	-	0ef3d1,2812ee,a009ee,c366f2
 pozdravený	eb865548	+	0e56fd,12cf68,3259f8,389cf1,3d2d75,6536cf,65bbca,7a1808,9cb7fe,a4871b,a8bc80,b81456,cc1b76,ceb9e7,d04d1c,d7206d
 pozdraviť	931a5a74	-	d2b062
 pozdravný	bcc4ccc0	-	56c040,8d1c6b,b15cfa,e1f34e,e6f627,f3d622
@@ -56165,7 +56116,7 @@ predtým	da39a3ee	*
 preduchovnený	eb865548	+	3259f8,3d2d75,6536cf,7a1808,9cb7fe,a8bc80,b81456,cc1b76,ceb9e7
 predumať	931a5a74	+	974d54
 predurčenie	be2646b4	-	2812ee,a009ee,c366f2
-predurčenosť	9c1ab26e	-	19daca,4a9d3e,7106e0,d12ff6
+predurčenosť	7316c74d	-	19daca,4a9d3e,5a05f2,7106e0,d12ff6
 predurčený	eb865548	*	
 predurčiť	931a5a74	-	a382dd,d2b062
 predurčovať	ee0d99b6	-	5ce68d
@@ -57051,7 +57002,7 @@ prenositeľný	eb865548	+	3259f8,3d2d75,6536cf,7a1808,a8bc80
 prenoska	8f80e7d0	-	112ea9,a21c70,d724be,f5ed3c
 prenosnosť	9c1ab26e	-	19daca,4a9d3e,7106e0,a95ef0,d12ff6
 prenosný	eb865548	*	
-prenosový	bcc4ccc0	*	
+prenosový	bcc4ccc0	-	b15cfa,e6f627
 preňuchať	da39a3ee	*	
 preobjednávať	e37dc362	+	1ee80f,6bfa87,6d89dc
 preoblečenie	be2646b4	-	0ef3d1,2812ee,a009ee,c366f2
@@ -57622,7 +57573,6 @@ presúvať	e37dc362	*
 presvätý	eb865548	-	51d1f2,56c040,5f4716,60c164,70d1f6,8d1c6b,b15cfa,c0e899,dd4dd9,e1f34e,e6f627,ee7309,f3d622
 presvecovať	ee0d99b6	+	1dc7e2,311d7c,36dfcf,5a05f2,6ed63b,8389b7,c362c2,f06a6b
 presvedčene	da39a3ee	*	
-presvedčenie	be2646b4	*	
 presvedčenie	a9934be9	*	
 presvedčený	eb865548	*	
 presvedči	da39a3ee	*	
@@ -58252,7 +58202,6 @@ priateľ	1e6d4b6f	*
 priateľ	7e3abf82	*	
 priatelenie	be2646b4	-	0ef3d1,2812ee,6587bb,a009ee,c366f2
 priateliť	931a5a74	-	a382dd,d2b062
-priateľka	8f80e7d0	*	
 priateľka	7a1d902f	*	
 priateľkin	da39a3ee	*	
 priateľko	1e6d4b6f	-	98c57e
@@ -58261,14 +58210,12 @@ priateľov	bcc4ccc0	-	56c040,b15cfa,e1f34e,e6f627,f3d622
 priateľskosť	9c1ab26e	-	4a9d3e,7106e0,d12ff6
 priateľsky	1e4ddb6f	*	
 priateľský	eb865548	*	
-priateľstvo	27dd2776	*	
 priateľstvo	fd8cd58f	*	
 priateľu	da39a3ee	*	
 priatí	da39a3ee	*	
 priatia	da39a3ee	*	
 priatie	da39a3ee	*	
 priaty	da39a3ee	*	
-priazeň	35eb6e6f	*	
 priazeň	79ed61ca	*	
 priaznivcov	bcc4ccc0	+	0845ea,0e56fd,210dbb,24205d,389cf1,3d2d75,43be3f,51d1f2,6536cf,654883,7a1808,a4871b,c0e899,d04d1c
 priaznivec	08849159	*	
@@ -58299,7 +58246,7 @@ pribiť	931a5a74	-	a382dd,d2b062
 pribiť	ee0d99b6	-	5ce68d
 pribitý	eb865548	-	51d1f2,56c040,5f4716,60c164,70d1f6,8d1c6b,b15cfa,c0e899,dd4dd9,e1f34e,e6f627,ee7309,f3d622
 pribledý	eb865548	+	3259f8,6536cf,7a1808
-priblíženie	be2646b4	-	2812ee
+priblíženie	be2646b4	-	2812ee,a009ee
 priblížený	eb865548	+	0e56fd,12cf68,3259f8,389cf1,3d2d75,6536cf,65bbca,7a1808,9cb7fe,a4871b,a8bc80,b81456,cc1b76,ceb9e7,d04d1c,d7206d
 priblížiť	931a5a74	*	
 priblížiť	e37dc362	*	
@@ -59075,11 +59022,7 @@ prinavrátený	eb865548	+	0e56fd,12cf68,3259f8,389cf1,3d2d75,6536cf,65bbca,7a180
 prinavrátiť	e37dc362	-	03c941
 princ	1e6d4b6f	*	
 princes	f4ea5ec8	+	3b5a88,a0698b,d23d19
-princezná	bcc4ccc0	*	
-princeznách	da39a3ee	*	
-princeznám	da39a3ee	*	
-princeznami	da39a3ee	*	
-princeznička	b5272092	-	d724be,f5ed3c
+princezná	9c1ab26e	*	
 princeznička	8f80e7d0	-	d724be,f5ed3c
 princíp	f4ea5ec8	*	
 principál	08849159	-	161d7b
@@ -59133,7 +59076,7 @@ pripadať	931a5a74	*
 prípadne	da39a3ee	*	
 pripadnúť	ee0d99b6	-	5ce68d
 prípadný	eb865548	*	
-prípadový	bcc4ccc0	-	56c040,b15cfa,e1f34e,e6f627,f3d622
+prípadový	bcc4ccc0	-	56c040,8d1c6b,b15cfa,e1f34e,e6f627,f3d622
 pripájací	7c1b60d3	+	140d60,1b7222,238b24,587c08,63ffc6,68277c,74f8e1,999459,b8614b,baa7be,da1610
 pripájajúci	eb865548	+	0e56fd,3259f8,389cf1,52690d,6536cf,654883,9cb7fe,b81456,cc1b76,f3d622
 pripájanie	be2646b4	-	2812ee,a009ee,c366f2
@@ -59419,13 +59362,11 @@ prísnosť	9c1ab26e	-	7106e0
 prísny	eb865548	*	
 prisoliť	931a5a74	+	222702,3d3195,974d54,9cc452,9e37d8,f4c35d
 prispájkovať	ee0d99b6	+	311d7c
-prispali	da39a3ee	*	
-prispať	da39a3ee	*	
+prispať	983ad7c9	+	2efce3,54196f,6d72bf,9ba87e,ac4d6d,c3d4ed,cab1ff
 prispenie	be2646b4	-	2812ee,a009ee
 príspevkovo	da39a3ee	*	
 príspevkový	eb865548	*	
 príspevok	4bdebdc4	*	
-prispí	da39a3ee	*	
 prispieť	ee0d99b6	*	
 prispievanie	be2646b4	-	2812ee,a009ee,c366f2
 prispievaný	eb865548	+	3259f8,7a1808,d04d1c
@@ -59436,7 +59377,7 @@ prispievateľov	bcc4ccc0	+	0845ea,0e56fd,210dbb,24205d,389cf1,3d2d75,43be3f,51d1
 prispievateľský	eb865548	+	3259f8,6536cf,7a1808
 prispôsobenie	be2646b4	-	2812ee
 prispôsobený	eb865548	*	
-prispôsobiť	931a5a74	*	
+prispôsobiť	931a5a74	-	d2b062
 prispôsobiteľný	eb865548	+	3259f8,3d2d75,43be3f,52690d,56c040,5a05f2,6536cf,654883,7a1808,9cb7fe,a4871b,a8bc80,b81456,cc1b76,ceb9e7,e1f34e,f3d622
 prispôsobivosť	9c1ab26e	-	4a9d3e,7106e0,d12ff6
 prispôsobivý	eb865548	-	b15cfa,e6f627
@@ -59800,7 +59741,6 @@ príznak	f4ea5ec8	*
 príznakovo	da39a3ee	*	
 príznakový	eb865548	-	56c040,8d1c6b,b15cfa,e1f34e,e6f627,f3d622
 priznane	da39a3ee	*	
-priznanie	be2646b4	*	
 priznanie	a9934be9	*	
 priznaný	eb865548	*	
 priznať	931a5a74	*	
@@ -60098,7 +60038,7 @@ propolis	f4ea5ec8	-	0db359,f0263c
 propolisový	eb865548	+	3259f8,6536cf,7a1808
 proponovať	ee0d99b6	+	311d7c
 proporcia	c41a798e	-	eea6ce
-proporcionalita	8f80e7d0	-	a21c70,d724be,f5ed3c
+proporcionalita	8f80e7d0	-	a21c70,f5ed3c
 proporcionálne	eb865548	-	51d1f2,56c040,5f4716,60c164,65bbca,70d1f6,8d1c6b,b15cfa,c0e899,d7206d,dd4dd9,e1f34e,e6f627,ee7309
 proporcionálny	eb865548	-	43be3f,51d1f2,52690d,56c040,5f4716,60c164,65bbca,70d1f6,8d1c6b,b15cfa,c0e899,d7206d,dd4dd9,e1f34e,e6f627,ee7309,f3d622
 proporčne	1e4ddb6f	+	
@@ -60271,7 +60211,7 @@ protichemický	eb865548	+	0e56fd,12cf68,3259f8,389cf1,3d2d75,6536cf,65bbca,7a180
 protichodne	1e4ddb6f	+	
 protichodnosť	9c1ab26e	-	19daca,4a9d3e,7106e0,a95ef0,d12ff6
 protichodný	eb865548	*	
-protiidúci	eb865548	-	8d1c6b,b15cfa,e1f34e,e6f627
+protiidúci	eb865548	-	56c040,8d1c6b,b15cfa,e1f34e,e6f627
 protiimperialistický	eb865548	+	3259f8,3d2d75,6536cf,7a1808,a8bc80
 protiinflačne	da39a3ee	*	
 protiinflačný	eb865548	+	0e56fd,12cf68,3259f8,389cf1,3d2d75,6536cf,65bbca,7a1808,9cb7fe,a4871b,a8bc80,b81456,cc1b76,ceb9e7,d04d1c,d7206d
@@ -60571,7 +60511,7 @@ pružne	1e4ddb6f	*
 pružnosť	9c1ab26e	*	
 pružný	eb865548	*	
 prúžok	4bdebdc4	*	
-prv	da39a3ee	*	
+prv	1aae8a76	*	
 prvácky	eb865548	-	51d1f2,56c040,5a05f2,5f4716,60c164,65bbca,70d1f6,8d1c6b,a4871b,b15cfa,c0e899,d7206d,dd4dd9,e1f34e,e6f627,ee7309,f3d622
 prváčik	1e6d4b6f	-	98c57e
 prváčikov	bcc4ccc0	+	0845ea,0e56fd,210dbb,24205d,389cf1,3d2d75,43be3f,51d1f2,6536cf,654883,7a1808,a4871b,c0e899,d04d1c
@@ -60745,7 +60685,6 @@ psychotronik	08849159	-	0b93bf,161d7b,8a6722
 psychotronika	8f80e7d0	-	112ea9,a21c70,d724be,f5ed3c
 psychotropný	eb865548	-	b15cfa,e6f627
 psychóza	8f80e7d0	-	a21c70
-psychrometer	da39a3ee	*	
 PŠC	da39a3ee	*	
 pšenica	c41a798e	*	
 pšenička	8f80e7d0	+	3c2f46,a6fe96,de112e,fe93c3
@@ -60909,7 +60848,7 @@ púpava	8f80e7d0	-	a21c70
 púpavový	eb865548	-	005209,0845ea,210dbb,24205d,2c41e3,43be3f,52690d,56c040,5a05f2,654883,70d1f6,72d62e,8d1c6b,b15cfa,e1f34e,e6f627,ee7309,f3d622
 púpätko	27dd2776	+	75d22d,928dd3,e5dc25
 pupček	f4ea5ec8	+	1c59b0,3b5a88,712e0c,85b98a,a0698b
-pupeň	99189cdc	+	04f362,425db0,7774f9,b7cdb0,fcf89e
+pupeň	99189cdc	+	04f362,425db0,b7cdb0,fcf89e
 pupenec	99189cdc	*	
 pupienok	4bdebdc4	-	0e0167,39f8b7,973c7c,e57872,ee2727
 pupkáč	08849159	-	0b93bf,161d7b,34be16,8a6722
@@ -61043,7 +60982,6 @@ pyelonefritída	da39a3ee	*
 pygmej	da39a3ee	*	
 pýcha	eb172c2f	*	
 pykať	931a5a74	-	a382dd,d2b062
-pyknometer	da39a3ee	*	
 pylón	f4ea5ec8	-	0db359,f0263c
 pylor	da39a3ee	*	
 pýr	f4ea5ec8	*	
@@ -61063,12 +61001,11 @@ Pyrex	da39a3ee	*
 pyridoxín	da39a3ee	*	
 pyrit	f4ea5ec8	-	0db359,f0263c
 pýriť	e37dc362	+	1ee80f,39a702,5a05f2,5fa114,6bfa87,7b6096,a91e04,fa40c7
-pyrolýza	b5272092	+	a6fe96,de112e,fe93c3
+pyro	99189cdc	+	04f362,b7cdb0
 pyrolýza	8f80e7d0	-	112ea9,a21c70,d724be,f5ed3c
 pyrolýzny	eb865548	+	005209,2c41e3,3259f8,3d2d75,6536cf,654883,72d62e,7a1808,9cb7fe,a8bc80,cc1b76,d04d1c
 pyroman	da39a3ee	*	
 pyrománia	da39a3ee	*	
-pyrometer	da39a3ee	*	
 pyrotechnický	eb865548	-	56c040,8d1c6b,b15cfa,e1f34e,e6f627,f3d622
 pyrotechnik	08849159	*	
 pyrotechnika	8f80e7d0	*	
@@ -61215,6 +61152,7 @@ radikálov	bcc4ccc0	+	0845ea,0e56fd,210dbb,24205d,389cf1,3d2d75,43be3f,51d1f2,65
 radikálový	eb865548	+	3259f8,3d2d75,6536cf,7a1808,a8bc80
 Radim	da39a3ee	*	
 Radimov	bcc4ccc0	-	56c040,5f4716,60c164,65bbca,70d1f6,8d1c6b,b15cfa,d7206d,dd4dd9,e1f34e,e6f627,ee7309,f3d622
+rádio	99189cdc	*	
 rádio	27dd2776	*	
 rádioaktivita	8f80e7d0	-	a21c70
 rádioaktívny	eb865548	*	
@@ -61242,7 +61180,6 @@ rádiolokačný	eb865548	+	3259f8,3d2d75,6536cf,7a1808,9cb7fe,a8bc80,b81456,cc1b
 rádiolokátor	f4ea5ec8	-	f0263c
 rádiomagnetofón	f4ea5ec8	-	0db359,f0263c
 rádiomaják	f4ea5ec8	*	
-rádiometer	da39a3ee	*	
 rádiometri	da39a3ee	*	
 rádioprijímač	99189cdc	-	0f5511
 rádiostanica	c41a798e	-	32d6d5,c6b8b1,eea6ce
@@ -61281,7 +61218,7 @@ rado	1e4ddb6f	*
 Radobica	da39a3ee	*	
 radodajka	8f80e7d0	-	a21c70,d724be
 radodajný	eb865548	+	005209,0845ea,12cf68,210dbb,24205d,2c41e3,3259f8,389cf1,3d2d75,6536cf,72d62e,7a1808,9cb7fe,a4871b,a8bc80,b81456,cc1b76,ceb9e7,d7206d
-radok	4bdebdc4	-	0e0167,39f8b7,8b1bd5,b14111,ee2727
+radok	4bdebdc4	-	0e0167,39f8b7,ee2727
 Radola	da39a3ee	*	
 Radoma	da39a3ee	*	
 Radome	da39a3ee	*	
@@ -61825,7 +61762,7 @@ rečičiek	da39a3ee	*
 rečičky	3be50ab7	*	
 rečnenie	be2646b4	-	2812ee,a009ee,c366f2
 rečnícky	eb865548	-	b15cfa,e6f627
-rečníctvo	27dd2776	-	30a19d,3ed424,881371,928dd3,e5dc25
+rečníctvo	27dd2776	-	30a19d,3ed424,881371,928dd3
 rečníčka	8f80e7d0	-	a21c70,d724be,f5ed3c
 rečnievať	e37dc362	+	1ee80f,6bfa87
 rečník	08849159	*	
@@ -61835,7 +61772,7 @@ rečniť	e37dc362	-	03c941
 rečňovanka	8f80e7d0	-	a21c70,d724be,f5ed3c
 rečný	eb865548	+	3259f8,6536cf,7a1808,d04d1c
 rečovo	da39a3ee	*	
-rečový	bcc4ccc0	*	
+rečový	bcc4ccc0	-	b15cfa,e6f627
 redakcia	c41a798e	*	
 redakčne	eb865548	*	
 redakčný	eb865548	*	
@@ -62320,12 +62257,12 @@ repka	8f80e7d0	*
 repkový	eb865548	-	56c040,70d1f6,8d1c6b,b15cfa,e1f34e,e6f627,ee7309,f3d622
 replika	8f80e7d0	*	
 replikácia	c41a798e	-	32d6d5,c6b8b1,eea6ce
-Replikačný	eb865548	+	3259f8,6536cf,7a1808
+replikačný	eb865548	+	3259f8,51d1f2,5f4716,60c164,6536cf,7a1808,8d1c6b,c0e899,dd4dd9
 replikovanie	a9934be9	+	0ef3d1,2e6dfd,62125d,c4f195,c67035
 replikovaný	eb865548	+	3259f8,3d2d75,56c040,6536cf,7a1808,9cb7fe,a8bc80,b81456,cc1b76,ceb9e7,e1f34e,f3d622
 replikovať	ee0d99b6	-	568775,5a05f2,5ce68d,ae967a,bb4e95
 repný	eb865548	+	0e56fd,12cf68,3259f8,389cf1,3d2d75,6536cf,65bbca,7a1808,9cb7fe,a4871b,a8bc80,b81456,cc1b76,ceb9e7,d04d1c,d7206d
-report	da39a3ee	*	
+report	f4ea5ec8	*	
 reportáž	35eb6e6f	*	
 reportážny	bcc4ccc0	-	56c040,8d1c6b,b15cfa,e1f34e,e6f627,f3d622
 reportér	08849159	*	
@@ -63276,7 +63213,6 @@ rovnostársky	eb865548	-	51d1f2,56c040,5a05f2,5f4716,60c164,65bbca,8d1c6b,b15cfa
 rovnostárstvo	27dd2776	-	30a19d,3ed424,928dd3
 rovnostranný	eb865548	-	51d1f2,56c040,5a05f2,5f4716,60c164,70d1f6,8d1c6b,a4871b,b15cfa,c0e899,d04d1c,dd4dd9,e1f34e,e6f627,ee7309,f3d622
 rovnošata	8f80e7d0	*	
-rovnováha	8f80e7d0	*	
 rovnováha	7a1d902f	*	
 rovnovážne	1e4ddb6f	*	
 rovnovážny	eb865548	-	56c040,8d1c6b,b15cfa,e1f34e,e6f627,f3d622
@@ -63567,7 +63503,6 @@ rozhodený	eb865548	-	51d1f2,56c040,5f4716,60c164,70d1f6,8d1c6b,b15cfa,c0e899,dd
 rozhodiť	931a5a74	-	a382dd,d2b062
 rozhodkyňa	c41a798e	-	32d6d5,eea6ce
 rozhodne	eb865548	*	
-rozhodnosť	9c1ab26e	-	7106e0
 rozhodnosť	7316c74d	-	7106e0
 rozhodnúť	ee0d99b6	*	
 rozhodnute	da39a3ee	*	
@@ -64172,7 +64107,7 @@ rozpáliť	e37dc362	-	03c941
 rozpaľovanie	a9934be9	+	2e6dfd,62125d,c4f195,c67035
 rozpaľovať	ee0d99b6	-	5ce68d
 rozpamätať	931a5a74	-	a382dd,d2b062
-rozpamätávať	e37dc362	-	03c941,5a05f2,64677c,78a31e,a844e0
+rozpamätávať	e37dc362	-	03c941,5a05f2,64677c,78a31e,91e5e4,a844e0
 rozpamätúvať	e37dc362	+	1ee80f,39a702,6bfa87,7b6096,a91e04,fa40c7
 rozpáranie	be2646b4	-	0ef3d1,2812ee,6587bb,a009ee,c366f2
 Rozpáraný	eb865548	+	3259f8,3d2d75,5a05f2,6536cf,7a1808,9cb7fe,a8bc80,b81456,cc1b76,ceb9e7,d04d1c
@@ -64180,7 +64115,7 @@ rozpárať	e37dc362	-	03c941,a844e0
 rozparcelovanie	a9934be9	+	2e6dfd,62125d,8c360c,c4f195,c67035,f4c022
 rozparcelovaný	eb865548	+	3259f8,3d2d75,6536cf,7a1808,9cb7fe,a8bc80,b81456,cc1b76,ceb9e7,d04d1c
 rozparcelovať	ee0d99b6	+	1dc7e2,311d7c,36dfcf,6ed63b,8389b7,c362c2,f06a6b
-rozparok	4bdebdc4	+	56051c,9df5e6,a65949,fd1c05
+rozparok	4bdebdc4	-	0e0167,39f8b7,973c7c,e57872,ee2727
 rozparovať	ee0d99b6	+	1dc7e2,311d7c,36dfcf,f06a6b
 rozpažený	eb865548	+	0e56fd,12cf68,3259f8,389cf1,3d2d75,6536cf,65bbca,7a1808,9cb7fe,a4871b,a8bc80,b81456,cc1b76,ceb9e7,d04d1c,d7206d
 rozpažiť	931a5a74	-	2bffca,5a05f2,9e6309,a382dd,adb818,d2b062,ed6838
@@ -64709,7 +64644,6 @@ rozum	27dd2776	*
 rozumejúci	da39a3ee	*	
 rozumieť	e37dc362	*	
 rozumne	eb865548	*	
-rozumnosť	9c1ab26e	-	4a9d3e,7106e0
 rozumnosť	7316c74d	-	4a9d3e,7106e0
 rozumný	eb865548	*	
 rozumovať	ee0d99b6	+	1dc7e2,311d7c
@@ -64749,7 +64683,6 @@ rozvážať	e37dc362	-	03c941,64677c
 rozvážiť	e37dc362	-	03c941,5a05f2,64677c,6d89dc,78a31e,8db44b,91e5e4,a844e0
 rozvážka	8f80e7d0	-	a21c70,d724be,f5ed3c
 rozvážne	eb865548	*	
-rozvážnosť	9c1ab26e	-	4a9d3e,7106e0,d12ff6
 rozvážnosť	7316c74d	-	4a9d3e,7106e0,d12ff6
 rozvážny	eb865548	*	
 rozvažovanie	a9934be9	+	2e6dfd,62125d,8c360c,c4f195,c67035,f4c022
@@ -65463,10 +65396,8 @@ sádzanie	be2646b4	+	2e6dfd,62125d,c4f195,c67035
 sádzať	766be873	+	1967f1,4339bc,a6d814,c17752
 sadzba	8f80e7d0	*	
 sadziť	931a5a74	+	3d3195,9cc452,f4c35d
-sádzka	b5272092	+	a6fe96,de112e,fe93c3
 sádzka	8f80e7d0	-	112ea9,95b57c,a21c70,d724be,f5ed3c
 sadzobník	f4ea5ec8	*	
-safaládka	b5272092	+	a6fe96,de112e,fe93c3
 safaládka	8f80e7d0	-	112ea9,a21c70,d724be,f5ed3c
 safari	da39a3ee	*	
 Safari	da39a3ee	*	
@@ -65508,7 +65439,6 @@ sakramentár	da39a3ee	*
 sakramentsky	da39a3ee	*	
 sakramentský	eb865548	-	56c040,5a05f2,b15cfa,e1f34e,e6f627,f3d622
 sakristia	c41a798e	-	eea6ce
-sakura	b5272092	-	a21c70,d724be
 sakura	8f80e7d0	-	a21c70,d724be
 sál	da39a3ee	*	
 sála	8f80e7d0	*	
@@ -65858,7 +65788,6 @@ sár	da39a3ee	*
 Sár	da39a3ee	*	
 Sára	eb172c2f	*	
 sára	8f80e7d0	-	a21c70,d724be,f5ed3c
-sarabanda	b5272092	+	a6fe96,de112e,fe93c3
 Saracéni	da39a3ee	*	
 sarafán	da39a3ee	*	
 Sarajev	da39a3ee	*	
@@ -66014,7 +65943,7 @@ scenáristický	eb865548	-	51d1f2,56c040,5f4716,60c164,70d1f6,8d1c6b,b15cfa,c0e8
 scenáristka	8f80e7d0	-	a21c70
 scenáristov	bcc4ccc0	+	0845ea,0e56fd,210dbb,24205d,389cf1,3d2d75,43be3f,51d1f2,6536cf,654883,7a1808,a4871b,c0e899,d04d1c
 scenármi	da39a3ee	*	
-scenéria	c41a798e	-	eea6ce
+scenéria	c41a798e	*	
 scénický	eb865548	*	
 scénka	8f80e7d0	*	
 scénograf	08849159	-	161d7b
@@ -66503,7 +66432,7 @@ sedieť	983ad7c9	*
 sediment	f4ea5ec8	*	
 sedimentácia	c41a798e	-	32d6d5,c6b8b1,eea6ce
 sedimentačný	eb865548	+	0e56fd,12cf68,3259f8,389cf1,3d2d75,6536cf,65bbca,7a1808,9cb7fe,a4871b,a8bc80,b81456,cc1b76,ceb9e7,d04d1c,d7206d
-sedimentárny	da39a3ee	*	
+sedimentárny	eb865548	-	43be3f,51d1f2,52690d,56c040,5a05f2,5f4716,60c164,65bbca,8d1c6b,a4871b,b15cfa,c0e899,d7206d,dd4dd9,e1f34e,e6f627,f3d622
 sedimentovať	ee0d99b6	+	1dc7e2,311d7c,36dfcf
 sedisko	da39a3ee	*	
 sedkať	931a5a74	+	222702,974d54,9e37d8
@@ -66517,7 +66446,6 @@ sedliacky	eb865548	*
 sedliactvo	27dd2776	+	1abdd8,75d22d,bc3268
 sedliačik	1e6d4b6f	-	200c34,264d87,59a349,98c57e
 sedliačisko	1e6d4b6f	+	2c0db1,6c5bac,f3c631
-sedliačka	b5272092	+	a6fe96,de112e,fe93c3
 sedliačka	8f80e7d0	-	a21c70,d724be,f5ed3c
 sedliak	08849159	*	
 sedliakov	bcc4ccc0	-	12cf68,52690d,56c040,5f4716,60c164,65bbca,70d1f6,8d1c6b,b15cfa,d7206d,dd4dd9,e1f34e,e6f627,ee7309,f3d622
@@ -66696,7 +66624,6 @@ seminárny	eb865548	-	56c040,8d1c6b,b15cfa,e1f34e,e6f627,f3d622
 semiologický	eb865548	+	12cf68,3259f8,389cf1,3d2d75,6536cf,7a1808,9cb7fe,a4871b,a8bc80,b81456,cc1b76,ceb9e7,d7206d
 semiotický	eb865548	-	56c040,8d1c6b,b15cfa,e1f34e,e6f627,f3d622
 semiotik	08849159	-	0b93bf,161d7b,34be16,72988e,8a6722
-semiotika	b5272092	-	a21c70,f5ed3c
 semiotika	8f80e7d0	-	a21c70,f5ed3c
 semióza	da39a3ee	*	
 semiš	99189cdc	-	0f5511,57f74b,d2722a
@@ -66898,7 +66825,6 @@ servus	f4ea5ec8	-	0db359,f0263c
 servuste	da39a3ee	*	
 serž	da39a3ee	*	
 seržant	08849159	*	
-seržantka	b5272092	+	a6fe96,de112e,fe93c3
 seržantka	8f80e7d0	-	a21c70,d724be,f5ed3c
 seržantov	bcc4ccc0	-	8d1c6b,b15cfa,e6f627
 seržantský	eb865548	+	005209,0845ea,210dbb,24205d,2c41e3,3259f8,3d2d75,56c040,6536cf,72d62e,7a1808,9cb7fe,a8bc80,b81456,cc1b76,ceb9e7,e1f34e,f3d622
@@ -67012,6 +66938,7 @@ sféra	8f80e7d0	*
 sférach	da39a3ee	*	
 sféricky	da39a3ee	*	
 sférický	eb865548	-	43be3f,51d1f2,52690d,5a05f2,5f4716,60c164,654883,70d1f6,8d1c6b,b15cfa,c0e899,dd4dd9,e6f627,ee7309
+sféro	99189cdc	+	b7cdb0,fa69d9
 sféroid	f4ea5ec8	+	3b5a88,a0698b
 sfialovieť	e37dc362	+	1ee80f,6bfa87,7b6096,a91e04,fa40c7
 sfilmovanie	a9934be9	-	0ef3d1,2812ee,5a05f2,a009ee,c366f2
@@ -67245,7 +67172,6 @@ siekt	da39a3ee	*
 siemens	f4ea5ec8	-	0db359,f0263c
 sien	da39a3ee	*	
 sieň	35eb6e6f	*	
-siena	b5272092	+	a6fe96,de112e,fe93c3
 siena	8f80e7d0	-	a21c70,d724be,f5ed3c
 sierra	da39a3ee	*	
 Sierra	da39a3ee	*	
@@ -67307,7 +67233,6 @@ signovaný	eb865548	+	0e56fd,12cf68,3259f8,389cf1,3d2d75,6536cf,65bbca,7a1808,9c
 signovať	ee0d99b6	+	1dc7e2,311d7c,36dfcf,8389b7,c362c2,f06a6b
 signum	da39a3ee	*	
 Signum	da39a3ee	*	
-sihlina	b5272092	+	a6fe96,de112e,fe93c3
 sihoť	da39a3ee	*	
 sihoti	da39a3ee	*	
 Sihoti	da39a3ee	*	
@@ -67383,7 +67308,6 @@ Simeona	da39a3ee	*
 Simeonom	da39a3ee	*	
 Simeonov	da39a3ee	*	
 simile	da39a3ee	*	
-simka	b5272092	+	a6fe96,de112e,fe93c3
 simka	8f80e7d0	-	a21c70,d724be,f5ed3c
 SIMM	da39a3ee	*	
 Simon	da39a3ee	*	
@@ -67423,7 +67347,6 @@ sinavosť	9c1ab26e	-	19daca,4a9d3e,7106e0,a95ef0,d12ff6
 sinavý	eb865548	-	51d1f2,56c040,5f4716,60c164,70d1f6,8d1c6b,b15cfa,c0e899,dd4dd9,e1f34e,e6f627,ee7309,f3d622
 Sindh	da39a3ee	*	
 sine	da39a3ee	*	
-sinekúra	b5272092	+	a6fe96,de112e,fe93c3
 sinekúra	8f80e7d0	+	3c2f46,95b57c,a6fe96,de112e,fe93c3
 sing	da39a3ee	*	
 Singapur	f4ea5ec8	*	
@@ -67443,7 +67366,6 @@ sinka	8f80e7d0	-	a21c70,d724be,f5ed3c
 sinológ	1e6d4b6f	-	200c34,264d87,59a349,98c57e
 sinológia	c41a798e	-	32d6d5,456be8,accc0a,c6b8b1,eea6ce
 sinologický	eb865548	+	3259f8,3d2d75,6536cf,7a1808,a8bc80
-sinologička	b5272092	+	a6fe96,de112e,fe93c3
 sinologička	8f80e7d0	+	3c2f46,95b57c,a6fe96,de112e,fe93c3
 sinter	da39a3ee	*	
 sinus	da39a3ee	*	
@@ -67507,7 +67429,6 @@ sít	da39a3ee	*
 SIT	da39a3ee	*	
 sitár	08849159	-	161d7b
 sítie	be2646b4	-	0ef3d1,2812ee,6587bb,a009ee,c366f2
-sitina	b5272092	+	a6fe96,de112e,fe93c3
 sitina	8f80e7d0	-	a21c70,d724be,f5ed3c
 sitko	27dd2776	-	30a19d,3ed424,928dd3
 Sitno	27dd2776	-	30a19d,3ed424,928dd3
@@ -67571,7 +67492,7 @@ skákajúce	da39a3ee	*
 skákajúci	da39a3ee	*	
 skákajúcu	da39a3ee	*	
 skákanie	be2646b4	-	2812ee,a009ee,c366f2
-skákaný	eb865548	+	0e56fd,12cf68,3259f8,389cf1,3d2d75,43be3f,52690d,6536cf,654883,65bbca,7a1808,9cb7fe,a4871b,a8bc80,b81456,cc1b76,ceb9e7,d04d1c,d7206d
+skákaný	eb865548	+	0e56fd,12cf68,3259f8,389cf1,3d2d75,6536cf,65bbca,7a1808,9cb7fe,a4871b,a8bc80,b81456,cc1b76,ceb9e7,d04d1c,d7206d
 skákať	ee0d99b6	-	5ce68d
 skákava	da39a3ee	*	
 skákavý	eb865548	-	43be3f,51d1f2,52690d,56c040,5a05f2,5f4716,60c164,654883,8d1c6b,b15cfa,c0e899,dd4dd9,e1f34e,e6f627,f3d622
@@ -67851,7 +67772,6 @@ skmásať	766be873	+	1c4bab,daf828
 skoba	8f80e7d0	*	
 skočenie	be2646b4	-	0ef3d1,2812ee,a009ee,c366f2
 skočiť	931a5a74	-	d2b062
-skočka	b5272092	+	a6fe96,de112e,fe93c3
 skočka	8f80e7d0	-	112ea9,a21c70,d724be,f5ed3c
 skočný	eb865548	+	3259f8,3d2d75,6536cf,7a1808,a8bc80,d04d1c
 SKOI	da39a3ee	*	
@@ -67967,6 +67887,7 @@ skopolamín	da39a3ee	*
 skopŕcnuť	ee0d99b6	+	
 skorbut	da39a3ee	*	
 skóre	da39a3ee	*	
+skorej	1aae8a76	*	
 skorigovanie	a9934be9	-	2812ee,a009ee,c366f2
 skorigovaný	eb865548	+	3259f8,3d2d75,6536cf,7a1808,a8bc80,d04d1c
 skorigovať	ee0d99b6	-	5ce68d
@@ -67974,7 +67895,7 @@ skormútene	eb865548	-	56c040,5a05f2,70d1f6,8d1c6b,b15cfa,e1f34e,e6f627,ee7309
 skormútený	eb865548	-	56c040,70d1f6,8d1c6b,b15cfa,e1f34e,e6f627,ee7309,f3d622
 skormútiť	da39a3ee	*	
 skoro	1e4ddb6f	*	
-skorocel	d4ce377e	-	449d07,75bc1b
+skorocel	d4ce377e	-	75bc1b
 skorocelový	eb865548	+	3259f8,3d2d75,6536cf,70d1f6,7a1808,a8bc80,ee7309
 skorodovaný	eb865548	-	43be3f,51d1f2,52690d,56c040,5a05f2,5f4716,60c164,654883,70d1f6,8d1c6b,b15cfa,c0e899,dd4dd9,e1f34e,e6f627,ee7309,f3d622
 skorodovať	ee0d99b6	+	1dc7e2,311d7c,f06a6b
@@ -67982,6 +67903,7 @@ skórovanie	a9934be9	-	2812ee,a009ee,c366f2
 skórovaný	eb865548	+	3259f8,7a1808,d04d1c
 skórovať	ee0d99b6	*	
 skorší	bd597f7f	*	
+skoršie	1e4ddb6f	*	
 skorumpovanie	a9934be9	+	2e6dfd,62125d,8c360c,c4f195,c67035,f4c022
 skorumpovaný	eb865548	*	
 skorumpovať	ee0d99b6	-	2de010,568775,5a05f2,5ce68d,ae967a,bb4e95
@@ -67996,8 +67918,7 @@ skostnatený	eb865548	-	51d1f2,56c040,5f4716,60c164,70d1f6,8d1c6b,b15cfa,c0e899,
 skostnatieť	e37dc362	+	1ee80f,5a05f2,6bfa87,7b6096,a91e04
 skotúľať	e37dc362	-	03c941,64677c
 skovať	ee0d99b6	+	1dc7e2,311d7c,f06a6b
-skôr	1aae8a76	*	
-skôr	1e4ddb6f	*	
+skôr	52b0b553	*	
 skôrnatený	eb865548	+	3259f8,3d2d75,6536cf,7a1808,a8bc80
 skr	da39a3ee	*	
 skracovanie	a9934be9	-	2812ee,a009ee,c366f2
@@ -68315,7 +68236,6 @@ slabomyseľný	eb865548	-	51d1f2,56c040,5f4716,60c164,70d1f6,8d1c6b,c0e899,dd4dd
 slaboprúd	da39a3ee	*	
 slaboprúdový	eb865548	+	3259f8,3d2d75,6536cf,7a1808,9cb7fe,a8bc80,b81456,cc1b76,ceb9e7
 slabosť	9c1ab26e	*	
-slaboška	b5272092	+	a6fe96,de112e,fe93c3
 slaboška	8f80e7d0	+	3c2f46,95b57c,a6fe96,de112e,fe93c3
 slabošsky	da39a3ee	*	
 slabošský	eb865548	-	43be3f,52690d,5a05f2,654883,70d1f6,b15cfa,e6f627,ee7309
@@ -68489,7 +68409,6 @@ slepice	da39a3ee	*
 slepiť	931a5a74	+	3d3195,f4c35d
 slepnúť	ee0d99b6	-	311d7c,568775,5ce68d,8389b7,ae967a,bb4e95,c19e3c
 slepo	da39a3ee	*	
-slepota	eb172c2f	*	
 slepota	8f80e7d0	*	
 slepúch	08849159	+	355fac,42ffa6,8264a5,c08616
 slepý	eb865548	*	
@@ -68548,7 +68467,6 @@ slivkovomodrý	eb865548	+	3259f8,3d2d75,6536cf,7a1808,a8bc80
 slivkový	eb865548	-	56c040,b15cfa,e1f34e,e6f627,f3d622
 slivočka	8f80e7d0	+	3c2f46,a6fe96,de112e,fe93c3
 slivovica	c41a798e	-	eea6ce
-slivovička	b5272092	+	a6fe96,de112e,fe93c3
 slivovička	8f80e7d0	-	112ea9,a21c70,d724be,f5ed3c
 slivôčka	8f80e7d0	+	3c2f46,a6fe96,de112e,fe93c3
 sliz	f4ea5ec8	-	0db359,f0263c
@@ -68798,7 +68716,7 @@ smejúcej	da39a3ee	*
 smejúcich	da39a3ee	*	
 smele	da39a3ee	*	
 smelec	da39a3ee	*	
-smelosť	9c1ab26e	-	7106e0
+smelosť	9c1ab26e	-	4a9d3e,7106e0
 smelší	198a111a	+	63ffc6,74f8e1,b8614b,da1610
 smelší	bd597f7f	+	034283,070319,0ee5ec,16c9be,6c53cd,98a50b,98bfbd,b65434,b7b725,c61d7e,e52ad3,e6c549
 smelý	eb865548	*	
@@ -68923,7 +68841,6 @@ smrteľne	eb865548	*
 smrteľníčka	8f80e7d0	-	1609fd,a21c70,bf1f9d,d724be,f5ed3c
 smrteľník	08849159	*	
 smrteľníkov	bcc4ccc0	+	0845ea,0e56fd,210dbb,24205d,389cf1,3d2d75,43be3f,51d1f2,6536cf,654883,7a1808,a4871b,c0e899,d04d1c
-smrteľnosť	9c1ab26e	-	4a9d3e,7106e0,d12ff6
 smrteľnosť	7316c74d	-	4a9d3e,7106e0,d12ff6
 smrteľný	eb865548	*	
 smrtiaci	eb865548	*	
@@ -68975,15 +68892,12 @@ snažne	da39a3ee	*
 SND	da39a3ee	*	
 sneh	f4ea5ec8	*	
 snehobiely	eb865548	-	56c040,8d1c6b,b15cfa,e1f34e,e6f627,f3d622
-snehovka	b5272092	+	a6fe96,de112e,fe93c3
 snehový	eb865548	*	
 snehuliaci	da39a3ee	*	
 snehuliačik	f4ea5ec8	*	
 snehuliak	f4ea5ec8	*	
 snehuliakovi	da39a3ee	*	
-snehulienka	b5272092	+	a6fe96,de112e,fe93c3
 snehulienka	8f80e7d0	-	a21c70,d724be,f5ed3c
-snehuľka	b5272092	+	a6fe96,de112e,fe93c3
 snehuľka	8f80e7d0	+	3c2f46,a6fe96,de112e,fe93c3
 snem	f4ea5ec8	*	
 snemovanie	a9934be9	-	0ef3d1,2812ee,5a05f2,a009ee,c366f2
@@ -69168,7 +69082,6 @@ softbal	f4ea5ec8	-	0db359,f0263c
 softbalistka	8f80e7d0	+	3c2f46,95b57c,a6fe96,de112e,fe93c3
 softball	da39a3ee	*	
 softbalový	eb865548	-	51d1f2,56c040,5a05f2,5f4716,60c164,a4871b,c0e899,d04d1c,dd4dd9,e1f34e,f3d622
-softvér	f4ea5ec8	*	
 softvér	99189cdc	*	
 softvérmi	da39a3ee	*	
 softvérový	bcc4ccc0	*	
@@ -69218,6 +69131,7 @@ sólach	da39a3ee	*
 solanín	da39a3ee	*	
 soľanka	8f80e7d0	-	112ea9,a21c70,d724be,f5ed3c
 solar	da39a3ee	*	
+solari	99189cdc	+	04f362,b7cdb0
 solárium	27dd2776	-	30a19d,3ed424,928dd3
 solarizácia	c41a798e	+	126e2d,60a033
 solárny	bcc4ccc0	*	
@@ -69281,7 +69195,6 @@ somárstvo	27dd2776	-	30a19d,3ed424,881371,928dd3,e5dc25
 somaticky	da39a3ee	*	
 somatický	eb865548	-	8d1c6b,b15cfa,e6f627
 somatizácia	c41a798e	+	0cc441,60a033,76db4e
-somatologička	b5272092	+	a6fe96,de112e,fe93c3
 somatologička	8f80e7d0	+	3c2f46,a6fe96,de112e,fe93c3
 somatotropín	da39a3ee	*	
 somatotyp	da39a3ee	*	
@@ -69321,12 +69234,12 @@ songov	da39a3ee	*
 songový	eb865548	+	3259f8,43be3f,52690d,654883,7a1808
 songu	da39a3ee	*	
 songy	da39a3ee	*	
+sono	99189cdc	-	0f5511,ab1700,bbcd8a
 sonograf	da39a3ee	*	
 sonografia	c41a798e	-	32d6d5,456be8,accc0a,c6b8b1,eea6ce
 sonografický	eb865548	+	0e56fd,12cf68,3259f8,389cf1,3d2d75,6536cf,65bbca,7a1808,9cb7fe,a4871b,a8bc80,b81456,cc1b76,ceb9e7,d04d1c,d7206d
 sonografu	da39a3ee	*	
 sonora	da39a3ee	*	
-sonóra	b5272092	+	a6fe96,de112e,fe93c3
 sonóra	8f80e7d0	+	3c2f46,95b57c,a6fe96,de112e,fe93c3
 sonórny	eb865548	+	005209,2c41e3,3259f8,3d2d75,6536cf,654883,72d62e,7a1808,9cb7fe,a8bc80,cc1b76,d04d1c
 Sony	da39a3ee	*	
@@ -69568,6 +69481,7 @@ spazma	da39a3ee	*
 spazmolytikum	da39a3ee	*	
 spazmus	f4ea5ec8	-	0db359,4a3e3d,f0263c
 späl	da39a3ee	*	
+späť	da39a3ee	*	
 spätiť	931a5a74	+	0b853c,222702,3d3195,974d54,9cc452,9e37d8,d81bec,f4c35d
 spätkovať	ee0d99b6	+	1dc7e2,311d7c,36dfcf,6ed63b,8389b7,c362c2,f06a6b
 späťnásobil	da39a3ee	*	
@@ -69729,8 +69643,8 @@ spiritualizmus	f4ea5ec8	-	0db359,4a3e3d,5c92c3,d23d19,f0263c
 spirituálny	eb865548	-	b15cfa,e6f627
 spiritus	da39a3ee	*	
 Spiritus	da39a3ee	*	
+spiro	99189cdc	+	04f362,b7cdb0,fa69d9
 spirochéta	da39a3ee	*	
-spirometer	da39a3ee	*	
 spis	f4ea5ec8	*	
 spísanie	be2646b4	-	2812ee,a009ee,c366f2
 spísaný	eb865548	-	8d1c6b,b15cfa,e6f627
@@ -69844,11 +69758,9 @@ spln	f4ea5ec8	*
 spĺňajúci	eb865548	-	56c040,8d1c6b,b15cfa,e1f34e,e6f627
 spĺňanie	a9934be9	-	0ef3d1,2812ee,a009ee,c366f2
 spĺňať	e37dc362	*	
-splnenie	be2646b4	*	
 splnenie	a9934be9	*	
 splnený	eb865548	*	
 splniť	931a5a74	*	
-splniteľnosť	9c1ab26e	-	19daca,4a9d3e,7106e0,a95ef0,d12ff6
 splniteľnosť	7316c74d	+	0034f1,13e7b7,45cdba,46cd34,c25a2f,fecc99
 splniteľný	eb865548	-	51d1f2,56c040,5f4716,60c164,70d1f6,b15cfa,c0e899,dd4dd9,e1f34e,e6f627,ee7309,f3d622
 splnomocnencov	bcc4ccc0	+	0845ea,0e56fd,210dbb,24205d,389cf1,3d2d75,43be3f,51d1f2,6536cf,654883,7a1808,a4871b,c0e899,d04d1c
@@ -69977,13 +69889,11 @@ spojový	eb865548	-	43be3f,51d1f2,52690d,56c040,5a05f2,5f4716,60c164,654883,70d1
 spokojený	eb865548	+	3259f8,3d2d75,6536cf,7a1808,a8bc80
 spokojiť	da39a3ee	*	
 spokojne	eb865548	*	
-spokojnosť	9c1ab26e	*	
 spokojnosť	7316c74d	*	
 spokojný	eb865548	*	
 spol	da39a3ee	*	
 spola	da39a3ee	*	
 spoľahlivo	1e4ddb6f	*	
-spoľahlivosť	9c1ab26e	*	
 spoľahlivosť	7316c74d	*	
 spoľahlivý	eb865548	*	
 spoľahnúť	ee0d99b6	-	5ce68d
@@ -70033,7 +69943,6 @@ spoluautormi	da39a3ee	*
 spoluautorov	bcc4ccc0	+	0845ea,0e56fd,210dbb,24205d,389cf1,3d2d75,43be3f,51d1f2,6536cf,654883,7a1808,a4871b,c0e899,d04d1c
 spoluautorský	eb865548	+	3259f8,6536cf,7a1808
 spoluautorstvo	27dd2776	-	30a19d,3ed424,928dd3
-spolubesedníčka	b5272092	+	a6fe96,de112e,fe93c3
 spolubesedník	08849159	-	161d7b
 spolubojovníčka	8f80e7d0	+	3c2f46,95b57c,a6fe96,de112e,fe93c3
 spolubojovník	08849159	*	
@@ -70112,7 +70021,6 @@ spolusestra	8f80e7d0	-	a21c70,d724be,f5ed3c
 spolustolovník	da39a3ee	*	
 spolutrpiaci	eb865548	+	0e56fd,3259f8,389cf1,6536cf,654883,9cb7fe,b81456,cc1b76,f3d622
 spolutrpiteľ	1e6d4b6f	+	2c0db1,7729a0,7c9500,f3c631
-spolutrpiteľka	b5272092	+	a6fe96,de112e,fe93c3
 spolutrpiteľka	8f80e7d0	+	3c2f46,95b57c,a6fe96,de112e,fe93c3
 spolutvorba	8f80e7d0	+	3c2f46,95b57c,a6fe96,de112e,fe93c3
 spolutvorca	16ba2291	-	6e7134
@@ -70589,7 +70497,6 @@ spúšťací	198a111a	-	18ed5e,2c24bc,7f4f57,b467ae,b8614b
 spúšťač	99189cdc	*	
 spúšťadlo	27dd2776	+	1abdd8,75d22d,881371
 spúšťach	da39a3ee	*	
-spúšťanie	be2646b4	-	2812ee,a009ee,c366f2
 spúšťanie	a9934be9	-	2812ee,a009ee,c366f2
 spúšťaný	bcc4ccc0	+	0e56fd,12cf68,3259f8,389cf1,3d2d75,6536cf,65bbca,7a1808,9cb7fe,a4871b,a8bc80,b81456,cc1b76,ceb9e7,d04d1c,d7206d
 spúšťať	e37dc362	*	
@@ -70804,7 +70711,7 @@ Staníková	bcc4ccc0	-	12cf68,52690d,8d1c6b
 staniol	f4ea5ec8	-	0db359,f0263c
 staniolový	eb865548	+	12cf68,3259f8,43be3f,52690d,6536cf,654883,7a1808
 Stanislav	1e6d4b6f	*	
-Stanislava	8f80e7d0	-	a21c70,d724be,f5ed3c
+Stanislava	8f80e7d0	-	a21c70,f5ed3c
 Stanislavov	bcc4ccc0	+	0845ea,0e56fd,210dbb,24205d,389cf1,3d2d75,43be3f,51d1f2,6536cf,654883,7a1808,a4871b,c0e899,d04d1c
 Stankov	da39a3ee	*	
 Stankovany	da39a3ee	*	
@@ -70911,7 +70818,6 @@ staroslivosť	9c1ab26e	-	19daca,4a9d3e,7106e0,d12ff6
 staroslovanský	eb865548	+	0e56fd,12cf68,3259f8,389cf1,3d2d75,43be3f,52690d,6536cf,654883,65bbca,7a1808,9cb7fe,a4871b,a8bc80,b81456,cc1b76,ceb9e7,d04d1c,d7206d
 staroslovenčina	8f80e7d0	-	112ea9,a21c70,d724be,f5ed3c
 staroslovenský	eb865548	+	0e56fd,12cf68,3259f8,389cf1,3d2d75,6536cf,65bbca,7a1808,9cb7fe,a4871b,a8bc80,b81456,cc1b76,ceb9e7,d7206d
-staroslovienčina	b5272092	+	a6fe96,de112e,fe93c3
 staroslovienčina	8f80e7d0	-	a21c70,d724be,f5ed3c
 starosloviensky	eb865548	-	56c040,5f4716,60c164,8d1c6b,b15cfa,dd4dd9,e1f34e,e6f627,f3d622
 starosť	9c1ab26e	*	
@@ -71053,7 +70959,7 @@ stavovať	ee0d99b6	+	1dc7e2,311d7c,36dfcf,5a05f2,6ed63b,c19e3c,ecb51d,f06a6b
 stavovec	99189cdc	*	
 stavovsky	da39a3ee	*	
 stavovský	eb865548	*	
-stavový	eb865548	-	005209,0845ea,210dbb,24205d,2c41e3,51d1f2,56c040,5a05f2,5f4716,60c164,72d62e,8d1c6b,b15cfa,c0e899,dd4dd9,e1f34e,e6f627,f3d622
+stavový	eb865548	+	0e56fd,12cf68,3259f8,389cf1,3d2d75,6536cf,65bbca,70d1f6,7a1808,9cb7fe,a4871b,a8bc80,b81456,cc1b76,ceb9e7,d04d1c,d7206d,ee7309
 stáza	da39a3ee	*	
 stáž	35eb6e6f	*	
 sťažeň	99189cdc	*	
@@ -71378,7 +71284,7 @@ stohovať	ee0d99b6	+	311d7c
 stochastický	eb865548	+	3259f8,389cf1,3d2d75,6536cf,7a1808,9cb7fe,a4871b,a8bc80,b81456,cc1b76,ceb9e7,d7206d
 stoicizmus	f4ea5ec8	-	0db359,f0263c
 stoicky	da39a3ee	*	
-stoický	eb865548	-	56c040,8d1c6b,b15cfa,e1f34e,e6f627,f3d622
+stoický	eb865548	-	56c040,70d1f6,8d1c6b,b15cfa,e1f34e,e6f627,ee7309,f3d622
 stoik	08849159	-	161d7b
 stoikov	bcc4ccc0	+	0845ea,0e56fd,210dbb,24205d,389cf1,3d2d75,43be3f,51d1f2,6536cf,654883,7a1808,a4871b,c0e899,d04d1c
 stoj	99189cdc	*	
@@ -71539,7 +71445,6 @@ stopový	eb865548	-	b15cfa,e6f627
 Stopper	da39a3ee	*	
 stoprvý	bcc4ccc0	+	3259f8,3d2d75,6536cf,7a1808,9cb7fe,a8bc80,b81456,cc1b76
 stor	da39a3ee	*	
-stóra	b5272092	+	a6fe96,de112e,fe93c3
 stóra	8f80e7d0	+	3c2f46,a6fe96,de112e,fe93c3
 storaký	eb865548	+	0e56fd,12cf68,3259f8,389cf1,3d2d75,6536cf,65bbca,7a1808,9cb7fe,a4871b,a8bc80,b81456,cc1b76,ceb9e7,d04d1c,d7206d
 store	da39a3ee	*	
@@ -71993,13 +71898,13 @@ striekačka	8f80e7d0	*
 striekajúce	da39a3ee	*	
 striekajúci	da39a3ee	*	
 striekanec	99189cdc	-	7774f9,ab1700,bbcd8a,fa69d9
-striekanie	be2646b4	-	2812ee,a009ee,c366f2
+striekanie	be2646b4	-	0ef3d1,2812ee,a009ee,c366f2
 striekaný	eb865548	+	3259f8,3d2d75,6536cf,7a1808,9cb7fe,a8bc80,b81456,cc1b76,ceb9e7,d04d1c
 striekať	e37dc362	-	03c941
 strieknuť	ee0d99b6	+	311d7c,568775,5a05f2,6ed63b,8389b7,c362c2
 striel	da39a3ee	*	
 strieľané	da39a3ee	*	
-strieľanie	a9934be9	-	2812ee
+strieľanie	a9934be9	-	2812ee,a009ee
 strieľať	e37dc362	*	
 strieľavať	e37dc362	+	1ee80f,6bfa87,6d89dc
 strieľňa	c41a798e	-	eea6ce
@@ -72059,7 +71964,7 @@ strmeňový	eb865548	+	3259f8,3d2d75,6536cf,7a1808,a8bc80,ceb9e7
 strmhlav	da39a3ee	*	
 strmhlavo	da39a3ee	*	
 strmhlavý	eb865548	-	005209,0845ea,210dbb,24205d,2c41e3,43be3f,52690d,56c040,5a05f2,654883,70d1f6,72d62e,8d1c6b,b15cfa,e1f34e,e6f627,ee7309,f3d622
-strmienok	4bdebdc4	-	0e0167,39f8b7,8b1bd5,b14111,ee2727
+strmienok	4bdebdc4	+	973c7c,9df5e6,a65949,e57872,fd1c05
 strmieť	e37dc362	+	1ee80f,6bfa87,7b6096
 strmina	8f80e7d0	-	a21c70,f5ed3c
 strmiť	931a5a74	+	9cc452,f4c35d
@@ -72149,7 +72054,6 @@ stroskotaný	eb865548	-	70d1f6,b15cfa,e6f627,ee7309
 stroskotať	931a5a74	-	d2b062
 stroskotať	766be873	-	1c4bab
 stroskotávať	e37dc362	-	03c941,64677c,a844e0
-strova	b5272092	+	a6fe96,de112e,fe93c3
 strova	8f80e7d0	+	3c2f46,95b57c,a6fe96,de112e,fe93c3
 stroviť	931a5a74	-	1bbf02,2bffca,9e6309,a382dd,adb818,d2b062,ed6838
 strp	da39a3ee	*	
@@ -72336,7 +72240,6 @@ stvoriteľský	eb865548	-	51d1f2,56c040,5f4716,60c164,70d1f6,8d1c6b,b15cfa,c0e89
 stvorte	da39a3ee	*	
 stvrdil	da39a3ee	*	
 stvrdiť	da39a3ee	*	
-stvrdlina	b5272092	+	a6fe96,de112e,fe93c3
 stvrdlina	8f80e7d0	+	3c2f46,a6fe96,de112e,fe93c3
 stvrdnúť	ee0d99b6	-	5ce68d
 stvrdnutie	be2646b4	-	0ef3d1,2812ee,a009ee,c366f2
@@ -72344,7 +72247,7 @@ stvrdnutý	eb865548	-	56c040,8d1c6b,b15cfa,e1f34e,e6f627,f3d622
 stý	eb865548	*	
 styčný	eb865548	-	56c040,e1f34e,f3d622
 styk	f4ea5ec8	*	
-stýkač	99189cdc	+	04f362,425db0,7774f9,b7cdb0,fcf89e
+stýkač	99189cdc	+	04f362,425db0,b7cdb0,fcf89e
 stýkať	e37dc362	-	03c941
 stykový	eb865548	+	3259f8,3d2d75,6536cf,7a1808,9cb7fe,a8bc80,b81456,cc1b76,ceb9e7
 styler	da39a3ee	*	
@@ -72507,7 +72410,7 @@ sudkyňa	c41a798e	*
 súdne	eb865548	*	
 súdnictvo	27dd2776	*	
 súdnička	8f80e7d0	-	112ea9,a21c70,d724be,f5ed3c
-súdnosť	9c1ab26e	-	7106e0
+súdnosť	9c1ab26e	-	4a9d3e,7106e0
 súdny	eb865548	*	
 súdobý	eb865548	-	56c040,b15cfa,e1f34e,e6f627,f3d622
 súdoček	f4ea5ec8	+	3b5a88,85b98a,a0698b
@@ -72531,7 +72434,6 @@ sufixálny	eb865548	+	005209,2c41e3,3259f8,3d2d75,6536cf,654883,72d62e,7a1808,9c
 súfizmus	f4ea5ec8	+	3b5a88,4490f3,a0698b
 suflé	da39a3ee	*	
 sufragán	da39a3ee	*	
-sufražetka	b5272092	-	d724be,f5ed3c
 sufražetka	8f80e7d0	-	d724be,f5ed3c
 sugerovať	ee0d99b6	-	2de010,5a05f2,5ce68d,bb4e95
 sugescia	c41a798e	-	32d6d5,c6b8b1,eea6ce
@@ -72630,7 +72532,6 @@ sukuba	da39a3ee	*
 sukubus	da39a3ee	*	
 sukulent	da39a3ee	*	
 súkvetie	be2646b4	-	2812ee,a009ee,c366f2
-súlad	f4ea5ec8	*	
 súlad	46711726	*	
 súladne	eb865548	-	43be3f,51d1f2,52690d,5a05f2,5f4716,60c164,70d1f6,8d1c6b,b15cfa,c0e899,dd4dd9,e6f627,ee7309
 súladnosť	9c1ab26e	-	19daca,4a9d3e,7106e0,a95ef0,d12ff6
@@ -72816,7 +72717,6 @@ surrealistov	bcc4ccc0	+	0845ea,0e56fd,210dbb,24205d,389cf1,3d2d75,43be3f,51d1f2,
 surrealizmus	f4ea5ec8	*	
 súručenstvo	27dd2776	+	1abdd8,75d22d,bc3268
 sused	1e6d4b6f	*	
-suseda	b5272092	*	
 suseda	8f80e7d0	*	
 susediaci	eb865548	-	b15cfa,e6f627
 susediť	931a5a74	-	a382dd,d2b062
@@ -73090,7 +72990,6 @@ svetložltý	eb865548	+	0e56fd,12cf68,3259f8,389cf1,3d2d75,6536cf,65bbca,7a1808,
 svetlý	eb865548	*	
 sveto	da39a3ee	*	
 svetobežnícky	eb865548	+	005209,0e56fd,12cf68,2c41e3,3259f8,389cf1,6536cf,654883,72d62e,7a1808,a4871b,ceb9e7
-svetobežníčka	b5272092	+	a6fe96,de112e,fe93c3
 svetobežníčka	8f80e7d0	+	112ea9,3c2f46,a6fe96,de112e,fe93c3
 svetobežník	08849159	*	
 svetobežníkov	bcc4ccc0	+	0845ea,0e56fd,210dbb,24205d,389cf1,3d2d75,43be3f,51d1f2,6536cf,654883,7a1808,a4871b,c0e899,d04d1c
@@ -73143,7 +73042,6 @@ svietiaci	bcc4ccc0	-	b15cfa,e6f627
 svietidlo	27dd2776	-	3ed424
 svietiplyn	f4ea5ec8	-	0db359,4a3e3d,f0263c
 svietiť	e37dc362	*	
-svietivka	b5272092	+	a6fe96,de112e,fe93c3
 svietivka	8f80e7d0	+	3c2f46,a6fe96,de112e,fe93c3
 svietivo	1e4ddb6f	+	
 svietivosť	9c1ab26e	-	4a9d3e,7106e0,d12ff6
@@ -73258,7 +73156,6 @@ svrbenie	be2646b4	-	2812ee,a009ee,c366f2
 svrbieť	983ad7c9	-	1e75dc,3d8ba9
 svrbivý	eb865548	-	0e56fd,12cf68,389cf1,43be3f,52690d,56c040,5a05f2,654883,65bbca,70d1f6,8d1c6b,a4871b,b15cfa,d04d1c,d7206d,e1f34e,e6f627,ee7309,f3d622
 svrček	f4ea5ec8	*	
-svrčina	b5272092	+	a6fe96,de112e,fe93c3
 svrčina	8f80e7d0	-	112ea9,a21c70,d724be,f5ed3c
 Svrčinovci	da39a3ee	*	
 Svrčinovec	da39a3ee	*	
@@ -73830,7 +73727,7 @@ SZTK	da39a3ee	*
 šeptom	da39a3ee	*	
 šer	da39a3ee	*	
 Šer	da39a3ee	*	
-šerbeľ	99189cdc	*	
+šerbeľ	99189cdc	-	7774f9
 šerbet	da39a3ee	*	
 Šerbet	da39a3ee	*	
 šerbli	da39a3ee	*	
@@ -74174,7 +74071,7 @@ SZTK	da39a3ee	*
 šialený	eb865548	*	
 šialiť	e37dc362	+	1ee80f,6bfa87,91e5e4,a91e04
 šianať	e37dc362	+	1ee80f,6bfa87
-šianec	99189cdc	+	04f362,425db0,7774f9,b7cdb0,fcf89e
+šianec	99189cdc	+	04f362,425db0,b7cdb0,fcf89e
 šiat	da39a3ee	*	
 šiator	99189cdc	*	
 šibač	08849159	-	161d7b
@@ -74590,13 +74487,12 @@ SZTK	da39a3ee	*
 ŠKST	da39a3ee	*	
 Škubla	da39a3ee	*	
 škuľavosť	9c1ab26e	-	19daca,4a9d3e,7106e0,a95ef0,d12ff6
-škuľavý	bcc4ccc0	-	005209,0845ea,210dbb,24205d,2c41e3,56c040,70d1f6,72d62e,8d1c6b,b15cfa,e1f34e,e6f627,ee7309,f3d622
 škuľavý	eb865548	-	005209,0845ea,210dbb,24205d,2c41e3,56c040,5a05f2,70d1f6,72d62e,8d1c6b,b15cfa,e1f34e,e6f627,ee7309,f3d622
 škúlenie	be2646b4	-	0ef3d1,2812ee,a009ee,c366f2
-škúliaci	da39a3ee	*	
+škúliaci	eb865548	+	0e56fd,3259f8,389cf1,6536cf,654883,b81456,f3d622
 škúliť	e37dc362	-	03c941,64677c,a844e0
 škumpa	8f80e7d0	-	1609fd,a21c70,bf1f9d,d724be,f5ed3c
-škuner	99189cdc	-	0f5511,ab1700,bbcd8a,d2722a,fa69d9
+škuner	f4ea5ec8	-	0db359,f0263c
 škuta	8f80e7d0	-	a21c70,d724be,f5ed3c
 škutina	8f80e7d0	+	3c2f46,95b57c,a6fe96,de112e,fe93c3
 škvar	da39a3ee	*	
@@ -75076,7 +74972,6 @@ SZTK	da39a3ee	*
 šrapnelmi	da39a3ee	*	
 šrapnelový	eb865548	+	3259f8,6536cf,7a1808
 šraub	f4ea5ec8	-	0db359,4a3e3d,5c92c3,d23d19,f0263c
-šrauba	b5272092	+	a6fe96,de112e,fe93c3
 šrauba	8f80e7d0	-	112ea9,a21c70,d724be,f5ed3c
 šraubovák	f4ea5ec8	*	
 šraubovať	ee0d99b6	+	311d7c
@@ -75096,7 +74991,7 @@ SZTK	da39a3ee	*
 št	da39a3ee	*	
 štáb	f4ea5ec8	*	
 štabarc	99189cdc	+	04f362,425db0,b7cdb0,fcf89e
-štábny	eb865548	-	56c040,e1f34e,f3d622
+štábny	eb865548	-	56c040,8d1c6b,e1f34e,f3d622
 štadión	f4ea5ec8	*	
 štádiový	eb865548	+	3259f8,6536cf,7a1808
 štádium	27dd2776	*	
@@ -75107,7 +75002,7 @@ SZTK	da39a3ee	*
 štafľa	da39a3ee	*	
 štajerák	c31bc80a	+	4607ad,f16794
 Štajersko	27dd2776	-	30a19d,3ed424,881371,928dd3,e5dc25
-štajerský	eb865548	+	0e56fd,12cf68,3259f8,389cf1,3d2d75,43be3f,52690d,6536cf,654883,65bbca,7a1808,9cb7fe,a4871b,a8bc80,b81456,cc1b76,ceb9e7,d04d1c,d7206d
+štajerský	eb865548	+	0e56fd,12cf68,3259f8,389cf1,3d2d75,6536cf,65bbca,7a1808,9cb7fe,a4871b,a8bc80,b81456,cc1b76,ceb9e7,d04d1c,d7206d
 štajger	da39a3ee	*	
 štamgast	08849159	-	161d7b
 štamgastov	bcc4ccc0	+	0845ea,0e56fd,210dbb,24205d,389cf1,3d2d75,43be3f,51d1f2,6536cf,654883,7a1808,a4871b,c0e899,d04d1c
@@ -75214,6 +75109,7 @@ SZTK	da39a3ee	*
 Štefa	da39a3ee	*	
 Štefan	1e6d4b6f	*	
 Štefánia	c41a798e	-	32d6d5,c6b8b1,eea6ce
+Štefánik	1e6d4b6f	*	
 Štefánka	8f80e7d0	-	112ea9,a21c70,d724be,f5ed3c
 Štefanov	bcc4ccc0	-	56c040,b15cfa,e1f34e,e6f627,f3d622
 Štefanová	bcc4ccc0	*	
@@ -75397,7 +75293,7 @@ SZTK	da39a3ee	*
 štrkať	931a5a74	+	974d54,adb818
 štrknúť	ee0d99b6	+	568775
 štrkopieskový	eb865548	+	3259f8,3d2d75,6536cf,7a1808,a8bc80,ceb9e7
-štrkopiesok	4bdebdc4	-	0e0167,39f8b7,ee2727
+štrkopiesok	4bdebdc4	-	0e0167,ee2727
 štrkot	f4ea5ec8	-	0db359,f0263c
 štrkotanie	be2646b4	-	0ef3d1,2812ee,6587bb,a009ee,c366f2
 štrkotať	766be873	+	1967f1,4339bc,44ac7e,78506e,7a4a6b,9aaf6e,a6d814,c17752
@@ -75560,7 +75456,7 @@ SZTK	da39a3ee	*
 štvorkilový	eb865548	+	3259f8,3d2d75,6536cf,7a1808,a8bc80
 štvorkolesový	eb865548	-	51d1f2,56c040,5f4716,60c164,70d1f6,8d1c6b,b15cfa,c0e899,dd4dd9,e1f34e,e6f627,ee7309,f3d622
 štvorlístkový	bcc4ccc0	+	3259f8,3d2d75,6536cf,7a1808,9cb7fe,a8bc80,b81456,cc1b76
-štvorlístok	4bdebdc4	-	0e0167,ee2727
+štvorlístok	4bdebdc4	*	
 štvorlitrový	eb865548	+	3259f8,3d2d75,6536cf,7a1808,a8bc80
 štvormesačný	eb865548	-	56c040,8d1c6b,b15cfa,e1f34e,e6f627,f3d622
 štvormetrový	eb865548	-	005209,0845ea,210dbb,24205d,2c41e3,56c040,5a05f2,70d1f6,72d62e,8d1c6b,b15cfa,e1f34e,e6f627,ee7309,f3d622
@@ -76043,7 +75939,7 @@ SZTK	da39a3ee	*
 šušňom	da39a3ee	*	
 šušňov	da39a3ee	*	
 šušotať	766be873	+	4339bc,a6d814,c17752
-šušťanie	be2646b4	-	2812ee,a009ee,c366f2
+šušťanie	be2646b4	-	0ef3d1,2812ee,a009ee,c366f2
 šušťať	983ad7c9	-	1e75dc,3d8ba9,496fc2,c83998
 šušťavý	eb865548	+	005209,0845ea,210dbb,24205d,2c41e3,3259f8,3d2d75,6536cf,72d62e,7a1808,9cb7fe,a8bc80,b81456,cc1b76
 šuštiaci	da39a3ee	*	
@@ -76084,7 +75980,6 @@ SZTK	da39a3ee	*
 švajčiarsky	eb865548	*	
 švami	da39a3ee	*	
 švanda	8f80e7d0	-	112ea9,a21c70,d724be,f5ed3c
-švandra	b5272092	+	a6fe96,de112e,fe93c3
 švandra	8f80e7d0	+	3c2f46,95b57c,a6fe96,de112e,fe93c3
 švárny	eb865548	-	56c040,5f4716,60c164,70d1f6,8d1c6b,b15cfa,dd4dd9,e1f34e,e6f627,ee7309,f3d622
 šve	da39a3ee	*	
@@ -76793,21 +76688,15 @@ tekvica	c41a798e	*
 tekvicový	eb865548	-	b15cfa,e6f627
 tekvička	8f80e7d0	-	a21c70,d724be
 tel	da39a3ee	*	
-teľa	c41a798e	-	eea6ce
+teľa	d18fc89e	-	0cf667
 teľací	198a111a	-	18ed5e,2c24bc,7f4f57,b467ae
 teľacina	8f80e7d0	-	a21c70,d724be,f5ed3c
 teľacinka	8f80e7d0	-	1609fd,a21c70,bf1f9d,d724be,f5ed3c
 telamon	da39a3ee	*	
-teľatá	da39a3ee	*	
-teľaťa	da39a3ee	*	
-teľatám	da39a3ee	*	
 teľatník	f4ea5ec8	+	3b5a88,a0698b
-teľaťom	da39a3ee	*	
-teľaťu	da39a3ee	*	
 telavivský	eb865548	+	0e56fd,12cf68,3259f8,389cf1,3d2d75,6536cf,65bbca,7a1808,9cb7fe,a4871b,a8bc80,b81456,cc1b76,ceb9e7,d04d1c,d7206d
-teľce	3be50ab7	-	0d0200,12c51f,df441a,f103da
-teľcom	da39a3ee	*	
-telef	da39a3ee	*	
+teľce	3be50ab7	-	12c51f,df441a,f103da
+teleangiektázia	c41a798e	+	60a033,accc0a
 telefax	f4ea5ec8	-	0db359,4a3e3d,f0263c
 telefón	f4ea5ec8	*	
 telefonát	f4ea5ec8	*	
@@ -76945,7 +76834,6 @@ temrava	8f80e7d0	-	a21c70,d724be,f5ed3c
 temravý	eb865548	+	3259f8,3d2d75,6536cf,7a1808,a8bc80
 Temža	c41a798e	-	32d6d5,c6b8b1,eea6ce
 temžský	eb865548	+	0e56fd,3259f8,389cf1,6536cf,65bbca,70d1f6,7a1808,ceb9e7,d7206d,ee7309
-ten	da39a3ee	*	
 tén	da39a3ee	*	
 tenčiť	931a5a74	+	
 tendencia	c41a798e	*	
@@ -76988,10 +76876,11 @@ tenunký	eb865548	+	3259f8,7a1808,ceb9e7
 tenušký	eb865548	+	3259f8,3d2d75,6536cf,7a1808,a8bc80
 tenúť	983ad7c9	+	017c5e,2efce3,54196f,6d72bf,9ba87e
 tenúť	ee0d99b6	+	1dc7e2,36dfcf,c362c2,f06a6b
+tenzi	99189cdc	-	0f5511,57f74b,ab1700,bbcd8a,d2722a
 tenzia	c41a798e	-	32d6d5,c6b8b1,eea6ce
 tenzid	da39a3ee	*	
 tenzný	eb865548	+	3259f8,3d2d75,6536cf,70d1f6,7a1808,a8bc80,ee7309
-tenzometer	da39a3ee	*	
+tenzo	99189cdc	+	04f362,b7cdb0
 tenzor	da39a3ee	*	
 tenže	da39a3ee	*	
 teocentrický	eb865548	+	3259f8,3d2d75,6536cf,7a1808,a8bc80
@@ -77158,8 +77047,9 @@ termistor	da39a3ee	*
 termit	f4ea5ec8	-	0db359
 termit	c31bc80a	-	cbbb32
 termitov	bcc4ccc0	-	12cf68,3259f8,52690d,56c040,5f4716,60c164,65bbca,70d1f6,8d1c6b,b15cfa,ceb9e7,d04d1c,d7206d,dd4dd9,e1f34e,e6f627,ee7309,f3d622
+termo	99189cdc	+	04f362,425db0,b7cdb0,fcf89e
 termobox	da39a3ee	*	
-termočlánok	4bdebdc4	+	56051c,9df5e6,a65949,fd1c05
+termočlánok	4bdebdc4	-	0e0167,39f8b7,973c7c,e57872,ee2727
 termodynamicky	da39a3ee	*	
 termodynamický	eb865548	+	0e56fd,12cf68,3259f8,389cf1,3d2d75,43be3f,52690d,6536cf,654883,65bbca,7a1808,9cb7fe,a4871b,a8bc80,b81456,cc1b76,ceb9e7,d04d1c,d7206d
 termodynamika	8f80e7d0	-	a21c70,d724be,f5ed3c
@@ -77170,7 +77060,6 @@ termogenéza	da39a3ee	*
 termograf	da39a3ee	*	
 termografia	da39a3ee	*	
 termoizolačný	eb865548	+	3259f8,6536cf,7a1808
-termometer	da39a3ee	*	
 termonukleárny	eb865548	-	51d1f2,56c040,5a05f2,5f4716,60c164,70d1f6,b15cfa,c0e899,dd4dd9,e1f34e,e6f627,ee7309,f3d622
 termoplast	f4ea5ec8	-	0db359,4a3e3d,5c92c3,712e0c,f0263c
 termoreceptor	da39a3ee	*	
@@ -77379,7 +77268,6 @@ tiahnuci	bcc4ccc0	-	56c040,5f4716,60c164,b15cfa,dd4dd9,e1f34e,e6f627
 tiahnuť	ee0d99b6	*	
 tiahnutie	be2646b4	+	2e6dfd,62125d,c4f195,c67035
 tiamín	da39a3ee	*	
-tiara	b5272092	+	a6fe96,de112e,fe93c3
 tiara	8f80e7d0	-	a21c70,d724be,f5ed3c
 tiav	da39a3ee	*	
 tiaž	35eb6e6f	-	155c73,530ad3,8cac13
@@ -77851,6 +77739,7 @@ tomografia	c41a798e	-	32d6d5,c6b8b1,eea6ce
 tomografický	eb865548	+	3259f8,3d2d75,6536cf,7a1808,a8bc80
 Tomský	eb865548	+	3259f8,6536cf,7a1808
 tomto	da39a3ee	*	
+tomu	da39a3ee	*	
 tomus	f4ea5ec8	-	0db359,f0263c
 tomuto	da39a3ee	*	
 tomuže	da39a3ee	*	
@@ -77873,7 +77762,7 @@ tónina	8f80e7d0	-	a21c70
 Tonino	da39a3ee	*	
 tonizovať	ee0d99b6	+	311d7c
 Tonka	8f80e7d0	-	112ea9,a21c70,d724be
-tonometer	da39a3ee	*	
+tono	99189cdc	+	04f362,425db0,b7cdb0,fa69d9,fcf89e
 tónovanie	a9934be9	-	0ef3d1,2812ee,5a05f2,a009ee,c366f2
 tónovaný	eb865548	-	005209,0845ea,210dbb,24205d,2c41e3,43be3f,52690d,5a05f2,654883,70d1f6,72d62e,8d1c6b,b15cfa,e6f627,ee7309
 tónovať	ee0d99b6	+	311d7c
@@ -77988,7 +77877,7 @@ tortikolis	da39a3ee	*
 tortila	da39a3ee	*	
 tortilla	da39a3ee	*	
 tortový	eb865548	-	51d1f2,56c040,5f4716,60c164,70d1f6,8d1c6b,b15cfa,c0e899,dd4dd9,e1f34e,e6f627,ee7309,f3d622
-tortúra	8f80e7d0	-	a21c70,d724be,f5ed3c
+tortúra	8f80e7d0	-	a21c70,f5ed3c
 Toru	da39a3ee	*	
 Toruň	35eb6e6f	-	155c73,2b3a77,530ad3,72ae36,8cac13
 torus	da39a3ee	*	
@@ -79046,7 +78935,7 @@ trojkombinácia	c41a798e	-	32d6d5,c6b8b1,eea6ce
 trojkový	eb865548	-	56c040,8d1c6b,e1f34e,f3d622
 trojkráľový	eb865548	-	56c040,8d1c6b,b15cfa,e1f34e,e6f627,f3d622
 trojkrídlový	eb865548	+	3259f8,3d2d75,6536cf,7a1808,a8bc80
-trojlístok	4bdebdc4	-	0e0167,ee2727
+trojlístok	4bdebdc4	*	
 trojlistý	eb865548	+	3259f8,6536cf,7a1808
 trojlitrový	eb865548	+	0e56fd,12cf68,3259f8,389cf1,3d2d75,6536cf,65bbca,7a1808,9cb7fe,a4871b,a8bc80,b81456,cc1b76,ceb9e7,d04d1c,d7206d
 trojmesačný	eb865548	*	
@@ -79285,7 +79174,7 @@ truľov	bcc4ccc0	+	0845ea,0e56fd,210dbb,24205d,389cf1,3d2d75,43be3f,51d1f2,6536c
 trumf	da39a3ee	*	
 Trump	1e6d4b6f	*	
 Trumpov	bcc4ccc0	-	56c040,b15cfa,e1f34e,e6f627,f3d622
-trúnok	4bdebdc4	-	0e0167,39f8b7,ee2727
+trúnok	4bdebdc4	-	0e0167,ee2727
 trup	f4ea5ec8	*	
 trupový	eb865548	+	3259f8,7a1808,ceb9e7
 trus	f4ea5ec8	*	
@@ -79751,7 +79640,7 @@ typicky	1e4ddb6f	*
 typický	eb865548	*	
 typizácia	c41a798e	-	32d6d5,c6b8b1,eea6ce
 typizačný	eb865548	+	3259f8,3d2d75,6536cf,7a1808,a8bc80
-typizovaný	eb865548	-	005209,0845ea,210dbb,24205d,2c41e3,51d1f2,56c040,5a05f2,5f4716,60c164,72d62e,8d1c6b,b15cfa,c0e899,dd4dd9,e1f34e,e6f627,f3d622
+typizovaný	eb865548	+	0e56fd,12cf68,3259f8,389cf1,3d2d75,6536cf,65bbca,70d1f6,7a1808,9cb7fe,a4871b,a8bc80,b81456,cc1b76,ceb9e7,d04d1c,d7206d,ee7309
 typizovať	ee0d99b6	+	311d7c
 typograf	08849159	-	0b93bf,161d7b,8a6722
 typografia	c41a798e	-	32d6d5,c6b8b1,eea6ce
@@ -79791,7 +79680,6 @@ týžd	da39a3ee	*
 týždeň	99189cdc	*	
 týždenne	da39a3ee	*	
 týždennícky	eb865548	+	005209,2c41e3,654883,72d62e,7a1808,8d1c6b
-týždenníčka	b5272092	+	a6fe96,de112e,fe93c3
 týždenníčka	8f80e7d0	+	3c2f46,a6fe96,de112e,fe93c3
 týždenník	f4ea5ec8	*	
 týždenník	08849159	*	
@@ -81304,13 +81192,11 @@ urbura	da39a3ee	*
 určene	da39a3ee	*	
 určenie	be2646b4	*	
 určeno	da39a3ee	*	
-určenosť	9c1ab26e	-	19daca,4a9d3e,7106e0,d12ff6
+určenosť	7316c74d	+	0034f1,13e7b7,45cdba,46cd34,c25a2f,fecc99
 určený	eb865548	*	
 urči	da39a3ee	*	
 určime	da39a3ee	*	
-Určime	da39a3ee	*	
 určiť	931a5a74	*	
-určite	da39a3ee	*	
 určite	1e4ddb6f	*	
 určiteľný	eb865548	+	12cf68,3259f8,3d2d75,6536cf,7a1808,a8bc80
 určito	da39a3ee	*	
@@ -81549,7 +81435,7 @@ usmerňovanie	a9934be9	-	2812ee,a009ee,c366f2
 usmerňovaný	eb865548	-	51d1f2,56c040,5f4716,60c164,70d1f6,8d1c6b,b15cfa,c0e899,dd4dd9,e1f34e,e6f627,ee7309,f3d622
 usmerňovať	ee0d99b6	-	5ce68d
 usmerňujúci	da39a3ee	*	
-úsmešok	4bdebdc4	-	0e0167,39f8b7,ee2727
+úsmešok	4bdebdc4	-	0e0167,ee2727
 úsmev	f4ea5ec8	*	
 úsmevček	f4ea5ec8	-	0db359,4a3e3d,5c92c3,d23d19,f0263c
 úsmeve	da39a3ee	*	
@@ -82419,7 +82305,6 @@ užitkový	eb865548	+	3259f8,3d2d75,6536cf,7a1808,a8bc80
 úžitkový	eb865548	*	
 užito	da39a3ee	*	
 užitočne	eb865548	*	
-užitočnosť	9c1ab26e	*	
 užitočnosť	7316c74d	*	
 užitočný	eb865548	*	
 úžitok	4bdebdc4	*	
@@ -82754,6 +82639,7 @@ varietný	eb865548	+	005209,0845ea,210dbb,24205d,2c41e3,3259f8,389cf1,3d2d75,653
 varievať	e37dc362	-	03c941,64677c,91e5e4,a844e0
 Varín	da39a3ee	*	
 Varína	da39a3ee	*	
+vario	99189cdc	-	0f5511,57f74b,ab1700,bbcd8a,d2722a
 variola	da39a3ee	*	
 variovanie	a9934be9	-	0ef3d1,2812ee,5a05f2,a009ee,c366f2
 variovaný	eb865548	+	3259f8,3d2d75,6536cf,7a1808,9cb7fe,a8bc80,b81456,cc1b76,ceb9e7,d04d1c
@@ -82909,7 +82795,7 @@ včasne	eb865548	-	5a05f2
 včasnosť	9c1ab26e	-	4a9d3e,7106e0,d12ff6
 včasný	eb865548	*	
 včasráno	da39a3ee	*	
-včaššie	be2646b4	+	2e6dfd,62125d,c4f195,c67035
+včaššie	1aae8a76	+	
 včel	da39a3ee	*	
 včela	8f80e7d0	*	
 včelár	08849159	*	
@@ -83019,7 +82905,6 @@ vedome	1e4ddb6f	*
 vedome	bd597f7f	*	
 vedomie	be2646b4	*	
 vedomky	da39a3ee	*	
-vedomosť	9c1ab26e	*	
 vedomosť	7316c74d	*	
 vedomostne	da39a3ee	*	
 vedomostný	bcc4ccc0	*	
@@ -83365,7 +83250,6 @@ verne	eb865548	*
 verneovka	8f80e7d0	-	a21c70,d724be,f5ed3c
 vernier	da39a3ee	*	
 vernisáž	35eb6e6f	*	
-vernosť	9c1ab26e	*	
 vernosť	7316c74d	*	
 vernostné	bcc4ccc0	-	56c040,b15cfa
 vernostný	eb865548	-	56c040,b15cfa,e1f34e,e6f627,f3d622
@@ -83571,6 +83455,7 @@ vchrstnúť	ee0d99b6	+	311d7c
 VI	da39a3ee	*	
 via	da39a3ee	*	
 viac	1aae8a76	*	
+viac	1aae8a76	*	
 viacbodový	eb865548	+	0e56fd,12cf68,3259f8,389cf1,3d2d75,6536cf,65bbca,7a1808,9cb7fe,a4871b,a8bc80,b81456,cc1b76,ceb9e7,d04d1c,d7206d
 viacboj	99189cdc	*	
 viacbojár	08849159	+	42ffa6,8264a5,c08616
@@ -83583,7 +83468,8 @@ viacdetný	eb865548	+	0e56fd,12cf68,3259f8,389cf1,3d2d75,6536cf,65bbca,7a1808,9c
 viacdielny	eb865548	+	005209,2c41e3,3259f8,3d2d75,6536cf,654883,72d62e,7a1808,9cb7fe,a8bc80,cc1b76,d04d1c
 viacdimenzionálny	da39a3ee	*	
 viacdňový	eb865548	+	0e56fd,12cf68,3259f8,389cf1,3d2d75,43be3f,52690d,6536cf,654883,65bbca,7a1808,9cb7fe,a4871b,a8bc80,b81456,cc1b76,ceb9e7,d04d1c,d7206d
-viacej	da39a3ee	*	
+viacej	1aae8a76	*	
+viacej	1aae8a76	*	
 viacero	da39a3ee	*	
 viacerý	eb865548	-	0e56fd,12cf68,389cf1,43be3f,52690d,5a05f2,654883,65bbca,70d1f6,8d1c6b,a4871b,b15cfa,ceb9e7,d7206d,e6f627,ee7309
 viacfarebný	eb865548	+	0e56fd,12cf68,3259f8,389cf1,3d2d75,6536cf,65bbca,7a1808,9cb7fe,a4871b,a8bc80,b81456,cc1b76,ceb9e7,d04d1c,d7206d
@@ -83743,7 +83629,7 @@ Viedenčanka	8f80e7d0	+	1609fd,bf1f9d
 Viedenčanov	bcc4ccc0	+	0845ea,0e56fd,210dbb,24205d,389cf1,3d2d75,43be3f,51d1f2,6536cf,654883,7a1808,a4871b,c0e899
 Viedensky	da39a3ee	*	
 viedenský	eb865548	*	
-viecha	8f80e7d0	-	a21c70,d724be,f5ed3c
+viecha	8f80e7d0	-	a21c70,f5ed3c
 viek	da39a3ee	*	
 vien	da39a3ee	*	
 vienko	27dd2776	-	3ed424,727eb4,928dd3,bc3268,cda8eb
@@ -83826,7 +83712,6 @@ Vilnius	f4ea5ec8	-	0db359,f0263c
 vilniusky	eb865548	+	005209,2c41e3,3259f8,3d2d75,6536cf,654883,72d62e,7a1808,9cb7fe,a8bc80,cc1b76,d04d1c
 vilový	eb865548	-	51d1f2,5f4716,60c164,70d1f6,8d1c6b,b15cfa,c0e899,dd4dd9,e6f627,ee7309
 vin	da39a3ee	*	
-vina	8f80e7d0	*	
 vina	7a1d902f	*	
 vínach	da39a3ee	*	
 vínam	da39a3ee	*	
@@ -83907,7 +83792,6 @@ Viola	8f80e7d0	-	a21c70,d724be,f5ed3c
 violet	da39a3ee	*	
 Violet	da39a3ee	*	
 violista	16ba2291	-	6e7134,73a082,a229c2
-violistka	b5272092	+	a6fe96,de112e,fe93c3
 violistka	8f80e7d0	+	3c2f46,a6fe96,de112e,fe93c3
 violoncello	da39a3ee	*	
 violončelista	16ba2291	-	6e7134
@@ -83941,7 +83825,6 @@ vírivý	eb865548	-	8d1c6b,b15cfa,e6f627
 virológ	1e6d4b6f	-	98c57e
 virológia	c41a798e	-	32d6d5,c6b8b1,eea6ce
 virologický	eb865548	-	56c040,8d1c6b,b15cfa,e1f34e,e6f627,f3d622
-virologička	b5272092	+	a6fe96,de112e,fe93c3
 virologička	8f80e7d0	+	3c2f46,a6fe96,de112e,fe93c3
 virológov	bcc4ccc0	+	0845ea,0e56fd,210dbb,24205d,389cf1,3d2d75,43be3f,51d1f2,6536cf,654883,7a1808,a4871b,c0e899,d04d1c
 vírový	eb865548	-	005209,0845ea,210dbb,24205d,2c41e3,56c040,5a05f2,70d1f6,72d62e,a4871b,b15cfa,d04d1c,e1f34e,e6f627,ee7309,f3d622
@@ -84012,7 +83895,6 @@ vítavať	e37dc362	+	1ee80f,6bfa87
 víťaz	08849159	*	
 víťaziaci	eb865548	+	0e56fd,12cf68,2c41e3,3259f8,389cf1,3d2d75,6536cf,654883,7a1808,9cb7fe,a8bc80,b81456,cc1b76,ceb9e7,f3d622
 víťaziť	931a5a74	-	d2b062
-vítazka	8f80e7d0	+	112ea9
 víťazka	8f80e7d0	*	
 víťazne	eb865548	*	
 víťazný	eb865548	*	
@@ -84249,7 +84131,7 @@ vlčinec	99189cdc	*
 Vlčkov	da39a3ee	*	
 Vlčková	bcc4ccc0	-	8d1c6b
 vĺčkovi	da39a3ee	*	
-vĺčok	4bdebdc4	+	39f8b7,56051c,9df5e6,a65949,fd1c05
+vĺčok	4bdebdc4	-	0e0167,973c7c,e57872,ee2727
 vlečenie	be2646b4	-	0ef3d1,2812ee,6587bb,a009ee,c366f2
 vlečený	eb865548	+	3259f8,389cf1,3d2d75,6536cf,7a1808,9cb7fe,a4871b,a8bc80,b81456,cc1b76,ceb9e7,d04d1c,d7206d
 vlečka	8f80e7d0	-	a21c70
@@ -84430,7 +84312,7 @@ vnútrostranícky	eb865548	-	56c040,b15cfa,e1f34e,e6f627,f3d622
 vnútroštátny	eb865548	*	
 vnútrozemec	da39a3ee	*	
 vnútrozemie	be2646b4	-	2812ee,a009ee
-vnútrozemský	eb865548	-	56c040,8d1c6b,b15cfa,e1f34e,e6f627,f3d622
+vnútrozemský	eb865548	-	51d1f2,56c040,5f4716,60c164,8d1c6b,b15cfa,c0e899,dd4dd9,e1f34e,e6f627,f3d622
 vnútrožilovo	da39a3ee	*	
 vnútrožilový	eb865548	-	51d1f2,5a05f2,5f4716,60c164,70d1f6,8d1c6b,b15cfa,c0e899,d04d1c,dd4dd9,e6f627,ee7309
 vo	da39a3ee	*	
@@ -84655,19 +84537,12 @@ voľnobeh	f4ea5ec8	-	0db359,f0263c
 voľnobežný	eb865548	+	3259f8,6536cf,7a1808
 voľnočasový	bcc4ccc0	-	b15cfa,e6f627
 voľnomyšlienkar	08849159	-	0b93bf,161d7b,355fac,8a6722
-voľnomyšlienkár	08849159	-	0b93bf,161d7b,355fac,8a6722
-voľnomyšlienkárka	b5272092	+	a6fe96,de112e,fe93c3
 voľnomyšlienkarka	8f80e7d0	+	3c2f46,a6fe96,de112e,fe93c3
-voľnomyšlienkárka	8f80e7d0	+	3c2f46,a6fe96,de112e,fe93c3
 voľnomyšlienkarov	bcc4ccc0	+	0845ea,0e56fd,210dbb,24205d,389cf1,3d2d75,43be3f,51d1f2,6536cf,654883,7a1808,a4871b,c0e899
-voľnomyšlienkárov	bcc4ccc0	+	0845ea,0e56fd,210dbb,24205d,389cf1,3d2d75,43be3f,51d1f2,6536cf,654883,7a1808,a4871b,c0e899
 voľnomyšlienkarský	eb865548	+	3259f8,3d2d75,6536cf,7a1808,9cb7fe,a8bc80,b81456,cc1b76
-voľnomyšlienkársky	eb865548	-	0e56fd,43be3f,52690d,56c040,5a05f2,65bbca,70d1f6,8d1c6b,b15cfa,d7206d,e1f34e,e6f627,ee7309,f3d622
 voľnomyšlienkarstvo	27dd2776	+	1abdd8,75d22d,bc3268
-voľnomyšlienkárstvo	27dd2776	+	1abdd8,75d22d,bc3268
 voľnopredajný	eb865548	-	51d1f2,56c040,5f4716,60c164,70d1f6,8d1c6b,b15cfa,c0e899,dd4dd9,e1f34e,e6f627,ee7309,f3d622
 voľnosť	9c1ab26e	*	
-volný	eb865548	-	56c040,8d1c6b,b15cfa,e1f34e,e6f627,f3d622
 voľný	eb865548	*	
 voloch	da39a3ee	*	
 volontér	da39a3ee	*	
@@ -84676,7 +84551,7 @@ volovi	da39a3ee	*
 volovina	8f80e7d0	-	a21c70,d724be
 volský	eb865548	-	56c040,8d1c6b,b15cfa,e1f34e,e6f627,f3d622
 volt	f4ea5ec8	*	
-volta	da39a3ee	*	
+volta	99189cdc	-	57f74b,ab1700,bbcd8a,d2722a,fa69d9
 voltairovský	eb865548	+	3259f8,6536cf,7a1808
 voltižér	f4ea5ec8	*	
 voltmeter	99189cdc	+	04f362,425db0,7774f9,b7cdb0,fcf89e
@@ -84983,7 +84858,6 @@ vrčiaci	eb865548	-	0845ea,12cf68,43be3f,52690d,56c040,5a05f2,5f4716,60c164,70d1
 vrece	46c9cc66	*	
 vreciek	da39a3ee	*	
 vreckár	08849159	-	161d7b
-vreckárka	b5272092	+	a6fe96,de112e,fe93c3
 vreckárka	8f80e7d0	+	3c2f46,a6fe96,de112e,fe93c3
 vreckárov	bcc4ccc0	+	0845ea,0e56fd,210dbb,24205d,389cf1,3d2d75,43be3f,51d1f2,6536cf,654883,7a1808,a4871b,c0e899,d04d1c
 vrecko	27dd2776	*	
@@ -85322,7 +85196,7 @@ všeobsiahly	da39a3ee	*
 všeodborový	eb865548	+	3259f8,3d2d75,6536cf,7a1808,a8bc80
 všeruský	eb865548	+	3259f8,3d2d75,6536cf,7a1808,9cb7fe,a8bc80,b81456,cc1b76,ceb9e7
 všestranne	eb865548	*	
-všestrannosť	9c1ab26e	-	7106e0
+všestrannosť	9c1ab26e	-	4a9d3e,7106e0
 všestranný	eb865548	*	
 všesvet	da39a3ee	*	
 všetci	da39a3ee	*	
@@ -85828,7 +85702,6 @@ vydestilovať	ee0d99b6	+	1dc7e2,311d7c,c19e3c,c362c2,f06a6b
 vydezinfikovaný	eb865548	+	3259f8,3d2d75,6536cf,7a1808,9cb7fe,a8bc80,b81456,cc1b76,ceb9e7
 vydezinfikovať	ee0d99b6	-	2de010,5ce68d,bb4e95
 vydierač	08849159	*	
-vydieračka	b5272092	+	a6fe96,de112e,fe93c3
 vydieračka	8f80e7d0	-	1609fd,a21c70,bf1f9d,d724be,f5ed3c
 vydieračov	bcc4ccc0	+	0845ea,0e56fd,210dbb,24205d,389cf1,3d2d75,43be3f,51d1f2,6536cf,654883,7a1808,a4871b,c0e899,d04d1c
 vydieračský	eb865548	-	56c040,8d1c6b,b15cfa,e1f34e,e6f627,f3d622
@@ -85921,12 +85794,13 @@ výdychový	eb865548	+	3259f8,3d2d75,6536cf,7a1808,9cb7fe,a8bc80,b81456,cc1b76,c
 vyexcerpovať	ee0d99b6	+	311d7c
 vyexpedovaný	eb865548	+	3259f8,3d2d75,6536cf,7a1808,a8bc80
 vyexpedovať	ee0d99b6	-	2de010,5a05f2,5ce68d,ae967a,bb4e95,c19e3c
+vyexportovať	ee0d99b6	+	1dc7e2,311d7c,f06a6b
 vyfabrikovanie	a9934be9	+	2e6dfd,62125d,8c360c,c4f195,c67035,f4c022
 vyfabrikovaný	eb865548	-	43be3f,51d1f2,52690d,56c040,5a05f2,5f4716,60c164,654883,70d1f6,8d1c6b,b15cfa,c0e899,dd4dd9,e1f34e,e6f627,ee7309,f3d622
 vyfabrikovať	ee0d99b6	+	1dc7e2,311d7c,36dfcf,6ed63b,c362c2,f06a6b
 vyfackať	931a5a74	-	9e6309,a382dd,d2b062
 vyfajčenie	be2646b4	-	0ef3d1,2812ee,6587bb,a009ee,c366f2
-vyfajčených	da39a3ee	*	
+vyfajčený	eb865548	-	43be3f,52690d,56c040,5a05f2,654883,70d1f6,8d1c6b,b15cfa,e1f34e,e6f627,ee7309,f3d622
 vyfajčiť	e37dc362	-	03c941,64677c
 vyfakturovaný	eb865548	+	12cf68,3259f8,389cf1,3d2d75,6536cf,7a1808,9cb7fe,a4871b,a8bc80,b81456,cc1b76,ceb9e7,d7206d
 vyfakturovať	ee0d99b6	+	1dc7e2,311d7c,36dfcf,6ed63b,8389b7,c362c2,f06a6b
@@ -85941,7 +85815,6 @@ vyfasovať	ee0d99b6	-	5ce68d,bb4e95
 vyfénovať	ee0d99b6	+	311d7c,8389b7
 vyfintený	eb865548	-	43be3f,52690d,56c040,5a05f2,654883,70d1f6,8d1c6b,b15cfa,e1f34e,e6f627,ee7309,f3d622
 vyfintiť	da39a3ee	*	
-Vyflákol	da39a3ee	*	
 vyfliaskať	e37dc362	+	1ee80f,39a702,6bfa87,7b6096,a91e04,cc181d,fa40c7
 vyformovanie	a9934be9	-	0ef3d1,2812ee,6587bb,a009ee,c366f2
 vyformovaný	eb865548	-	005209,0845ea,210dbb,24205d,2c41e3,51d1f2,56c040,5f4716,60c164,72d62e,8d1c6b,b15cfa,c0e899,dd4dd9,e1f34e,e6f627,f3d622
@@ -85976,8 +85849,8 @@ vygumovanie	a9934be9	+	2e6dfd,62125d,8c360c,c4f195,c67035,f4c022
 vygumovaný	eb865548	-	43be3f,51d1f2,52690d,56c040,5a05f2,5f4716,60c164,654883,70d1f6,8d1c6b,b15cfa,c0e899,dd4dd9,e1f34e,e6f627,ee7309,f3d622
 vygumovať	ee0d99b6	-	5ce68d,bb4e95
 vyháčkovať	ee0d99b6	+	311d7c
-vyhádať	da39a3ee	*	
-vyhádzaná	da39a3ee	*	
+vyhádať	e37dc362	+	1ee80f,6bfa87,7b6096,a91e04
+vyhádzaný	bcc4ccc0	+	3259f8,3d2d75,6536cf,7a1808,8d1c6b,a8bc80,ceb9e7
 vyhádzať	766be873	-	1c4bab,4fe3bd,621bb6,699c67,c82ffd,daf828
 vyhadzov	f4ea5ec8	-	0db359,f0263c
 vyhadzovač	08849159	-	161d7b
@@ -86098,7 +85971,7 @@ vyhostiť	931a5a74	-	a382dd,d2b062
 vyhostite	da39a3ee	*	
 vyhosťovanie	a9934be9	-	0ef3d1,2812ee,5a05f2,a009ee,c366f2
 vyhosťovať	ee0d99b6	+	1dc7e2,311d7c,36dfcf,c362c2,f06a6b
-vyhotovenie	be2646b4	*	
+vyhotovenie	be2646b4	-	2812ee
 vyhotovený	eb865548	-	b15cfa,e6f627
 vyhotoviť	931a5a74	-	d2b062
 vyhotoviteľ	1e6d4b6f	+	2c0db1,f3c631
@@ -86294,7 +86167,7 @@ Vychylovka	da39a3ee	*
 vychýrenosť	9c1ab26e	-	19daca,4a9d3e,7106e0,a95ef0,d12ff6
 vychýrený	eb865548	*	
 vychystaní	da39a3ee	*	
-vychystať	931a5a74	-	a382dd,d2b062,ed6838
+vychystať	931a5a74	-	5a05f2,a382dd,d2b062,ed6838
 vychystávať	e37dc362	+	1ee80f,6bfa87,cc181d
 vychytané	da39a3ee	*	
 vychytanie	be2646b4	-	0ef3d1,2812ee,a009ee,c366f2
@@ -86878,7 +86751,6 @@ vymeniteľný	eb865548	-	70d1f6,8d1c6b,b15cfa,e6f627,ee7309
 výmenník	f4ea5ec8	*	
 výmenníkový	eb865548	-	51d1f2,56c040,5f4716,60c164,70d1f6,8d1c6b,b15cfa,c0e899,dd4dd9,e1f34e,e6f627,ee7309,f3d622
 výmenný	eb865548	*	
-výmenok	4bdebdc4	+	56051c,9df5e6
 vymenovací	da39a3ee	*	
 vymenovanie	a9934be9	*	
 vymenovaný	eb865548	*	
@@ -87080,7 +86952,7 @@ vynucovať	ee0d99b6	-	5ce68d
 vynucujúci	da39a3ee	*	
 vyňuchať	931a5a74	-	a382dd,d2b062,ed6838
 vyňuchávať	e37dc362	+	1ee80f,6bfa87
-vynukovať	ee0d99b6	+	1dc7e2,311d7c,36dfcf,6ed63b,8389b7,c362c2,f06a6b
+vynukovať	ee0d99b6	+	1dc7e2,311d7c,36dfcf,8389b7,c362c2,f06a6b
 vynulovanie	a9934be9	+	2e6dfd,62125d,c4f195,c67035
 vynulovaný	eb865548	+	3259f8,3d2d75,6536cf,7a1808,9cb7fe,a8bc80,b81456,cc1b76,ceb9e7
 vynulovať	ee0d99b6	-	2de010,568775,5a05f2,5ce68d,ae967a,bb4e95
@@ -87216,7 +87088,7 @@ vypískanie	a9934be9	+	2e6dfd,62125d,8c360c,c4f195,c67035,f4c022
 vypískaný	eb865548	+	3259f8,6536cf,7a1808,d04d1c
 vypískať	e37dc362	-	03c941,64677c,a844e0
 vypiskovať	ee0d99b6	+	1dc7e2,311d7c,36dfcf,c362c2,f06a6b
-výpisok	4bdebdc4	-	0e0167,39f8b7,ee2727
+výpisok	4bdebdc4	-	0e0167,ee2727
 vypisovanie	a9934be9	-	2812ee,a009ee,c366f2
 vypisovaný	eb865548	+	3259f8,3d2d75,6536cf,7a1808,a8bc80,d04d1c
 vypisovať	ee0d99b6	-	5ce68d
@@ -88721,7 +88593,7 @@ vyvrátenie	be2646b4	-	2812ee,a009ee,c366f2
 vyvrátený	eb865548	-	b15cfa,e6f627
 vyvrátiť	e37dc362	-	03c941
 vyvrátiteľný	eb865548	-	70d1f6,8d1c6b,a4871b,b15cfa,d04d1c,e6f627,ee7309
-vývratok	4bdebdc4	-	0e0167,973c7c,e57872
+vývratok	4bdebdc4	-	0e0167
 vyvravieť	983ad7c9	+	54196f,6d72bf
 vyvraždenie	be2646b4	-	2812ee,a009ee,c366f2
 vyvraždiť	931a5a74	-	a382dd,d2b062
@@ -88734,7 +88606,7 @@ vyvretý	eb865548	+	3259f8,3d2d75,6536cf,7a1808,9cb7fe,a8bc80,b81456,cc1b76,ceb9
 vyvrheľ	08849159	-	161d7b
 vyvrheľov	bcc4ccc0	+	0845ea,0e56fd,210dbb,24205d,389cf1,3d2d75,43be3f,51d1f2,6536cf,654883,7a1808,a4871b,c0e899,d04d1c
 vyvrheľský	eb865548	+	3259f8,56c040,7a1808,e1f34e,f3d622
-vyvrhnúť	ee0d99b6	-	5ce68d,bb4e95
+vyvrhnúť	ee0d99b6	-	2de010,5ce68d,bb4e95
 vyvrhnutý	eb865548	-	43be3f,51d1f2,52690d,5a05f2,5f4716,60c164,654883,70d1f6,b15cfa,c0e899,dd4dd9,e6f627,ee7309
 vyvrhovať	ee0d99b6	+	1dc7e2,311d7c,36dfcf,8389b7,c19e3c,c362c2,f06a6b
 vyvrcholenie	be2646b4	*	
@@ -88932,7 +88804,6 @@ vyžíhať	e37dc362	+	1ee80f,6bfa87
 vyžínanie	be2646b4	+	2e6dfd,62125d,c4f195,c67035
 vyžínať	e37dc362	+	1ee80f,6bfa87,7b6096
 výžinkár	da39a3ee	*	
-výžinok	4bdebdc4	+	56051c,9df5e6
 vyžiť	931a5a74	-	a382dd,d2b062
 vyžiť	ee0d99b6	-	5ce68d
 vyžitia	da39a3ee	*	
@@ -89431,7 +89302,6 @@ yetti	da39a3ee	*
 York	f4ea5ec8	*	
 yorkshirský	eb865548	-	005209,0845ea,210dbb,24205d,2c41e3,51d1f2,5a05f2,5f4716,60c164,72d62e,8d1c6b,b15cfa,c0e899,dd4dd9,e6f627
 YouTube	da39a3ee	*	
-YouTube	da39a3ee	*	
 yperit	f4ea5ec8	-	0db359,4a3e3d,5c92c3,f0263c
 ypres	da39a3ee	*	
 ypsilon	f4ea5ec8	-	0db359,f0263c
@@ -89594,7 +89464,7 @@ zabranie	be2646b4	-	0ef3d1,2812ee,a009ee,c366f2
 zabrániť	e37dc362	*	
 zabraňovanie	a9934be9	-	0ef3d1,2812ee,5a05f2,a009ee,c366f2
 zabraňovať	ee0d99b6	-	5ce68d
-zabraňujúci	eb865548	-	51d1f2,52690d,56c040,5a05f2,65bbca,70d1f6,8d1c6b,b15cfa,c0e899,d7206d,e1f34e,e6f627,ee7309
+zabraňujúci	eb865548	-	005209,43be3f,51d1f2,52690d,56c040,5a05f2,65bbca,70d1f6,8d1c6b,b15cfa,c0e899,d7206d,e1f34e,e6f627,ee7309
 zabraný	eb865548	-	43be3f,51d1f2,52690d,56c040,5f4716,60c164,654883,70d1f6,8d1c6b,b15cfa,c0e899,dd4dd9,e1f34e,e6f627,ee7309,f3d622
 zabrať	983ad7c9	-	3d8ba9
 zabratie	da39a3ee	*	
@@ -90291,7 +90161,7 @@ záchrana	8f80e7d0	*
 záchranár	08849159	*	
 záchranárka	8f80e7d0	-	a21c70,d724be,f5ed3c
 záchranárov	bcc4ccc0	+	0845ea,0e56fd,210dbb,24205d,389cf1,3d2d75,43be3f,51d1f2,6536cf,654883,7a1808,a4871b,c0e899,d04d1c
-záchranársky	eb865548	*	
+záchranársky	eb865548	-	b15cfa,e6f627
 záchranárstvo	27dd2776	+	1abdd8,75d22d,bc3268
 záchranca	c41a798e	*	
 záchrancom	da39a3ee	*	
@@ -91306,7 +91176,7 @@ zapaľovaný	eb865548	+	3259f8,6536cf,7a1808,d04d1c
 zapaľovať	ee0d99b6	-	5ce68d
 zápalový	eb865548	-	b15cfa,e6f627
 zapamätanie	be2646b4	-	2812ee,a009ee,c366f2
-zapamätanie	a9934be9	-	2812ee,a009ee,c366f2
+zapamätanie	a9934be9	-	2812ee,5a05f2,a009ee,c366f2
 zapamätaný	eb865548	-	43be3f,51d1f2,52690d,56c040,5f4716,60c164,654883,70d1f6,8d1c6b,b15cfa,c0e899,dd4dd9,e1f34e,e6f627,ee7309,f3d622
 zapamätať	931a5a74	-	d2b062
 zapamätateľnosť	9c1ab26e	-	19daca,4a9d3e,7106e0,a95ef0,d12ff6
@@ -91407,7 +91277,7 @@ zápisnične	da39a3ee	*
 zápisník	f4ea5ec8	*	
 zápisný	eb865548	-	005209,0845ea,210dbb,24205d,2c41e3,43be3f,52690d,56c040,5a05f2,654883,70d1f6,72d62e,8d1c6b,b15cfa,e1f34e,e6f627,ee7309,f3d622
 zapisovací	198a111a	+	238b24,b8614b,da1610
-zapisovač	99189cdc	-	0f5511,ab1700,bbcd8a,d2722a,fa69d9
+zapisovač	99189cdc	+	04f362,425db0,57f74b,b7cdb0,fcf89e
 zapisovanie	a9934be9	-	2812ee,a009ee,c366f2
 zapisovaný	eb865548	+	0e56fd,12cf68,3259f8,389cf1,3d2d75,6536cf,65bbca,7a1808,9cb7fe,a4871b,a8bc80,b81456,cc1b76,ceb9e7,d04d1c,d7206d
 zapisovať	ee0d99b6	-	5ce68d
@@ -91477,7 +91347,7 @@ zapnutý	eb865548	*
 započať	ee0d99b6	-	bb4e95
 započatie	be2646b4	-	0ef3d1,2812ee,a009ee,c366f2
 započatý	eb865548	-	005209,0845ea,210dbb,24205d,2c41e3,51d1f2,56c040,5f4716,60c164,70d1f6,72d62e,8d1c6b,b15cfa,c0e899,dd4dd9,e1f34e,e6f627,ee7309,f3d622
-zápočet	4bdebdc4	-	0e0167,ee2727
+zápočet	4bdebdc4	-	ee2727
 započínať	e37dc362	+	03c941,1ee80f,6bfa87,fa40c7
 započítanie	a9934be9	-	2812ee,a009ee,c366f2
 započítaný	eb865548	-	56c040,b15cfa,e1f34e,e6f627,f3d622
@@ -92156,7 +92026,7 @@ zaškolený	eb865548	-	56c040,70d1f6,8d1c6b,b15cfa,e1f34e,e6f627,ee7309,f3d622
 zaškoliť	931a5a74	-	a382dd,d2b062
 zaškoľovací	da39a3ee	*	
 zaškoľovanie	a9934be9	-	0ef3d1,2812ee,5a05f2,a009ee,c366f2
-zaškoľovať	ee0d99b6	+	1dc7e2,311d7c,36dfcf,6ed63b,8389b7,c362c2,f06a6b
+zaškoľovať	ee0d99b6	+	1dc7e2,311d7c,36dfcf,8389b7,c362c2,f06a6b
 zaškrabať	766be873	+	
 zaškrabnúť	ee0d99b6	+	
 zaškrečať	983ad7c9	+	017c5e,2efce3,54196f,6d72bf,9ba87e,d86434
@@ -92254,7 +92124,7 @@ zaťahovanie	a9934be9	-	0ef3d1,2812ee,5a05f2,a009ee,c366f2
 zaťahovaný	eb865548	+	3259f8,3d2d75,6536cf,7a1808,a8bc80,ceb9e7,d04d1c
 zaťahovať	ee0d99b6	-	5ce68d
 zatajenie	be2646b4	-	0ef3d1,2812ee,a009ee,c366f2
-zatajený	eb865548	-	56c040,b15cfa,e1f34e,e6f627,f3d622
+zatajený	eb865548	-	56c040,8d1c6b,b15cfa,e1f34e,e6f627,f3d622
 zatajiť	931a5a74	-	d2b062
 zatajovanie	a9934be9	-	2812ee,a009ee,c366f2
 zatajovaný	eb865548	+	0e56fd,12cf68,3259f8,389cf1,3d2d75,5a05f2,6536cf,65bbca,7a1808,9cb7fe,a4871b,a8bc80,b81456,cc1b76,ceb9e7,d04d1c,d7206d
@@ -95313,7 +95183,7 @@ zošit	f4ea5ec8	*
 zošiť	ee0d99b6	-	2de010,5ce68d,bb4e95
 zošité	da39a3ee	*	
 zošitie	da39a3ee	*	
-zošitok	4bdebdc4	-	0e0167,39f8b7,ee2727
+zošitok	4bdebdc4	-	0e0167,ee2727
 zošitový	eb865548	+	3259f8,3d2d75,6536cf,7a1808,9cb7fe,a8bc80,b81456,cc1b76,ceb9e7
 zošívačka	8f80e7d0	-	a21c70,d724be
 zošívanie	be2646b4	-	0ef3d1,2812ee,a009ee,c366f2
@@ -95564,6 +95434,8 @@ zregenerovať	ee0d99b6	-	5ce68d,bb4e95
 zregrutovať	ee0d99b6	+	311d7c
 zregulovaný	eb865548	+	12cf68,3259f8,389cf1,3d2d75,6536cf,7a1808,9cb7fe,a4871b,a8bc80,b81456,cc1b76,ceb9e7,d7206d
 zregulovať	ee0d99b6	-	2de010,568775,5ce68d,ae967a,b92fb9,bb4e95,c19e3c
+zrejme	da39a3ee	*	
+zrejme	da39a3ee	*	
 zrejmosť	9c1ab26e	-	19daca,4a9d3e,7106e0,a95ef0,d12ff6
 zrejmý	eb865548	*	
 zrejúci	eb865548	-	005209,43be3f,51d1f2,52690d,56c040,5a05f2,5f4716,60c164,65bbca,70d1f6,8d1c6b,c0e899,d7206d,dd4dd9,e1f34e,ee7309
