@@ -90,7 +90,9 @@ Firefox: open the signed .xpi from the release page in Firefox and confirm the i
 
 Chrome: unzip the .zip, open chrome://extensions, turn on developer mode, choose Load unpacked and select the folder. Chrome shows a developer-mode warning on every start.
 
-The extensions start in the language of the browser's or Thunderbird's interface. If that is not Slovak, Harper starts in English, underlines most Slovak words and shows US in the badge next to the text field. To switch, click the Harper button in the toolbar, choose Settings and, under Languages, pick Slovenčina from "Add a language…". Adding it does not switch yet: put the cursor in a text field and press Ctrl+Shift+Space, which moves between the chosen languages. The first switch can take several seconds while the Slovak dictionary loads, and the badge then shows SK.
+To update the Chrome extension, unzip the new .zip over the same folder (or load the new folder and remove the old extension), then open chrome://extensions and click the reload button on the Harper card. Without the reload Chrome keeps running the old background page of the extension.
+
+The Slovak module is bundled with the extensions, so a new installation starts in Slovak and the badge next to the text field shows SK. An existing profile keeps the language it had saved. To change the language, click the Harper button in the toolbar, choose Settings and, under Languages, add or pick a language, then put the cursor in a text field and press Ctrl+Shift+Space, which moves between the chosen languages. The first switch can take several seconds while a dictionary loads.
 
 ## Harper language plugin
 
