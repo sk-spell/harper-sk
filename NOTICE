@@ -54,6 +54,14 @@ whose content is licensed under CC BY-SA 4.0
 rank classes and only forms contained in hunspell-sk were kept. The file is
 licensed under CC BY-SA 4.0; see data/frequency/README.md.
 
+The plugin build harper-sk.wasm compiles this file in (plugin/build.rs turns it into
+an FST map that is included in the module), so every copy of harper-sk.wasm, and every
+package that carries it, contains the frequency classes. They stay under CC BY-SA 4.0
+wherever they travel, the same way the MPL-2.0 data files do: attribution to
+hermitdave/FrequencyWords and a link to the licence, and any adaptation of the classes
+under the same licence. The rest of the plugin code stays under Apache-2.0.
+Full licence text: LICENSE-CC-BY-SA-4.0
+
 
 Generator and build tooling — Apache License 2.0
 ------------------------------------------------
