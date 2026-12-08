@@ -248,6 +248,27 @@ mod tests {
         assert!(!flagged(&mut plugin, req));
     }
 
+    /// Words hunspell-sk lacks, which `data/supplement.tsv` adds: `ten` was deleted from it in
+    /// 961b77c, the three forms of `náš` were never there.
+    #[test]
+    fn supplement_words_are_not_flagged() {
+        let mut plugin = Slovak::new();
+        let text = "Ten pes je ten istý ako včera. V našom dome bývame s našou mamou. \
+                    Nášmu susedovi sme to povedali.";
+        let flagged: Vec<_> = plugin
+            .lint(LintRequest::plain(text))
+            .into_iter()
+            .filter(|l| l.rule == "SlovakSpellCheck")
+            .map(|l| {
+                text.chars()
+                    .skip(l.span.0)
+                    .take(l.span.1 - l.span.0)
+                    .collect::<String>()
+            })
+            .collect();
+        assert!(flagged.is_empty(), "flagged {flagged:?}");
+    }
+
     #[test]
     fn messages_follow_the_interface_language() {
         let mut plugin = Slovak::new();

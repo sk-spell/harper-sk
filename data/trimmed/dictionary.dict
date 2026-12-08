@@ -1,4 +1,4 @@
-100993
+100997
 # Slovak dictionary data for Harper — word list.
 # Derived from sk-spell/hunspell-sk <https://github.com/sk-spell/hunspell-sk>
 # by Zdenko Podobný and contributors.
@@ -101003,3 +101003,7 @@ najživšia/d
 najživšie/d
 najživšou/d
 najživších/d
+ten/g
+našom/g
+našou/g
+nášmu/g

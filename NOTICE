@@ -35,7 +35,8 @@ CC BY-SA 4.0, code MIT) as a secondary source.
 
 For the trim, those lists are a selection criterion only: no word and no
 frequency figure from them is contained in data/dictionary.dict,
-data/annotations.json or data/trimmed/. Every word comes from hunspell-sk.
+data/annotations.json or data/trimmed/. Every word comes from hunspell-sk,
+except the few forms added by hand in data/supplement.tsv.
 The lists themselves are not redistributed here.
 
 
@@ -53,6 +54,14 @@ whose content is licensed under CC BY-SA 4.0
 <https://creativecommons.org/licenses/by-sa/4.0/>. The counts were reduced to
 rank classes and only forms contained in hunspell-sk were kept. The file is
 licensed under CC BY-SA 4.0; see data/frequency/README.md.
+
+    data/must_keep.txt
+
+This file lists the about 4,600 most frequent forms of the same OpenSubtitles
+list that hunspell-sk accepts (written by scripts/gen_must_keep.py), which a
+check (scripts/check_data.py mustkeep) requires the trimmed build to contain.
+It is derived from that list and licensed under CC BY-SA 4.0 as well. It is not
+compiled into the plugin.
 
 The plugin build harper-sk.wasm compiles this file in (plugin/build.rs turns it into
 an FST map that is included in the module), so every copy of harper-sk.wasm, and every
