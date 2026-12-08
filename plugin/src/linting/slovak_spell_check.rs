@@ -5,6 +5,7 @@ use harper_core::spell::{Dictionary, SuggestionHints, suggest_correct_spelling_w
 use harper_core::{Document, TokenStringExt};
 
 use crate::messages::MessageLanguage;
+use crate::parsers::is_abbreviation;
 use crate::spell::slovak_suggestion_hints;
 
 /// Flags words that are not in the Slovak dictionary and suggests corrections, ranked with the
@@ -152,7 +153,7 @@ impl<T: Dictionary> Linter for SlovakSpellCheck<T> {
                 for word in sentence.iter_words() {
                     let word_chars = document.get_span_content(&word.span);
 
-                    if self.dictionary.contains_word(word_chars) {
+                    if self.dictionary.contains_word(word_chars) || is_abbreviation(word_chars) {
                         continue;
                     }
 
@@ -334,6 +335,21 @@ mod tests {
     fn single_capital_letter_is_not_treated_as_all_uppercase() {
         let out = match_capitalization(&chars("A"), vec![chars("ab")]);
         assert_eq!(strings(out), vec!["Ab"]);
+    }
+
+    #[test]
+    fn abbreviations_with_a_full_stop_are_accepted() {
+        assert!(
+            spell_check_messages(
+                "Napr. dom, t. j. to, s. r. o., a. s., Ing. Novák, PhD. a pod. 8. 11. 2026 č. 5."
+            )
+            .is_empty()
+        );
+    }
+
+    #[test]
+    fn a_misspelled_abbreviation_is_still_flagged() {
+        assert_eq!(spell_check_messages("naprr. dom").len(), 1);
     }
 
     #[test]
