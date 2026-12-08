@@ -2,6 +2,7 @@
 
 pub mod missing_comma;
 pub mod slovak_spell_check;
+pub mod typography;
 pub mod vocalization;
 pub mod weir_rules;
 pub mod written_forms;
@@ -13,6 +14,9 @@ use harper_core::spell::Dictionary;
 
 use missing_comma::SlovakMissingComma;
 use slovak_spell_check::SlovakSpellCheck;
+use typography::{
+    SlovakGreetingComma, SlovakNumberUnit, SlovakSentenceStart, SlovakSpacing, SlovakStraightQuotes,
+};
 use vocalization::SlovakVocalization;
 use written_forms::{SlovakCommaBeforeListEnding, SlovakNumeralEnding};
 
@@ -54,13 +58,35 @@ pub fn new_curated_slovak(
         "SlovakNumeralEnding",
         SlovakNumeralEnding::in_language(language),
     );
+    group.add("SlovakSpacing", SlovakSpacing::in_language(language));
+    group.add(
+        "SlovakSentenceStart",
+        SlovakSentenceStart::in_language(dictionary.clone(), language),
+    );
+    group.add(
+        "SlovakStraightQuotes",
+        SlovakStraightQuotes::in_language(language),
+    );
+    group.add("SlovakNumberUnit", SlovakNumberUnit::in_language(language));
+    group.add(
+        "SlovakGreetingComma",
+        SlovakGreetingComma::in_language(language),
+    );
     group.add(
         "SlovakSpellCheck",
         SlovakSpellCheck::in_language(dictionary, language),
     );
     group.set_all_rules_to(Some(true));
+    for rule in DEFAULT_OFF {
+        group.config.set_rule_enabled(rule, false);
+    }
     group
 }
+
+/// Rules that are off until the user switches them on: straight quotation marks are often
+/// meant (code, technical text), and the sentence-start rule flags about one place in six by
+/// mistake after abbreviations and names with `!`.
+pub const DEFAULT_OFF: &[&str] = &["SlovakStraightQuotes", "SlovakSentenceStart"];
 
 /// The themes the rules are listed under in a host's settings, like the categories of the
 /// English rules: `(label, description, rules)`. The labels are Slovak, the language of the
@@ -85,12 +111,23 @@ pub const RULE_GROUPS: &[(&str, &str, &[&str])] = &[
             "SlovakCommaBeforePrepositionKtory",
             "SlovakCommaBeforeSubordinator",
             "SlovakCommaBeforeListEnding",
+            "SlovakGreetingComma",
         ],
     ),
     (
         "Čísla a dátumy",
         "Zápis čísel, jednotiek a dátumov.",
-        &["SlovakNumeralEnding"],
+        &["SlovakNumeralEnding", "SlovakNumberUnit"],
+    ),
+    (
+        "Medzery a typografia",
+        "Medzery medzi slovami a pri interpunkcii, úvodzovky.",
+        &["SlovakSpacing", "SlovakStraightQuotes"],
+    ),
+    (
+        "Veľké písmená",
+        "Veľké písmeno na začiatku vety.",
+        &["SlovakSentenceStart"],
     ),
     ("Zámeny a väzby", "Nesprávne spojenia slov.", &["VDnes"]),
 ];

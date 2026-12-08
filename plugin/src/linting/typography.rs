@@ -1,0 +1,660 @@
+//! Spacing, capitals, quotation marks, numbers with units and the comma after a greeting: the
+//! rules that look at how a text is written rather than at its grammar.
+//!
+//! - `SlovakSpacing`: two spaces between words, a space before `,` `.` `;` `!` `?`, and no space
+//!   after a comma between two words (`slovo,slovo`). A space before `:` is left alone, because
+//!   bibliographic references write `Bratislava : Tatran` (sk-spell/harper-sk#53).
+//! - `SlovakSentenceStart`: a sentence that starts with a small letter. Off by default: measured
+//!   at about 84 %, because hunspell-sk knows many abbreviations as words (`tzn`, `zdrav`,
+//!   `orig`) and a `!` is often part of a name (`Viva Musica!`; sk-spell/harper-sk#54).
+//! - `SlovakStraightQuotes`: straight quotation marks `"…"` for Slovak `„…“`. Off by default,
+//!   because code and technical text use them on purpose (sk-spell/harper-sk#55).
+//! - `SlovakNumberUnit`: a number written together with `%`, `°C`, a unit or after `§`:
+//!   `11%` → `11 %`, `12°C` → `12 °C`, `500MHz` → `500 MHz`, `§12` → `§ 12`
+//!   (sk-spell/harper-sk#56).
+//! - `SlovakGreetingComma`: a greeting followed by a name without a comma: `Ahoj Peter` →
+//!   `Ahoj, Peter` (sk-spell/harper-sk#57).
+
+use harper_core::linting::{Lint, LintKind, Linter, Suggestion};
+use harper_core::spell::Dictionary;
+use harper_core::{Document, Punctuation, Span, TokenKind, TokenStringExt};
+
+use crate::messages::MessageLanguage;
+
+fn lint(span: Span<char>, kind: LintKind, message: String, fix: Suggestion) -> Lint {
+    Lint {
+        span,
+        lint_kind: kind,
+        message,
+        suggestions: vec![fix],
+        priority: 31,
+    }
+}
+
+fn replace(text: &str) -> Suggestion {
+    Suggestion::ReplaceWith(text.chars().collect())
+}
+
+pub struct SlovakSpacing {
+    language: MessageLanguage,
+}
+
+impl SlovakSpacing {
+    pub fn in_language(language: MessageLanguage) -> Self {
+        Self { language }
+    }
+}
+
+impl Linter for SlovakSpacing {
+    fn lint(&mut self, document: &Document) -> Vec<Lint> {
+        let source = document.get_source();
+        let l = self.language;
+        let mut lints = Vec::new();
+        let mut i = 0;
+
+        while i < source.len() {
+            let c = source[i];
+            // Two or more spaces between two non-space characters on one line.
+            if c == ' ' && i > 0 && !source[i - 1].is_whitespace() {
+                let mut end = i;
+                while source.get(end) == Some(&' ') {
+                    end += 1;
+                }
+                if end - i >= 2 && source.get(end).is_some_and(|c| !c.is_whitespace()) {
+                    lints.push(lint(
+                        Span::new(i, end),
+                        LintKind::Formatting,
+                        l.pick(
+                            "Medzi slovami má byť jedna medzera.",
+                            "Use one space between words.",
+                        )
+                        .to_owned(),
+                        replace(" "),
+                    ));
+                    i = end;
+                    continue;
+                }
+                // A space before punctuation that sits on the word before it.
+                if end - i == 1
+                    && let Some(&mark) = source.get(end)
+                    && matches!(mark, ',' | ';' | '!' | '?' | '.')
+                    && source[i - 1].is_alphabetic()
+                    // `.5`, `:)`, `...` and `.NET` are something else.
+                    && source.get(end + 1).is_none_or(|n| {
+                        n.is_whitespace() || (mark != '.' && n.is_alphabetic())
+                    })
+                {
+                    lints.push(lint(
+                        Span::new(i, end),
+                        LintKind::Formatting,
+                        match l {
+                            MessageLanguage::Slovak => format!("Pred „{mark}“ sa medzera nepíše."),
+                            MessageLanguage::English => format!("No space before “{mark}”."),
+                        },
+                        Suggestion::Remove,
+                    ));
+                }
+            }
+            // `slovo,slovo`: a comma between two words with no space after it.
+            if c == ','
+                && i > 0
+                && source[i - 1].is_alphabetic()
+                && source.get(i + 1).is_some_and(|n| n.is_alphabetic())
+            {
+                lints.push(lint(
+                    Span::new(i, i + 1),
+                    LintKind::Formatting,
+                    l.pick(
+                        "Za čiarkou sa píše medzera.",
+                        "Put a space after the comma.",
+                    )
+                    .to_owned(),
+                    replace(", "),
+                ));
+            }
+            i += 1;
+        }
+
+        lints
+    }
+
+    fn description(&self) -> &str {
+        "Checks for two spaces between words, a space before punctuation and a missing space after a comma"
+    }
+}
+
+/// Abbreviations that are also Slovak words, so the dictionary does not give them away: `lat.`
+/// (Latin), `spol.`, `sv.`, `min.`.
+const ABBREVIATIONS: &[&str] = &[
+    "lat", "angl", "nem", "franc", "gr", "spol", "sv", "min", "hod", "sek", "mil", "mld", "tis",
+    "str", "ods", "písm", "odd", "kap", "obr", "tab", "roč", "stor", "pozn", "porov", "ul", "nám",
+    "tel", "resp", "napr", "tzv", "atď", "pod", "príp", "zák", "čl", "ev", "bl", "doc", "prof",
+    "slov", "ruš", "češ", "maď", "pol", "rus", "hebr", "minim", "cest", "ltd", "inc", "bros",
+    "corp", "co", "mr", "dr", "ing", "mgr", "bc", "phd",
+];
+
+pub struct SlovakSentenceStart<T: Dictionary> {
+    dictionary: T,
+    language: MessageLanguage,
+}
+
+impl<T: Dictionary> SlovakSentenceStart<T> {
+    pub fn in_language(dictionary: T, language: MessageLanguage) -> Self {
+        Self {
+            dictionary,
+            language,
+        }
+    }
+
+    /// Is `word`, standing right before a full stop, an abbreviation, an initial or an ordinal
+    /// rather than the end of a sentence? `Milan V. bol`, `II. triedy`, `lat. fossa`,
+    /// `spol. s r. o.`, `28. marca`.
+    fn is_shortened(&self, word: &[char]) -> bool {
+        // `UFA6. novembra`: a date glued to the word before it.
+        if word.len() <= 2 || word.last().is_some_and(|c| c.is_ascii_digit()) {
+            return true;
+        }
+        if word
+            .iter()
+            .all(|c| matches!(c, 'I' | 'V' | 'X' | 'L' | 'C' | 'D' | 'M'))
+        {
+            return true;
+        }
+        let lower: String = word.iter().flat_map(|c| c.to_lowercase()).collect();
+        if ABBREVIATIONS.contains(&lower.as_str()) {
+            return true;
+        }
+        // A word the dictionary does not know: `pedag.`, `kt.`, `Ltd.`, `BcA.`.
+        !self.dictionary.contains_word(word)
+            && !self
+                .dictionary
+                .contains_word(&lower.chars().collect::<Vec<_>>())
+    }
+}
+
+impl<T: Dictionary> Linter for SlovakSentenceStart<T> {
+    fn lint(&mut self, document: &Document) -> Vec<Lint> {
+        let source = document.get_source();
+        let mut lints = Vec::new();
+
+        for paragraph in document.iter_paragraphs() {
+            let mut previous_ended = true;
+            for sentence in paragraph.iter_sentences() {
+                let last = sentence.iter().rposition(|t| !t.kind.is_whitespace());
+                let ended = last.is_some_and(|i| {
+                    let terminator = &sentence[i];
+                    if !terminator.kind.is_sentence_terminator() {
+                        return false;
+                    }
+                    // A full stop after an abbreviation, initial or ordinal ends nothing.
+                    let before = i.checked_sub(1).map(|j| &sentence[j]);
+                    let shortened =
+                        matches!(terminator.kind, TokenKind::Punctuation(Punctuation::Period))
+                            && before.is_some_and(|t| match t.kind {
+                                TokenKind::Word(_) => {
+                                    self.is_shortened(document.get_span_content(&t.span))
+                                }
+                                TokenKind::Number(_) => true,
+                                _ => false,
+                            });
+                    // `www.cnet.com`: a full stop with no space after it ends nothing.
+                    let glued =
+                        matches!(terminator.kind, TokenKind::Punctuation(Punctuation::Period))
+                            && source
+                                .get(terminator.span.end)
+                                .is_some_and(|c| !c.is_whitespace());
+                    !shortened && !glued
+                });
+                let Some(first) = sentence.iter().find(|t| !t.kind.is_whitespace()) else {
+                    continue;
+                };
+                // The text before this sentence must have ended with `.`, `!` or `?`; the
+                // first sentence of a paragraph counts as following one.
+                let follows_an_end = previous_ended;
+                previous_ended = ended;
+                if !follows_an_end || !matches!(first.kind, TokenKind::Word(_)) {
+                    continue;
+                }
+                let word = document.get_span_content(&first.span);
+                let Some(&initial) = word.first() else {
+                    continue;
+                };
+                if !initial.is_lowercase()
+                    // `iPhone`, `eBay`: a capital inside means the word is written so on purpose.
+                    || word.iter().skip(1).any(|c| c.is_uppercase())
+                    // A word glued to what comes before (`www.x.sk`, `1.a`) starts nothing.
+                    || first
+                        .span
+                        .start
+                        .checked_sub(1)
+                        .and_then(|i| source.get(i))
+                        .is_some_and(|c| !c.is_whitespace() && !matches!(c, '„' | '"' | '(' | '“'))
+                {
+                    continue;
+                }
+                let mut fixed: String = initial.to_uppercase().collect();
+                fixed.extend(&word[1..]);
+                lints.push(lint(
+                    first.span,
+                    LintKind::Capitalization,
+                    self.language
+                        .pick(
+                            "Veta sa začína veľkým písmenom.",
+                            "A sentence starts with a capital letter.",
+                        )
+                        .to_owned(),
+                    replace(&fixed),
+                ));
+            }
+        }
+
+        lints
+    }
+
+    fn description(&self) -> &str {
+        "Checks that a sentence starts with a capital letter"
+    }
+}
+
+pub struct SlovakStraightQuotes {
+    language: MessageLanguage,
+}
+
+impl SlovakStraightQuotes {
+    pub fn in_language(language: MessageLanguage) -> Self {
+        Self { language }
+    }
+}
+
+impl Linter for SlovakStraightQuotes {
+    fn lint(&mut self, document: &Document) -> Vec<Lint> {
+        let source = document.get_source();
+        let mut lints = Vec::new();
+
+        for (i, &c) in source.iter().enumerate() {
+            if c != '"' {
+                continue;
+            }
+            let before = i.checked_sub(1).and_then(|j| source.get(j));
+            let after = source.get(i + 1);
+            let opening = before.is_none_or(|b| b.is_whitespace() || matches!(b, '(' | '['))
+                && after.is_some_and(|a| !a.is_whitespace());
+            let closing = before.is_some_and(|b| !b.is_whitespace())
+                && after.is_none_or(|a| a.is_whitespace() || a.is_ascii_punctuation());
+            let fix = match (opening, closing) {
+                (true, false) => "„",
+                (false, true) => "“",
+                _ => continue,
+            };
+            lints.push(lint(
+                Span::new(i, i + 1),
+                LintKind::Formatting,
+                match self.language {
+                    MessageLanguage::Slovak => format!("Slovenské úvodzovky sú „…“: tu „{fix}“."),
+                    MessageLanguage::English => {
+                        format!("Slovak quotation marks are „…“: here “{fix}”.")
+                    }
+                },
+                replace(fix),
+            ));
+        }
+
+        lints
+    }
+
+    fn description(&self) -> &str {
+        "Checks for straight quotation marks instead of Slovak ones"
+    }
+}
+
+/// Units written after a number with a space: `500 MHz`, `5 km`, `11 %`, `12 °C`.
+const UNITS: &[&str] = &[
+    "%", "‰", "°C", "°F", "mm", "cm", "dm", "km", "mg", "kg", "ml", "MB", "GB", "TB", "kB", "Hz",
+    "kHz", "MHz", "GHz", "kW", "MW", "kWh", "MWh", "mAh", "km/h",
+];
+
+/// What may follow a unit: a word ends there.
+fn ends_unit(source: &[char], at: usize) -> bool {
+    source.get(at).is_none_or(|c| !c.is_alphanumeric())
+}
+
+pub struct SlovakNumberUnit {
+    language: MessageLanguage,
+}
+
+impl SlovakNumberUnit {
+    pub fn in_language(language: MessageLanguage) -> Self {
+        Self { language }
+    }
+
+    fn message(&self, fixed: &str) -> String {
+        match self.language {
+            MessageLanguage::Slovak => {
+                format!("Medzi číslom a značkou sa píše medzera: „{fixed}“.")
+            }
+            MessageLanguage::English => {
+                format!("Slovak puts a space between a number and its unit: “{fixed}”.")
+            }
+        }
+    }
+}
+
+impl Linter for SlovakNumberUnit {
+    fn lint(&mut self, document: &Document) -> Vec<Lint> {
+        let source = document.get_source();
+        let mut lints = Vec::new();
+
+        for i in 0..source.len() {
+            // `§12` → `§ 12`.
+            if source[i] == '§' && source.get(i + 1).is_some_and(|c| c.is_ascii_digit()) {
+                lints.push(lint(
+                    Span::new(i, i + 1),
+                    LintKind::Formatting,
+                    self.message("§ "),
+                    replace("§ "),
+                ));
+                continue;
+            }
+            // A digit, then a unit right after it.
+            if !source[i].is_ascii_digit() || source.get(i + 1).is_some_and(|c| c.is_ascii_digit())
+            {
+                continue;
+            }
+            let rest = &source[i + 1..];
+            let Some(unit) = UNITS
+                .iter()
+                .filter(|u| {
+                    let u: Vec<char> = u.chars().collect();
+                    rest.starts_with(&u) && ends_unit(source, i + 1 + u.len())
+                })
+                .max_by_key(|u| u.chars().count())
+            else {
+                continue;
+            };
+            // `20%-ný`, `5km-ový`: an adjective, written together on purpose.
+            let after = i + 1 + unit.chars().count();
+            if source.get(after) == Some(&'-') {
+                continue;
+            }
+            let number_start = source[..=i]
+                .iter()
+                .rposition(|c| !(c.is_ascii_digit() || *c == ',' || *c == '.'))
+                .map_or(0, |p| p + 1);
+            let number: String = source[number_start..=i].iter().collect();
+            lints.push(lint(
+                Span::new(number_start, after),
+                LintKind::Formatting,
+                self.message(&format!("{number} {unit}")),
+                replace(&format!("{number} {unit}")),
+            ));
+        }
+
+        lints
+    }
+
+    fn description(&self) -> &str {
+        "Checks for a number written together with %, °C, a unit or §"
+    }
+}
+
+/// Greetings that are followed by a comma before the name: `Ahoj, Peter`.
+const GREETINGS: &[&[&str]] = &[
+    &["Ahoj"],
+    &["Čau"],
+    &["Servus"],
+    &["Dobrý", "deň"],
+    &["Dobrý", "večer"],
+    &["Dobré", "ráno"],
+    &["Dobré", "popoludnie"],
+];
+
+/// Capitalized pronouns of politeness after a greeting: `Dobrý deň Vám prajem`.
+const PRONOUNS: &[&str] = &[
+    "Vám", "Vás", "Vy", "Ti", "Ťa", "Tebe", "Teba", "Tebou", "Vami", "Váš", "Vaša", "Vaše",
+];
+
+/// Words that address someone after a greeting: `Dobrý deň, pán Novák`.
+const TITLES: &[&str] = &[
+    "pán",
+    "pani",
+    "pane",
+    "slečna",
+    "slečno",
+    "kolega",
+    "kolegyňa",
+    "kolegovia",
+    "kolegyne",
+];
+
+pub struct SlovakGreetingComma {
+    language: MessageLanguage,
+}
+
+impl SlovakGreetingComma {
+    pub fn in_language(language: MessageLanguage) -> Self {
+        Self { language }
+    }
+}
+
+impl Linter for SlovakGreetingComma {
+    fn lint(&mut self, document: &Document) -> Vec<Lint> {
+        let mut lints = Vec::new();
+
+        for paragraph in document.iter_paragraphs() {
+            for sentence in paragraph.iter_sentences() {
+                let words: Vec<_> = sentence
+                    .iter()
+                    .filter(|t| !matches!(t.kind, TokenKind::Space(_) | TokenKind::Newline(_)))
+                    .collect();
+                for greeting in GREETINGS {
+                    if words.len() <= greeting.len() {
+                        continue;
+                    }
+                    let matches = greeting.iter().zip(&words).all(|(g, t)| {
+                        document
+                            .get_span_content(&t.span)
+                            .iter()
+                            .copied()
+                            .eq(g.chars())
+                    });
+                    if !matches {
+                        continue;
+                    }
+                    let last = words[greeting.len() - 1];
+                    let name = words[greeting.len()];
+                    let name_chars = document.get_span_content(&name.span);
+                    // A name: a capitalized word right after the greeting.
+                    let title: String = name_chars.iter().collect();
+                    // `Dobrý deň Vám prajem`: a pronoun is no one addressed.
+                    if PRONOUNS.contains(&title.as_str()) {
+                        continue;
+                    }
+                    if !matches!(name.kind, TokenKind::Word(_))
+                        || !(name_chars.first().is_some_and(|c| c.is_uppercase())
+                            || TITLES.contains(&title.as_str()))
+                    {
+                        continue;
+                    }
+                    lints.push(lint(
+                        last.span,
+                        LintKind::Punctuation,
+                        self.language
+                            .pick(
+                                "Za pozdravom pred oslovením sa píše čiarka.",
+                                "Slovak puts a comma after a greeting, before the name.",
+                            )
+                            .to_owned(),
+                        Suggestion::InsertAfter(vec![',']),
+                    ));
+                }
+            }
+        }
+
+        lints
+    }
+
+    fn description(&self) -> &str {
+        "Checks for a comma after a greeting followed by a name, as in Ahoj, Peter"
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use harper_core::Document;
+    use harper_core::linting::{Linter, Suggestion};
+
+    use super::*;
+    use crate::parsers::PlainSlovak;
+    use crate::spell::slovak_dictionary;
+
+    /// The flagged text and the replacement (`-` for a removal, `+,` for an inserted comma).
+    fn run(rule: &mut impl Linter, text: &str) -> Vec<(String, String)> {
+        let dictionary = slovak_dictionary();
+        let document = Document::new(text, &PlainSlovak, &*dictionary);
+        rule.lint(&document)
+            .into_iter()
+            .map(|lint| {
+                let flagged = document.get_span_content(&lint.span).iter().collect();
+                let fix = match &lint.suggestions[0] {
+                    Suggestion::ReplaceWith(c) => c.iter().collect(),
+                    Suggestion::Remove => "-".to_owned(),
+                    Suggestion::InsertAfter(c) => format!("+{}", c.iter().collect::<String>()),
+                };
+                (flagged, fix)
+            })
+            .collect()
+    }
+
+    fn pair(a: &str, b: &str) -> (String, String) {
+        (a.to_owned(), b.to_owned())
+    }
+
+    const SK: MessageLanguage = MessageLanguage::Slovak;
+
+    #[test]
+    fn spacing() {
+        let mut r = SlovakSpacing::in_language(SK);
+        assert_eq!(run(&mut r, "Prišiel  domov."), vec![pair("  ", " ")]);
+        assert_eq!(
+            run(&mut r, "Prišiel , ale odišiel ."),
+            vec![pair(" ", "-"), pair(" ", "-")]
+        );
+        assert_eq!(
+            run(&mut r, "Jablká,hrušky a slivky."),
+            vec![pair(",", ", ")]
+        );
+        for text in [
+            "Prišiel domov, ale odišiel.",
+            "Cena je 3,5 eura a 1 000 kusov.",
+            "Napísal :) a odišiel.",
+            "Používa .NET a beží o 5 .",
+            "Zoznam:\n  prvý riadok",
+        ] {
+            assert_eq!(run(&mut r, text), vec![], "{text}");
+        }
+    }
+
+    #[test]
+    fn sentence_start() {
+        let mut r = SlovakSentenceStart::in_language(slovak_dictionary(), SK);
+        assert_eq!(
+            run(&mut r, "Prišiel. potom odišiel."),
+            vec![pair("potom", "Potom")]
+        );
+        assert_eq!(
+            run(&mut r, "prišiel domov."),
+            vec![pair("prišiel", "Prišiel")]
+        );
+        for text in [
+            "Prišiel. Potom odišiel.",
+            "Kúpil napr. jablká a hrušky.",
+            "Bolo to 8. novembra.",
+            "Má nový iPhone. iPhone je drahý.",
+            "Stránka www.sme.sk je známa.",
+            "Zdroj: www.cnet.com a www.telegraph.co.uk.",
+            "Milan V. bol obvinený.",
+            "Cesty I. a II. triedy.",
+            "Za vlády Menelika II. porazil Talianov.",
+            "Bedrová jama (lat. fossa iliaca).",
+            "Firma Ferostav, spol. s r. o. sa rozrástla.",
+            "Dňa 28. marca prišiel.",
+        ] {
+            assert_eq!(run(&mut r, text), vec![], "{text}");
+        }
+    }
+
+    #[test]
+    fn straight_quotes() {
+        let mut r = SlovakStraightQuotes::in_language(SK);
+        assert_eq!(
+            run(&mut r, "Povedal \"áno\" a odišiel."),
+            vec![pair("\"", "„"), pair("\"", "“")]
+        );
+        assert_eq!(run(&mut r, "Povedal „áno“ a odišiel."), vec![]);
+    }
+
+    #[test]
+    fn number_unit() {
+        let mut r = SlovakNumberUnit::in_language(SK);
+        assert_eq!(run(&mut r, "Rast bol 11%."), vec![pair("11%", "11 %")]);
+        assert_eq!(run(&mut r, "Vonku je 12°C."), vec![pair("12°C", "12 °C")]);
+        assert_eq!(
+            run(&mut r, "Frekvencia 500MHz."),
+            vec![pair("500MHz", "500 MHz")]
+        );
+        assert_eq!(run(&mut r, "Podľa §12 zákona."), vec![pair("§", "§ ")]);
+        assert_eq!(
+            run(&mut r, "Prešiel 2,5km pešo."),
+            vec![pair("2,5km", "2,5 km")]
+        );
+        for text in [
+            "Rast bol 11 % a 20%-ný podiel.",
+            "Model A4 a cesta D1 a 3D tlač.",
+            "Volal 5x a mal 4G sieť.",
+            "Podľa § 12 zákona.",
+        ] {
+            assert_eq!(run(&mut r, text), vec![], "{text}");
+        }
+    }
+
+    #[test]
+    fn greeting_comma() {
+        let mut r = SlovakGreetingComma::in_language(SK);
+        assert_eq!(
+            run(&mut r, "Ahoj Peter, ako sa máš?"),
+            vec![pair("Ahoj", "+,")]
+        );
+        assert_eq!(run(&mut r, "Dobrý deň pán Novák."), vec![pair("deň", "+,")]);
+        for text in [
+            "Dobrý deň pani Nováková, posielam zmluvu.",
+            "Dobrý deň Ing. Novák, ďakujem.",
+            "Ahoj Peťo, kedy prídeš?",
+            "Čau Jano!",
+            "Dobrý večer kolegovia, posielam zápis.",
+            "Dobré ráno Mária.",
+            "Ahoj Mami, ako sa máš?",
+        ] {
+            assert_eq!(run(&mut r, text).len(), 1, "{text}");
+        }
+        for text in [
+            "Ahoj, Peter, ako sa máš?",
+            "Ahoj všetci.",
+            "Dobrý deň, pán Novák.",
+            "Vďaka Petrovi sme to stihli.",
+            "Dobrý deň prajem.",
+            "Dobrý deň Vám prajem, pán Novák.",
+            "Dobrý deň, prajem pekný deň.",
+            "Dobré ráno Vám všetkým.",
+            "Ahoj, mami.",
+            "Ahoj všetci, ahojte kolegovia.",
+            "Dobrý deň,\n\nposielam prílohu.",
+            "Dobrý deň.",
+            "Zdravím Petra a Janu.",
+            "Zdravím Vás.",
+            "Dobrý večer želám.",
+            "Čau, Jano.",
+        ] {
+            assert_eq!(run(&mut r, text), vec![], "{text}");
+        }
+    }
+}

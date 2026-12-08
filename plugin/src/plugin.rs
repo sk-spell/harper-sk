@@ -14,7 +14,7 @@ use harper_plugin_api::{
 };
 
 use crate::language_detection::{slovak_confidence, slovak_confidence_given_english};
-use crate::linting::{RULE_GROUPS, new_curated_slovak};
+use crate::linting::{DEFAULT_OFF, RULE_GROUPS, new_curated_slovak};
 use crate::messages::MessageLanguage;
 use crate::parsers::PlainSlovak;
 use crate::spell::slovak_dictionary;
@@ -202,7 +202,7 @@ impl LanguagePlugin for Slovak {
     fn default_config(&self) -> PluginConfig {
         self.group
             .iter_keys()
-            .map(|rule| (rule.to_owned(), Some(true)))
+            .map(|rule| (rule.to_owned(), Some(!DEFAULT_OFF.contains(&rule))))
             .collect()
     }
 
@@ -234,6 +234,20 @@ mod tests {
     use super::Slovak;
 
     /// Hosts find the plugin by these names, e.g. a harper-ls setting `"dialect": "Slovak"`.
+    #[test]
+    fn straight_quotes_are_off_by_default() {
+        let config = Slovak::new().default_config();
+        assert_eq!(config.get("SlovakStraightQuotes"), Some(&Some(false)));
+        assert_eq!(config.get("SlovakSentenceStart"), Some(&Some(false)));
+        assert_eq!(config.get("SlovakSpacing"), Some(&Some(true)));
+        let mut plugin = Slovak::new();
+        let lints = plugin.lint(LintRequest::plain("Povedal \"áno\" a odišiel."));
+        assert!(
+            lints.iter().all(|l| l.rule != "SlovakStraightQuotes"),
+            "{lints:?}"
+        );
+    }
+
     #[test]
     fn every_rule_is_in_exactly_one_group() {
         let rules: Vec<String> = Slovak::new().default_config().into_keys().collect();
