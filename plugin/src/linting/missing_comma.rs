@@ -8,7 +8,7 @@
 //! the clause word (`a že`, `len že`, `nielen že`, `a ktorý`), and in a few fixed phrases.
 
 use harper_core::linting::{Lint, LintKind, Linter, Suggestion};
-use harper_core::{Document, Span, Token, TokenKind, TokenStringExt};
+use harper_core::{Document, Punctuation, Span, Token, TokenKind, TokenStringExt};
 
 use crate::messages::MessageLanguage;
 
@@ -119,10 +119,54 @@ const BEFORE_KTORY: &[&str] = &[
     "ten", "tá", "to", "tej", "toho", "tom", "tú", "tí", "tie", "tých", "čo",
 ];
 
+/// Every form of `ktorý`. After a preposition (`v ktorom`, `na ktorých`) each one opens a
+/// relative clause, so there the rule checks them all.
+const KTORY_ALL: &[&str] = &[
+    "ktorý", "ktorá", "ktoré", "ktorí", "ktorú", "ktorého", "ktorej", "ktorých", "ktorému",
+    "ktorým", "ktorou", "ktorom", "ktorými",
+];
+
+/// Subordinating conjunctions that always open a clause (sk-spell/harper-sk#46). `ako` (also a
+/// comparison: `väčší ako`), `keď` (`aj keď`) and `čo` (many uses) are left out.
+const SUBORDINATORS: &[&str] = &["aby", "lebo", "pretože", "keďže", "hoci", "ak", "kým"];
+
+/// Words that stand right before a subordinating conjunction as one unit: `čo ak`, `lenže ak`,
+/// `zvlášť ak`, `jedine ak`, `čiže aby`, `miesto aby`.
+const BEFORE_SUBORDINATOR: &[&str] = &[
+    "čo",
+    "lenže",
+    "ibaže",
+    "akoby",
+    "keby",
+    "tobôž",
+    "zvlášť",
+    "jedine",
+    "čiže",
+    "ešte",
+    "miesto",
+    "namiesto",
+    "zas",
+    "zase",
+    "akurát",
+    "obzvlášť",
+    "hlavne",
+    // The same words typed without diacritics.
+    "ze",
+    "cize",
+    "lenze",
+    "ibaze",
+    "zvlast",
+];
+
+/// Words after `hoci` that make it the particle "even": `hoci aj 50 rokov`.
+const AFTER_HOCI: &[&str] = &["aj", "len", "i", "už"];
+
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum ClauseWord {
     Ze,
     Ktory,
+    PrepositionKtory,
+    Subordinator,
 }
 
 pub struct SlovakMissingComma {
@@ -147,10 +191,35 @@ impl SlovakMissingComma {
         }
     }
 
-    fn is_clause_word(&self, word: &str) -> bool {
+    /// The comma before a preposition with `ktorý`: `mesto, v ktorom` (sk-spell/harper-sk#45).
+    pub fn before_preposition_ktory(language: MessageLanguage) -> Self {
+        Self {
+            clause_word: ClauseWord::PrepositionKtory,
+            language,
+        }
+    }
+
+    /// The comma before `aby`, `lebo`, `pretože`, `keďže`, `hoci`, `ak` and `kým`.
+    pub fn before_subordinator(language: MessageLanguage) -> Self {
+        Self {
+            clause_word: ClauseWord::Subordinator,
+            language,
+        }
+    }
+
+    /// Does the clause start at `tokens[i]`? Returns the words to name in the message.
+    fn clause_at(&self, document: &Document, tokens: &[&Token], i: usize) -> Option<String> {
+        let word = text(document, &tokens[i].span);
         match self.clause_word {
-            ClauseWord::Ze => word == "že",
-            ClauseWord::Ktory => KTORY.contains(&word),
+            ClauseWord::Ze => (word == "že").then_some(word),
+            ClauseWord::Ktory => KTORY.contains(&word.as_str()).then_some(word),
+            ClauseWord::Subordinator => SUBORDINATORS.contains(&word.as_str()).then_some(word),
+            ClauseWord::PrepositionKtory => {
+                let next = tokens.get(i + 1)?;
+                let pronoun = text(document, &next.span);
+                (PREPOSITIONS.contains(&word.as_str()) && KTORY_ALL.contains(&pronoun.as_str()))
+                    .then(|| format!("{word} {pronoun}"))
+            }
         }
     }
 
@@ -187,10 +256,9 @@ impl Linter for SlovakMissingComma {
                     if !matches!(token.kind, TokenKind::Word(_)) {
                         continue;
                     }
-                    let word = text(document, &token.span);
-                    if !self.is_clause_word(&word) {
+                    let Some(word) = self.clause_at(document, &tokens, i) else {
                         continue;
-                    }
+                    };
 
                     let before = tokens[i - 1];
                     if !matches!(before.kind, TokenKind::Word(_)) {
@@ -214,7 +282,29 @@ impl Linter for SlovakMissingComma {
                                 continue;
                             }
                         }
-                        ClauseWord::Ktory => {
+                        ClauseWord::Subordinator => {
+                            if BEFORE_ZE.contains(&previous.as_str())
+                                || BEFORE_SUBORDINATOR.contains(&previous.as_str())
+                            {
+                                continue;
+                            }
+                            if word == "hoci"
+                                && tokens.get(i + 1).is_some_and(|next| {
+                                    AFTER_HOCI.contains(&lower(document, &next.span).as_str())
+                                })
+                            {
+                                continue;
+                            }
+                        }
+                        ClauseWord::Ktory | ClauseWord::PrepositionKtory => {
+                            // `Spadá pod ktorý typ?`: in a question the pronoun asks.
+                            if self.clause_word == ClauseWord::PrepositionKtory
+                                && tokens.last().is_some_and(|t| {
+                                    matches!(t.kind, TokenKind::Punctuation(Punctuation::Question))
+                                })
+                            {
+                                continue;
+                            }
                             if BEFORE_KTORY.contains(&previous.as_str()) {
                                 continue;
                             }
@@ -246,6 +336,12 @@ impl Linter for SlovakMissingComma {
         match self.clause_word {
             ClauseWord::Ze => "Checks for a missing comma before the conjunction že",
             ClauseWord::Ktory => "Checks for a missing comma before the relative pronoun ktorý",
+            ClauseWord::PrepositionKtory => {
+                "Checks for a missing comma before a preposition with the relative pronoun ktorý"
+            }
+            ClauseWord::Subordinator => {
+                "Checks for a missing comma before the conjunctions aby, lebo, pretože, keďže, hoci, ak and kým"
+            }
         }
     }
 }
@@ -367,6 +463,79 @@ mod tests {
             ktory("Vyšla kniha súčasťou ktorej je mapa."),
             Vec::<String>::new()
         );
+    }
+
+    fn prep_ktory(text: &str) -> Vec<String> {
+        flagged(
+            &mut SlovakMissingComma::before_preposition_ktory(MessageLanguage::Slovak),
+            text,
+        )
+    }
+
+    fn subordinator(text: &str) -> Vec<String> {
+        flagged(
+            &mut SlovakMissingComma::before_subordinator(MessageLanguage::Slovak),
+            text,
+        )
+    }
+
+    #[test]
+    fn a_missing_comma_before_a_preposition_with_ktory_is_flagged() {
+        assert_eq!(prep_ktory("Je to mesto v ktorom bývam."), vec!["mesto"]);
+        assert_eq!(
+            prep_ktory("Samica kladie vajcia na ktorých sedí."),
+            vec!["vajcia"]
+        );
+        assert_eq!(
+            prep_ktory("Pozdravil ženu s ktorou sa stretol."),
+            vec!["ženu"]
+        );
+    }
+
+    #[test]
+    fn a_preposition_with_ktory_that_has_its_comma_or_stands_inside_a_phrase_is_left_alone() {
+        for text in [
+            "Je to mesto, v ktorom bývam.",
+            "V ktorom meste bývaš?",
+            "Uložil zákaz v ktoromkoľvek subjekte.",
+            "Získali trofej, v boji o ktorú zvíťazili.",
+            "Bolo to v tej v ktorej bývam.",
+            "Neviem, v ktorom meste býva.",
+            "Ako zistíme, ktorý výrok spadá pod ktorý typ?",
+            "Košťany sú ďaleko na ktorej planéte?",
+        ] {
+            assert_eq!(prep_ktory(text), Vec::<String>::new(), "{text}");
+        }
+    }
+
+    #[test]
+    fn a_missing_comma_before_a_subordinator_is_flagged() {
+        assert_eq!(subordinator("Prosil ho aby prišiel."), vec!["ho"]);
+        assert_eq!(subordinator("Neprišiel lebo bol chorý."), vec!["Neprišiel"]);
+        assert_eq!(subordinator("Zavolaj mi ak budeš mať čas."), vec!["mi"]);
+        assert_eq!(subordinator("Počkaj tu kým prídem."), vec!["tu"]);
+        assert_eq!(subordinator("Išiel von hoci pršalo."), vec!["von"]);
+    }
+
+    #[test]
+    fn a_subordinator_with_its_comma_or_after_a_tied_word_is_left_alone() {
+        for text in [
+            "Prosil ho, aby prišiel.",
+            "Čo ak nepríde?",
+            "Pochybujem, že ak prišli, tak preto.",
+            "Lenže ak nepríde, máme problém.",
+            "Hroziť môže hoci aj 50 rokov.",
+            "Prišiel a aby nezmeškal, bežal.",
+            "Len ak bude pršať, zostaneme doma.",
+            "Zvlášť ak ide o deti, treba byť opatrný.",
+            "Jedine ak príde, zostaneme.",
+            "Čiže aby sme sa tomu vyhli, vstaneme skoro.",
+            "Miesto aby pomohol, odišiel.",
+            "Obavam sa, ze ak ho nebudeme presadzovat, prehra.",
+            "Aby to stihol, vstal skoro.",
+        ] {
+            assert_eq!(subordinator(text), Vec::<String>::new(), "{text}");
+        }
     }
 
     #[test]

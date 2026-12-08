@@ -10,11 +10,11 @@ use harper_core::spell::{Dictionary, MergedDictionary, MutableDictionary};
 use harper_core::{DictWordMetadata, Document, remove_overlaps_map};
 use harper_plugin_api::{
     ABI_VERSION, DialectInfo, LanguagePlugin, LintRequest, PluginConfig, PluginInfo, PluginLint,
-    Region, export_plugin, lint_to_plugin,
+    Region, RuleGroup, export_plugin, lint_to_plugin,
 };
 
 use crate::language_detection::{slovak_confidence, slovak_confidence_given_english};
-use crate::linting::new_curated_slovak;
+use crate::linting::{RULE_GROUPS, new_curated_slovak};
 use crate::messages::MessageLanguage;
 use crate::parsers::PlainSlovak;
 use crate::spell::slovak_dictionary;
@@ -206,6 +206,17 @@ impl LanguagePlugin for Slovak {
             .collect()
     }
 
+    fn rule_groups() -> Vec<RuleGroup> {
+        RULE_GROUPS
+            .iter()
+            .map(|(label, description, rules)| RuleGroup {
+                label: (*label).into(),
+                description: (*description).into(),
+                rules: names(rules),
+            })
+            .collect()
+    }
+
     fn detect(text: &str, english_ratio: Option<f32>) -> Option<f32> {
         match english_ratio {
             Some(ratio) => slovak_confidence_given_english(text, ratio),
@@ -223,6 +234,28 @@ mod tests {
     use super::Slovak;
 
     /// Hosts find the plugin by these names, e.g. a harper-ls setting `"dialect": "Slovak"`.
+    #[test]
+    fn every_rule_is_in_exactly_one_group() {
+        let rules: Vec<String> = Slovak::new().default_config().into_keys().collect();
+        let grouped: Vec<String> = Slovak::rule_groups()
+            .into_iter()
+            .flat_map(|group| group.rules)
+            .collect();
+        for rule in &rules {
+            assert_eq!(
+                grouped.iter().filter(|g| *g == rule).count(),
+                1,
+                "{rule} must be in exactly one group"
+            );
+        }
+        for rule in &grouped {
+            assert!(
+                rules.contains(rule),
+                "group names {rule}, which is not a rule"
+            );
+        }
+    }
+
     #[test]
     fn answers_to_its_names_and_dialect() {
         let info = Slovak::info();
