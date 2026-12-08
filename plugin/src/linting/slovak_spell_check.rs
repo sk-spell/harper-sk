@@ -2,7 +2,7 @@
 
 use harper_core::linting::{Lint, LintKind, Linter, Suggestion};
 use harper_core::spell::{Dictionary, SuggestionHints, suggest_correct_spelling_with_hints};
-use harper_core::{Document, TokenStringExt};
+use harper_core::{Document, Span, TokenStringExt};
 
 use crate::messages::MessageLanguage;
 use crate::parsers::is_abbreviation;
@@ -173,6 +173,15 @@ fn match_capitalization(word: &[char], suggestions: Vec<Vec<char>>) -> Vec<Vec<c
     out
 }
 
+/// Is the word at `span` an abbreviation whose full stop the parser gave back as the end of the
+/// sentence ("a pod" in "… a pod. Kúpili sme …")? The stop right after it completes it.
+fn is_abbreviation_before_its_stop(source: &[char], span: Span<char>) -> bool {
+    source.get(span.end) == Some(&'.')
+        && source
+            .get(span.start..span.end + 1)
+            .is_some_and(is_abbreviation)
+}
+
 impl<T: Dictionary> Linter for SlovakSpellCheck<T> {
     fn lint(&mut self, document: &Document) -> Vec<Lint> {
         let mut lints = Vec::new();
@@ -182,7 +191,10 @@ impl<T: Dictionary> Linter for SlovakSpellCheck<T> {
                 for word in sentence.iter_words() {
                     let word_chars = document.get_span_content(&word.span);
 
-                    if self.dictionary.contains_word(word_chars) || is_abbreviation(word_chars) {
+                    if self.dictionary.contains_word(word_chars)
+                        || is_abbreviation(word_chars)
+                        || is_abbreviation_before_its_stop(document.get_source(), word.span)
+                    {
                         continue;
                     }
 
@@ -220,7 +232,7 @@ mod tests {
 
     use super::{SlovakSpellCheck, match_capitalization, merge_case_variants, order_by_frequency};
     use crate::messages::MessageLanguage;
-    use crate::parsers::PlainSlovak;
+    use crate::parsers::{MAY_END_A_SENTENCE, PlainSlovak};
     use crate::spell::{slovak_dictionary, slovak_suggestion_hints};
 
     fn chars(s: &str) -> Vec<char> {
@@ -411,6 +423,23 @@ mod tests {
             )
             .is_empty()
         );
+    }
+
+    #[test]
+    fn an_abbreviation_closing_a_sentence_is_accepted() {
+        for abbreviation in MAY_END_A_SENTENCE {
+            for text in [
+                format!("Prišiel aj Ing. Kováč {abbreviation} Kúpili sme jablká."),
+                format!("Prišiel aj Ing. Kováč {abbreviation}"),
+                format!("Prišiel aj Ing. Kováč {abbreviation}\nkúpili sme jablká."),
+            ] {
+                assert_eq!(
+                    spell_check_messages(&text),
+                    Vec::<String>::new(),
+                    "{text:?}"
+                );
+            }
+        }
     }
 
     #[test]

@@ -129,7 +129,7 @@ const ABBREVIATIONS: &[&str] = &[
 /// The abbreviations that often close a sentence as well ("jablká, hrušky atď."): before the end
 /// of the text, a line break or a word with a capital letter, their full stop also ends the
 /// sentence. The others are usually followed by a name ("napr. Bratislava"), so they never do.
-const MAY_END_A_SENTENCE: &[&str] = &[
+pub(crate) const MAY_END_A_SENTENCE: &[&str] = &[
     "atď.",
     "a pod.",
     "a i.",
