@@ -166,14 +166,19 @@ cannot be matched that way and drop out, so the weekly rebuild compares the new
 trimmed build with the old one (`check_data.py trimloss`). If it lost forms the
 full data still has, the pull request says so in its title and asks for a re-plan.
 
-**The frequency lists are a selection criterion only.** Not one word from them
+**For the trim, the frequency lists are a selection criterion only.** Not one word from them
 enters the data: every word still comes from hunspell-sk, and the lists merely
 decide which of those entries to keep. Entry selection was filtered using the
 lemma frequency list of the prim-11.0-public-all corpus, Slovak National Corpus,
 Ľ. Štúr Institute of Linguistics, Slovak Academy of Sciences, v. v. i.,
 <https://korpus.sk>, with the OpenSubtitles frequency list
-([hermitdave/FrequencyWords](https://github.com/hermitdave/FrequencyWords), MIT)
-valuing individual word forms.
+([hermitdave/FrequencyWords](https://github.com/hermitdave/FrequencyWords);
+content CC BY-SA 4.0, code MIT) valuing individual word forms.
+
+The plugin also orders spelling suggestions by how common a word is: among
+suggestions of the same kind, "ľudia" comes before the rare "lúdia" for "ludia".
+It uses four coarse frequency classes derived from the same OpenSubtitles list,
+in [`data/frequency/classes.tsv`](data/frequency/README.md), under CC BY-SA 4.0.
 
 ## How faithful is the translation
 
@@ -209,6 +214,8 @@ It is tracked upstream in
 This repository is deliberately mixed, file by file:
 
 - **`data/` — MPL-2.0**, inherited from hunspell-sk. Not relicensed.
+- **`data/frequency/classes.tsv` — CC BY-SA 4.0**, derived from the OpenSubtitles
+  frequency list.
 - **`scripts/`, `Makefile` — Apache-2.0**, so the tooling can be contributed to
   Harper itself if that turns out to be useful.
 - **`plugin/` — Apache-2.0**, like Harper; two files come from

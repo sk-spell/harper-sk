@@ -6,6 +6,7 @@ use harper_core::{Document, TokenStringExt};
 
 use crate::messages::MessageLanguage;
 use crate::parsers::is_abbreviation;
+use crate::spell::frequency::frequency_class;
 use crate::spell::slovak_suggestion_hints;
 
 /// Flags words that are not in the Slovak dictionary and suggests corrections, ranked with the
@@ -66,7 +67,7 @@ impl<T: Dictionary> SlovakSpellCheck<T> {
     const CANDIDATE_LIMIT: usize = 200;
 
     /// Spelling suggestions for a word, ranked with the Slovak suggestion hints (REP, MAP, KEY,
-    /// TRY) imported from hunspell-sk.
+    /// TRY) imported from hunspell-sk, common words first among suggestions of the same kind.
     fn get_suggestions(&self, word: &[char]) -> Vec<Vec<char>> {
         let ranked = suggest_correct_spelling_with_hints(
             word,
@@ -75,6 +76,7 @@ impl<T: Dictionary> SlovakSpellCheck<T> {
             &self.dictionary,
             self.hints,
         );
+        let ranked = order_by_frequency(word, ranked, self.hints, frequency_class);
         let suggestions = merge_case_variants(word, ranked)
             .into_iter()
             .take(Self::MAX_SUGGESTIONS)
@@ -82,6 +84,33 @@ impl<T: Dictionary> SlovakSpellCheck<T> {
 
         match_capitalization(word, suggestions)
     }
+}
+
+/// Within each run of suggestions of the same kind of edit (`SuggestionHints::classify`: a
+/// diacritic swapped, a doubled letter, a neighbouring key...), the more common word first.
+///
+/// Within a kind, the ranking in harper-core falls back on signals that say little about which
+/// word was meant: whether the first letter matches (`l` and `ľ` do not, so for "ludia" the rare
+/// "lúdia" beat "ľudia") and the position of the differing letter in `TRY`. The sort is stable,
+/// so suggestions equally common keep that order.
+fn order_by_frequency<'a>(
+    word: &[char],
+    mut ranked: Vec<&'a [char]>,
+    hints: &SuggestionHints,
+    class: impl Fn(&[char]) -> u8,
+) -> Vec<&'a [char]> {
+    let kinds: Vec<_> = ranked.iter().map(|c| hints.classify(word, c)).collect();
+    let mut start = 0;
+    while start < ranked.len() {
+        let end = start
+            + kinds[start..]
+                .iter()
+                .take_while(|k| **k == kinds[start])
+                .count();
+        ranked[start..end].sort_by_key(|c| std::cmp::Reverse(class(c)));
+        start = end;
+    }
+    ranked
 }
 
 /// One suggestion per word, whatever its capitalization.
@@ -189,7 +218,7 @@ mod tests {
     use harper_core::Document;
     use harper_core::linting::Linter;
 
-    use super::{SlovakSpellCheck, match_capitalization, merge_case_variants};
+    use super::{SlovakSpellCheck, match_capitalization, merge_case_variants, order_by_frequency};
     use crate::messages::MessageLanguage;
     use crate::parsers::PlainSlovak;
     use crate::spell::{slovak_dictionary, slovak_suggestion_hints};
@@ -235,6 +264,43 @@ mod tests {
             suggestions.contains(&"čo".to_string()),
             "got {suggestions:?}"
         );
+    }
+
+    #[test]
+    fn common_word_comes_before_rare_one() {
+        // sk-spell/harper-sk#28: "lúdia" (from "lúdiť", to lure) used to come first.
+        let suggestions = suggestions_for("ludia");
+        assert_eq!(
+            suggestions.first().map(String::as_str),
+            Some("ľudia"),
+            "got {suggestions:?}"
+        );
+        assert!(
+            suggestions.contains(&"lúdia".to_string()),
+            "got {suggestions:?}"
+        );
+    }
+
+    #[test]
+    fn frequency_orders_only_within_one_kind_of_edit() {
+        let hints = slovak_suggestion_hints();
+        let words: Vec<Vec<char>> = ["lúdia", "ľudia", "ladia", "ludi"]
+            .iter()
+            .map(|w| chars(w))
+            .collect();
+        let ranked: Vec<&[char]> = words.iter().map(Vec::as_slice).collect();
+        let class = |w: &[char]| match w.iter().collect::<String>().as_str() {
+            "ľudia" => 2,
+            "ludi" => 3,
+            _ => 0,
+        };
+        let out: Vec<String> = order_by_frequency(&chars("ludia"), ranked, hints, class)
+            .into_iter()
+            .map(|w| w.iter().collect())
+            .collect();
+        // The two diacritic variants swap; the neighbouring key ("ladia") and the missing
+        // letter ("ludi") stay behind them, however common "ludi" is.
+        assert_eq!(out, vec!["ľudia", "lúdia", "ladia", "ludi"]);
     }
 
     #[test]
