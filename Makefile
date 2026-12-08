@@ -70,13 +70,20 @@ $(DATA)/annotations.json: $(UPSTREAM)/sk_SK.aff scripts/aff2annotations.py
 #             https://korpus.juls.savba.sk/files/prim-11.0/
 #   FREQ_OS   OpenSubtitles frequency list, hermitdave/FrequencyWords, sk_full.txt
 #             (content CC BY-SA 4.0, code MIT)
+#   FREQ_NEWS the word lists (*-words.txt) of three Leipzig Corpora Collection samples,
+#             CC BY 4.0, https://wortschatz.uni-leipzig.de/en/download/Slovak :
+#             slk_news_2020_100K, slk_newscrawl_2016_100K, slk_wikipedia_2021_100K
+#             (https://downloads.wortschatz-leipzig.de/corpora/<name>.tar.gz)
 #
-#   make trim FREQ_SNK=../snk_lemma.txt.bz2 FREQ_OS=../sk_full.txt BUDGET=900000
+#   make trim FREQ_SNK=../snk_lemma.txt.bz2 FREQ_OS=../sk_full.txt \
+#             FREQ_NEWS="../slk_news_2020_100K-words.txt ../slk_newscrawl_2016_100K-words.txt \
+#                        ../slk_wikipedia_2021_100K-words.txt" BUDGET=900000
 
 BUDGET   ?= 900000
 TRIM     ?= data/trimmed
 FREQ_SNK ?=
 FREQ_OS  ?=
+FREQ_NEWS ?=
 
 .PHONY: trim retrim
 
@@ -92,8 +99,10 @@ $(TRIM)/stem_freq.tsv: $(UPSTREAM)/sk_SK.dic $(DATA)/superlatives.tsv scripts/fr
 
 $(TRIM)/keep_entries.tsv: $(TRIM)/stem_freq.tsv $(DATA)/dictionary.dict $(DATA)/annotations.json scripts/plan_partial.py
 	@test -n "$(FREQ_OS)" || { echo "set FREQ_OS — the cells are valued by form frequency"; exit 1; }
+	@test -n "$(FREQ_NEWS)" || { echo "set FREQ_NEWS — the Leipzig word lists (see above)"; exit 1; }
 	$(PYTHON) scripts/plan_partial.py --dict $(DATA)/dictionary.dict --annotations $(DATA)/annotations.json \
-	  --freq $(TRIM)/stem_freq.tsv --os $(FREQ_OS) --budget $(BUDGET) -o $@ --report $(TRIM)/report.txt
+	  --freq $(TRIM)/stem_freq.tsv --os $(FREQ_OS) $(foreach f,$(FREQ_NEWS),--news $(f)) \
+	  --budget $(BUDGET) -o $@ --report $(TRIM)/report.txt
 
 $(TRIM)/dictionary.dict: $(TRIM)/keep_entries.tsv $(DATA)/dictionary.dict $(DATA)/annotations.json scripts/apply_plan.py
 	$(PYTHON) scripts/apply_plan.py $(DATA)/dictionary.dict $(DATA)/annotations.json $(TRIM)/keep_entries.tsv -o $@ \
