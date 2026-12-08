@@ -169,8 +169,9 @@ trimmed build with the old one (`check_data.py trimloss`). If it lost forms the
 full data still has, the pull request says so in its title and asks for a re-plan.
 
 **For the trim, the frequency lists are a selection criterion only.** Not one word from them
-enters the data: every word still comes from hunspell-sk, and the lists merely
-decide which of those entries to keep. Entry selection was filtered using the
+enters the data: every word still comes from hunspell-sk (or from
+`data/supplement.tsv`, see below), and the lists merely decide which of those
+entries to keep. Entry selection was filtered using the
 lemma frequency list of the prim-11.0-public-all corpus, Slovak National Corpus,
 Ľ. Štúr Institute of Linguistics, Slovak Academy of Sciences, v. v. i.,
 <https://korpus.sk>, with the OpenSubtitles frequency list
@@ -182,11 +183,19 @@ suggestions of the same kind, "ľudia" comes before the rare "lúdia" for "ludia
 It uses four coarse frequency classes derived from the same OpenSubtitles list,
 in [`data/frequency/classes.tsv`](data/frequency/README.md), under CC BY-SA 4.0.
 
+A few words hunspell-sk lacks are added by hand in
+[`data/supplement.tsv`](data/supplement.tsv), one form per line with its part of
+speech: `ten`, which hunspell-sk deleted in 961b77c, and `našom`, `našou`,
+`nášmu`, which it never had. They always stay in the trimmed build, and a line
+whose word hunspell-sk gets back is skipped with a note. Every line is reported
+to hunspell-sk as well.
+
 ## How faithful is the translation
 
 Two checks run in CI on every change (`.github/workflows/data-quality.yml`),
 both using hunspell itself as the oracle, since it is the reference
-implementation of the source dictionary:
+implementation of the source dictionary. A third one does not, on purpose (see
+below the table):
 
 | Check | Question | Current |
 |---|---|---|
@@ -195,6 +204,13 @@ implementation of the source dictionary:
 
 Coverage is weighted by frequency on purpose: losing `už` and losing
 `Alma-atanásobný` are not the same event.
+
+Because coverage asks hunspell which words exist, it cannot see a word
+hunspell-sk deletes by mistake, as happened to `ten`. `check_data.py mustkeep`
+therefore holds the trimmed build to a committed list of the 4 606 most common
+forms ([`data/must_keep.txt`](data/must_keep.txt), written by
+`scripts/gen_must_keep.py`); it runs in CI and in the weekly rebuild, whose pull
+request then says "common words missing" in its title.
 
 `unmunch` is deliberately not used as the reference. It over-generates — hunspell
 rejects some 800 k of the 3.6 M forms it emits — and under-generates at the same
@@ -220,6 +236,8 @@ This repository is deliberately mixed, file by file:
   frequency list. The classes are compiled into `harper-sk.wasm`, so the module and any
   package that carries it contain them; the licence text is in
   [`LICENSE-CC-BY-SA-4.0`](LICENSE-CC-BY-SA-4.0).
+- **`data/must_keep.txt` — CC BY-SA 4.0**, the most common forms of the same
+  OpenSubtitles list (only used by a check, not part of the module).
 - **`scripts/`, `Makefile` — Apache-2.0**, so the tooling can be contributed to
   Harper itself if that turns out to be useful.
 - **`plugin/` — Apache-2.0**, like Harper; two files come from

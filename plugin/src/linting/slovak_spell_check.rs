@@ -294,6 +294,19 @@ mod tests {
     }
 
     #[test]
+    fn supplement_words_are_suggested_first() {
+        // data/supplement.tsv: words hunspell-sk lacks, with their frequency class.
+        for (typo, word) in [("tenn", "ten"), ("nasom", "našom"), ("nasmu", "nášmu")] {
+            let suggestions = suggestions_for(typo);
+            assert_eq!(
+                suggestions.first().map(String::as_str),
+                Some(word),
+                "{typo}: got {suggestions:?}"
+            );
+        }
+    }
+
+    #[test]
     fn frequency_orders_only_within_one_kind_of_edit() {
         let hints = slovak_suggestion_hints();
         let words: Vec<Vec<char>> = ["lúdia", "ľudia", "ladia", "ludi"]

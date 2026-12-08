@@ -6,6 +6,7 @@
 #
 #   precision  nothing we generate may be a word hunspell rejects  (limit 0.1 %)
 #   coverage   of the running text hunspell covers, we may miss    (limit 0.2 %)
+#   mustkeep   every word of data/must_keep.txt is in the trimmed build
 #
 # Coverage is frequency-weighted on purpose: losing `už` and losing `Alma-atanásobný` are not
 # the same event. The frequency list is only a yardstick — no word from it enters the data.
@@ -40,7 +41,7 @@ jobs:
       - name: Fetch the hunspell-sk source
         run: make fetch
 
-      - name: Fetch a frequency list (OpenSubtitles, MIT)
+      - name: Fetch a frequency list (OpenSubtitles, content CC BY-SA 4.0)
         run: |
           curl -sSfL -o sk_full.txt \
             https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/content/2018/sk/sk_full.txt
@@ -51,6 +52,15 @@ jobs:
           python3 scripts/check_data.py budget \
             --dict data/trimmed/dictionary.dict \
             --annotations data/annotations.json
+
+      # Coverage asks hunspell which words exist, so it cannot see a word hunspell-sk deleted
+      # by mistake (`ten`, 961b77c). The committed list of common words can.
+      - name: Must keep — are the common words of data/must_keep.txt in the trimmed build?
+        run: |
+          python3 scripts/check_data.py mustkeep \
+            --dict data/trimmed/dictionary.dict \
+            --annotations data/annotations.json \
+            --words data/must_keep.txt
 
       - name: Precision — do we invent words?
         run: |

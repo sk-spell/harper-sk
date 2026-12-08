@@ -92,15 +92,29 @@ def parse_dic(path):
         yield stem.strip(), flags.strip(), (m.group(1) if m else None)
 
 
+def read_extra_entries(path):
+    """(form, pos) pairs of an extra-entries file: <form>TAB<pos>[TAB<note>], '#' comments."""
+    with open(path, encoding='utf-8') as f:
+        for raw in f:
+            line = raw.rstrip('\n')
+            if not line.strip() or line.startswith('#'):
+                continue
+            form, pos = (line.split('\t') + [''])[:2]
+            if form:
+                yield form, pos
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('dic')
     ap.add_argument('-o', '--out', default='dictionary.dict')
     ap.add_argument('--keep-stems', help='file listing the lemmas to keep (trimmed build)')
-    ap.add_argument('--extra-entries',
-                    help='extra flag-less entries as <form>TAB<pos> (superlatives from '
-                         'gen_superlatives.py — Harper cannot express hunspell continuation '
-                         'flags, so those forms have to be materialised)')
+    ap.add_argument('--extra-entries', action='append', default=[],
+                    help='extra flag-less entries as <form>TAB<pos>[TAB<note>], may be given '
+                         'more than once: superlatives from gen_superlatives.py (Harper cannot '
+                         'express hunspell continuation flags, so those forms have to be '
+                         'materialised) and data/supplement.tsv (words hunspell-sk lacks). '
+                         'A form the source already has as an entry is skipped.')
     ap.add_argument('--limit', type=int, help='keep only the first N entries (testing)')
     ap.add_argument('--no-pos', action='store_true',
                     help='omit part-of-speech flags (plain spell-check test)')
@@ -125,6 +139,7 @@ def main():
 
     stats = Counter()
     out = []
+    stems = set()
     for i, (stem, flags, pos) in enumerate(parse_dic(a.dic)):
         if a.limit and i >= a.limit:
             break
@@ -133,6 +148,7 @@ def main():
             continue
         if not stem:
             continue
+        stems.add(stem)
         pos_flag = '' if a.no_pos else POS_FLAG.get(pos or '', '')
         if pos and pos not in POS_FLAG:
             stats[f'unknown_pos:{pos}'] += 1
@@ -141,18 +157,21 @@ def main():
         out.append(f"{stem}/{all_flags}" if all_flags else stem)
         stats['written'] += 1
 
-    if a.extra_entries:
-        with open(a.extra_entries, encoding='utf-8') as f:
-            for raw in f:
-                form, _, pos = raw.rstrip('\n').partition('\t')
-                if not form:
-                    continue
-                if keep is not None and form not in keep:
-                    stats['extra_skipped_by_keep'] += 1
-                    continue
-                pos_flag = '' if a.no_pos else POS_FLAG.get(pos, '')
-                out.append(f"{form}/{pos_flag}" if pos_flag else form)
-                stats['extra_written'] += 1
+    for path in a.extra_entries:
+        for form, pos in read_extra_entries(path):
+            if form in stems:
+                stats['extra_already_in_source'] += 1
+                print(f"note: {path}: '{form}' is now an entry of the source — "
+                      f"the line can go", file=sys.stderr)
+                continue
+            if keep is not None and form not in keep:
+                stats['extra_skipped_by_keep'] += 1
+                continue
+            pos_flag = '' if a.no_pos else POS_FLAG.get(pos, '')
+            if pos and pos not in POS_FLAG:
+                sys.exit(f"{path}: unknown part of speech '{pos}' for '{form}'")
+            out.append(f"{form}/{pos_flag}" if pos_flag else form)
+            stats['extra_written'] += 1
 
     with open(a.out, 'w', encoding='utf-8') as f:
         f.write(f"{len(out)}\n")          # the count MUST be the first line

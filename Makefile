@@ -42,9 +42,10 @@ build: $(DATA)/dictionary.dict $(DATA)/annotations.json
 $(DATA)/superlatives.tsv: $(UPSTREAM)/sk_SK.aff $(UPSTREAM)/sk_SK.dic scripts/gen_superlatives.py
 	$(PYTHON) scripts/gen_superlatives.py $(UPSTREAM)/sk_SK.aff $(UPSTREAM)/sk_SK.dic -o $@
 
-$(DATA)/dictionary.dict: $(UPSTREAM)/sk_SK.dic scripts/dic2dict.py $(DATA)/superlatives.tsv
+# data/supplement.tsv is kept by hand: words hunspell-sk lacks that the data must have.
+$(DATA)/dictionary.dict: $(UPSTREAM)/sk_SK.dic scripts/dic2dict.py $(DATA)/superlatives.tsv $(DATA)/supplement.tsv
 	$(PYTHON) scripts/dic2dict.py $(UPSTREAM)/sk_SK.dic -o $@ --source-rev "$(REV)" \
-	  --extra-entries $(DATA)/superlatives.tsv $(MORPH_ARGS)
+	  --extra-entries $(DATA)/superlatives.tsv --extra-entries $(DATA)/supplement.tsv $(MORPH_ARGS)
 
 $(DATA)/annotations.json: $(UPSTREAM)/sk_SK.aff scripts/aff2annotations.py
 	$(PYTHON) scripts/aff2annotations.py $(UPSTREAM)/sk_SK.aff -o $@ --source-rev "$(REV)" \
@@ -67,7 +68,8 @@ $(DATA)/annotations.json: $(UPSTREAM)/sk_SK.aff scripts/aff2annotations.py
 #
 #   FREQ_SNK  lemma frequency list of prim-11.0-public-all, Slovak National Corpus
 #             https://korpus.juls.savba.sk/files/prim-11.0/
-#   FREQ_OS   OpenSubtitles frequency list (MIT), hermitdave/FrequencyWords, sk_full.txt
+#   FREQ_OS   OpenSubtitles frequency list, hermitdave/FrequencyWords, sk_full.txt
+#             (content CC BY-SA 4.0, code MIT)
 #
 #   make trim FREQ_SNK=../snk_lemma.txt.bz2 FREQ_OS=../sk_full.txt BUDGET=900000
 
@@ -94,7 +96,8 @@ $(TRIM)/keep_entries.tsv: $(TRIM)/stem_freq.tsv $(DATA)/dictionary.dict $(DATA)/
 	  --freq $(TRIM)/stem_freq.tsv --os $(FREQ_OS) --budget $(BUDGET) -o $@ --report $(TRIM)/report.txt
 
 $(TRIM)/dictionary.dict: $(TRIM)/keep_entries.tsv $(DATA)/dictionary.dict $(DATA)/annotations.json scripts/apply_plan.py
-	$(PYTHON) scripts/apply_plan.py $(DATA)/dictionary.dict $(DATA)/annotations.json $(TRIM)/keep_entries.tsv -o $@
+	$(PYTHON) scripts/apply_plan.py $(DATA)/dictionary.dict $(DATA)/annotations.json $(TRIM)/keep_entries.tsv -o $@ \
+	  --always $(DATA)/supplement.tsv
 
 # `make retrim` applies the committed plan (keep_entries.tsv) to the current full data and
 # needs no frequency lists, so the weekly rebuild can keep the trimmed build in step with
@@ -103,7 +106,7 @@ $(TRIM)/dictionary.dict: $(TRIM)/keep_entries.tsv $(DATA)/dictionary.dict $(DATA
 retrim: $(DATA)/dictionary.dict $(DATA)/annotations.json
 	@test -f $(TRIM)/keep_entries.tsv || { echo "no $(TRIM)/keep_entries.tsv — run make trim first"; exit 1; }
 	$(PYTHON) scripts/apply_plan.py $(DATA)/dictionary.dict $(DATA)/annotations.json $(TRIM)/keep_entries.tsv \
-	  -o $(TRIM)/dictionary.dict
+	  -o $(TRIM)/dictionary.dict --always $(DATA)/supplement.tsv
 	$(PYTHON) scripts/check_data.py budget --dict $(TRIM)/dictionary.dict --annotations $(DATA)/annotations.json
 
 # `make freq-classes` writes the frequency classes the plugin uses to order suggestions

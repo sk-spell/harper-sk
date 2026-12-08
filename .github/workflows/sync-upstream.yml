@@ -64,6 +64,19 @@ jobs:
           fi
           cat trimloss.txt
 
+      # hunspell-sk can delete a common word by mistake (`ten`, 961b77c); the coverage check
+      # asks hunspell and cannot see it.
+      - name: Check that no common word went missing
+        run: |
+          if python3 scripts/check_data.py mustkeep \
+               --dict data/trimmed/dictionary.dict --annotations data/annotations.json \
+               --words data/must_keep.txt > mustkeep.txt 2>&1; then
+            echo "MUSTKEEP=" >> "$GITHUB_ENV"
+          else
+            echo "MUSTKEEP=1" >> "$GITHUB_ENV"
+          fi
+          cat mustkeep.txt
+
       - name: Open a pull request if the data changed
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -93,6 +106,20 @@ jobs:
 
           \`\`\`
           $(cat trimloss.txt)
+          \`\`\`
+
+          "
+          fi
+
+          if [ -n "$MUSTKEEP" ]; then
+            TITLE="${TITLE} (common words missing)"
+            TRIM_NOTE="${TRIM_NOTE}**Do not merge as it is: common words are missing.** If
+          hunspell-sk lost them, add them to \`data/supplement.tsv\` in a pull request of your
+          own and report them to hunspell-sk; if the trim dropped them, re-plan it
+          (\`make trim\`).
+
+          \`\`\`
+          $(cat mustkeep.txt)
           \`\`\`
 
           "

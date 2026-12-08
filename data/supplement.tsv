@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MPL-2.0 (like the rest of data/; see NOTICE)
+#
+# Words hunspell-sk lacks that the data must have, kept by hand. Not generated: `make build`
+# reads this file and nothing writes it, so the weekly rebuild does not overwrite it.
+#
+# One form per line: <form> TAB <part of speech> TAB <why>. The part of speech is one of
+# aff2annotations.POS_FLAG (noun, verb, adjective, adverb, pronoun, …). Each form becomes a
+# flag-less entry of data/dictionary.dict and always stays in the trimmed build
+# (apply_plan.py --always). Only single forms go here, not whole paradigms; a missing
+# paradigm belongs in hunspell-sk.
+#
+# When hunspell-sk gets the word as an entry, dic2dict.py skips the line and says so; delete
+# it then. Report every line here to hunspell-sk as well.
+ten	pronoun	deleted from hunspell-sk in 961b77c (2026-11-08)
+našom	pronoun	missing in hunspell-sk (vašom is there)
+našou	pronoun	missing in hunspell-sk (vašou is there)
+nášmu	pronoun	missing in hunspell-sk (vášmu is there)

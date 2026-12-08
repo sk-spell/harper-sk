@@ -53,6 +53,15 @@ class ApplyPlan(unittest.TestCase):
         self.assertEqual(out, ["jazyk/A", "skôr/AD"])
         self.assertEqual((by_word, lost), (2, []))
 
+    def test_always_keeps_flag_less_supplement_entries(self):
+        # data/supplement.tsv: a flag-less entry no plan names stays; one with affix classes
+        # does not, and an unlisted flag-less entry does not either.
+        plan = {("pes", eid("AB")): None}
+        out, by_word, lost = apply(["pes/AB", "ten/P", "našom", "dom/A", "mačka"], plan, CODES,
+                                   always={"ten", "našom", "dom"})
+        self.assertEqual(out, ["pes/AB", "ten/P", "našom"])
+        self.assertEqual((by_word, lost), (0, []))
+
     def test_whole_entry_matched_by_word_stays_whole(self):
         plan = {("prv", eid("A")): None}
         out, by_word, lost = apply(["prv/AB"], plan, CODES)

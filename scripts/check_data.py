@@ -53,7 +53,16 @@ And one guards the trimmed build against the weekly rebuild, which applies the c
                            --dict data/trimmed/dictionary.dict --annotations data/annotations.json \
                            --full-dict data/dictionary.dict
 
-Exit code 1 when a threshold is exceeded, or when trimloss finds a loss.
+And one guards the trimmed build against words hunspell-sk loses by mistake, which the
+coverage check cannot see because it asks hunspell which words exist:
+
+  mustkeep   Is every word of data/must_keep.txt (the most common forms, frozen when the list
+             was written by gen_must_keep.py) in the trimmed build?
+
+    check_data.py mustkeep --dict data/trimmed/dictionary.dict --annotations data/annotations.json \
+                           --words data/must_keep.txt
+
+Exit code 1 when a threshold is exceeded, or when trimloss or mustkeep finds a loss.
 """
 import argparse
 import os
@@ -194,6 +203,28 @@ def cmd_trimloss(a):
     return 1
 
 
+def read_words(path):
+    with open(path, encoding="utf-8") as f:
+        return [l.strip() for l in f if l.strip() and not l.startswith("#")]
+
+
+def cmd_mustkeep(a):
+    words = read_words(a.words)
+    forms = expand_all(a.dict, a.annotations)
+    missing = [w for w in words if w not in forms and w.capitalize() not in forms]
+    if not missing:
+        print(f"all {len(words):,} common words of {a.words} are in {a.dict}")
+        return 0
+    print(f"MISSING: {len(missing):,} of the {len(words):,} common words of {a.words} are not in "
+          f"{a.dict}. If hunspell-sk lost them, add them to data/supplement.tsv and report them "
+          f"there; if the trim dropped them, re-plan it (make trim).")
+    for w in missing[:a.show]:
+        print(f"   {w}")
+    if len(missing) > a.show:
+        print(f"   … and {len(missing) - a.show:,} more")
+    return 1
+
+
 def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -212,6 +243,12 @@ def main():
     p.add_argument("--annotations", required=True)
     p.add_argument("--full-dict", required=True, help="the full word list after the rebuild")
     p.add_argument("--show", type=int, default=40, help="list at most this many lost forms")
+
+    p = sub.add_parser("mustkeep")
+    p.add_argument("--dict", required=True, help="the trimmed word list")
+    p.add_argument("--annotations", required=True)
+    p.add_argument("--words", required=True, help="data/must_keep.txt")
+    p.add_argument("--show", type=int, default=40, help="list at most this many missing words")
 
     for name in ("precision", "coverage"):
         p = sub.add_parser(name)
@@ -233,6 +270,8 @@ def main():
         return cmd_budget(a)
     if a.cmd == "trimloss":
         return cmd_trimloss(a)
+    if a.cmd == "mustkeep":
+        return cmd_mustkeep(a)
     return cmd_precision(a) if a.cmd == "precision" else cmd_coverage(a)
 
 

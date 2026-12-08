@@ -49,8 +49,12 @@ whose word the source still has, so the weekly rebuild can say that the trim nee
 again instead of losing words silently. Entries whose word the source no longer has are not
 listed: hunspell-sk removed them.
 
+`--always FILE` (data/supplement.tsv) names words whose flag-less entries stay whatever the
+plan says: forms the data adds because hunspell-sk lacks them, which no plan made before they
+were added can name.
+
 Usage: apply_plan.py data/dictionary.dict data/annotations.json data/trimmed/keep_entries.tsv \
-           -o data/trimmed/dictionary.dict [--lost lost.txt]
+           -o data/trimmed/dictionary.dict [--lost lost.txt] [--always data/supplement.tsv]
 """
 import argparse
 import collections
@@ -98,11 +102,11 @@ def read_plan(path):
     return plan
 
 
-def apply(body, plan, codes):
+def apply(body, plan, codes, always=frozenset()):
     """Cut the source lines down to the plan; returns (kept lines, by-word matches, lost).
 
     `lost` lists the planned (word, entry id) pairs that matched no entry although the
-    source still has the word."""
+    source still has the word. A flag-less entry whose word is in `always` stays in any case."""
     entries = [line.partition("/")[::2] for line in body]
     ids = [entry_id(flags, codes) for _, flags in entries]
     matched = {(word, eid) for (word, _), eid in zip(entries, ids) if (word, eid) in plan}
@@ -126,6 +130,8 @@ def apply(body, plan, codes):
     for i, ((word, flags), eid) in enumerate(zip(entries, ids)):
         key = by_word.get(i, (word, eid))
         if key not in plan:
+            if word in always and not any(c in codes for c in flags):
+                out.append(f"{word}/{flags}" if flags else word)
             continue
         keep = plan[key]
         if keep is not None:
@@ -146,6 +152,7 @@ def main():
     ap.add_argument("plan")
     ap.add_argument("-o", "--out", required=True)
     ap.add_argument("--lost", help="write the planned entries that could not be matched here")
+    ap.add_argument("--always", help="extra-entries file (data/supplement.tsv) whose words stay")
     a = ap.parse_args()
 
     codes = class_codes(a.annotations)
@@ -154,7 +161,11 @@ def main():
     header = [("# GENERATED FILE — do not edit by hand. Trimmed from data/dictionary.dict by "
                "scripts/apply_plan.py (make trim / make retrim).") if l.startswith("# GENERATED FILE")
               else l for l in header]
-    out, by_word, lost = apply(body, plan, codes)
+    always = set()
+    if a.always:
+        from dic2dict import read_extra_entries
+        always = {form for form, _ in read_extra_entries(a.always)}
+    out, by_word, lost = apply(body, plan, codes, always)
 
     with open(a.out, "w", encoding="utf-8") as f:
         f.write(f"{len(out)}\n")
