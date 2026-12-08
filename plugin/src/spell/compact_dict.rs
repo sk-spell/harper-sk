@@ -184,6 +184,14 @@ impl CompactDictionary {
         (0..self.len()).map(|i| (self.spelling(i), self.metadata(i)))
     }
 
+    /// The spellings of the words at the indices in `range`, in the dictionary's order; a range
+    /// that runs past the end is cut short. For listing the dictionary page by page without
+    /// walking it from the start each time.
+    pub fn spellings(&self, range: std::ops::Range<usize>) -> impl Iterator<Item = &[char]> + '_ {
+        let end = range.end.min(self.len());
+        (range.start.min(end)..end).map(|i| self.spelling(i))
+    }
+
     /// The number of words.
     pub fn len(&self) -> usize {
         self.ids.len()
