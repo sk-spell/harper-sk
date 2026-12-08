@@ -23,6 +23,9 @@ serde_json = "1.0.150"
 getrandom02 = { package = "getrandom", version = "0.2", features = ["custom"] }
 getrandom03 = { package = "getrandom", version = "0.3" }
 
+[build-dependencies]
+fst = "0.4.7"
+
 [dev-dependencies]
 harper-plugin-host = { git = "https://github.com/Dronakurl/harper", rev = "03564c22a77387dae2bf2874978e345948426f4a" }
 

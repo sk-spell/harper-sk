@@ -1,6 +1,7 @@
 //! The Slovak dictionary and suggestion hints.
 
 pub mod compact_dict;
+pub mod frequency;
 
 use std::sync::{Arc, LazyLock};
 

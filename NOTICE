@@ -1,7 +1,7 @@
 harper-sk — Slovak dictionary data for Harper
 =============================================
 
-This repository combines two licences, file by file.
+This repository combines three licences, file by file.
 
 
 Dictionary data — Mozilla Public License 2.0
@@ -30,13 +30,29 @@ The trimmed build (data/trimmed/) keeps a subset of the entries. Entry
 selection was filtered using the lemma frequency list of the
 prim-11.0-public-all corpus, Slovak National Corpus, Ľ. Štúr Institute of
 Linguistics, Slovak Academy of Sciences, v. v. i. <https://korpus.sk>, with
-the OpenSubtitles frequency list (hermitdave/FrequencyWords, MIT) as a
-secondary source.
+the OpenSubtitles frequency list (hermitdave/FrequencyWords; content
+CC BY-SA 4.0, code MIT) as a secondary source.
 
-Those lists are a selection criterion only. No word and no frequency figure
-from them is contained in, or redistributed with, the data in this repository:
-every word comes from hunspell-sk. The lists themselves are not redistributed
-here either.
+For the trim, those lists are a selection criterion only: no word and no
+frequency figure from them is contained in data/dictionary.dict,
+data/annotations.json or data/trimmed/. Every word comes from hunspell-sk.
+The lists themselves are not redistributed here.
+
+
+Frequency classes — Creative Commons Attribution-ShareAlike 4.0
+---------------------------------------------------------------
+
+    data/frequency/classes.tsv
+
+This file assigns each of about 136,000 word forms one of three frequency
+classes (unlisted forms have class 0), used by the plugin to put common words
+first among spelling suggestions of the same kind. The classes are derived
+from the Slovak OpenSubtitles frequency list of hermitdave/FrequencyWords
+<https://github.com/hermitdave/FrequencyWords> (content/2018/sk/sk_full.txt),
+whose content is licensed under CC BY-SA 4.0
+<https://creativecommons.org/licenses/by-sa/4.0/>. The counts were reduced to
+rank classes and only forms contained in hunspell-sk were kept. The file is
+licensed under CC BY-SA 4.0; see data/frequency/README.md.
 
 
 Generator and build tooling — Apache License 2.0
@@ -50,6 +66,7 @@ Generator and build tooling — Apache License 2.0
     scripts/freq_join.py
     scripts/plan_partial.py
     scripts/apply_plan.py
+    scripts/freq_classes.py
     Makefile
 
 Copyright 2026 Branislav Klocok.
@@ -74,13 +91,19 @@ Apache-2.0; the plugin as a whole follows that project's structure.
 
 The built module (harper-sk.wasm) embeds data/trimmed/dictionary.dict and
 data/annotations.json, so the MPL-2.0 terms above apply to that part of it.
+It also embeds the frequency classes of data/frequency/classes.tsv, to which
+the CC BY-SA 4.0 terms above apply.
 
 
-On combining the two
---------------------
+On combining them
+-----------------
 
 MPL-2.0 is a file-level copyleft licence: it governs the files it covers,
 not the whole work it is combined with. The MPL-covered data files stay
 under MPL-2.0 wherever they are redistributed — including inside an
 Apache-2.0 project — provided this notice and the per-file headers travel
 with them. No relicensing of the sk-spell data is performed or required.
+
+data/frequency/classes.tsv stays under CC BY-SA 4.0 in the same way. It is
+kept as a separate file so that the share-alike terms can be met for it and
+for adaptations of it, alongside code and data under other licences.

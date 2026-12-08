@@ -106,6 +106,16 @@ retrim: $(DATA)/dictionary.dict $(DATA)/annotations.json
 	  -o $(TRIM)/dictionary.dict
 	$(PYTHON) scripts/check_data.py budget --dict $(TRIM)/dictionary.dict --annotations $(DATA)/annotations.json
 
+# `make freq-classes` writes the frequency classes the plugin uses to order suggestions
+# (data/frequency/classes.tsv, CC BY-SA 4.0 — see data/frequency/README.md). Like `make trim`
+# it needs the OpenSubtitles list (FREQ_OS); the result is committed.
+.PHONY: freq-classes
+freq-classes: $(DATA)/dictionary.dict $(DATA)/annotations.json scripts/freq_classes.py
+	@test -n "$(FREQ_OS)" || { echo "set FREQ_OS (the OpenSubtitles frequency list)"; exit 1; }
+	@mkdir -p $(DATA)/frequency
+	$(PYTHON) scripts/freq_classes.py --dict $(DATA)/dictionary.dict --annotations $(DATA)/annotations.json \
+	  --os $(FREQ_OS) -o $(DATA)/frequency/classes.tsv
+
 # `clean` removes everything generated, but not the trim plan: keep_entries.tsv and report.txt
 # are committed and cannot be rebuilt without the frequency lists. `clean-plan` removes them too.
 .PHONY: clean-plan

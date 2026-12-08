@@ -6,6 +6,8 @@
 //! - the dictionary pack slot: `pack/slovak.pack` (or `pack/slovak-full.pack`) if it exists and
 //!   was baked from exactly these data and this code, else an empty file, in which case the
 //!   dictionary is expanded from the word list at first use (see `just bake-pack`);
+//! - the frequency classes: `../data/frequency/classes.tsv` built into an FST map
+//!   (`OUT_DIR/frequency.fst`), used to order spelling suggestions;
 //! - the Weir rule module (`src/linting/weir_rules/*.weir`, one rule per file, with one test per
 //!   rule). Each rule has its message in English (`message`, as Weir expects) and in Slovak
 //!   (`messageSk`); the Slovak copy of the rule is written to `OUT_DIR` with `messageSk` as its
@@ -20,6 +22,7 @@ fn main() {
     let out_dir = PathBuf::from(std::env::var_os("OUT_DIR").unwrap());
     let stamp = data(&out_dir);
     pack(&out_dir, stamp);
+    frequency(&out_dir);
     weir_rules(&out_dir);
 }
 
@@ -92,6 +95,37 @@ fn pack(out_dir: &Path, stamp: u64) {
     }
     fs::write(&dest, if current { &bytes[..] } else { &[] }).unwrap();
     println!("cargo:rustc-env=SK_PACK_FILE={}", dest.display());
+}
+
+/// The frequency classes (`form<TAB>class`, `#` comments) as an FST map from the lowercase
+/// form to its class.
+fn frequency(out_dir: &Path) {
+    let dir = std::env::var_os("SK_DATA_DIR")
+        .map(PathBuf::from)
+        .unwrap_or_else(|| PathBuf::from("../data"));
+    let source = dir.join("frequency/classes.tsv");
+    println!("cargo:rerun-if-changed={}", source.display());
+    let text = fs::read_to_string(&source)
+        .unwrap_or_else(|e| panic!("cannot read {}: {e}", source.display()));
+    let mut rows: Vec<(&str, u64)> = text
+        .lines()
+        .filter(|l| !l.is_empty() && !l.starts_with('#'))
+        .map(|l| {
+            let (word, class) = l
+                .split_once('\t')
+                .unwrap_or_else(|| panic!("bad line in {}: {l}", source.display()));
+            (word, class.parse().unwrap())
+        })
+        .collect();
+    rows.sort_unstable();
+    rows.dedup_by(|a, b| a.0 == b.0);
+    let mut builder = fst::MapBuilder::memory();
+    for (word, class) in rows {
+        builder.insert(word, class).unwrap();
+    }
+    let dest = out_dir.join("frequency.fst");
+    fs::write(&dest, builder.into_inner().unwrap()).unwrap();
+    println!("cargo:rustc-env=SK_FREQUENCY_FST={}", dest.display());
 }
 
 fn weir_rules(out_dir: &Path) {
