@@ -215,7 +215,9 @@ This repository is deliberately mixed, file by file:
 
 - **`data/` — MPL-2.0**, inherited from hunspell-sk. Not relicensed.
 - **`data/frequency/classes.tsv` — CC BY-SA 4.0**, derived from the OpenSubtitles
-  frequency list.
+  frequency list. The classes are compiled into `harper-sk.wasm`, so the module and any
+  package that carries it contain them; the licence text is in
+  [`LICENSE-CC-BY-SA-4.0`](LICENSE-CC-BY-SA-4.0).
 - **`scripts/`, `Makefile` — Apache-2.0**, so the tooling can be contributed to
   Harper itself if that turns out to be useful.
 - **`plugin/` — Apache-2.0**, like Harper; two files come from
