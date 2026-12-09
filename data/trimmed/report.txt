@@ -1,16 +1,16 @@
 # Trim plan: budget 900,000 distinct word forms, 900,000 used.
-# Entries kept whole: 45,271 · kept in part (some paradigm cells only): 55,722.
+# Entries kept whole: 48,866 · kept in part (some paradigm cells only): 54,880.
 # Distinct forms are what Harper's memory scales with; Harper itself counts slightly
 # fewer words, because it folds case (Automattic/harper#2411) — see check_data.py budget.
 
 pos           entries    whole  partial
-adjective     674,104    7,537   19,868
-(none)         65,707   23,698      112
-noun           39,796    8,591   22,724
-verb           16,334    1,329   12,219
+adjective     674,104    8,417   20,010
+(none)         65,711   25,662      112
+noun           39,796    9,460   21,831
+verb           16,334    1,216   12,119
 number          2,102    2,102        0
-adverb          2,085      918      798
-acronym           927      829        0
+adverb          2,085      873      807
+acronym           927      869        0
 pronoun           112      112        0
 preposition        72       72        0
 conjunction        43       43        0

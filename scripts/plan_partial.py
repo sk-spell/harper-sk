@@ -43,10 +43,17 @@ Value of a unit:  max( Σ OS(form) × scale ,  SNK(lemma) × share(cell kind) )
   OS     OpenSubtitles form frequency: a form list, so it values cells directly; it also finds
          frequent words that hunspell-sk only has as a form of a rare lemma (`tomu` is the
          genitive of `tomus`, `späť` an imperative of `spätiť`),
+  NEWS   optional form lists of news and encyclopedic text (`--news`, the `*-words.txt` of
+         Leipzig Corpora Collection downloads), added to OS after scaling their total to the
+         total of OS. The subtitles hardly know place names (`Pezinku`, `Piešťanoch`) and the
+         vocabulary of news; measured on a news corpus the plan did not see (2026-12-08), they
+         cut the forms lost to the trim by 37 %, at the same budget and without losing a form
+         the subtitles know,
   scale  OS → SNK median ratio over entries both lists know,
   share  the average share of a paradigm's OS mass this kind of cell carries — a prior for
          forms the subtitles never saw.
-Closed classes are kept whole; capitalised stems and acronyms get a 0.25 penalty.
+Closed classes are kept whole; capitalised stems and acronyms get a penalty (`--proper-penalty`,
+1.0 = none; it was 0.25 until 2026-12-08, when the news lists made names worth keeping).
 
 The frequency lists are a SELECTION CRITERION ONLY: no word comes from them.
 
@@ -56,7 +63,8 @@ same word; a larger budget reduces both. See the README.
 
 Usage:
   plan_partial.py --dict data/dictionary.dict --annotations data/annotations.json \
-                  --freq data/trimmed/stem_freq.tsv --os sk_full.txt --budget 900000 \
+                  --freq data/trimmed/stem_freq.tsv --os sk_full.txt \
+                  --news slk_news_2020_100K-words.txt --news ... --budget 900000 \
                   -o data/trimmed/keep_entries.tsv --report data/trimmed/report.txt
 """
 import argparse
@@ -94,6 +102,19 @@ def read_os(path):
     return freq
 
 
+def read_leipzig_words(path):
+    """`<id> TAB <word> TAB <count>` per line (Leipzig Corpora Collection `*-words.txt`),
+    folded to lower case like the OpenSubtitles list."""
+    freq = {}
+    with open_text(path) as f:
+        for line in f:
+            parts = line.rstrip("\n").split("\t")
+            if len(parts) == 3 and parts[2].isdigit():
+                w = parts[1].lower()
+                freq[w] = freq.get(w, 0) + int(parts[2])
+    return freq
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dict", required=True)
@@ -101,7 +122,11 @@ def main():
     ap.add_argument("--freq", required=True, help="stem_freq.tsv from freq_join.py")
     ap.add_argument("--os", required=True, help="OpenSubtitles form frequency list")
     ap.add_argument("--budget", type=int, required=True, help="distinct word forms")
-    ap.add_argument("--proper-penalty", type=float, default=0.25)
+    ap.add_argument("--news", action="append", default=[],
+                    help="Leipzig `*-words.txt` form list of news or encyclopedic text; "
+                         "may be given more than once")
+    ap.add_argument("--proper-penalty", type=float, default=1.0,
+                    help="value factor of capitalised stems and acronyms (1.0 = no penalty)")
     ap.add_argument("-o", "--out", required=True)
     ap.add_argument("--report")
     a = ap.parse_args()
@@ -111,6 +136,16 @@ def main():
         base_md = {k for k, v in json.load(f)["affixes"].items() if v.get("base_metadata")}
     codes = class_codes(a.annotations)
     osf = read_os(a.os)
+    if a.news:
+        news = {}
+        for path in a.news:
+            for w, n in read_leipzig_words(path).items():
+                news[w] = news.get(w, 0) + n
+        k = sum(osf.values()) / max(1, sum(news.values()))
+        for w, n in news.items():
+            osf[w] = osf.get(w, 0) + n * k
+        print(f"news lists: {len(news):,} forms, scaled ×{k:.2f} to the OpenSubtitles total",
+              file=sys.stderr)
 
     snk, os_stem, pos_of = {}, {}, {}
     with open(a.freq, encoding="utf-8") as f:

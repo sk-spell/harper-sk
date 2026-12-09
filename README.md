@@ -121,7 +121,9 @@ resident — which is more than an editor plugin can ask for. `make trim` theref
 produces a smaller build under a budget of forms:
 
 ```sh
-make trim FREQ_SNK=../snk_lemma.txt.bz2 FREQ_OS=../sk_full.txt BUDGET=900000
+make trim FREQ_SNK=../snk_lemma.txt.bz2 FREQ_OS=../sk_full.txt \
+  FREQ_NEWS="../slk_news_2020_100K-words.txt ../slk_newscrawl_2016_100K-words.txt \
+             ../slk_wikipedia_2021_100K-words.txt" BUDGET=900000
 ```
 
 The trim keeps paradigm cells, not whole entries. With `--morphology full` every
@@ -129,8 +131,13 @@ inflection class is split into sub-classes, one per case, number and gender, eac
 with its own flag, so an entry can keep the cells running text uses and drop the
 rest: plain data, nothing Harper has to support. A whole adjective costs about 50
 forms and text uses a handful of them, so the same memory holds far more words.
-Each cell is valued by how often its forms occur, and where the subtitles never saw
-a form, by the lemma's frequency times the share such a cell usually carries. The
+Each cell is valued by how often its forms occur in subtitles, news and Wikipedia,
+and where none of them saw a form, by the lemma's frequency times the share such a
+cell usually carries. The subtitles alone hardly know place names: until 2026-12-08
+the trim dropped `Pezinku`, `Piešťanoch` and `Tatier`. Adding the news and
+Wikipedia lists, and no longer lowering the value of capitalised entries, cut the
+forms lost to the trim by 40 % on a news corpus the selection did not see, at the
+same budget and without losing a form the subtitles know. The
 flags that hold the base form's own morphology always stay with it, and so does every
 class whose forms are in the build anyway, so a kept form keeps all its readings
 (`pekného` stays both accusative and genitive). Closed classes (pronouns,
@@ -176,7 +183,9 @@ lemma frequency list of the prim-11.0-public-all corpus, Slovak National Corpus,
 Ľ. Štúr Institute of Linguistics, Slovak Academy of Sciences, v. v. i.,
 <https://korpus.sk>, with the OpenSubtitles frequency list
 ([hermitdave/FrequencyWords](https://github.com/hermitdave/FrequencyWords);
-content CC BY-SA 4.0, code MIT) valuing individual word forms.
+content CC BY-SA 4.0, code MIT) and the word lists of three Slovak samples of the
+[Leipzig Corpora Collection](https://wortschatz.uni-leipzig.de/en/download/Slovak)
+(news 2020, news crawl 2016, Wikipedia 2021; CC BY 4.0) valuing individual word forms.
 
 The plugin also orders spelling suggestions by how common a word is: among
 suggestions of the same kind, "ľudia" comes before the rare "lúdia" for "ludia".

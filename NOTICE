@@ -31,7 +31,11 @@ selection was filtered using the lemma frequency list of the
 prim-11.0-public-all corpus, Slovak National Corpus, Ľ. Štúr Institute of
 Linguistics, Slovak Academy of Sciences, v. v. i. <https://korpus.sk>, with
 the OpenSubtitles frequency list (hermitdave/FrequencyWords; content
-CC BY-SA 4.0, code MIT) as a secondary source.
+CC BY-SA 4.0, code MIT) and the word lists of the Leipzig Corpora Collection
+samples slk_news_2020_100K, slk_newscrawl_2016_100K and slk_wikipedia_2021_100K
+(D. Goldhahn, T. Eckart, U. Quasthoff: Building Large Monolingual Dictionaries
+at the Leipzig Corpora Collection: From 100 to 200 Languages, LREC 2012; CC BY 4.0
+<https://wortschatz.uni-leipzig.de/en/download>) as secondary sources.
 
 For the trim, those lists are a selection criterion only: no word and no
 frequency figure from them is contained in data/dictionary.dict,
