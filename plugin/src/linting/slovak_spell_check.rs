@@ -221,7 +221,10 @@ impl<T: Dictionary> Linter for SlovakSpellCheck<T> {
     }
 
     fn description(&self) -> &str {
-        "Checks for spelling errors in Slovak text"
+        self.language.pick(
+            "Hľadá preklepy v slovenskom texte.",
+            "Checks for spelling errors in Slovak text",
+        )
     }
 }
 

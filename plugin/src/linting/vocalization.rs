@@ -179,7 +179,10 @@ impl<T: Dictionary> Linter for SlovakVocalization<T> {
     }
 
     fn description(&self) -> &str {
-        "Checks that the prepositions s, z, k and v take the vocalized form so, zo, ku and vo where Slovak requires it"
+        self.language.pick(
+            "Kontroluje, či predložky s, z, k a v majú tvar so, zo, ku a vo tam, kde ho slovenčina vyžaduje.",
+            "Checks that the prepositions s, z, k and v take the vocalized form so, zo, ku and vo where Slovak requires it",
+        )
     }
 }
 
