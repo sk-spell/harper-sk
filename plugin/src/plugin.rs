@@ -234,6 +234,30 @@ mod tests {
     use super::Slovak;
 
     /// Hosts find the plugin by these names, e.g. a harper-ls setting `"dialect": "Slovak"`.
+    /// The descriptions in the settings follow the message language, like the messages
+    /// (ADR-0019 in the project notes): Slovak by default, English for another interface.
+    #[test]
+    fn descriptions_follow_the_message_language() {
+        let mut plugin = Slovak::new();
+        let slovak = plugin.lint_descriptions();
+        // Every rule in the settings has one.
+        assert_eq!(slovak.len(), plugin.default_config().len());
+        for (rule, description) in &slovak {
+            assert!(
+                !description.is_empty() && !description.starts_with("Checks"),
+                "{rule}: {description}"
+            );
+        }
+        assert!(slovak["SlovakSpacing"].starts_with("Hľadá dve medzery"));
+        assert!(slovak["VDnes"].starts_with("Opravuje"));
+
+        plugin.set_message_language(Some("en-GB"));
+        let english = plugin.lint_descriptions();
+        assert_eq!(english.len(), slovak.len());
+        assert!(english["SlovakSpacing"].starts_with("Checks for two spaces"));
+        assert!(english["VDnes"].starts_with("Corrects"));
+    }
+
     #[test]
     fn straight_quotes_are_off_by_default() {
         let config = Slovak::new().default_config();

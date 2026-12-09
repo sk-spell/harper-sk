@@ -85,7 +85,10 @@ impl Linter for SlovakCommaBeforeListEnding {
     }
 
     fn description(&self) -> &str {
-        "Checks for a comma before atď., a pod., a i. and a podobne, which close a list without one"
+        self.language.pick(
+            "Hľadá čiarku pred atď., a pod., a i. a pred spojením a podobne, ktoré uzatvárajú výpočet bez čiarky.",
+            "Checks for a comma before atď., a pod., a i. and a podobne, which close a list without one",
+        )
     }
 }
 
@@ -158,7 +161,10 @@ impl Linter for SlovakNumeralEnding {
     }
 
     fn description(&self) -> &str {
-        "Checks for a numeral written with a spelled-out ending, such as 20-tich or 6-tej"
+        self.language.pick(
+            "Hľadá číslovku s vypísanou koncovkou, napríklad 20-tich alebo 6-tej.",
+            "Checks for a numeral written with a spelled-out ending, such as 20-tich or 6-tej",
+        )
     }
 }
 

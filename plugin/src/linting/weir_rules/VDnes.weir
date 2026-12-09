@@ -3,6 +3,7 @@ expr main (v dnes)
 let message "The correct phrase is `dnes` without the preposition `v`."
 let messageSk "Správne je `dnes` bez predložky `v`."
 let description "Corrects the redundant preposition `v` before `dnes` (today). In Slovak, `dnes` is used standalone."
+let descriptionSk "Opravuje nadbytočnú predložku `v` pred slovom `dnes`, ktoré sa píše samostatne."
 let kind "Redundancy"
 let becomes "dnes"
 

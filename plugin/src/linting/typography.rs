@@ -3,7 +3,8 @@
 //!
 //! - `SlovakSpacing`: two spaces between words, a space before `,` `.` `;` `!` `?`, and no space
 //!   after a comma between two words (`slovo,slovo`). A space before `:` is left alone, because
-//!   bibliographic references write `Bratislava : Tatran` (sk-spell/harper-sk#53).
+//!   bibliographic references write `Bratislava : Tatran` (sk-spell/harper-sk#53). One of the two
+//!   spaces may be a no-break space, which rich text editors write (sk-spell/harper-sk#59).
 //! - `SlovakSentenceStart`: a sentence that starts with a small letter. Off by default: measured
 //!   at about 84 %, because hunspell-sk knows many abbreviations as words (`tzn`, `zdrav`,
 //!   `orig`) and a `!` is often part of a name (`Viva Musica!`; sk-spell/harper-sk#54).
@@ -17,7 +18,7 @@
 
 use harper_core::linting::{Lint, LintKind, Linter, Suggestion};
 use harper_core::spell::Dictionary;
-use harper_core::{Document, Punctuation, Span, TokenKind, TokenStringExt};
+use harper_core::{Document, Punctuation, Span, Token, TokenKind, TokenStringExt};
 
 use crate::messages::MessageLanguage;
 
@@ -29,6 +30,22 @@ fn lint(span: Span<char>, kind: LintKind, message: String, fix: Suggestion) -> L
         suggestions: vec![fix],
         priority: 31,
     }
+}
+
+/// A space the rules treat like a regular one: the no-break space (U+00A0), which rich text
+/// editors such as Thunderbird's write for the second of two spaces.
+fn is_space(c: char) -> bool {
+    c == ' ' || c == '\u{a0}'
+}
+
+/// A token that is only white space. The lexer does not count a no-break space as white space,
+/// so a sentence after `.\u{a0} ` would otherwise start with it (sk-spell/harper-sk#59).
+fn is_blank(document: &Document, token: &Token) -> bool {
+    token.kind.is_whitespace()
+        || document
+            .get_span_content(&token.span)
+            .iter()
+            .all(|c| c.is_whitespace())
 }
 
 fn replace(text: &str) -> Suggestion {
@@ -54,10 +71,11 @@ impl Linter for SlovakSpacing {
 
         while i < source.len() {
             let c = source[i];
-            // Two or more spaces between two non-space characters on one line.
-            if c == ' ' && i > 0 && !source[i - 1].is_whitespace() {
+            // Two or more spaces between two non-space characters on one line; one of them may
+            // be a no-break space (sk-spell/harper-sk#59).
+            if is_space(c) && i > 0 && !source[i - 1].is_whitespace() {
                 let mut end = i;
-                while source.get(end) == Some(&' ') {
+                while source.get(end).is_some_and(|&c| is_space(c)) {
                     end += 1;
                 }
                 if end - i >= 2 && source.get(end).is_some_and(|c| !c.is_whitespace()) {
@@ -76,6 +94,7 @@ impl Linter for SlovakSpacing {
                 }
                 // A space before punctuation that sits on the word before it.
                 if end - i == 1
+                    && c == ' '
                     && let Some(&mark) = source.get(end)
                     && matches!(mark, ',' | ';' | '!' | '?' | '.')
                     && source[i - 1].is_alphabetic()
@@ -119,7 +138,10 @@ impl Linter for SlovakSpacing {
     }
 
     fn description(&self) -> &str {
-        "Checks for two spaces between words, a space before punctuation and a missing space after a comma"
+        self.language.pick(
+            "Hľadá dve medzery medzi slovami, medzeru pred interpunkciou a chýbajúcu medzeru za čiarkou.",
+            "Checks for two spaces between words, a space before punctuation and a missing space after a comma",
+        )
     }
 }
 
@@ -180,7 +202,7 @@ impl<T: Dictionary> Linter for SlovakSentenceStart<T> {
         for paragraph in document.iter_paragraphs() {
             let mut previous_ended = true;
             for sentence in paragraph.iter_sentences() {
-                let last = sentence.iter().rposition(|t| !t.kind.is_whitespace());
+                let last = sentence.iter().rposition(|t| !is_blank(document, t));
                 let ended = last.is_some_and(|i| {
                     let terminator = &sentence[i];
                     if !terminator.kind.is_sentence_terminator() {
@@ -205,7 +227,7 @@ impl<T: Dictionary> Linter for SlovakSentenceStart<T> {
                                 .is_some_and(|c| !c.is_whitespace());
                     !shortened && !glued
                 });
-                let Some(first) = sentence.iter().find(|t| !t.kind.is_whitespace()) else {
+                let Some(first) = sentence.iter().find(|t| !is_blank(document, t)) else {
                     continue;
                 };
                 // The text before this sentence must have ended with `.`, `!` or `?`; the
@@ -252,7 +274,10 @@ impl<T: Dictionary> Linter for SlovakSentenceStart<T> {
     }
 
     fn description(&self) -> &str {
-        "Checks that a sentence starts with a capital letter"
+        self.language.pick(
+            "Kontroluje, či sa veta začína veľkým písmenom.",
+            "Checks that a sentence starts with a capital letter",
+        )
     }
 }
 
@@ -303,7 +328,10 @@ impl Linter for SlovakStraightQuotes {
     }
 
     fn description(&self) -> &str {
-        "Checks for straight quotation marks instead of Slovak ones"
+        self.language.pick(
+            "Hľadá rovné úvodzovky namiesto slovenských „…“.",
+            "Checks for straight quotation marks instead of Slovak ones",
+        )
     }
 }
 
@@ -393,7 +421,10 @@ impl Linter for SlovakNumberUnit {
     }
 
     fn description(&self) -> &str {
-        "Checks for a number written together with %, °C, a unit or §"
+        self.language.pick(
+            "Hľadá číslo napísané spolu so značkou %, °C, jednotkou alebo so znakom §.",
+            "Checks for a number written together with %, °C, a unit or §",
+        )
     }
 }
 
@@ -442,10 +473,7 @@ impl Linter for SlovakGreetingComma {
 
         for paragraph in document.iter_paragraphs() {
             for sentence in paragraph.iter_sentences() {
-                let words: Vec<_> = sentence
-                    .iter()
-                    .filter(|t| !matches!(t.kind, TokenKind::Space(_) | TokenKind::Newline(_)))
-                    .collect();
+                let words: Vec<_> = sentence.iter().filter(|t| !is_blank(document, t)).collect();
                 for greeting in GREETINGS {
                     if words.len() <= greeting.len() {
                         continue;
@@ -494,7 +522,10 @@ impl Linter for SlovakGreetingComma {
     }
 
     fn description(&self) -> &str {
-        "Checks for a comma after a greeting followed by a name, as in Ahoj, Peter"
+        self.language.pick(
+            "Hľadá chýbajúcu čiarku za pozdravom pred oslovením, napríklad Ahoj, Peter.",
+            "Checks for a comma after a greeting followed by a name, as in Ahoj, Peter",
+        )
     }
 }
 
@@ -530,6 +561,44 @@ mod tests {
     }
 
     const SK: MessageLanguage = MessageLanguage::Slovak;
+
+    /// Rich text editors (Thunderbird) store the second of two spaces as a no-break space
+    /// (sk-spell/harper-sk#59).
+    #[test]
+    fn no_break_space() {
+        let mut r = SlovakSpacing::in_language(SK);
+        assert_eq!(
+            run(&mut r, "Toto je\u{a0} veta."),
+            vec![pair("\u{a0} ", " ")]
+        );
+        assert_eq!(
+            run(&mut r, "Toto je \u{a0}veta."),
+            vec![pair(" \u{a0}", " ")]
+        );
+        assert_eq!(
+            run(&mut r, "Toto je\u{a0}\u{a0}veta."),
+            vec![pair("\u{a0}\u{a0}", " ")]
+        );
+        // One no-break space is how `5 kg` and `§ 12` should be written.
+        assert!(run(&mut r, "Kúpil 5\u{a0}kg a podľa §\u{a0}12 aj viac.").is_empty());
+        assert!(run(&mut r, "Prišiel\u{a0}, ale odišiel.").is_empty());
+
+        let mut g = SlovakGreetingComma::in_language(SK);
+        for text in [
+            "Kúpil 5kg.\u{a0} Ahoj Peter, ako sa máš?",
+            "Kúpil chlieb.\u{a0} Ahoj Peter, ako sa máš?",
+            "\u{a0}Ahoj Peter, ako sa máš?",
+        ] {
+            assert_eq!(run(&mut g, text), vec![pair("Ahoj", "+,")], "{text:?}");
+        }
+
+        let dictionary = slovak_dictionary();
+        let mut s = SlovakSentenceStart::in_language(dictionary, SK);
+        assert_eq!(
+            run(&mut s, "Prišiel domov.\u{a0} potom odišiel."),
+            vec![pair("potom", "Potom")]
+        );
+    }
 
     #[test]
     fn spacing() {

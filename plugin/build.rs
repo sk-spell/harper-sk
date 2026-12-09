@@ -9,9 +9,9 @@
 //! - the frequency classes: `../data/frequency/classes.tsv` built into an FST map
 //!   (`OUT_DIR/frequency.fst`), used to order spelling suggestions;
 //! - the Weir rule module (`src/linting/weir_rules/*.weir`, one rule per file, with one test per
-//!   rule). Each rule has its message in English (`message`, as Weir expects) and in Slovak
-//!   (`messageSk`); the Slovak copy of the rule is written to `OUT_DIR` with `messageSk` as its
-//!   message.
+//!   rule). Each rule has its message and description in English (`message`, `description`, as
+//!   Weir expects) and in Slovak (`messageSk`, `descriptionSk`); the Slovak copy of the rule is
+//!   written to `OUT_DIR` with the Slovak ones in their place.
 //!
 //! `SK_DATA_DIR` overrides where the data are read from.
 
@@ -215,8 +215,8 @@ fn weir_rules(out_dir: &Path) {
     println!("cargo:rustc-env=SLOVAK_WEIR_RULE_LIST={}", dest.display());
 }
 
-/// The rule `source` with its Slovak message (`let messageSk "..."`) in place of the English
-/// one (`let message "..."`). Every rule must have both.
+/// The rule `source` with its Slovak message and description (`let messageSk "..."`,
+/// `let descriptionSk "..."`) in place of the English ones. Every rule must have all four.
 fn slovak_copy(name: &str, source: &str) -> String {
     let value_of = |key: &str| {
         let prefix = format!("let {key} ");
@@ -229,12 +229,22 @@ fn slovak_copy(name: &str, source: &str) -> String {
         assert!(lines.next().is_none(), "{name}.weir sets `{key}` twice");
         line.to_owned()
     };
-    let english = value_of("message");
-    let slovak = value_of("messageSk");
-    let replaced = slovak.replacen("let messageSk ", "let message ", 1);
+    let swaps: Vec<(String, String)> = ["message", "description"]
+        .iter()
+        .map(|key| {
+            let slovak = value_of(&format!("{key}Sk"));
+            let replaced = slovak.replacen(&format!("let {key}Sk "), &format!("let {key} "), 1);
+            (value_of(key), replaced)
+        })
+        .collect();
     source
         .lines()
-        .map(|l| if l == english { replaced.as_str() } else { l })
+        .map(|l| {
+            swaps
+                .iter()
+                .find(|(english, _)| l == english)
+                .map_or(l, |(_, slovak)| slovak.as_str())
+        })
         .collect::<Vec<_>>()
         .join("\n")
         + "\n"

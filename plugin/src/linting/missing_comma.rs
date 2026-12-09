@@ -334,13 +334,25 @@ impl Linter for SlovakMissingComma {
 
     fn description(&self) -> &str {
         match self.clause_word {
-            ClauseWord::Ze => "Checks for a missing comma before the conjunction že",
-            ClauseWord::Ktory => "Checks for a missing comma before the relative pronoun ktorý",
+            ClauseWord::Ze => self.language.pick(
+            "Hľadá chýbajúcu čiarku pred spojkou že.",
+            "Checks for a missing comma before the conjunction že",
+        ),
+            ClauseWord::Ktory => self.language.pick(
+            "Hľadá chýbajúcu čiarku pred vzťažným zámenom ktorý.",
+            "Checks for a missing comma before the relative pronoun ktorý",
+        ),
             ClauseWord::PrepositionKtory => {
-                "Checks for a missing comma before a preposition with the relative pronoun ktorý"
+                self.language.pick(
+            "Hľadá chýbajúcu čiarku pred predložkou so vzťažným zámenom ktorý.",
+            "Checks for a missing comma before a preposition with the relative pronoun ktorý",
+        )
             }
             ClauseWord::Subordinator => {
-                "Checks for a missing comma before the conjunctions aby, lebo, pretože, keďže, hoci, ak and kým"
+                self.language.pick(
+            "Hľadá chýbajúcu čiarku pred spojkami aby, lebo, pretože, keďže, hoci, ak a kým.",
+            "Checks for a missing comma before the conjunctions aby, lebo, pretože, keďže, hoci, ak and kým",
+        )
             }
         }
     }
