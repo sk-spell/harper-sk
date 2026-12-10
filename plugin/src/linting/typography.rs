@@ -12,7 +12,10 @@
 //!   because code and technical text use them on purpose (sk-spell/harper-sk#55).
 //! - `SlovakNumberUnit`: a number written together with `%`, `°C`, a unit or after `§`:
 //!   `11%` → `11 %`, `12°C` → `12 °C`, `500MHz` → `500 MHz`, `§12` → `§ 12`
-//!   (sk-spell/harper-sk#56).
+//!   (sk-spell/harper-sk#56). The space belongs there also when the number and the sign stand for
+//!   an adjective (`5 % roztok`) and before a suffix (`20%-ný` → `20 %-ný`): STN 01 6910 as the
+//!   language advice of the Ľ. Štúr Institute of Linguistics (JÚĽŠ SAV) explains it. Other units
+//!   with a suffix (`5km-ový`) are left alone.
 //! - `SlovakGreetingComma`: a greeting followed by a name without a comma: `Ahoj Peter` →
 //!   `Ahoj, Peter` (sk-spell/harper-sk#57).
 //! - `SlovakDash`: a hyphen with a space on both sides, where Slovak writes a dash:
@@ -403,9 +406,9 @@ impl Linter for SlovakNumberUnit {
             else {
                 continue;
             };
-            // `20%-ný`, `5km-ový`: an adjective, written together on purpose.
+            // `5km-ový`: left alone; `20%-ný` is written `20 %-ný` (STN 01 6910).
             let after = i + 1 + unit.chars().count();
-            if source.get(after) == Some(&'-') {
+            if source.get(after) == Some(&'-') && !matches!(*unit, "%" | "‰") {
                 continue;
             }
             let number_start = source[..=i]
@@ -779,8 +782,14 @@ mod tests {
             run(&mut r, "Prešiel 2,5km pešo."),
             vec![pair("2,5km", "2,5 km")]
         );
+        assert_eq!(
+            run(&mut r, "Je to 20%-ný podiel."),
+            vec![pair("20%", "20 %")]
+        );
+        assert_eq!(run(&mut r, "Obsah 3‰-ný."), vec![pair("3‰", "3 ‰")]);
         for text in [
-            "Rast bol 11 % a 20%-ný podiel.",
+            "Rast bol 11 % a 20 %-ný podiel.",
+            "Trasa 5km-ová.",
             "Model A4 a cesta D1 a 3D tlač.",
             "Volal 5x a mal 4G sieť.",
             "Podľa § 12 zákona.",
