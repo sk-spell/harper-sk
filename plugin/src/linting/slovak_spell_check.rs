@@ -77,12 +77,33 @@ impl<T: Dictionary> SlovakSpellCheck<T> {
             self.hints,
         );
         let ranked = order_by_frequency(word, ranked, self.hints, frequency_class);
-        let suggestions = merge_case_variants(word, ranked)
-            .into_iter()
-            .take(Self::MAX_SUGGESTIONS)
-            .collect();
+        let mut suggestions: Vec<Vec<char>> = merge_case_variants(word, ranked);
+        let mut by_case = self.case_corrections(word);
+        // The capitalization fix of the same word ("usa" → "USA") first, unless the best edit is
+        // one of the most common words ("co" → "čo" before "CO"). The frequency of the fix itself
+        // says nothing: the classes ignore case, so "CO" would count as the frequent "co".
+        let best_is_more_common = !by_case.is_empty()
+            && suggestions
+                .first()
+                .is_some_and(|best| frequency_class(best) == 3);
+        suggestions.retain(|s| !by_case.contains(s));
+        let at = usize::from(best_is_more_common).min(suggestions.len());
+        suggestions.splice(at..at, by_case.drain(..));
+        suggestions.truncate(Self::MAX_SUGGESTIONS);
 
         match_capitalization(word, suggestions)
+    }
+
+    /// Dictionary spellings of the same word that differ from `word` only in case ("USA" for
+    /// "usa"). The edit-distance search leaves them out, because they are the same word to it.
+    fn case_corrections(&self, word: &[char]) -> Vec<Vec<char>> {
+        let mut out: Vec<Vec<char>> = Vec::new();
+        for spelling in self.dictionary.get_correct_capitalizations_of(word) {
+            if !capitalization_allows(spelling, word) && !out.iter().any(|s| s == spelling) {
+                out.push(spelling.to_vec());
+            }
+        }
+        out
     }
 }
 
@@ -173,6 +194,41 @@ fn match_capitalization(word: &[char], suggestions: Vec<Vec<char>>) -> Vec<Vec<c
     out
 }
 
+/// Is `word` in the dictionary with a capitalization that allows it to be written this way?
+///
+/// The dictionary looks words up regardless of case, so "co" would pass because of the
+/// abbreviation "CO" and "bratislavu" because of the name. As in hunspell, a dictionary word in
+/// lowercase may also be written with a capital first letter (at the start of a sentence) or all
+/// in capitals, a word with a capital first letter may also be written all in capitals, and any
+/// other spelling ("USA", "iPhone") only as it is or all in capitals.
+fn is_spelled_correctly(dictionary: &impl Dictionary, word: &[char]) -> bool {
+    dictionary
+        .get_correct_capitalizations_of(word)
+        .any(|spelling| capitalization_allows(spelling, word))
+}
+
+/// May the dictionary spelling `spelling` be written as `written`? Both are the same word up
+/// to case.
+fn capitalization_allows(spelling: &[char], written: &[char]) -> bool {
+    if spelling == written {
+        return true;
+    }
+    let has_letters = written.iter().any(|c| c.is_alphabetic());
+    if has_letters && written.iter().all(|c| !c.is_lowercase()) {
+        return true;
+    }
+    let (Some((first, rest)), Some((w_first, w_rest))) =
+        (spelling.split_first(), written.split_first())
+    else {
+        return false;
+    };
+    // A lowercase dictionary word with a capital first letter.
+    first.is_lowercase()
+        && w_first.is_uppercase()
+        && rest == w_rest
+        && rest.iter().all(|c| !c.is_uppercase())
+}
+
 /// Is the word at `span` an abbreviation whose full stop the parser gave back as the end of the
 /// sentence ("a pod" in "… a pod. Kúpili sme …")? The stop right after it completes it.
 fn is_abbreviation_before_its_stop(source: &[char], span: Span<char>) -> bool {
@@ -191,7 +247,7 @@ impl<T: Dictionary> Linter for SlovakSpellCheck<T> {
                 for word in sentence.iter_words() {
                     let word_chars = document.get_span_content(&word.span);
 
-                    if self.dictionary.contains_word(word_chars)
+                    if is_spelled_correctly(&self.dictionary, word_chars)
                         || is_abbreviation(word_chars)
                         || is_abbreviation_before_its_stop(document.get_source(), word.span)
                     {
@@ -264,6 +320,58 @@ mod tests {
             .into_iter()
             .map(|lint| lint.message)
             .collect()
+    }
+
+    fn flagged_words(text: &str) -> Vec<String> {
+        let dictionary = slovak_dictionary();
+        let document = Document::new(text, &PlainSlovak, &*dictionary);
+        let mut check = SlovakSpellCheck::new(dictionary.clone());
+        check
+            .lint(&document)
+            .into_iter()
+            .map(|lint| document.get_span_content_str(&lint.span))
+            .collect()
+    }
+
+    #[test]
+    fn lowercase_name_or_abbreviation_is_flagged() {
+        // sk-spell/harper-sk#62: "co" passed because of "CO", "bratislavu" because of the name.
+        let flagged = flagged_words(
+            "Neviem, co mám robiť. Bol v usa a na slovensku, videl som bratislavu. Mám dph a sr.",
+        );
+        assert_eq!(
+            flagged,
+            ["co", "usa", "slovensku", "bratislavu", "dph", "sr"],
+            "got {flagged:?}"
+        );
+    }
+
+    #[test]
+    fn capitalization_the_dictionary_allows_passes() {
+        let text = "Čo mám robiť? Bol v USA a na Slovensku, videl som Bratislavu. \
+                    Dom je ČO a BRATISLAVA je DPH. Mám DPH a SR.";
+        assert_eq!(flagged_words(text), Vec::<String>::new());
+    }
+
+    #[test]
+    fn mixed_capitalization_of_an_abbreviation_is_flagged() {
+        assert_eq!(flagged_words("Bol v Usa a mám Dph."), ["Usa", "Dph"]);
+    }
+
+    #[test]
+    fn lowercase_name_gets_the_capitalized_suggestion() {
+        let suggestions = suggestions_for("usa");
+        assert!(
+            suggestions.contains(&"USA".to_string()),
+            "got {suggestions:?}"
+        );
+        assert_eq!(suggestions.first().map(String::as_str), Some("USA"));
+        // "co" is far more often "čo" with a missing diacritic than the abbreviation.
+        let suggestions = suggestions_for("co");
+        assert_eq!(
+            suggestions.get(..2),
+            Some(&["čo".to_string(), "CO".to_string()][..])
+        );
     }
 
     #[test]
