@@ -158,6 +158,17 @@ const BEFORE_SUBORDINATOR: &[&str] = &[
     "zvlast",
 ];
 
+/// Words that open a subordinate clause themselves. When the next clause starts right after one of
+/// them, the two clause words meet and no comma goes between them (`ktorý ak príde`, `aby ak
+/// môže`; Pravidlá slovenského pravopisu, VIII.2.4.1, item 10c). `že`, `lebo` and `ako` are among
+/// the conjunctions above.
+const CLAUSE_WORDS: &[&str] = &[
+    "ktorý", "ktorá", "ktoré", "ktorí", "ktorú", "ktorého", "ktorej", "ktorých", "ktorému",
+    "ktorým", "ktorou", "ktorom", "ktorými", "kde", "kam", "kadiaľ", "odkiaľ", "kedy", "keď",
+    "prečo", "kto", "koho", "komu", "kým", "čo", "čoho", "čomu", "čom", "čím", "aký", "aká", "aké",
+    "akí", "akú", "aby", "pretože", "keďže", "hoci", "ak", "keby", "akoby", "pokiaľ",
+];
+
 /// Words after `hoci` that make it the particle "even": `hoci aj 50 rokov`.
 const AFTER_HOCI: &[&str] = &["aj", "len", "i", "už"];
 
@@ -273,7 +284,9 @@ impl Linter for SlovakMissingComma {
 
                     match self.clause_word {
                         ClauseWord::Ze => {
-                            if BEFORE_ZE.contains(&previous.as_str()) {
+                            if BEFORE_ZE.contains(&previous.as_str())
+                                || CLAUSE_WORDS.contains(&previous.as_str())
+                            {
                                 continue;
                             }
                             if tokens.get(i + 1).is_some_and(|next| {
@@ -285,6 +298,7 @@ impl Linter for SlovakMissingComma {
                         ClauseWord::Subordinator => {
                             if BEFORE_ZE.contains(&previous.as_str())
                                 || BEFORE_SUBORDINATOR.contains(&previous.as_str())
+                                || CLAUSE_WORDS.contains(&previous.as_str())
                             {
                                 continue;
                             }
@@ -489,6 +503,30 @@ mod tests {
             &mut SlovakMissingComma::before_subordinator(MessageLanguage::Slovak),
             text,
         )
+    }
+
+    #[test]
+    fn no_comma_between_two_clause_words() {
+        // Pravidlá slovenského pravopisu, VIII.2.4.1, item 10c: when a clause starts right after
+        // another clause word, no comma goes between them.
+        for text in [
+            "To je pes, ktorý ak zbadá mačku, začne štekať.",
+            "Napísal mu, aby ak bude mať čas, zavolal.",
+            "Ukázal miesto, kde ak sa zotmie, môžeme prespať.",
+            "Zostal doma, pretože keby odišiel, nikto by nepomohol.",
+        ] {
+            assert!(
+                subordinator(text).is_empty(),
+                "{text}: {:?}",
+                subordinator(text)
+            );
+            assert!(ze(text).is_empty(), "{text}: {:?}", ze(text));
+        }
+        // A missing comma before the first clause word is still flagged.
+        assert_eq!(
+            subordinator("Napísal mu aby ak bude mať čas, zavolal."),
+            ["mu"]
+        );
     }
 
     #[test]
