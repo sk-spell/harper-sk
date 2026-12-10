@@ -15,6 +15,10 @@
 //!   (sk-spell/harper-sk#56).
 //! - `SlovakGreetingComma`: a greeting followed by a name without a comma: `Ahoj Peter` →
 //!   `Ahoj, Peter` (sk-spell/harper-sk#57).
+//! - `SlovakDash`: a hyphen with a space on both sides, where Slovak writes a dash:
+//!   `Praha - Brno` → `Praha – Brno` (Pravidlá slovenského pravopisu, VIII.1 item 2 note,
+//!   VIII.2.8 item 16 and note 2). A hyphen without spaces (`Poprad-Tatry`, `1980-1990`) is left
+//!   alone: it is right in compound names and cannot be told apart from a range without meaning.
 
 use harper_core::linting::{Lint, LintKind, Linter, Suggestion};
 use harper_core::spell::Dictionary;
@@ -529,6 +533,66 @@ impl Linter for SlovakGreetingComma {
     }
 }
 
+pub struct SlovakDash {
+    language: MessageLanguage,
+}
+
+impl SlovakDash {
+    pub fn in_language(language: MessageLanguage) -> Self {
+        Self { language }
+    }
+}
+
+/// Can `c` end the text before a dash: a word, a number, or a closing mark after one?
+fn may_precede_dash(c: char) -> bool {
+    c.is_alphanumeric() || matches!(c, '.' | ')' | '“' | '"' | '\'' | '%' | '°')
+}
+
+/// Can `c` start the text after a dash?
+fn may_follow_dash(c: char) -> bool {
+    c.is_alphanumeric() || matches!(c, '(' | '„' | '"' | '§')
+}
+
+impl Linter for SlovakDash {
+    fn lint(&mut self, document: &Document) -> Vec<Lint> {
+        let source = document.get_source();
+        let mut lints = Vec::new();
+
+        for i in 2..source.len().saturating_sub(2) {
+            // `slovo - slovo`: one space on each side, text on the same line before and after.
+            // A hyphen at the start of a line (a list item), with a space on one side only (a
+            // heading `LONDÝN -`) or next to another hyphen (`--`, `- -`) is something else.
+            if source[i] == '-'
+                && is_space(source[i - 1])
+                && is_space(source[i + 1])
+                && may_precede_dash(source[i - 2])
+                && may_follow_dash(source[i + 2])
+            {
+                lints.push(lint(
+                    Span::new(i, i + 1),
+                    LintKind::Formatting,
+                    self.language
+                        .pick(
+                            "Medzi slovami oddelenými medzerami sa píše pomlčka „–“, nie spojovník.",
+                            "Between words set apart by spaces, Slovak writes a dash “–”, not a hyphen.",
+                        )
+                        .to_owned(),
+                    replace("–"),
+                ));
+            }
+        }
+
+        lints
+    }
+
+    fn description(&self) -> &str {
+        self.language.pick(
+            "Hľadá spojovník s medzerami, napríklad Praha - Brno, kde sa píše pomlčka.",
+            "Checks for a hyphen with spaces, as in Praha - Brno, where Slovak writes a dash",
+        )
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use harper_core::Document;
@@ -561,6 +625,45 @@ mod tests {
     }
 
     const SK: MessageLanguage = MessageLanguage::Slovak;
+
+    #[test]
+    fn hyphen_with_spaces_becomes_a_dash() {
+        let mut r = SlovakDash::in_language(SK);
+        assert_eq!(
+            run(&mut r, "Vlak ide na trase Košice - Žilina - Praha."),
+            vec![pair("-", "–"), pair("-", "–")]
+        );
+        assert_eq!(run(&mut r, "Otvorené 8 - 16 hod."), vec![pair("-", "–")]);
+        assert_eq!(
+            run(&mut r, "Hrali Slovan - Trenčín (2 - 1)."),
+            vec![pair("-", "–"), pair("-", "–")]
+        );
+        // A no-break space on one side.
+        assert_eq!(
+            run(&mut r, "Bratislava\u{a0}- Viedeň"),
+            vec![pair("-", "–")]
+        );
+    }
+
+    #[test]
+    fn hyphen_that_is_not_a_dash_is_left_alone() {
+        let mut r = SlovakDash::in_language(SK);
+        for text in [
+            "Stanica Štrba-Tatry a roky 1990-1995.",
+            "Nákup:\n- chlieb\n- mlieko",
+            "  - odrážka v zozname",
+            "SPRÁVY -\nDnes sa nič nestalo.",
+            "Teplota klesla na -5 stupňov.",
+            "Oddeľovač --- a - - nič.",
+            "Už to je – s pomlčkou – správne.",
+        ] {
+            assert!(
+                run(&mut r, text).is_empty(),
+                "{text}: {:?}",
+                run(&mut r, text)
+            );
+        }
+    }
 
     /// Rich text editors (Thunderbird) store the second of two spaces as a no-break space
     /// (sk-spell/harper-sk#59).

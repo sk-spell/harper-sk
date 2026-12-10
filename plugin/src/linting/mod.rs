@@ -15,7 +15,8 @@ use harper_core::spell::Dictionary;
 use missing_comma::SlovakMissingComma;
 use slovak_spell_check::SlovakSpellCheck;
 use typography::{
-    SlovakGreetingComma, SlovakNumberUnit, SlovakSentenceStart, SlovakSpacing, SlovakStraightQuotes,
+    SlovakDash, SlovakGreetingComma, SlovakNumberUnit, SlovakSentenceStart, SlovakSpacing,
+    SlovakStraightQuotes,
 };
 use vocalization::SlovakVocalization;
 use written_forms::{SlovakCommaBeforeListEnding, SlovakNumeralEnding};
@@ -68,6 +69,7 @@ pub fn new_curated_slovak(
         SlovakStraightQuotes::in_language(language),
     );
     group.add("SlovakNumberUnit", SlovakNumberUnit::in_language(language));
+    group.add("SlovakDash", SlovakDash::in_language(language));
     group.add(
         "SlovakGreetingComma",
         SlovakGreetingComma::in_language(language),
@@ -121,8 +123,8 @@ pub const RULE_GROUPS: &[(&str, &str, &[&str])] = &[
     ),
     (
         "Medzery a typografia",
-        "Medzery medzi slovami a pri interpunkcii, úvodzovky.",
-        &["SlovakSpacing", "SlovakStraightQuotes"],
+        "Medzery medzi slovami a pri interpunkcii, úvodzovky, pomlčka.",
+        &["SlovakSpacing", "SlovakStraightQuotes", "SlovakDash"],
     ),
     (
         "Veľké písmená",
