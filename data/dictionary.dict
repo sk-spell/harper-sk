@@ -1,4 +1,4 @@
-801351
+801358
 # Slovak dictionary data for Harper — word list.
 # Derived from sk-spell/hunspell-sk <https://github.com/sk-spell/hunspell-sk>
 # by Zdenko Podobný and contributors.
@@ -801361,3 +801361,10 @@ ten/g
 našom/g
 našou/g
 nášmu/g
+kB/m
+mSv/m
+kN/m
+kA/m
+Sn/m
+JavaScript/a
+WhatsApp/a
