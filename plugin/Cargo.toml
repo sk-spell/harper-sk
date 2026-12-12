@@ -1,6 +1,6 @@
 [package]
 name = "harper-sk"
-version = "0.1.0"
+version = "0.3.0"
 edition = "2024"
 description = "Slovak language plugin for Harper, built as a WebAssembly module."
 license = "Apache-2.0"
