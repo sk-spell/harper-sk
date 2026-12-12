@@ -15,7 +15,10 @@
 //!   (sk-spell/harper-sk#56). The space belongs there also when the number and the sign stand for
 //!   an adjective (`5 % roztok`) and before a suffix (`20%-ný` → `20 %-ný`): STN 01 6910 as the
 //!   language advice of the Ľ. Štúr Institute of Linguistics (JÚĽŠ SAV) explains it. Other units
-//!   with a suffix (`5km-ový`) are left alone.
+//!   with a suffix (`5km-ový`) are left alone. A unit symbol takes no full stop inside a
+//!   sentence: `15 kg. jabĺk` → `15 kg jabĺk`, `113 m. n. m.` → `113 m n. m.` (Pravidlá
+//!   slovenského pravopisu, VIII.2.1, full stop not written, item 6a). Only when a small letter
+//!   follows; before a capital the full stop ends the sentence.
 //! - `SlovakGreetingComma`: a greeting followed by a name without a comma: `Ahoj Peter` →
 //!   `Ahoj, Peter` (sk-spell/harper-sk#57).
 //! - `SlovakDash`: a hyphen with a space on both sides, where Slovak writes a dash:
@@ -348,6 +351,36 @@ const UNITS: &[&str] = &[
     "kHz", "MHz", "GHz", "kW", "MW", "kWh", "MWh", "mAh", "km/h",
 ];
 
+/// Unit symbols that take no full stop after a number (`15 kg jabĺk`): the units above and the
+/// short symbols that are only safe right after a number. `t` is left out (`t. j.`), and so are
+/// capital letters (`5 A.`).
+const DOT_UNITS: &[&str] = &[
+    "%", "‰", "°C", "°F", "mm", "cm", "dm", "km", "mg", "kg", "ml", "MB", "GB", "TB", "kB", "Hz",
+    "kHz", "MHz", "GHz", "kW", "MW", "kWh", "MWh", "mAh", "km/h", "m", "g", "l", "dl", "hl", "h",
+    "s", "min", "ha", "dB",
+];
+
+/// A full stop after a unit symbol inside a sentence: the digit at `i`, an optional space, the
+/// unit, `.`, a space and a small letter. Returns the position of the full stop.
+fn unit_full_stop(source: &[char], i: usize) -> Option<usize> {
+    let mut at = i + 1;
+    if source.get(at).is_some_and(|c| is_space(*c)) {
+        at += 1;
+    }
+    let rest = &source[at..];
+    let unit = DOT_UNITS
+        .iter()
+        .map(|u| u.chars().collect::<Vec<char>>())
+        .filter(|u| rest.starts_with(u) && ends_unit(source, at + u.len()))
+        .max_by_key(Vec::len)?;
+    let dot = at + unit.len();
+    if source.get(dot) != Some(&'.') {
+        return None;
+    }
+    let next = source[dot + 1..].iter().position(|c| !is_space(*c))?;
+    (next > 0 && source[dot + 1 + next].is_lowercase()).then_some(dot)
+}
+
 /// What may follow a unit: a word ends there.
 fn ends_unit(source: &[char], at: usize) -> bool {
     source.get(at).is_none_or(|c| !c.is_alphanumeric())
@@ -372,6 +405,15 @@ impl SlovakNumberUnit {
             }
         }
     }
+
+    fn full_stop_message(&self) -> String {
+        self.language
+            .pick(
+                "Za značkou jednotky sa bodka nepíše.",
+                "Slovak writes no full stop after a unit symbol.",
+            )
+            .to_owned()
+    }
 }
 
 impl Linter for SlovakNumberUnit {
@@ -389,6 +431,18 @@ impl Linter for SlovakNumberUnit {
                     replace("§ "),
                 ));
                 continue;
+            }
+            // `15 kg. jabĺk` → `15 kg jabĺk`.
+            if source[i].is_ascii_digit()
+                && !source.get(i + 1).is_some_and(|c| c.is_ascii_digit())
+                && let Some(dot) = unit_full_stop(source, i)
+            {
+                lints.push(lint(
+                    Span::new(dot, dot + 1),
+                    LintKind::Punctuation,
+                    self.full_stop_message(),
+                    Suggestion::Remove,
+                ));
             }
             // A digit, then a unit right after it.
             if !source[i].is_ascii_digit() || source.get(i + 1).is_some_and(|c| c.is_ascii_digit())
@@ -429,8 +483,8 @@ impl Linter for SlovakNumberUnit {
 
     fn description(&self) -> &str {
         self.language.pick(
-            "Hľadá číslo napísané spolu so značkou %, °C, jednotkou alebo so znakom §.",
-            "Checks for a number written together with %, °C, a unit or §",
+            "Hľadá číslo napísané spolu so značkou %, °C, jednotkou alebo so znakom § a bodku za značkou jednotky uprostred vety.",
+            "Checks for a number written together with %, °C, a unit or §, and a full stop after a unit symbol inside a sentence",
         )
     }
 }
@@ -793,6 +847,42 @@ mod tests {
             "Model A4 a cesta D1 a 3D tlač.",
             "Volal 5x a mal 4G sieť.",
             "Podľa § 12 zákona.",
+        ] {
+            assert_eq!(run(&mut r, text), vec![], "{text}");
+        }
+    }
+
+    #[test]
+    fn unit_full_stop() {
+        let mut r = SlovakNumberUnit::in_language(SK);
+        assert_eq!(run(&mut r, "Kúpil 15 kg. jabĺk."), vec![pair(".", "-")]);
+        assert_eq!(
+            run(&mut r, "Chata stojí vo výške 900 m. n. m. pod lesom."),
+            vec![pair(".", "-")]
+        );
+        assert_eq!(run(&mut r, "Prišiel o 7:30 h. ráno."), vec![pair(".", "-")]);
+        assert_eq!(
+            run(&mut r, "Čakal 10 min. pred dverami."),
+            vec![pair(".", "-")]
+        );
+        assert_eq!(
+            run(&mut r, "Zjedol 2\u{a0}dl. polievky."),
+            vec![pair(".", "-")]
+        );
+        // Written together: the space and the full stop are two findings.
+        assert_eq!(
+            run(&mut r, "Kúpil 5kg. múky."),
+            vec![pair(".", "-"), pair("5kg", "5 kg")]
+        );
+        for text in [
+            "Vážilo to 15 kg.",
+            "Vážilo to 15 kg. Potom odišiel.",
+            "Kúpil 15 kg jabĺk.",
+            "Prišlo 5 t. j. päť ton.",
+            "Bolo to 5 hod. pred koncom.",
+            "Rozdiel 5 A. potom nič.",
+            "Stál v rade 3. a potom 4. v poradí.",
+            "Okres 2 m.n.m. bez medzier.",
         ] {
             assert_eq!(run(&mut r, text), vec![], "{text}");
         }
