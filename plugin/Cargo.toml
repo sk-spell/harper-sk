@@ -14,8 +14,8 @@ crate-type = ["cdylib", "rlib"]
 [dependencies]
 # Pinned to a revision of the feature/language-plugins branch of Dronakurl/harper, which holds the
 # plugin API (Dronakurl/harper#14) and the harper-core this plugin is built against.
-harper-core = { git = "https://github.com/Dronakurl/harper", rev = "7d1c78e84a6e9b3c0943cdcbdb66a5cf67f99c10", default-features = false, features = ["concurrent", "language-bits"] }
-harper-plugin-api = { git = "https://github.com/Dronakurl/harper", rev = "7d1c78e84a6e9b3c0943cdcbdb66a5cf67f99c10", features = ["core"] }
+harper-core = { git = "https://github.com/Dronakurl/harper", rev = "0401851f8c5f7dcfb0665e2b7955065e2c881d2e", default-features = false, features = ["concurrent", "language-bits"] }
+harper-plugin-api = { git = "https://github.com/Dronakurl/harper", rev = "0401851f8c5f7dcfb0665e2b7955065e2c881d2e", features = ["core"] }
 fst = "0.4.7"
 hashbrown = { version = "0.16.1", features = ["serde"] }
 serde_json = "1.0.150"
@@ -27,7 +27,7 @@ getrandom03 = { package = "getrandom", version = "0.3" }
 fst = "0.4.7"
 
 [dev-dependencies]
-harper-plugin-host = { git = "https://github.com/Dronakurl/harper", rev = "7d1c78e84a6e9b3c0943cdcbdb66a5cf67f99c10" }
+harper-plugin-host = { git = "https://github.com/Dronakurl/harper", rev = "0401851f8c5f7dcfb0665e2b7955065e2c881d2e" }
 
 [features]
 # Build with the full hunspell-sk word list (data/dictionary.dict) instead of the trimmed one

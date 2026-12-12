@@ -2441,8 +2441,8 @@ dependencies = [
 
 [[package]]
 name = "harper-brill"
-version = "3.3.0"
-source = "git+https://github.com/Dronakurl/harper?rev=7d1c78e84a6e9b3c0943cdcbdb66a5cf67f99c10#7d1c78e84a6e9b3c0943cdcbdb66a5cf67f99c10"
+version = "3.4.0"
+source = "git+https://github.com/Dronakurl/harper?rev=0401851f8c5f7dcfb0665e2b7955065e2c881d2e#0401851f8c5f7dcfb0665e2b7955065e2c881d2e"
 dependencies = [
  "harper-pos-utils",
  "serde_json",
@@ -2450,8 +2450,8 @@ dependencies = [
 
 [[package]]
 name = "harper-core"
-version = "3.3.0"
-source = "git+https://github.com/Dronakurl/harper?rev=7d1c78e84a6e9b3c0943cdcbdb66a5cf67f99c10#7d1c78e84a6e9b3c0943cdcbdb66a5cf67f99c10"
+version = "3.4.0"
+source = "git+https://github.com/Dronakurl/harper?rev=0401851f8c5f7dcfb0665e2b7955065e2c881d2e#0401851f8c5f7dcfb0665e2b7955065e2c881d2e"
 dependencies = [
  "ammonia",
  "bitflags",
@@ -2486,7 +2486,7 @@ dependencies = [
 [[package]]
 name = "harper-plugin-api"
 version = "3.3.0"
-source = "git+https://github.com/Dronakurl/harper?rev=7d1c78e84a6e9b3c0943cdcbdb66a5cf67f99c10#7d1c78e84a6e9b3c0943cdcbdb66a5cf67f99c10"
+source = "git+https://github.com/Dronakurl/harper?rev=0401851f8c5f7dcfb0665e2b7955065e2c881d2e#0401851f8c5f7dcfb0665e2b7955065e2c881d2e"
 dependencies = [
  "harper-core",
  "serde",
@@ -2496,7 +2496,7 @@ dependencies = [
 [[package]]
 name = "harper-plugin-host"
 version = "3.3.0"
-source = "git+https://github.com/Dronakurl/harper?rev=7d1c78e84a6e9b3c0943cdcbdb66a5cf67f99c10#7d1c78e84a6e9b3c0943cdcbdb66a5cf67f99c10"
+source = "git+https://github.com/Dronakurl/harper?rev=0401851f8c5f7dcfb0665e2b7955065e2c881d2e#0401851f8c5f7dcfb0665e2b7955065e2c881d2e"
 dependencies = [
  "dirs 7.0.0",
  "harper-core",
@@ -2509,8 +2509,8 @@ dependencies = [
 
 [[package]]
 name = "harper-pos-utils"
-version = "3.3.0"
-source = "git+https://github.com/Dronakurl/harper?rev=7d1c78e84a6e9b3c0943cdcbdb66a5cf67f99c10#7d1c78e84a6e9b3c0943cdcbdb66a5cf67f99c10"
+version = "3.4.0"
+source = "git+https://github.com/Dronakurl/harper?rev=0401851f8c5f7dcfb0665e2b7955065e2c881d2e#0401851f8c5f7dcfb0665e2b7955065e2c881d2e"
 dependencies = [
  "burn",
  "burn-ndarray",
