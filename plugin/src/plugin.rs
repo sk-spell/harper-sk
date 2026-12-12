@@ -217,6 +217,18 @@ impl LanguagePlugin for Slovak {
             .collect()
     }
 
+    /// The forms in the Slovak dictionary, for `harper-cli words --language sk`. The user's
+    /// words are not part of it.
+    fn words(&mut self, offset: usize, limit: usize) -> Option<Vec<String>> {
+        let dictionary = slovak_dictionary();
+        Some(
+            dictionary
+                .spellings(offset..offset.saturating_add(limit))
+                .map(|word| word.iter().collect())
+                .collect(),
+        )
+    }
+
     fn detect(text: &str, english_ratio: Option<f32>) -> Option<f32> {
         match english_ratio {
             Some(ratio) => slovak_confidence_given_english(text, ratio),
@@ -301,6 +313,20 @@ mod tests {
             assert!(info.answers_to(name), "{name}");
         }
         assert!(!info.answers_to("German"));
+    }
+
+    /// `harper-cli words --language sk` asks page by page; the pages fit together and end with
+    /// the dictionary.
+    #[test]
+    fn lists_its_words_page_by_page() {
+        let mut plugin = Slovak::new();
+        let count = crate::spell::slovak_dictionary().len();
+        let first = plugin.words(0, 3).unwrap();
+        assert_eq!(first.len(), 3);
+        assert_eq!(plugin.words(1, 1).unwrap(), first[1..2]);
+        assert_eq!(plugin.words(count - 2, 10).unwrap().len(), 2);
+        assert!(plugin.words(count, 10).unwrap().is_empty());
+        assert!(plugin.words(usize::MAX, 10).unwrap().is_empty());
     }
 
     #[test]
