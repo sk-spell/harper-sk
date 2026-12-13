@@ -16,7 +16,7 @@ use missing_comma::SlovakMissingComma;
 use slovak_spell_check::SlovakSpellCheck;
 use typography::{
     SlovakDash, SlovakGreetingComma, SlovakNumberUnit, SlovakSentenceStart, SlovakSpacing,
-    SlovakStraightQuotes,
+    SlovakStraightQuotes, SlovakVocativeComma,
 };
 use vocalization::SlovakVocalization;
 use written_forms::{SlovakCommaBeforeListEnding, SlovakNumeralEnding};
@@ -75,6 +75,10 @@ pub fn new_curated_slovak(
         SlovakGreetingComma::in_language(language),
     );
     group.add(
+        "SlovakVocativeComma",
+        SlovakVocativeComma::in_language(dictionary.clone(), language),
+    );
+    group.add(
         "SlovakSpellCheck",
         SlovakSpellCheck::in_language(dictionary, language),
     );
@@ -114,6 +118,7 @@ pub const RULE_GROUPS: &[(&str, &str, &[&str])] = &[
             "SlovakCommaBeforeSubordinator",
             "SlovakCommaBeforeListEnding",
             "SlovakGreetingComma",
+            "SlovakVocativeComma",
         ],
     ),
     (

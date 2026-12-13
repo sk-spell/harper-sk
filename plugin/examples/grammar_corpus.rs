@@ -6,7 +6,7 @@ use harper_core::linting::Linter;
 use harper_sk::linting::missing_comma::SlovakMissingComma;
 use harper_sk::linting::typography::{
     SlovakDash, SlovakGreetingComma, SlovakNumberUnit, SlovakSentenceStart, SlovakSpacing,
-    SlovakStraightQuotes,
+    SlovakStraightQuotes, SlovakVocativeComma,
 };
 use harper_sk::linting::vocalization::SlovakVocalization;
 use harper_sk::linting::written_forms::{SlovakCommaBeforeListEnding, SlovakNumeralEnding};
@@ -49,6 +49,10 @@ fn main() {
         ),
         ("number_unit", Box::new(SlovakNumberUnit::in_language(l))),
         ("greeting", Box::new(SlovakGreetingComma::in_language(l))),
+        (
+            "vocative",
+            Box::new(SlovakVocativeComma::in_language(dictionary.clone(), l)),
+        ),
         ("dash", Box::new(SlovakDash::in_language(l))),
     ];
     let out = std::io::stdout();

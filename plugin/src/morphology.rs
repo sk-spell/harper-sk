@@ -95,6 +95,11 @@ impl Agreement {
     pub fn only_person(self, person: usize) -> bool {
         self.axis("person") == 1 << person
     }
+
+    /// Whether the form names a person (`animacy: Personal`, masculine nouns only).
+    pub fn is_personal(self) -> bool {
+        self.axis("animacy") & 1 != 0
+    }
 }
 
 /// The morphology of a word: every reading its forms have.
