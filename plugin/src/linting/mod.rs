@@ -90,9 +90,8 @@ pub fn new_curated_slovak(
 }
 
 /// Rules that are off until the user switches them on: straight quotation marks are often
-/// meant (code, technical text), and the sentence-start rule flags about one place in six by
-/// mistake after abbreviations and names with `!`.
-pub const DEFAULT_OFF: &[&str] = &["SlovakStraightQuotes", "SlovakSentenceStart"];
+/// meant (code, technical text).
+pub const DEFAULT_OFF: &[&str] = &["SlovakStraightQuotes"];
 
 /// The themes the rules are listed under in a host's settings, like the categories of the
 /// English rules: `(label, description, rules)`. The labels are Slovak, the language of the
