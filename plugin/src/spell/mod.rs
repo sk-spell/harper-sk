@@ -23,10 +23,16 @@ pub fn pack_stamp() -> u64 {
     env!("SK_PACK_STAMP").parse().unwrap()
 }
 
+/// The affixes and properties, with the morphology turned into language bits.
+pub fn attributes() -> AttributeList {
+    let annotations = crate::morphology::prepare(ANNOTATIONS)
+        .unwrap_or_else(|e| panic!("Failed to read the Slovak morphology: {e}"));
+    AttributeList::parse(&annotations).expect("Failed to parse the Slovak annotations")
+}
+
 /// Expand the word list through the annotations.
 pub fn expand_dictionary() -> CompactDictionary {
-    let attributes =
-        AttributeList::parse(ANNOTATIONS).expect("Failed to parse the Slovak annotations");
+    let attributes = attributes();
     let words = parse_word_list(WORD_LIST).expect("Failed to parse the Slovak word list");
     expand_in_blocks(&attributes, &words)
 }

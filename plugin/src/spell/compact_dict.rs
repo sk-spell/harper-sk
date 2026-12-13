@@ -809,9 +809,9 @@ mod tests {
     use std::sync::{Arc, LazyLock};
 
     use super::*;
-    use crate::spell::{ANNOTATIONS, WORD_LIST, expand_dictionary};
+    use crate::spell::{WORD_LIST, attributes, expand_dictionary};
     use harper_core::spell::FstDictionary;
-    use harper_core::spell::rune::{AttributeList, parse_word_list};
+    use harper_core::spell::rune::parse_word_list;
 
     /// Expanding the word list takes seconds; the tests share one dictionary.
     static DICT: LazyLock<Arc<CompactDictionary>> = LazyLock::new(|| Arc::new(expand_dictionary()));
@@ -823,7 +823,7 @@ mod tests {
     /// The word list expanded into a single map, which is what the dictionary
     /// was built from before it was built a block at a time.
     fn one_shot_expansion() -> WordMap {
-        let attr_list = AttributeList::parse(ANNOTATIONS).unwrap();
+        let attr_list = attributes();
         let mut map = WordMap::default();
         attr_list.expand_annotated_words(parse_word_list(WORD_LIST).unwrap(), &mut map);
         map

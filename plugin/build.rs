@@ -50,7 +50,12 @@ fn data(out_dir: &Path) -> u64 {
     }
     // The pack is the expanded dictionary in the layout of this code; another version of it
     // must not read an old pack.
-    for code in ["src/spell/compact_dict.rs", "Cargo.lock"] {
+    for code in [
+        "src/spell/compact_dict.rs",
+        "src/spell/mod.rs",
+        "src/morphology.rs",
+        "Cargo.lock",
+    ] {
         println!("cargo:rerun-if-changed={code}");
         if let Ok(bytes) = fs::read(code) {
             stamp.write(&bytes);
