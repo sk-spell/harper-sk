@@ -163,6 +163,11 @@ const ABBREVIATIONS: &[&str] = &[
     "tel", "resp", "napr", "tzv", "atď", "pod", "príp", "zák", "čl", "ev", "bl", "doc", "prof",
     "slov", "ruš", "češ", "maď", "pol", "rus", "hebr", "minim", "cest", "ltd", "inc", "bros",
     "corp", "co", "mr", "dr", "ing", "mgr", "bc", "phd",
+    // Found in the Leipzig corpus (300 000 sentences) before a small letter, 13. 12. 2026.
+    "tzn", "max", "lek", "arm", "vých", "záp", "sev", "juh", "var", "riad", "dosl", "ang", "žel",
+    "zdrav", "viď", "stol", "soc", "psych", "prac", "polit", "orig", "odb", "obyč", "obch", "nasl",
+    "nár", "mot", "kat", "int", "fin", "etc", "eur", "cca", "arg", "apod", "alt", "tal", "kanc",
+    "div", "hos", "dán", "fr", "špan", "port", "hist", "ekon", "tech", "voj",
 ];
 
 pub struct SlovakSentenceStart<T: Dictionary> {
@@ -227,7 +232,24 @@ impl<T: Dictionary> Linter for SlovakSentenceStart<T> {
                                     self.is_shortened(document.get_span_content(&t.span))
                                 }
                                 TokenKind::Number(_) => true,
+                                // `electproject.org.`: the end of a web address.
+                                TokenKind::Url | TokenKind::Hostname => true,
                                 _ => false,
+                            });
+                    // `Yahoo!`, `Joomla!`, `Drop It!`: an exclamation mark after a capitalized
+                    // word inside the sentence is part of a name.
+                    let named =
+                        matches!(terminator.kind, TokenKind::Punctuation(Punctuation::Bang))
+                            && before.is_some_and(|t| {
+                                let word = document.get_span_content(&t.span);
+                                matches!(t.kind, TokenKind::Word(_))
+                                    && word.first().is_some_and(|c| c.is_uppercase())
+                                    && word.iter().any(|c| c.is_lowercase())
+                                    && sentence
+                                        .iter()
+                                        .find(|t| !is_blank(document, t))
+                                        .map(|f| f.span)
+                                        != Some(t.span)
                             });
                     // `www.cnet.com`: a full stop with no space after it ends nothing.
                     let glued =
@@ -235,7 +257,7 @@ impl<T: Dictionary> Linter for SlovakSentenceStart<T> {
                             && source
                                 .get(terminator.span.end)
                                 .is_some_and(|c| !c.is_whitespace());
-                    !shortened && !glued
+                    !shortened && !glued && !named
                 });
                 let Some(first) = sentence.iter().find(|t| !is_blank(document, t)) else {
                     continue;
@@ -262,6 +284,23 @@ impl<T: Dictionary> Linter for SlovakSentenceStart<T> {
                         .and_then(|i| source.get(i))
                         .is_some_and(|c| !c.is_whitespace() && !matches!(c, '„' | '"' | '(' | '“'))
                 {
+                    continue;
+                }
+                // `s. 297`: a page in a reference.
+                let after_dot = if word.last() == Some(&'.') {
+                    Some(first.span.end)
+                } else if source.get(first.span.end) == Some(&'.') {
+                    Some(first.span.end + 1)
+                } else {
+                    None
+                };
+                let page = after_dot.is_some_and(|at| {
+                    source
+                        .get(at..)
+                        .and_then(|rest| rest.iter().find(|c| !c.is_whitespace()))
+                        .is_some_and(|c| c.is_ascii_digit())
+                });
+                if page {
                     continue;
                 }
                 let mut fixed: String = initial.to_uppercase().collect();
@@ -794,6 +833,15 @@ mod tests {
             run(&mut r, "prišiel domov."),
             vec![pair("prišiel", "Prišiel")]
         );
+        // An exclamation mark after a small or capital-only word ends the sentence.
+        assert_eq!(
+            run(&mut r, "Je to sestra! lavecka nedala výpoveď."),
+            vec![pair("lavecka", "Lavecka")]
+        );
+        assert_eq!(
+            run(&mut r, "ALE U VŠETKÝCH! nie tento bordel."),
+            vec![pair("nie", "Nie")]
+        );
         for text in [
             "Prišiel. Potom odišiel.",
             "Kúpil napr. jablká a hrušky.",
@@ -807,6 +855,11 @@ mod tests {
             "Bedrová jama (lat. fossa iliaca).",
             "Firma Ferostav, spol. s r. o. sa rozrástla.",
             "Dňa 28. marca prišiel.",
+            "Najhľadanejšie výrazy na Yahoo! za rok 2011.",
+            "Systém Joomla! nasadíte všade.",
+            "Platí to aj pre tzv. a tzn. skratky, max. dve.",
+            "Údaje z portálu electproject.org. vyplýva z nich, že áno.",
+            "Pop (2008). s. 297.",
         ] {
             assert_eq!(run(&mut r, text), vec![], "{text}");
         }
