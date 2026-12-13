@@ -78,13 +78,26 @@ fn with_case_of(prep: char, vocalized: &str) -> String {
 
 /// Is the character before `start` one a standalone preposition may follow: nothing, white
 /// space after something other than a number, or an opening bracket or quote?
+///
+/// After a number the `s` or `z` may be a unit (`20 s zo štartu`, seconds) or part of a range
+/// (`5 z 10`), so it is left alone. A word that only ends in a digit (`A4`, `COVID-19`,
+/// `de79bf028`) is no number: `s sestrou` after it is a preposition.
 fn stands_alone(source: &[char], start: usize) -> bool {
     let Some(&before) = start.checked_sub(1).and_then(|i| source.get(i)) else {
         return true;
     };
     if before.is_whitespace() {
-        let previous = source[..start].iter().rev().find(|c| !c.is_whitespace());
-        return !previous.is_some_and(|c| c.is_ascii_digit());
+        let end = source[..start]
+            .iter()
+            .rposition(|c| !c.is_whitespace())
+            .map_or(0, |i| i + 1);
+        let begin = source[..end]
+            .iter()
+            .rposition(|c| c.is_whitespace())
+            .map_or(0, |i| i + 1);
+        let previous = &source[begin..end];
+        return !(previous.last().is_some_and(|c| c.is_ascii_digit())
+            && !previous.iter().any(|c| c.is_alphabetic()));
     }
     matches!(before, '(' | '[' | '„' | '"' | '“' | '‚' | '‘' | '»' | '«')
 }
@@ -291,6 +304,15 @@ mod tests {
         allows("Počítame s 5 kusmi a z 10 vyberieme.");
         allows("Označuje sa písmenom Z za časovým údajom.");
         allows("To sme v F1 videli už veľakrát.");
+        allows("Prišiel o 18:28 s sestrou.");
+    }
+
+    /// A word that ends in a digit is no number (sk-spell/harper-sk#78).
+    #[test]
+    fn a_word_ending_in_a_digit_is_no_number() {
+        flags("Commit de79bf028 s sestrou.", "s", "so");
+        flags("Model A4 s sedadlami.", "s", "so");
+        flags("Pacienti s COVID-19 s zápalom pľúc.", "s", "so");
     }
 
     #[test]
