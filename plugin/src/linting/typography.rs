@@ -21,6 +21,9 @@
 //!   follows; before a capital the full stop ends the sentence.
 //! - `SlovakGreetingComma`: a greeting followed by a name without a comma: `Ahoj Peter` →
 //!   `Ahoj, Peter` (sk-spell/harper-sk#57).
+//! - `SlovakVocativeComma`: no comma after a name that addresses someone, when the sentence goes
+//!   on with a verb in the second person: `Ahoj, Peter ako sa máš?` → `Ahoj, Peter, ako sa máš?`
+//!   (uses the morphology of sk-spell/harper-sk#31).
 //! - `SlovakDash`: a hyphen with a space on both sides, where Slovak writes a dash:
 //!   `Praha - Brno` → `Praha – Brno` (Pravidlá slovenského pravopisu, VIII.1 item 2 note,
 //!   VIII.2.8 item 16 and note 2). A hyphen without spaces (`Poprad-Tatry`, `1980-1990`) is left
@@ -590,6 +593,254 @@ impl Linter for SlovakGreetingComma {
     }
 }
 
+/// Pronouns that address the reader themselves: `Peter a ty ste prišli` has no name addressed.
+const YOU: &[&str] = &["ty", "vy", "Ty", "Vy"];
+
+/// Imperatives of irregular verbs that the dictionary has without morphology.
+const IRREGULAR_IMPERATIVES: &[&str] = &["poď", "poďte", "choď", "choďte", "buďte"];
+
+/// Short words that may stand between the name and its verb: `Peter, ako sa máš?`,
+/// `Peter, to si zober`, `Jana, zajtra prídeš?`.
+const BEFORE_VERB: &[&str] = &[
+    "sa", "si", "mi", "ti", "ma", "ťa", "mu", "jej", "ho", "nám", "vám", "ich", "to", "tú", "ten",
+    "ako", "čo", "kedy", "kde", "kam", "prečo", "koľko", "už", "ešte", "aj", "tiež", "zase", "len",
+    "dnes", "zajtra", "teraz", "potom", "prosím", "naozaj", "nie", "ne", "vraj", "rýchlo", "sem",
+    "tam", "hneď",
+];
+
+/// Words the dictionary has as an imperative of a rare verb, but which are mostly something
+/// else: `boli` (past of `byť`), `pri` (preposition; `priť sa`), `proste` (colloquial
+/// `simply`). `buď` is left out of the irregular imperatives: it is mostly `buď … alebo`.
+const NOT_IMPERATIVES: &[&str] = &["boli", "pri", "proste"];
+
+/// Adjectives that start a name addressing someone: `Milý Peter`.
+const ADDRESS_ADJECTIVES: &[&str] = &[
+    "milý",
+    "milá",
+    "milé",
+    "milí",
+    "drahý",
+    "drahá",
+    "drahé",
+    "drahí",
+    "vážený",
+    "vážená",
+    "vážené",
+    "vážení",
+    "ctený",
+    "ctená",
+    "ctení",
+    "milovaný",
+    "milovaná",
+];
+
+/// Words that join a name to another one: `Peter a Jana prídete?` is left alone.
+const JOINING: &[&str] = &["a", "i", "aj", "alebo", "ani", "či"];
+
+/// A comma missing after the name that addresses someone, when the sentence goes on:
+/// `Ahoj, Peter ako sa máš?` → `Ahoj, Peter, ako sa máš?`, `Peter poď sem` → `Peter, poď sem`
+/// (Pravidlá slovenského pravopisu, VIII.2.4.1 item 2: a name that addresses someone is set
+/// off by commas on both sides).
+///
+/// The vocative of most Slovak names is written like the nominative, so the case alone does
+/// not show that a name addresses someone. What shows it is the verb: a noun cannot be the
+/// subject of a verb in the second person, so a name at the start of a sentence (or after a
+/// greeting) whose first verb is in the second person addresses someone. The person comes from
+/// the morphology of the dictionary (sk-spell/harper-sk#31). The first verb decides, so
+/// `Peter povedal, čo robíš` is left alone; a sentence with `ty` or `vy` before the verb is
+/// left alone too.
+///
+/// What counts as a name at the start of a sentence: a capitalized word the dictionary does
+/// has only with a capital letter (`Jana`, `Novák`), a noun that names a person
+/// (`Peter`, `pán`, `chlapci`) or a title (`pán`, `pani`). `Večer prídeš?` is therefore left
+/// alone. After a greeting any noun in the nominative or vocative counts (`Ahoj, mama poď`).
+pub struct SlovakVocativeComma<T: Dictionary> {
+    dictionary: T,
+    language: MessageLanguage,
+}
+
+impl<T: Dictionary> SlovakVocativeComma<T> {
+    pub fn in_language(dictionary: T, language: MessageLanguage) -> Self {
+        Self {
+            dictionary,
+            language,
+        }
+    }
+
+    fn morphology(&self, word: &[char]) -> Option<crate::morphology::Morphology> {
+        self.dictionary
+            .get_word_metadata(word)
+            .map(|m| crate::morphology::of(&m))
+    }
+
+    fn is_verb(&self, word: &[char]) -> bool {
+        self.dictionary
+            .get_word_metadata(word)
+            .is_some_and(|m| m.verb.is_some() || !crate::morphology::of(&m).verb.is_empty())
+    }
+
+    /// A capitalized word the dictionary has only with a capital letter. A word it does not know
+    /// is not taken: in text written without diacritics too many of them start a sentence.
+    fn is_name(&self, word: &[char]) -> bool {
+        if !word.first().is_some_and(|c| c.is_uppercase()) || word.len() < 2 {
+            return false;
+        }
+        let lower: Vec<char> = word.iter().flat_map(|c| c.to_lowercase()).collect();
+        self.dictionary.contains_exact_word(word)
+            && !self.dictionary.contains_exact_word(&lower)
+            && word[1..].iter().all(|c| c.is_lowercase())
+    }
+
+    /// Whether `word` can be the head of a name that addresses someone.
+    fn is_addressee(&self, word: &[char], after_greeting: bool) -> bool {
+        let text: String = word.iter().collect();
+        if PRONOUNS.contains(&text.as_str()) || YOU.contains(&text.as_str()) {
+            return false;
+        }
+        let lower: String = text.to_lowercase();
+        if TITLES.contains(&lower.as_str()) || self.is_name(word) {
+            return true;
+        }
+        let Some(m) = self.morphology(word) else {
+            return false;
+        };
+        let nominative = m.noun.has_case(crate::morphology::NOMINATIVE)
+            || m.noun.has_case(crate::morphology::VOCATIVE);
+        nominative && (after_greeting || m.noun.is_personal()) && !self.is_verb(word)
+    }
+
+    /// The first verb after the name, before any punctuation, is in the second person only.
+    fn second_person_follows(&self, document: &Document, rest: &[&Token]) -> bool {
+        for token in rest {
+            if !matches!(token.kind, TokenKind::Word(_)) {
+                return false;
+            }
+            let word = document.get_span_content(&token.span);
+            let text: String = word.iter().collect();
+            if YOU.contains(&text.as_str()) {
+                return false;
+            }
+            if IRREGULAR_IMPERATIVES.contains(&text.to_lowercase().as_str()) {
+                return true;
+            }
+            if self.is_verb(word) {
+                let Some(metadata) = self.dictionary.get_word_metadata(word) else {
+                    return false;
+                };
+                let m = crate::morphology::of(&metadata);
+                let other = metadata.noun.is_some()
+                    || metadata.adjective.is_some()
+                    || metadata.adverb.is_some()
+                    || metadata.pronoun.is_some()
+                    || metadata.determiner.is_some()
+                    || metadata.conjunction.is_some()
+                    || metadata.preposition;
+                return m.verb.only_person(crate::morphology::SECOND)
+                    && m.noun.is_empty()
+                    && m.adjective.is_empty()
+                    && !other
+                    && !NOT_IMPERATIVES.contains(&text.to_lowercase().as_str());
+            }
+            if !BEFORE_VERB.contains(&text.to_lowercase().as_str()) {
+                return false;
+            }
+        }
+        false
+    }
+}
+
+impl<T: Dictionary> Linter for SlovakVocativeComma<T> {
+    fn lint(&mut self, document: &Document) -> Vec<Lint> {
+        let mut lints = Vec::new();
+
+        for paragraph in document.iter_paragraphs() {
+            for sentence in paragraph.iter_sentences() {
+                let words: Vec<&Token> =
+                    sentence.iter().filter(|t| !is_blank(document, t)).collect();
+                let text =
+                    |t: &Token| -> String { document.get_span_content(&t.span).iter().collect() };
+
+                // Where the name may start: at the start, or after a greeting (and its comma).
+                let mut start = 0;
+                let mut after_greeting = false;
+                for greeting in GREETINGS {
+                    if words.len() > greeting.len()
+                        && greeting.iter().zip(&words).all(|(g, t)| text(t) == *g)
+                    {
+                        start = greeting.len();
+                        after_greeting = true;
+                        if words[start].kind.is_comma() {
+                            start += 1;
+                        }
+                        break;
+                    }
+                }
+
+                // The name: an optional adjective (`Milý`), the head, then capitalized words.
+                let is_word = |i: usize| {
+                    words
+                        .get(i)
+                        .is_some_and(|t| matches!(t.kind, TokenKind::Word(_)))
+                };
+                let mut head = start;
+                if is_word(head) && is_word(head + 1) {
+                    let first = document.get_span_content(&words[head].span);
+                    let first: String = first.iter().collect();
+                    if ADDRESS_ADJECTIVES.contains(&first.to_lowercase().as_str()) {
+                        head += 1;
+                    }
+                }
+                if !is_word(head)
+                    || !self.is_addressee(
+                        document.get_span_content(&words[head].span),
+                        after_greeting || head > start,
+                    )
+                {
+                    continue;
+                }
+                let mut end = head;
+                while is_word(end + 1) {
+                    let next = document.get_span_content(&words[end + 1].span);
+                    if self.is_name(next) && !self.is_verb(next) {
+                        end += 1;
+                    } else {
+                        break;
+                    }
+                }
+                let Some(after) = words.get(end + 1) else {
+                    continue;
+                };
+                if !matches!(after.kind, TokenKind::Word(_))
+                    || JOINING.contains(&text(after).as_str())
+                    || !self.second_person_follows(document, &words[end + 1..])
+                {
+                    continue;
+                }
+                lints.push(lint(
+                    words[end].span,
+                    LintKind::Punctuation,
+                    self.language
+                        .pick(
+                            "Oslovenie sa oddeľuje čiarkou aj za ním.",
+                            "Slovak sets off a name that addresses someone with a comma after it too.",
+                        )
+                        .to_owned(),
+                    Suggestion::InsertAfter(vec![',']),
+                ));
+            }
+        }
+
+        lints
+    }
+
+    fn description(&self) -> &str {
+        self.language.pick(
+            "Hľadá chýbajúcu čiarku za oslovením, keď veta pokračuje, napríklad Peter, poď sem.",
+            "Checks for a comma after a name that addresses someone, as in Peter, poď sem",
+        )
+    }
+}
+
 pub struct SlovakDash {
     language: MessageLanguage,
 }
@@ -883,6 +1134,54 @@ mod tests {
             "Rozdiel 5 A. potom nič.",
             "Stál v rade 3. a potom 4. v poradí.",
             "Okres 2 m.n.m. bez medzier.",
+        ] {
+            assert_eq!(run(&mut r, text), vec![], "{text}");
+        }
+    }
+
+    #[test]
+    fn vocative_comma() {
+        let mut r = SlovakVocativeComma::in_language(slovak_dictionary(), SK);
+        for (text, name) in [
+            ("Ahoj, Peter ako sa máš?", "Peter"),
+            ("Peter poď sem.", "Peter"),
+            ("Peter rob, čo chceš.", "Peter"),
+            ("Jana prídeš zajtra?", "Jana"),
+            ("Pán Novák prídete zajtra?", "Novák"),
+            ("Milý Peter máš pravdu.", "Peter"),
+            ("Chlapci robíte to dobre.", "Chlapci"),
+            ("Ahoj, mama prídeš na obed?", "mama"),
+        ] {
+            assert_eq!(run(&mut r, text), vec![pair(name, "+,")], "{text}");
+        }
+        // Without the first comma both are reported, each by its own rule.
+        assert_eq!(
+            run(&mut r, "Ahoj Peter ako sa máš?"),
+            vec![pair("Peter", "+,")]
+        );
+        for text in [
+            "Ahoj, Peter, ako sa máš?",
+            "Peter, poď sem.",
+            "Peter prišiel domov.",
+            "Peter povedal, čo robíš.",
+            "Peter vie že máš pravdu.",
+            "Večer prídeš?",
+            "Ráno máš čas?",
+            "Potom prídeš?",
+            "Dnes máš voľno.",
+            "Ty máš pravdu.",
+            "Peter a ty ste prišli.",
+            "Peter a Jana prídete?",
+            "Ahoj, dnes máš čas?",
+            "Ahoj.",
+            "Peter.",
+            "Mama varí obed.",
+            "Peter si to kúpil.",
+            // The first verb is in the first person; the rule does not see this one.
+            "Dobrý deň, pán Novák posielam zmluvu.",
+            "Dostupná buď vo verzii s pohonom 4x4.",
+            "Peter to má proste ťažké.",
+            "Ked sa mu dari, je to dobre.",
         ] {
             assert_eq!(run(&mut r, text), vec![], "{text}");
         }
