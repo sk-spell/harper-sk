@@ -166,6 +166,73 @@ const ABBREVIATIONS: &[&str] = &[
     "tel", "resp", "napr", "tzv", "atď", "pod", "príp", "zák", "čl", "ev", "bl", "doc", "prof",
     "slov", "ruš", "češ", "maď", "pol", "rus", "hebr", "minim", "cest", "ltd", "inc", "bros",
     "corp", "co", "mr", "dr", "ing", "mgr", "bc", "phd",
+    // Found in the Leipzig corpus (300 000 sentences) before a small letter, 13. 12. 2026.
+    "tzn", "max", "lek", "arm", "vých", "záp", "sev", "juh", "var", "riad", "dosl", "ang", "žel",
+    "zdrav", "viď", "stol", "soc", "psych", "prac", "polit", "orig", "odb", "obyč", "obch", "nasl",
+    "nár", "mot", "kat", "int", "fin", "etc", "eur", "cca", "arg", "apod", "alt", "tal", "kanc",
+    "div", "hos", "dán", "fr", "špan", "port", "hist", "ekon", "tech", "voj",
+];
+
+/// Slovak words of one letter; any other lone small letter is a list bullet (`záves. l Na`).
+const ONE_LETTER_WORDS: &[char] = &['a', 'i', 'k', 'o', 's', 'u', 'v', 'z'];
+
+/// Words that join items: before a capital they continue a list of names or titles
+/// (`Nie násiliu! a Už žiadne mučenie!`, `(1603–1613). in K. Novák`).
+const JOINING_WORDS: &[&str] = &["a", "i", "aj", "alebo", "či", "ani", "in"];
+
+/// Verbs that report speech: after `?` or `!` they continue the sentence of the quoted words
+/// (`A to je kto? vtipkoval Sagan`).
+const SPEECH_VERBS: &[&str] = &[
+    "povedal",
+    "povedala",
+    "povedali",
+    "spýtal",
+    "spýtala",
+    "opýtal",
+    "opýtala",
+    "pýtal",
+    "pýtala",
+    "vtipkoval",
+    "vtipkovala",
+    "zažartoval",
+    "zažartovala",
+    "dodal",
+    "dodala",
+    "odpovedal",
+    "odpovedala",
+    "zvolal",
+    "zvolala",
+    "kričal",
+    "kričala",
+    "zakričal",
+    "zakričala",
+    "napísal",
+    "napísala",
+    "uviedol",
+    "uviedla",
+    "poznamenal",
+    "poznamenala",
+    "reagoval",
+    "reagovala",
+    "odkázal",
+    "odkázala",
+    "pokračoval",
+    "pokračovala",
+    "vyhlásil",
+    "vyhlásila",
+    "smial",
+    "smiala",
+    "zasmial",
+    "zasmiala",
+    "vravel",
+    "vravela",
+    "hovoril",
+    "hovorila",
+    "pýta",
+    "hovorí",
+    "vraví",
+    "dodáva",
+    "odpovedá",
 ];
 
 pub struct SlovakSentenceStart<T: Dictionary> {
@@ -214,6 +281,7 @@ impl<T: Dictionary> Linter for SlovakSentenceStart<T> {
 
         for paragraph in document.iter_paragraphs() {
             let mut previous_ended = true;
+            let mut previous_mark = None;
             for sentence in paragraph.iter_sentences() {
                 let last = sentence.iter().rposition(|t| !is_blank(document, t));
                 let ended = last.is_some_and(|i| {
@@ -230,23 +298,59 @@ impl<T: Dictionary> Linter for SlovakSentenceStart<T> {
                                     self.is_shortened(document.get_span_content(&t.span))
                                 }
                                 TokenKind::Number(_) => true,
+                                // `electproject.org.`: the end of a web address.
+                                TokenKind::Url | TokenKind::Hostname => true,
                                 _ => false,
                             });
+                    // `Yahoo!`, `Joomla!`, `Drop It!`: an exclamation mark after a capitalized
+                    // word inside the sentence is part of a name.
+                    let named =
+                        matches!(terminator.kind, TokenKind::Punctuation(Punctuation::Bang))
+                            && before.is_some_and(|t| {
+                                let word = document.get_span_content(&t.span);
+                                matches!(t.kind, TokenKind::Word(_))
+                                    && word.first().is_some_and(|c| c.is_uppercase())
+                                    && word.iter().any(|c| c.is_lowercase())
+                                    && sentence
+                                        .iter()
+                                        .find(|t| !is_blank(document, t))
+                                        .map(|f| f.span)
+                                        != Some(t.span)
+                            });
+                    // `Dd4!`, `Ja6?`: a lone chess move cut off by `!` or `?` belongs to the
+                    // sentence after it. (Not any unknown word: `Dakujem! ide to.` is an error.)
+                    let lone = matches!(
+                        terminator.kind,
+                        TokenKind::Punctuation(Punctuation::Bang | Punctuation::Question)
+                    ) && before.is_some_and(|t| {
+                        let word = document.get_span_content(&t.span);
+                        matches!(t.kind, TokenKind::Word(_))
+                            && sentence.iter().filter(|t| !is_blank(document, t)).count() == 2
+                            && word.iter().any(|c| c.is_ascii_digit())
+                    });
                     // `www.cnet.com`: a full stop with no space after it ends nothing.
                     let glued =
                         matches!(terminator.kind, TokenKind::Punctuation(Punctuation::Period))
                             && source
                                 .get(terminator.span.end)
                                 .is_some_and(|c| !c.is_whitespace());
-                    !shortened && !glued
+                    !shortened && !glued && !named && !lone
                 });
+                let mark = last.map(|i| sentence[i].kind.clone());
                 let Some(first) = sentence.iter().find(|t| !is_blank(document, t)) else {
                     continue;
                 };
                 // The text before this sentence must have ended with `.`, `!` or `?`; the
                 // first sentence of a paragraph counts as following one.
                 let follows_an_end = previous_ended;
+                let after_question_or_bang = matches!(
+                    previous_mark,
+                    Some(TokenKind::Punctuation(
+                        Punctuation::Bang | Punctuation::Question
+                    ))
+                );
                 previous_ended = ended;
+                previous_mark = mark;
                 if !follows_an_end || !matches!(first.kind, TokenKind::Word(_)) {
                     continue;
                 }
@@ -264,6 +368,53 @@ impl<T: Dictionary> Linter for SlovakSentenceStart<T> {
                         .checked_sub(1)
                         .and_then(|i| source.get(i))
                         .is_some_and(|c| !c.is_whitespace() && !matches!(c, '„' | '"' | '(' | '“'))
+                {
+                    continue;
+                }
+                // `s. 297`: a page in a reference.
+                let after_dot = if word.last() == Some(&'.') {
+                    Some(first.span.end)
+                } else if source.get(first.span.end) == Some(&'.') {
+                    Some(first.span.end + 1)
+                } else {
+                    None
+                };
+                let page = after_dot.is_some_and(|at| {
+                    source
+                        .get(at..)
+                        .and_then(|rest| rest.iter().find(|c| !c.is_whitespace()))
+                        .is_some_and(|c| c.is_ascii_digit())
+                });
+                if page {
+                    continue;
+                }
+                let bare: String = word.iter().take_while(|c| **c != '.').collect();
+                // `Orloj. sv. Mikuláša`: an abbreviation does not start a sentence.
+                if after_dot.is_some() && ABBREVIATIONS.contains(&bare.as_str()) {
+                    continue;
+                }
+                // `záves. l Na zvýšenie`: a lone letter that is no word is a list bullet.
+                if word.len() == 1 && !ONE_LETTER_WORDS.contains(&initial) {
+                    continue;
+                }
+                let next = sentence
+                    .iter()
+                    .skip_while(|t| t.span != first.span)
+                    .skip(1)
+                    .find(|t| !is_blank(document, t));
+                let next_capital = next.is_some_and(|t| {
+                    matches!(t.kind, TokenKind::Word(_))
+                        && document
+                            .get_span_content(&t.span)
+                            .first()
+                            .is_some_and(|c| c.is_uppercase())
+                });
+                if next_capital && JOINING_WORDS.contains(&bare.as_str()) {
+                    continue;
+                }
+                // `A to je kto? vtipkoval Sagan`, `Ako ďalej, pán premiér? sa objavovala`: the
+                // question or exclamation was quoted inside this sentence.
+                if after_question_or_bang && (bare == "sa" || SPEECH_VERBS.contains(&bare.as_str()))
                 {
                     continue;
                 }
@@ -1045,6 +1196,19 @@ mod tests {
             run(&mut r, "prišiel domov."),
             vec![pair("prišiel", "Prišiel")]
         );
+        // An exclamation mark after a small or capital-only word ends the sentence.
+        assert_eq!(
+            run(&mut r, "Je to sestra! lavecka nedala výpoveď."),
+            vec![pair("lavecka", "Lavecka")]
+        );
+        assert_eq!(
+            run(&mut r, "ALE U VŠETKÝCH! nie tento bordel."),
+            vec![pair("nie", "Nie")]
+        );
+        // A joining word before a small letter, and a lone known word, still start sentences.
+        assert_eq!(run(&mut r, "Toto nie. a idem."), vec![pair("a", "A")]);
+        assert_eq!(run(&mut r, "Kde? v izbe."), vec![pair("v", "V")]);
+        assert_eq!(run(&mut r, "Dakujem! ide to."), vec![pair("ide", "Ide")]);
         for text in [
             "Prišiel. Potom odišiel.",
             "Kúpil napr. jablká a hrušky.",
@@ -1058,6 +1222,18 @@ mod tests {
             "Bedrová jama (lat. fossa iliaca).",
             "Firma Ferostav, spol. s r. o. sa rozrástla.",
             "Dňa 28. marca prišiel.",
+            "Najhľadanejšie výrazy na Yahoo! za rok 2011.",
+            "Systém Joomla! nasadíte všade.",
+            "Platí to aj pre tzv. a tzn. skratky, max. dve.",
+            "Údaje z portálu electproject.org. vyplýva z nich, že áno.",
+            "Pop (2008). s. 297.",
+            "Vypovedali o tom nápisy ako Nie násiliu! a Už žiadne mučenie!",
+            "Perrie, M. The Time of Troubles (1613). in K. Novák (ed.).",
+            "Použite hrubší záves. l Na zvýšenie účinnosti vložte fóliu.",
+            "Stojí pri Bazilike. sv. Mikuláša je zasvätená.",
+            "A to je kto? vtipkoval Sagan a odišiel.",
+            "Relácia Ako ďalej, pán premiér? sa vysielala pred voľbami.",
+            "Biely zahral Dd4! a čierny získa výhodu.",
         ] {
             assert_eq!(run(&mut r, text), vec![], "{text}");
         }
