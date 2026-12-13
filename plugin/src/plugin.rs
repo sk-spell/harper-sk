@@ -14,7 +14,7 @@ use harper_plugin_api::{
 };
 
 use crate::language_detection::{slovak_confidence, slovak_confidence_given_english};
-use crate::linting::{DEFAULT_OFF, RULE_GROUPS, new_curated_slovak};
+use crate::linting::{DEFAULT_OFF, RULE_GROUPS, RULE_LABELS, new_curated_slovak};
 use crate::messages::MessageLanguage;
 use crate::parsers::PlainSlovak;
 use crate::spell::slovak_dictionary;
@@ -217,6 +217,13 @@ impl LanguagePlugin for Slovak {
             .collect()
     }
 
+    fn rule_labels() -> BTreeMap<String, String> {
+        RULE_LABELS
+            .iter()
+            .map(|(rule, label)| ((*rule).into(), (*label).into()))
+            .collect()
+    }
+
     /// The forms in the Slovak dictionary, for `harper-cli words --language sk`. The user's
     /// words are not part of it.
     fn words(&mut self, offset: usize, limit: usize) -> Option<Vec<String>> {
@@ -309,6 +316,22 @@ mod tests {
                 "group names {rule}, which is not a rule"
             );
         }
+    }
+
+    #[test]
+    fn every_rule_has_exactly_one_label() {
+        let mut rules: Vec<String> = Slovak::new().default_config().into_keys().collect();
+        let mut labelled: Vec<String> = crate::linting::RULE_LABELS
+            .iter()
+            .map(|(rule, _)| rule.to_string())
+            .collect();
+        rules.sort();
+        labelled.sort();
+        assert_eq!(labelled, rules);
+        assert_eq!(
+            Slovak::rule_labels()["SlovakSpacing"],
+            "Medzery medzi slovami a pri interpunkcii"
+        );
     }
 
     #[test]
