@@ -171,6 +171,8 @@ const ABBREVIATIONS: &[&str] = &[
     "zdrav", "viď", "stol", "soc", "psych", "prac", "polit", "orig", "odb", "obyč", "obch", "nasl",
     "nár", "mot", "kat", "int", "fin", "etc", "eur", "cca", "arg", "apod", "alt", "tal", "kanc",
     "div", "hos", "dán", "fr", "špan", "port", "hist", "ekon", "tech", "voj",
+    // Found in letters, 13. 12. 2026.
+    "vrát", "real", "zákl", "reg",
 ];
 
 /// Slovak words of one letter; any other lone small letter is a list bullet (`záves. l Na`).
@@ -279,8 +281,21 @@ impl<T: Dictionary> Linter for SlovakSentenceStart<T> {
         let source = document.get_source();
         let mut lints = Vec::new();
 
+        // `Dobrý deň,` + an empty line + `posielam…`: a letter goes on after the greeting, and
+        // `tento príkaz:` + an empty line + `update …` after a colon.
+        let mut after_greeting = false;
         for paragraph in document.iter_paragraphs() {
-            let mut previous_ended = true;
+            let mut previous_ended = !after_greeting;
+            after_greeting = paragraph
+                .iter()
+                .rev()
+                .find(|t| !is_blank(document, t))
+                .is_some_and(|t| {
+                    matches!(
+                        t.kind,
+                        TokenKind::Punctuation(Punctuation::Comma | Punctuation::Colon)
+                    )
+                });
             let mut previous_mark = None;
             for sentence in paragraph.iter_sentences() {
                 let last = sentence.iter().rposition(|t| !is_blank(document, t));
@@ -389,8 +404,23 @@ impl<T: Dictionary> Linter for SlovakSentenceStart<T> {
                     continue;
                 }
                 let bare: String = word.iter().take_while(|c| **c != '.').collect();
-                // `Orloj. sv. Mikuláša`: an abbreviation does not start a sentence.
-                if after_dot.is_some() && ABBREVIATIONS.contains(&bare.as_str()) {
+                // `Orloj. sv. Mikuláša`, `vybaví to p. Novák`: an abbreviation or an initial
+                // does not start a sentence.
+                if after_dot.is_some()
+                    && (ABBREVIATIONS.contains(&bare.as_str()) || bare.chars().count() == 1)
+                {
+                    continue;
+                }
+                // `a) dorazím`: a letter that numbers an item.
+                if source.get(first.span.end) == Some(&')') {
+                    continue;
+                }
+                // `moj-subor-v2`: a name of a file or a page, not a word.
+                if source.get(first.span.end) == Some(&'-')
+                    && source
+                        .get(first.span.end + 1)
+                        .is_some_and(|c| c.is_alphanumeric())
+                {
                     continue;
                 }
                 // `záves. l Na zvýšenie`: a lone letter that is no word is a list bullet.
@@ -1209,6 +1239,11 @@ mod tests {
         assert_eq!(run(&mut r, "Toto nie. a idem."), vec![pair("a", "A")]);
         assert_eq!(run(&mut r, "Kde? v izbe."), vec![pair("v", "V")]);
         assert_eq!(run(&mut r, "Dakujem! ide to."), vec![pair("ide", "Ide")]);
+        // A paragraph after one that ended a sentence starts a new one.
+        assert_eq!(
+            run(&mut r, "Prišiel domov.\n\nposielam faktúru."),
+            vec![pair("posielam", "Posielam")]
+        );
         for text in [
             "Prišiel. Potom odišiel.",
             "Kúpil napr. jablká a hrušky.",
@@ -1234,6 +1269,12 @@ mod tests {
             "A to je kto? vtipkoval Sagan a odišiel.",
             "Relácia Ako ďalej, pán premiér? sa vysielala pred voľbami.",
             "Biely zahral Dd4! a čierny získa výhodu.",
+            "Dobrý deň,\n\nposielam faktúru na schválenie.",
+            "Ahoj Peter,\n\nv týždni budem na ceste.",
+            "Pripravil tento príkaz:\n\nupdate tabulka set a = 1",
+            "Dohodli sme sa. p. Novák to vybaví.",
+            "Pozri súbor. moj-subor-v2 je hotový.",
+            "Dve možnosti.\n\na) prídem v stredu.",
         ] {
             assert_eq!(run(&mut r, text), vec![], "{text}");
         }

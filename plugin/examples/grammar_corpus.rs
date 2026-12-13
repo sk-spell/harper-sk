@@ -62,7 +62,8 @@ fn main() {
         for line in file.lines() {
             let line = line.unwrap();
             let text = line.split_once('\t').map_or(line.as_str(), |(_, t)| t);
-            let document = Document::new(text, &PlainSlovak, &*dictionary);
+            // A whole letter on one line: `\n` stands for a line break.
+            let document = Document::new(&text.replace("\\n", "\n"), &PlainSlovak, &*dictionary);
             for (name, rule) in rules.iter_mut() {
                 for lint in rule.lint(&document) {
                     let flagged: String = document.get_span_content(&lint.span).iter().collect();
