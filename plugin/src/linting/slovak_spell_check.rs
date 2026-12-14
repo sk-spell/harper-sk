@@ -229,6 +229,32 @@ fn capitalization_allows(spelling: &[char], written: &[char]) -> bool {
         && rest.iter().all(|c| !c.is_uppercase())
 }
 
+/// Is the word a designation with digits ("A4", "D1", "B12", "3D")? Such words are not in the
+/// dictionary, and hunspell does not check them either. A digit between two lowercase letters
+/// is more likely a typo for a letter ("porovnate1nú"), so such a word is still checked.
+fn is_designation_with_digits(word: &[char]) -> bool {
+    if !word.iter().any(|c| c.is_ascii_digit()) {
+        return false;
+    }
+    let mut last_letter: Option<char> = None;
+    let mut digits_since_letter = false;
+    for &c in word {
+        if c.is_ascii_digit() {
+            digits_since_letter = true;
+        } else {
+            if digits_since_letter
+                && c.is_lowercase()
+                && last_letter.is_some_and(|l| l.is_lowercase())
+            {
+                return false;
+            }
+            last_letter = Some(c);
+            digits_since_letter = false;
+        }
+    }
+    true
+}
+
 /// Is the word at `span` an abbreviation whose full stop the parser gave back as the end of the
 /// sentence ("a pod" in "… a pod. Kúpili sme …")? The stop right after it completes it.
 fn is_abbreviation_before_its_stop(source: &[char], span: Span<char>) -> bool {
@@ -247,7 +273,8 @@ impl<T: Dictionary> Linter for SlovakSpellCheck<T> {
                 for word in sentence.iter_words() {
                     let word_chars = document.get_span_content(&word.span);
 
-                    if is_spelled_correctly(&self.dictionary, word_chars)
+                    if is_designation_with_digits(word_chars)
+                        || is_spelled_correctly(&self.dictionary, word_chars)
                         || is_abbreviation(word_chars)
                         || is_abbreviation_before_its_stop(document.get_source(), word.span)
                     {
@@ -537,6 +564,25 @@ mod tests {
     fn single_capital_letter_is_not_treated_as_all_uppercase() {
         let out = match_capitalization(&chars("A"), vec![chars("ab")]);
         assert_eq!(strings(out), vec!["Ab"]);
+    }
+
+    #[test]
+    fn words_with_digits_are_accepted() {
+        assert!(
+            spell_check_messages(
+                "Papier A4, diaľnica D1, vitamín B12, úroveň B2, pretek F1 a model X5 a4."
+            )
+            .is_empty()
+        );
+        assert_eq!(flagged_words("Papier A4 je bielyy."), vec!["bielyy"]);
+    }
+
+    #[test]
+    fn a_digit_inside_a_lowercase_word_is_flagged() {
+        assert_eq!(
+            flagged_words("Je to porovnate1ná cena."),
+            vec!["porovnate1ná"]
+        );
     }
 
     #[test]
