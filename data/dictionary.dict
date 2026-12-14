@@ -1,4 +1,4 @@
-801358
+801362
 # Slovak dictionary data for Harper — word list.
 # Derived from sk-spell/hunspell-sk <https://github.com/sk-spell/hunspell-sk>
 # by Zdenko Podobný and contributors.
@@ -9,7 +9,7 @@
 # obtain one at <https://mozilla.org/MPL/2.0/>.
 #
 # GENERATED FILE — do not edit by hand. Rebuild with scripts/dic2dict.py.
-# Source revision: 355193c (2026-11-22)
+# Source revision: 08ff352 (2026-12-12)
 a/i
 á/j
 Á/j
@@ -2963,6 +2963,8 @@ antineutrón
 antinómia/a
 antinomický/YNd
 antinukleón
+Antiochia/
+Antiochia/a
 antioxidácia/a
 antioxidant
 antioxidantmi
@@ -14078,18 +14080,25 @@ dávkovaný/Y�
 dávkovať/WNe
 dávkovo
 dávkový/Yd
+davmi
 dávnominulý/YNd
 dávnovek/a
 dávnovekosť/a
 dávnoveký/YNd
 dávny/YNd
+davoch
+davom
 Davos
 Davose
 davoský/YNd
 Davosom
 Davosu
+davov
 davovo
+davový/YN
 davový/YNd
+davu
+davy
 daxlík
 dazy/a
 dážď/a
@@ -22010,7 +22019,9 @@ efendi
 eferentný/YNd
 efervescencia
 Efez/a
-Efezanom
+Efezan/a
+Efezania/a
+Efezanka/a
 efezký/Yd
 EFI
 eficiencia
@@ -34963,8 +34974,10 @@ chriašteľom
 chriašteľov
 chriašteľovi
 chrip
-chripieť/RNe
-chripieť/XNe
+chripel
+chripenie/a
+chripiaci/YNd
+chripieť/RXNe
 chrípka/a
 chrípkový/YNd
 chripľavo/Nf
@@ -38375,7 +38388,7 @@ Jávania
 Jávanka/a
 Jávankina
 Jávanmi
-Javascript/a
+JavaScript/a
 javeru
 javiaci
 javiacim
@@ -39402,6 +39415,7 @@ k/h
 ka
 ká
 KA/m
+kA/m
 Kaaba
 kába
 Kabál
@@ -41424,7 +41438,8 @@ kazuár/a
 kazuárov/Yd
 kazuistika/a
 kazula
-Každe
+každá/g
+každé/g
 každodenne/f
 každodennosť/a
 každodenný/YNd
@@ -41434,9 +41449,11 @@ každoročne/f
 každoročný/YNd
 každučičký/YNd
 každučký/YNd
-každý/YNd
-Kb
+každý/g
+kB/m
 KB/m
+kb/m
+Kb/m
 KBr
 KBS/m
 kcal
@@ -42625,7 +42642,7 @@ kmotrovia
 kmotrovský/YNd
 kmotrovstvo/a
 kmottrovstvo/a
-KN/m
+kN/m
 knajpovanie/Na
 knaster
 kňaz/a
@@ -51124,7 +51141,7 @@ litorál
 litosféra
 litoskop
 litotes/a
-litotómia
+litotómia/a
 litotrypsia
 litotryptor
 litov
@@ -51214,7 +51231,7 @@ lobárny/Y�
 lobbizmus/a
 lobby
 Lobe
-lobektómia
+lobektómia/a
 lobélia
 lobelín
 lobelka/a
@@ -51224,7 +51241,7 @@ lobistický/Y�
 lobistov/Yd
 lobizmus/a
 loboda
-lobotómia
+lobotómia/a
 Lobov
 lobovanie/Na
 lobovaný/YNd
@@ -51979,7 +51996,7 @@ lumachela
 lumbago
 lumbalgia
 lumbálny/YNd
-lumbotómia
+lumbotómia/a
 lumen
 lúmen/a
 lumík
@@ -54291,7 +54308,7 @@ mastodýnia
 mastonómia/a
 mastopatia
 mastoptóza
-mastotómia
+mastotómia/a
 masťový/YNd
 Mastra
 mastri
@@ -54585,7 +54602,7 @@ max
 Maxell
 maxi
 maxila
-maxilotómia
+maxilotómia/a
 Maxim
 maxím
 maximalista/a
@@ -56253,7 +56270,7 @@ mikrosomia
 mikrospánok
 mikrospínač
 mikrospória
-mikrostómia
+mikrostómia/a
 mikrosvet/a
 mikroštruktúra
 mikroštruktúre
@@ -57895,8 +57912,7 @@ monochromatickosť/a
 monochromaticky
 monochromatický/YNd
 monochromatopsia
-monochrómia
-monochrómie
+monochrómia/a
 monokarpia
 monokel/a
 monokiny/
@@ -58717,7 +58733,7 @@ mstím
 mstíme
 mstiť
 MsÚ
-MSv
+mSv/m
 MsZ
 MŠ/m
 MŠK/m
@@ -59189,7 +59205,7 @@ mydlovnička/a
 mydlový/YNd
 mydriatikum
 mydriáza
-myektómia
+myektómia/a
 myelencafalón
 myelín
 myelitída
@@ -59255,7 +59271,7 @@ myopické
 myorexa
 myospazmus/a
 myostimulátor/a
-myotómia
+myotómia/a
 myotónia
 myóza
 myozín
@@ -59272,7 +59288,7 @@ myriada/a
 myriádam
 myringitída
 myringoskopia
-myringotómia
+myringotómia/a
 myriofilum
 myrmekogamia
 myrmekochória
@@ -62939,6 +62955,7 @@ navíjačka/a
 navíjačovi
 navíjadlo/a
 navijak/a
+navijakom
 navíjanie/a
 navíjaný/YNd
 navijáreň
@@ -64023,7 +64040,7 @@ nefrajerčime
 nefrajerčite
 nefralgia
 nefrč
-nefrektómia
+nefrektómia/a
 nefrfotajúc
 nefrídia
 nefrídium
@@ -68139,7 +68156,7 @@ neurotický/Y�
 neurotička/a
 neurotik/a
 neurotikov/Yd
-neurotómia
+neurotómia/a
 neurotoxín
 neurovaskulárny/Yd
 neuroveda/a
@@ -71309,7 +71326,7 @@ nymfický/Y
 nymfitída
 nymfománia
 nymfomanka/a
-nymfotómia
+nymfotómia/a
 nymphaeum
 nystagmus/a
 ó
@@ -71536,8 +71553,7 @@ obesený/Y�
 obesiť/ENe
 obeť/a
 obeta/a
-obetavci
-obetavcov
+obetavec/
 obetavo/Nf
 obetavosť/a
 obetavý/YNd
@@ -77164,7 +77180,7 @@ ony/g
 ony/g
 oných
 onychalgia
-onychektómia
+onychektómia/a
 onychia
 onychofágia
 onychomykóza
@@ -78110,7 +78126,7 @@ orchestrión/a
 orchestrový/YNd
 orchialgia
 orchidea/a
-orchidektómia
+orchidektómia/a
 orchideovo
 orchideový/YNd
 orchis
@@ -79054,7 +79070,7 @@ osteoblast
 osteoblastóm
 osteocyt
 osteodýnia
-osteoektómia
+osteoektómia/a
 osteofibróm
 osteofyt
 osteogenéza
@@ -79069,7 +79085,7 @@ osteoperiostitída
 osteoporóza/a
 osteosarkóm
 osteosyntéza
-osteotómia
+osteotómia/a
 ostéria
 ostina
 ostinato
@@ -79860,7 +79876,7 @@ ovanúť/RNe
 ovar
 ovaria
 ovariálny/YNd
-ovariektómia
+ovariektómia/a
 ovariola
 ovaritída
 ovárium
@@ -81049,7 +81065,7 @@ Pánková/Y
 Pankrác/ca
 Pankrácov/Yd
 pankreas/a
-pankreasektómia
+pankreasektómia/a
 pankreatický/YNd
 pankreatín
 pankreatitída
@@ -83169,7 +83185,7 @@ pelucidita
 pelucídny/YNd
 pelucitída
 pelvi/a
-pelvilitotómia
+pelvilitotómia/a
 pelvis
 pemfigus
 pemz
@@ -83310,7 +83326,7 @@ penzum/a
 Penzy
 peón
 pepermint
-peperómia
+peperómia/a
 pepita
 pepito
 pepitový/YNd
@@ -85055,7 +85071,7 @@ plazmagén
 plazmalema
 plazmatický/YNd
 plazmatológia
-plazmatómia
+plazmatómia/a
 plazmid
 plazmín
 plazmoblast
@@ -85260,7 +85276,7 @@ pleurodýnia
 pleuropneumónia
 pleuropulmonálny/YNd
 pleuroskopia
-pleurotómia
+pleurotómia/a
 pleustón
 pleva/a
 pleveľ
@@ -85676,7 +85692,7 @@ pneumológia
 pneumónia/a
 pneumonitída
 pneumorágia
-pneumotómia
+pneumotómia/a
 pneumotorax
 pniak/a
 pníček/a
@@ -89202,8 +89218,7 @@ polyhistorov/Y
 polyhybrid
 polyhydróza
 polychlórovaný/YNd
-polychrómia
-polychrómie
+polychrómia/a
 polychrómovaný/YNd
 polychronický/YNd
 polyká
@@ -100841,7 +100856,7 @@ Prokopov/Y�
 prokreačný/YNd
 proktalgia
 proktektázia
-proktektómia
+proktektómia/a
 proktitída
 proktodýnia
 proktológia
@@ -101108,7 +101123,7 @@ prosta
 prostáčikov
 prostata/a
 prostatalgia
-prostatektómia
+prostatektómia/a
 prostatik
 prostatitída
 prostatodýnia
@@ -102071,7 +102086,7 @@ Ptrukša
 Ptrukše
 Ptrukši
 ptyalín
-ptyalitotómia
+ptyalitotómia/a
 ptyalizmus/a
 ptyalolit
 ptyalolitiáza
@@ -102201,7 +102216,7 @@ pulmo
 pulmolit
 pulmonálny/YNd
 pulmonalstenóza
-pulmonektómia
+pulmonektómia/a
 pulmotor
 pulóver/a
 pulóvrik/a
@@ -102486,7 +102501,7 @@ PVP/m
 pyartróza
 pyelitída
 pyelitis
-pyelolitotómia
+pyelolitotómia/a
 pyelonefritída
 pyeloskopia
 pyémia/a
@@ -102506,7 +102521,7 @@ pyletrombóza
 pylón/a
 pylónový/YNd
 pylor
-pylorektómia
+pylorektómia/a
 pylorostenóza
 pyometra
 pyonefritída
@@ -102766,7 +102781,7 @@ Radbuzy
 radca/a
 radcovský/YNd
 radej
-radektómia
+radektómia/a
 radene
 radenie/a
 radený/YNd
@@ -102802,7 +102817,7 @@ radikálnosť/a
 radikálny/YNd
 radikálov/Yd
 radikálový/YNd
-radikotómia
+radikotómia/a
 radikula
 Radim
 Radima
@@ -104321,7 +104336,7 @@ rektalgia
 rektálny/YNd
 rektangulárny/YNd
 rektascenzia
-rektektómia
+rektektómia/a
 rektifikácia/a
 rektifikovanie/Na
 rektifikovaný/YNd
@@ -113221,7 +113236,7 @@ sklepený/Y
 skléra
 sklereida
 sklerektáza
-sklerektómia
+sklerektómia/a
 sklerenchým
 skleritída
 sklero/a
@@ -115021,7 +115036,7 @@ Smýkala
 smykovanie/Na
 smykovať/WNe
 Smyrna/a
-SN/m
+Sn/m
 snáď/k
 snaha/a
 snách
@@ -115476,12 +115491,9 @@ sólistka/a
 sólistov/Yd
 soliť/ENe
 solitárny/YNd
-solitér
+solitér/a
 solitéra
 solitérny/YNd
-solitérom
-solitérov
-solitéry
 solivar/a
 solmizácia/a
 solmizačný/YNd
@@ -115696,7 +115708,7 @@ sorpčný/Y
 sorta/a
 sortiment/a
 sortimentácia/a
-sortimentačných
+sortimentačný/YNd
 sortimentár/a
 sortimentárka/a
 sortimentárov/Yd
@@ -116058,16 +116070,15 @@ spektakulárny/Y�
 spektakulózny/YNd
 spektier
 spektrálny/YNd
-spektrofotometria
+spektrofotometria/a
 spektrofotometrické
 spektrograf
 spektrografia
 spektrochémia/a
 spektrometer/a
-spektrometrie
-spektrometriu
+spektrometria/a
 spektroskop
-spektroskopia
+spektroskopia/a
 spektrum/a
 spekulum/a
 speleológ/ca
@@ -116099,7 +116110,7 @@ spermatocyt
 spermatofor
 spermatogenéza
 spermatozid
-spermatúria
+spermatúria/a
 spermia/a
 spermiogenéza
 spermiový/YNd
@@ -116237,7 +116248,7 @@ spínačkový/Y�
 spínačový/YNd
 spínadlo/a
 spínajúci
-spinalgia
+spinalgia/a
 spinálny/YNd
 spínanie/a
 spínaný/YNd
@@ -116273,7 +116284,7 @@ spiritus
 Spiritus
 spiro/a
 spirograf
-spirografia
+spirografia/a
 spirogram
 spirochéta
 spis/a
@@ -116396,7 +116407,7 @@ splavový/Y
 splavujúci
 spleen/a
 splendídny/YNd
-splenektómia
+splenektómia/a
 splenický/YNd
 splenomegália
 splesnený/YNd
@@ -118625,7 +118636,7 @@ Sterna
 sternbergit
 sternitída
 Sternom
-sternotómia
+sternotómia/a
 Sternu
 sternum
 steroid
@@ -122045,7 +122056,7 @@ symlinky
 sympaťáčka/a
 sympaťák/a
 sympaťákov/Yd
-sympatektómia
+sympatektómia/a
 sympatetický/YNd
 sympatia/a
 sympatickosť/a
@@ -122099,7 +122110,7 @@ syndikus/a
 syndróm/a
 syndrómový/YNd
 synechia
-synechotómia
+synechotómia/a
 synekdoch
 synekdocha/a
 synekdochicky
@@ -126761,7 +126772,7 @@ tafetu
 tafety
 taffia
 taflovanie/Na
-tafonómia
+tafonómia/a
 tafrinóza
 tafrogenéza
 taft/a
@@ -127804,7 +127815,7 @@ telenovela/a
 teleobjektív/a
 teleobjektíve
 teleológia
-teleonómia
+teleonómia/a
 telepatia/a
 telepaticky
 telepatický/YNd
@@ -128002,7 +128013,7 @@ tendovanie/Na
 tendovať/WNe
 tendrový/YNd
 tenebrizmus/a
-tenektómia
+tenektómia/a
 tenerifa
 tenezmus/a
 tenge
@@ -128034,7 +128045,7 @@ tenorov/Y�
 tenorový/YNd
 tenoru
 tenory
-tenotómia
+tenotómia/a
 tenší/PFd
 tent
 tentam
@@ -129602,7 +129613,7 @@ tonúť/RNe
 tonúť/WNe
 tonzil
 tonzila
-tonzilektómia
+tonzilektómia/a
 tonzilitída
 tonzilomykóza
 tonzúr
@@ -129711,7 +129722,7 @@ torakomeióza
 torakoplastika/a
 torakoschíza
 torakostenóza
-torakotómia
+torakotómia/a
 torax
 Toraxom
 torba/a
@@ -129986,7 +129997,7 @@ trachealgia
 tracheálny/YNd
 tracheitída
 tracheitis
-tracheloktómia
+tracheloktómia/a
 tracheloplastika/a
 trachelorafia
 tracheobronchiálny/YNd
@@ -129996,7 +130007,7 @@ tracheoskop
 tracheoskopia
 tracheospazmus/a
 tracheostenóza
-tracheotómia
+tracheotómia/a
 tracheový/YNd
 trachodon
 trachóm/a
@@ -130042,7 +130053,7 @@ traktorista/a
 traktoristka/a
 traktoristov/Yd
 traktorový/YNd
-traktotómia
+traktotómia/a
 traktovať/WNe
 traktúra
 traky/
@@ -130224,7 +130235,7 @@ transurán
 transverzála
 transverzálny/YNd
 transverzály
-transverzostómia
+transverzostómia/a
 transvestit
 transvestita/a
 transvestitizmus/a
@@ -131022,7 +131033,7 @@ triptyk
 tripus
 triréma
 trisacharid
-trisómia
+trisómia/a
 triste
 tristí
 tristne
@@ -131275,7 +131286,7 @@ triviálnosť/a
 triviálny/YNd
 trivium
 trízeň
-trizómia
+trizómia/a
 trkať/ENe
 trknúť/WNe
 trkot/a
@@ -131349,7 +131360,7 @@ trofocyt
 trofofyl
 trofochromatín
 trofomorfóza
-trofonómia
+trofonómia/a
 trofopatis
 trofoplast
 trofoplazma
@@ -131572,7 +131583,7 @@ trom
 troma
 trombami
 trombe
-trombektómia
+trombektómia/a
 trombikulóza
 trombín
 tromboangitída
@@ -131936,7 +131947,7 @@ tu/g
 tuan
 túb
 tuba/a
-tubektómia
+tubektómia/a
 tubekulózny
 tuber
 tubera/a
@@ -132583,7 +132594,7 @@ tympania
 tympanofónia
 tympanon
 tympanoplastika/a
-tympanotómia
+tympanotómia/a
 tympanový/YNd
 týmto
 týmus/a
@@ -132647,7 +132658,7 @@ týravý/Y�
 tyreogénny/YNd
 tyreoglobulín
 tyreoidea
-tyreoidektómia
+tyreoidektómia/a
 tyreoiditída
 tyreoiditis
 tyreológia
@@ -135004,7 +135015,7 @@ uretán
 ureter
 ureterolitiáza
 ureterostenóza
-ureterotómia
+ureterotómia/a
 uretikum
 uretra
 uretritída
@@ -135048,7 +135059,7 @@ urobený/Y�
 urobilín
 urobilinúria
 urobiť/ENe
-urocystektómia
+urocystektómia/a
 úročenie/a
 úročený/YNd
 úročiť/ENe
@@ -135778,7 +135789,7 @@ uterinný/Y
 uterizmus/a
 uteropexia
 uterosalpingografia
-uterotómia
+uterotómia/a
 uterotonikum
 uterus
 útes/a
@@ -136653,7 +136664,7 @@ vagónik/a
 vagónka/a
 vagónovať/WNe
 vagónový/YNd
-vagotómia
+vagotómia/a
 vagotónia
 vagus
 Vagus
@@ -141488,7 +141499,7 @@ vulkanológ/ca
 vulkanológia/a
 vulnerabilný/YNd
 vulva
-vulvektómia
+vulvektómia/a
 vulvitída
 vulvovaginitída
 VUML/m
@@ -146994,7 +147005,7 @@ westcoast
 western/a
 westernový/YNd
 Westminsterský/YNd
-Whatsapp/a
+WhatsApp/a
 whigovia
 whippet
 whiskey
@@ -147069,7 +147080,7 @@ xantodermia
 xantofor
 xantofylit
 xantochromatický/YNd
-xantochrómia
+xantochrómia/a
 xantóm
 xantomatóza
 xantopsia
@@ -147112,7 +147123,7 @@ xerocheilia
 xerokópia/a
 xeróm
 xeromorfizmus/a
-xerostómia
+xerostómia/a
 xerotermný/YNd
 xerotický/YNd
 xerox/a
@@ -147189,7 +147200,7 @@ xylolit/a
 xylolitmi
 xylolitový/Yd
 xylológia
-xylotómia
+xylotómia/a
 xylóza/a
 xylózový/Yd
 xylylbromid
@@ -155903,7 +155914,7 @@ zootechnik/a
 zootechnika/a
 zootechnikov/Yd
 zooterapia
-zootómia
+zootómia/a
 zootoxín
 zootropný/YNd
 zopakovanie/Na
@@ -215905,6 +215916,30 @@ najchrenovejším/d
 najnechrenovejším/d
 najchrenovejšími/d
 najnechrenovejšími/d
+najchripiacejšej/d
+najnechripiacejšej/d
+najchripiacejšia/d
+najnechripiacejšia/d
+najchripiacejšie/d
+najnechripiacejšie/d
+najchripiacejšieho/d
+najnechripiacejšieho/d
+najchripiacejšiemu/d
+najnechripiacejšiemu/d
+najchripiacejšiu/d
+najnechripiacejšiu/d
+najchripiacejšom/d
+najnechripiacejšom/d
+najchripiacejšou/d
+najnechripiacejšou/d
+najchripiacejší/d
+najnechripiacejší/d
+najchripiacejších/d
+najnechripiacejších/d
+najchripiacejším/d
+najnechripiacejším/d
+najchripiacejšími/d
+najnechripiacejšími/d
 najchripľavejšej/d
 najnechripľavejšej/d
 najchripľavejšia/d
@@ -330391,30 +330426,6 @@ najkašľovejším/d
 najnekašľovejším/d
 najkašľovejšími/d
 najnekašľovejšími/d
-najkaždejšej/d
-najnekaždejšej/d
-najkaždejšia/d
-najnekaždejšia/d
-najkaždejšie/d
-najnekaždejšie/d
-najkaždejšieho/d
-najnekaždejšieho/d
-najkaždejšiemu/d
-najnekaždejšiemu/d
-najkaždejšiu/d
-najnekaždejšiu/d
-najkaždejšom/d
-najnekaždejšom/d
-najkaždejšou/d
-najnekaždejšou/d
-najkaždejší/d
-najnekaždejší/d
-najkaždejších/d
-najnekaždejších/d
-najkaždejším/d
-najnekaždejším/d
-najkaždejšími/d
-najnekaždejšími/d
 najkaždodennejšej/d
 najnekaždodennejšej/d
 najkaždodennejšia/d
@@ -330535,30 +330546,6 @@ najkaždučkejším/d
 najnekaždučkejším/d
 najkaždučkejšími/d
 najnekaždučkejšími/d
-najkaždšej/d
-najnekaždšej/d
-najkaždšia/d
-najnekaždšia/d
-najkaždšie/d
-najnekaždšie/d
-najkaždšieho/d
-najnekaždšieho/d
-najkaždšiemu/d
-najnekaždšiemu/d
-najkaždšiu/d
-najnekaždšiu/d
-najkaždšom/d
-najnekaždšom/d
-najkaždšou/d
-najnekaždšou/d
-najkaždší/d
-najnekaždší/d
-najkaždších/d
-najnekaždších/d
-najkaždším/d
-najnekaždším/d
-najkaždšími/d
-najnekaždšími/d
 najkdejakejšej/d
 najnekdejakejšej/d
 najkdejakejšia/d
@@ -606689,6 +606676,30 @@ najsorpčnejším/d
 najnesorpčnejším/d
 najsorpčnejšími/d
 najnesorpčnejšími/d
+najsortimentačnejšej/d
+najnesortimentačnejšej/d
+najsortimentačnejšia/d
+najnesortimentačnejšia/d
+najsortimentačnejšie/d
+najnesortimentačnejšie/d
+najsortimentačnejšieho/d
+najnesortimentačnejšieho/d
+najsortimentačnejšiemu/d
+najnesortimentačnejšiemu/d
+najsortimentačnejšiu/d
+najnesortimentačnejšiu/d
+najsortimentačnejšom/d
+najnesortimentačnejšom/d
+najsortimentačnejšou/d
+najnesortimentačnejšou/d
+najsortimentačnejší/d
+najnesortimentačnejší/d
+najsortimentačnejších/d
+najnesortimentačnejších/d
+najsortimentačnejším/d
+najnesortimentačnejším/d
+najsortimentačnejšími/d
+najnesortimentačnejšími/d
 najsortimentovejšej/d
 najnesortimentovejšej/d
 najsortimentovejšia/d
@@ -801361,10 +801372,3 @@ ten/g
 našom/g
 našou/g
 nášmu/g
-kB/m
-mSv/m
-kN/m
-kA/m
-Sn/m
-JavaScript/a
-WhatsApp/a

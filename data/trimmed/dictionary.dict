@@ -1,4 +1,4 @@
-103753
+103739
 # Slovak dictionary data for Harper — word list.
 # Derived from sk-spell/hunspell-sk <https://github.com/sk-spell/hunspell-sk>
 # by Zdenko Podobný and contributors.
@@ -9,7 +9,7 @@
 # obtain one at <https://mozilla.org/MPL/2.0/>.
 #
 # GENERATED FILE — do not edit by hand. Trimmed from data/dictionary.dict by scripts/apply_plan.py (make trim / make retrim).
-# Source revision: 355193c (2026-11-22)
+# Source revision: 08ff352 (2026-12-12)
 a/i
 á/j
 Á/j
@@ -8887,6 +8887,7 @@ Davose
 davoský/Yd
 Davosom
 Davosu
+davový/YN
 davový/YNd
 dážď/a
 dažďa
@@ -14044,7 +14045,6 @@ efemérny/Y
 efendi
 eferentný/Yd
 Efez/a
-Efezanom
 efezký/d
 EFI
 eflorescencia
@@ -22013,8 +22013,6 @@ chriachať/e
 chriakať/e
 chriapa
 chriašteľ/a
-chripieť/e
-chripieť/e
 chrípka/a
 chrípkový/YNd
 chripľavo/f
@@ -24240,7 +24238,6 @@ jav/a
 Java/a
 Jáva/a
 Jávan
-Javascript/a
 javeru
 javiaci
 javísk
@@ -24983,6 +24980,7 @@ k/h
 ka
 ká
 KA/m
+kA/m
 Kaaba
 kába
 kabala
@@ -26236,7 +26234,6 @@ kazový/Yd
 kazuár/a
 kazuistika/a
 kazula
-Každe
 každodenne/f
 každodennosť/a
 každodenný/YNd
@@ -26245,9 +26242,10 @@ každoročne/f
 každoročný/YNd
 každučičký/Yd
 každučký/YNd
-každý/YNd
-Kb
+každý/g
+kB/m
 KB/m
+Kb/m
 KBr
 KBS/m
 kcal
@@ -26983,7 +26981,7 @@ kmotrovci/a
 kmotrovia
 kmotrovský/Yd
 kmotrovstvo/a
-KN/m
+kN/m
 kňaz/a
 kňazov/Yd
 kňazsky
@@ -32397,7 +32395,7 @@ LOB/m
 lobárny/d
 lobby
 Lobe
-lobektómia
+lobektómia/a
 lobelka/a
 lobing/a
 lobista/a
@@ -32405,7 +32403,7 @@ lobistický/Y�
 lobistov/Yd
 lobizmus/a
 loboda
-lobotómia
+lobotómia/a
 Lobov
 lobovanie/a
 lobovaný/Yd
@@ -37129,7 +37127,7 @@ mstili
 mstím
 mstiť
 MsÚ
-MSv
+mSv/m
 MsZ
 MŠ/m
 MŠK/m
@@ -40387,7 +40385,7 @@ neférovosť/a
 neférový/Yd
 neforemne/f
 neformálnosť/a
-nefrektómia
+nefrektómia/a
 nefrit/a
 nefritída
 nefritový/Yd
@@ -54017,8 +54015,7 @@ polygraficky
 polygrafický/YNd
 polyhistor/a
 polychlórovaný/Yd
-polychrómia
-polychrómie
+polychrómia/a
 polychrómovaný/Yd
 polykarbonát
 polymér/a
@@ -61618,7 +61615,7 @@ prospievanie/a
 prospievať/Ne
 prosta
 prostata/a
-prostatektómia
+prostatektómia/a
 prostatitída
 prostetický/d
 prostitúcia/a
@@ -70571,7 +70568,7 @@ smútočný/Y�
 smútok/a
 smyk/a
 Smyrna/a
-SN/m
+Sn/m
 snáď/k
 snaha/a
 snajper
@@ -70877,9 +70874,8 @@ sólistka/a
 sólistov/Yd
 soliť/Ne
 solitárny/Yd
-solitér
+solitér/a
 solitérny/Yd
-solitéry
 solivar/a
 solmizačný/YNd
 soľnička/a
@@ -71233,13 +71229,11 @@ spektákel
 spektakulárny/Yd
 spektier
 spektrálny/Yd
-spektrofotometria
+spektrofotometria/a
 spektrograf
 spektrometer/a
-spektrometrie
-spektrometriu
 spektroskop
-spektroskopia
+spektroskopia/a
 spektrum/a
 spekulum/a
 speleológ/ca
@@ -71460,7 +71454,7 @@ splavovaný/Yd
 splavovať/e
 splavujúci
 spleen/a
-splenektómia
+splenektómia/a
 splenomegália
 splesnieť/e
 splesnivený/Yd
@@ -79746,7 +79740,7 @@ tonus/a
 tonúť/e
 tonúť/e
 tonzila
-tonzilektómia
+tonzilektómia/a
 tonzilitída
 tonzúra/a
 tonžský/Yd
@@ -79813,7 +79807,7 @@ topy
 Tor
 tóra
 torakálny/Yd
-torakotómia
+torakotómia/a
 torax
 torba/a
 Tore
@@ -79989,7 +79983,7 @@ tragikomický/Y�
 tragizmu
 trachea/a
 tracheálny/Yd
-tracheotómia
+tracheotómia/a
 trachóm/a
 trachyt
 trailer
@@ -80824,7 +80818,7 @@ triviálne/Y�
 triviálnosť/a
 triviálny/YNd
 trivium
-trizómia
+trizómia/a
 trkať/e
 trknúť/Ne
 trkotanie/a
@@ -81023,7 +81017,7 @@ trolejový/Y�
 troll
 trom
 troma
-trombektómia
+trombektómia/a
 trombín
 trombocyt
 trombocytopénia
@@ -91383,7 +91377,6 @@ westcoast
 western/a
 westernový/YNd
 Westminsterský/Yd
-Whatsapp/a
 whippet
 whiskey
 whisky
@@ -103756,10 +103749,3 @@ ten/g
 našom/g
 našou/g
 nášmu/g
-kB/m
-mSv/m
-kN/m
-kA/m
-Sn/m
-JavaScript/a
-WhatsApp/a
