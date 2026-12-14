@@ -274,12 +274,17 @@ mod tests {
     fn straight_quotes_are_off_by_default() {
         let config = Slovak::new().default_config();
         assert_eq!(config.get("SlovakStraightQuotes"), Some(&Some(false)));
-        assert_eq!(config.get("SlovakSentenceStart"), Some(&Some(false)));
+        assert_eq!(config.get("SlovakSentenceStart"), Some(&Some(true)));
         assert_eq!(config.get("SlovakSpacing"), Some(&Some(true)));
         let mut plugin = Slovak::new();
         let lints = plugin.lint(LintRequest::plain("Povedal \"áno\" a odišiel."));
         assert!(
             lints.iter().all(|l| l.rule != "SlovakStraightQuotes"),
+            "{lints:?}"
+        );
+        let lints = plugin.lint(LintRequest::plain("Prišiel domov. potom odišiel."));
+        assert!(
+            lints.iter().any(|l| l.rule == "SlovakSentenceStart"),
             "{lints:?}"
         );
     }

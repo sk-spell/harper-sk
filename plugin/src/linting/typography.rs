@@ -5,9 +5,10 @@
 //!   after a comma between two words (`slovo,slovo`). A space before `:` is left alone, because
 //!   bibliographic references write `Bratislava : Tatran` (sk-spell/harper-sk#53). One of the two
 //!   spaces may be a no-break space, which rich text editors write (sk-spell/harper-sk#59).
-//! - `SlovakSentenceStart`: a sentence that starts with a small letter. Off by default: measured
-//!   at about 84 %, because hunspell-sk knows many abbreviations as words (`tzn`, `zdrav`,
-//!   `orig`) and a `!` is often part of a name (`Viva Musica!`; sk-spell/harper-sk#54).
+//! - `SlovakSentenceStart`: a sentence that starts with a small letter. On by default since
+//!   about nine findings in ten are right, in news as in letters (sk-spell/harper-sk#82, #84);
+//!   abbreviations that are also words (`tzn`, `zdrav`, `orig`) and a `!` in a name
+//!   (`Joomla!`) are left alone (sk-spell/harper-sk#54).
 //! - `SlovakStraightQuotes`: straight quotation marks `"…"` for Slovak `„…“`. Off by default,
 //!   because code and technical text use them on purpose (sk-spell/harper-sk#55).
 //! - `SlovakNumberUnit`: a number written together with `%`, `°C`, a unit or after `§`:
