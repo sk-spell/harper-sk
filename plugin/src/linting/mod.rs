@@ -137,3 +137,33 @@ pub const RULE_GROUPS: &[(&str, &str, &[&str])] = &[
     ),
     ("Zámeny a väzby", "Nesprávne spojenia slov.", &["VDnes"]),
 ];
+
+/// The names the rules are listed under in a host's settings, `(rule, label)`. Slovak, like the
+/// labels of [`RULE_GROUPS`] and for the same reason.
+pub const RULE_LABELS: &[(&str, &str)] = &[
+    ("SlovakSpellCheck", "Preklepy"),
+    ("SlovakVocalization", "Tvar predložiek s, z, k, v"),
+    ("SlovakCommaBeforeZe", "Čiarka pred „že“"),
+    ("SlovakCommaBeforeKtory", "Čiarka pred „ktorý“"),
+    (
+        "SlovakCommaBeforePrepositionKtory",
+        "Čiarka pred predložkou s „ktorý“",
+    ),
+    (
+        "SlovakCommaBeforeSubordinator",
+        "Čiarka pred spojkou (aby, lebo, ak…)",
+    ),
+    (
+        "SlovakCommaBeforeListEnding",
+        "Bez čiarky pred atď., a pod.",
+    ),
+    ("SlovakGreetingComma", "Čiarka za pozdravom pred oslovením"),
+    ("SlovakVocativeComma", "Čiarka za oslovením"),
+    ("SlovakNumeralEnding", "Číslovky s koncovkou (20-tich)"),
+    ("SlovakNumberUnit", "Medzera pred %, °C a jednotkou"),
+    ("SlovakSpacing", "Medzery medzi slovami a pri interpunkcii"),
+    ("SlovakStraightQuotes", "Rovné úvodzovky"),
+    ("SlovakDash", "Pomlčka namiesto spojovníka"),
+    ("SlovakSentenceStart", "Veľké písmeno na začiatku vety"),
+    ("VDnes", "„v dnes“ namiesto „dnes“"),
+];
