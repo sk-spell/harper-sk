@@ -80,6 +80,16 @@ of a generated diff, not a task anyone has to remember — and it costs the
 hunspell-sk side nothing. The workflow can also be triggered by hand from the
 Actions tab.
 
+## What the releases contain
+
+The releases of this repository come in three kinds, each with its own tag:
+
+- `v…`: the Harper add-ons for Firefox, Thunderbird and Chrome, with the Slovak module bundled.
+- `tools-v…`: harper-ls and harper-cli for Linux (x86_64 and aarch64) and Windows (x86_64), built to load language plugins. There are no macOS builds. They come without a language, so install the Slovak module from the plugin release.
+- `plugin-v…`: the Slovak module itself, `harper-sk.wasm`, for any Harper build with the plugin host.
+
+For KDE applications that use Sonnet (KWrite, Kate and others) there is a separate Sonnet plugin, [braklo/harper-sonnet](https://github.com/braklo/harper-sonnet). It has no prebuilt downloads and is built from source as its README describes.
+
 ## Trying Slovak in the browser and in Thunderbird
 
 The releases of this repository carry unofficial builds of Harper's browser extensions with Slovak support. They are for trying the Slovak data out until Slovak is part of an official Harper release.
