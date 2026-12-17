@@ -90,7 +90,11 @@ Firefox: open the signed .xpi from the release page in Firefox and confirm the i
 
 Chrome: unzip the .zip, open chrome://extensions, turn on developer mode, choose Load unpacked and select the folder. Chrome shows a developer-mode warning on every start.
 
+To update the Thunderbird or Firefox add-on, install the new .xpi the same way. It replaces the old version and keeps its settings and your own words.
+
 To update the Chrome extension, unzip the new .zip over the same folder (or load the new folder and remove the old extension), then open chrome://extensions and click the reload button on the Harper card. Without the reload Chrome keeps running the old background page of the extension.
+
+After an update, open the settings once, choose Slovak and click Reset to Defaults in the rules. Builds before v3.4.0-sk.1 saved a value for every Slovak rule, so a rule whose default has changed keeps the old value until you do that. Reset to Defaults also undoes rules you turned on or off yourself; your own words are kept.
 
 The Slovak module is bundled with the extensions, so a new installation starts in Slovak and the badge next to the text field shows SK. An existing profile keeps the language it had saved. To change the language, click the Harper button in the toolbar, choose Settings and, under Languages, add or pick a language, then put the cursor in a text field and press Ctrl+Shift+Space, which moves between the chosen languages. The first switch can take several seconds while a dictionary loads.
 
@@ -99,8 +103,8 @@ The Slovak module is bundled with the extensions, so a new installation starts i
 [`plugin/`](plugin/) builds `harper-sk.wasm`, Slovak as a language plugin for
 Harper's plugin host (Dronakurl's
 [language plugin system](https://github.com/Dronakurl/harper/blob/feature/language-plugins/packages/web/src/routes/docs/integrations/language-plugins/%2Bpage.md)).
-It embeds the data from this repository; numbered releases carry
-`harper-sk.wasm` and `harper-sk.wasm.sha256`. See [`plugin/README.md`](plugin/README.md).
+It embeds the data from this repository; numbered releases carry `harper-sk.wasm`
+and give its sha256 in the release notes. See [`plugin/README.md`](plugin/README.md).
 
 ## Using the data in Harper
 
