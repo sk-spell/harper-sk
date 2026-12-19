@@ -23,7 +23,8 @@
 //! - `SlovakGreetingComma`: a greeting followed by a name without a comma: `Ahoj Peter` →
 //!   `Ahoj, Peter` (sk-spell/harper-sk#57).
 //! - `SlovakVocativeComma`: no comma after a name that addresses someone, when the sentence goes
-//!   on with a verb in the second person: `Ahoj, Peter ako sa máš?` → `Ahoj, Peter, ako sa máš?`
+//!   on with a verb in the second person: `Ahoj, Peter ako sa máš?` → `Ahoj, Peter, ako sa máš?`,
+//!   also after a comma inside the sentence: `Už je neskoro, Peter poď domov`
 //!   (uses the morphology of sk-spell/harper-sk#31).
 //! - `SlovakDash`: a hyphen with a space on both sides, where Slovak writes a dash:
 //!   `Praha - Brno` → `Praha – Brno` (Pravidlá slovenského pravopisu, VIII.1 item 2 note,
@@ -832,6 +833,10 @@ const JOINING: &[&str] = &["a", "i", "aj", "alebo", "ani", "či"];
 /// `Peter povedal, čo robíš` is left alone; a sentence with `ty` or `vy` before the verb is
 /// left alone too.
 ///
+/// The name is looked for at the start of the sentence, after a greeting and right after a
+/// comma inside the sentence (`Už je neskoro, Peter poď domov`), where the comma before it is
+/// already written.
+///
 /// What counts as a name at the start of a sentence: a capitalized word the dictionary does
 /// has only with a capital letter (`Jana`, `Novák`), a noun that names a person
 /// (`Peter`, `pán`, `chlapci`) or a title (`pán`, `pani`). `Večer prídeš?` is therefore left
@@ -958,57 +963,67 @@ impl<T: Dictionary> Linter for SlovakVocativeComma<T> {
                     }
                 }
 
-                // The name: an optional adjective (`Milý`), the head, then capitalized words.
-                let is_word = |i: usize| {
-                    words
-                        .get(i)
-                        .is_some_and(|t| matches!(t.kind, TokenKind::Word(_)))
-                };
-                let mut head = start;
-                if is_word(head) && is_word(head + 1) {
-                    let first = document.get_span_content(&words[head].span);
-                    let first: String = first.iter().collect();
-                    if ADDRESS_ADJECTIVES.contains(&first.to_lowercase().as_str()) {
-                        head += 1;
+                // Where else a name may address someone: right after a comma inside the
+                // sentence (`Neboj sa, Malka, ja ti neublížim`; VIII.2.4.1 item 2).
+                let mut starts = vec![(start, after_greeting)];
+                for i in start + 1..words.len() {
+                    if words[i - 1].kind.is_comma() {
+                        starts.push((i, false));
                     }
                 }
-                if !is_word(head)
-                    || !self.is_addressee(
-                        document.get_span_content(&words[head].span),
-                        after_greeting || head > start,
-                    )
-                {
-                    continue;
-                }
-                let mut end = head;
-                while is_word(end + 1) {
-                    let next = document.get_span_content(&words[end + 1].span);
-                    if self.is_name(next) && !self.is_verb(next) {
-                        end += 1;
-                    } else {
-                        break;
+                for (start, after_greeting) in starts {
+                    // The name: an optional adjective (`Milý`), the head, then capitalized words.
+                    let is_word = |i: usize| {
+                        words
+                            .get(i)
+                            .is_some_and(|t| matches!(t.kind, TokenKind::Word(_)))
+                    };
+                    let mut head = start;
+                    if is_word(head) && is_word(head + 1) {
+                        let first = document.get_span_content(&words[head].span);
+                        let first: String = first.iter().collect();
+                        if ADDRESS_ADJECTIVES.contains(&first.to_lowercase().as_str()) {
+                            head += 1;
+                        }
                     }
-                }
-                let Some(after) = words.get(end + 1) else {
-                    continue;
-                };
-                if !matches!(after.kind, TokenKind::Word(_))
-                    || JOINING.contains(&text(after).as_str())
-                    || !self.second_person_follows(document, &words[end + 1..])
-                {
-                    continue;
-                }
-                lints.push(lint(
-                    words[end].span,
-                    LintKind::Punctuation,
-                    self.language
-                        .pick(
-                            "Oslovenie sa oddeľuje čiarkou aj za ním.",
-                            "Slovak sets off a name that addresses someone with a comma after it too.",
+                    if !is_word(head)
+                        || !self.is_addressee(
+                            document.get_span_content(&words[head].span),
+                            after_greeting || head > start,
                         )
-                        .to_owned(),
-                    Suggestion::InsertAfter(vec![',']),
-                ));
+                    {
+                        continue;
+                    }
+                    let mut end = head;
+                    while is_word(end + 1) {
+                        let next = document.get_span_content(&words[end + 1].span);
+                        if self.is_name(next) && !self.is_verb(next) {
+                            end += 1;
+                        } else {
+                            break;
+                        }
+                    }
+                    let Some(after) = words.get(end + 1) else {
+                        continue;
+                    };
+                    if !matches!(after.kind, TokenKind::Word(_))
+                        || JOINING.contains(&text(after).as_str())
+                        || !self.second_person_follows(document, &words[end + 1..])
+                    {
+                        continue;
+                    }
+                    lints.push(lint(
+                        words[end].span,
+                        LintKind::Punctuation,
+                        self.language
+                            .pick(
+                                "Oslovenie sa oddeľuje čiarkou aj za ním.",
+                                "Slovak sets off a name that addresses someone with a comma after it too.",
+                            )
+                            .to_owned(),
+                        Suggestion::InsertAfter(vec![',']),
+                    ));
+                }
             }
         }
 
@@ -1369,6 +1384,8 @@ mod tests {
             ("Milý Peter máš pravdu.", "Peter"),
             ("Chlapci robíte to dobre.", "Chlapci"),
             ("Ahoj, mama prídeš na obed?", "mama"),
+            ("Už je neskoro, Peter poď domov.", "Peter"),
+            ("Ak chceš, Jana príď zajtra.", "Jana"),
         ] {
             assert_eq!(run(&mut r, text), vec![pair(name, "+,")], "{text}");
         }
@@ -1400,6 +1417,11 @@ mod tests {
             "Dostupná buď vo verzii s pohonom 4x4.",
             "Peter to má proste ťažké.",
             "Ked sa mu dari, je to dobre.",
+            // After a comma: the verb is in the third person, or the comma is there.
+            "Keď prídeš, Peter ti otvorí.",
+            "Už je neskoro, Peter, poď domov.",
+            // After "a" the rule does not look (it would need a comma before the name too).
+            "Prídem a Peter poď sem.",
         ] {
             assert_eq!(run(&mut r, text), vec![], "{text}");
         }
