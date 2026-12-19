@@ -127,8 +127,12 @@ const KTORY_ALL: &[&str] = &[
 ];
 
 /// Subordinating conjunctions that always open a clause (sk-spell/harper-sk#46). `ako` (also a
-/// comparison: `väčší ako`), `keď` (`aj keď`) and `čo` (many uses) are left out.
-const SUBORDINATORS: &[&str] = &["aby", "lebo", "pretože", "keďže", "hoci", "ak", "kým"];
+/// comparison: `väčší ako`) and `čo` (many uses) are left out. `keď` is in: the words that join
+/// it without a comma (`aj keď`, `až keď`, `len keď`, `a keď`) are among the conjunctions and
+/// particles above.
+const SUBORDINATORS: &[&str] = &[
+    "aby", "lebo", "pretože", "keďže", "hoci", "ak", "kým", "keď",
+];
 
 /// Words that stand right before a subordinating conjunction as one unit: `čo ak`, `lenže ak`,
 /// `zvlášť ak`, `jedine ak`, `čiže aby`, `miesto aby`.
@@ -150,6 +154,9 @@ const BEFORE_SUBORDINATOR: &[&str] = &[
     "akurát",
     "obzvlášť",
     "hlavne",
+    "takže",
+    "napríklad",
+    "akože",
     // The same words typed without diacritics.
     "ze",
     "cize",
@@ -565,6 +572,8 @@ mod tests {
         assert_eq!(subordinator("Zavolaj mi ak budeš mať čas."), vec!["mi"]);
         assert_eq!(subordinator("Počkaj tu kým prídem."), vec!["tu"]);
         assert_eq!(subordinator("Išiel von hoci pršalo."), vec!["von"]);
+        assert_eq!(subordinator("Daj vedieť keď prídeš."), vec!["vedieť"]);
+        assert_eq!(subordinator("Je lepšie keď prší."), vec!["lepšie"]);
     }
 
     #[test]
@@ -583,6 +592,13 @@ mod tests {
             "Miesto aby pomohol, odišiel.",
             "Obavam sa, ze ak ho nebudeme presadzovat, prehra.",
             "Aby to stihol, vstal skoro.",
+            "Daj vedieť, keď prídeš.",
+            "Keď prídeš, zavolaj.",
+            "Prídem, aj keď prší.",
+            "Ozvi sa až keď budeš doma.",
+            "Pomôže len keď ho poprosíš.",
+            "Takže keď prídeš, zavolaj.",
+            "Napríklad keď prší, zostaneme doma.",
         ] {
             assert_eq!(subordinator(text), Vec::<String>::new(), "{text}");
         }
