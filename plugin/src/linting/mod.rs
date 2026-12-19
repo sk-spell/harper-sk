@@ -1,6 +1,7 @@
 //! Slovak linters.
 
 pub mod missing_comma;
+pub mod preposition_case;
 pub mod relative_clause;
 pub mod slovak_spell_check;
 pub mod typography;
@@ -14,6 +15,7 @@ use harper_core::linting::LintGroup;
 use harper_core::spell::Dictionary;
 
 use missing_comma::SlovakMissingComma;
+use preposition_case::SlovakPrepositionCase;
 use relative_clause::SlovakCommaAfterRelativeClause;
 use slovak_spell_check::SlovakSpellCheck;
 use typography::{
@@ -36,6 +38,10 @@ pub fn new_curated_slovak(
     group.add(
         "SlovakVocalization",
         SlovakVocalization::in_language(dictionary.clone(), language),
+    );
+    group.add(
+        "SlovakPrepositionCase",
+        SlovakPrepositionCase::in_language(dictionary.clone(), language),
     );
     group.add(
         "SlovakCommaBeforeZe",
@@ -110,8 +116,8 @@ pub const RULE_GROUPS: &[(&str, &str, &[&str])] = &[
     ),
     (
         "Predložky",
-        "Tvar predložky podľa nasledujúceho slova (so, zo, ku, vo).",
-        &["SlovakVocalization"],
+        "Tvar predložky podľa nasledujúceho slova (so, zo, ku, vo) a predložka s alebo z podľa pádu.",
+        &["SlovakVocalization", "SlovakPrepositionCase"],
     ),
     (
         "Čiarky",
@@ -150,6 +156,7 @@ pub const RULE_GROUPS: &[(&str, &str, &[&str])] = &[
 pub const RULE_LABELS: &[(&str, &str)] = &[
     ("SlovakSpellCheck", "Preklepy"),
     ("SlovakVocalization", "Tvar predložiek s, z, k, v"),
+    ("SlovakPrepositionCase", "Predložka s alebo z podľa pádu"),
     ("SlovakCommaBeforeZe", "Čiarka pred „že“"),
     ("SlovakCommaBeforeKtory", "Čiarka pred „ktorý“"),
     (

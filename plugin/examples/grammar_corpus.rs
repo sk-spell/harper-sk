@@ -4,6 +4,7 @@
 use harper_core::Document;
 use harper_core::linting::Linter;
 use harper_sk::linting::missing_comma::SlovakMissingComma;
+use harper_sk::linting::preposition_case::SlovakPrepositionCase;
 use harper_sk::linting::relative_clause::SlovakCommaAfterRelativeClause;
 use harper_sk::linting::typography::{
     SlovakDash, SlovakGreetingComma, SlovakNumberUnit, SlovakSentenceStart, SlovakSpacing,
@@ -61,6 +62,10 @@ fn main() {
                 dictionary.clone(),
                 l,
             )),
+        ),
+        (
+            "preposition_case",
+            Box::new(SlovakPrepositionCase::in_language(dictionary.clone(), l)),
         ),
     ];
     let out = std::io::stdout();
