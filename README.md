@@ -203,9 +203,15 @@ the trimmed build until someone runs `make trim` with the lists again.
 When hunspell-sk changes an entry's flags, its classes no longer match the plan.
 `apply_plan.py` then matches the entry by its word, as long as the word has one
 such entry in the source and one in the plan. Homographs that were merged or split
-cannot be matched that way and drop out, so the weekly rebuild compares the new
-trimmed build with the old one (`check_data.py trimloss`). If it lost forms the
-full data still has, the pull request says so in its title and asks for a re-plan.
+cannot be matched that way and drop out, and so do flag-less forms that hunspell-sk
+replaces with an entry and a paradigm. The weekly rebuild therefore repairs the
+result by forms (`make retrim OLD_TRIM=… OLD_ANN=…`): every form of the old trimmed
+build that the full data still has, and every word of `data/must_keep.txt`, gets
+back the entry and the affix class that produce it at the smallest cost in new
+forms, and the pull request lists what was put back. The plan itself does not
+change. The rebuild then compares the new trimmed build with the old one
+(`check_data.py trimloss`); if it still lost forms the full data has, the pull
+request says so in its title and asks for a re-plan.
 
 **For the trim, the frequency lists are a selection criterion only.** Not one word from them
 enters the data: every word still comes from hunspell-sk (or from
@@ -251,7 +257,10 @@ hunspell-sk deletes by mistake, as happened to `ten`. `check_data.py mustkeep`
 therefore holds the trimmed build to a committed list of the 4 606 most common
 forms ([`data/must_keep.txt`](data/must_keep.txt), written by
 `scripts/gen_must_keep.py`); it runs in CI and in the weekly rebuild, whose pull
-request then says "common words missing" in its title.
+request then says "common words missing" in its title. A common word the trim
+merely dropped is put back by the repair above, so what is left are words the full
+data does not have at all: they belong in `data/supplement.tsv` and in a report to
+hunspell-sk.
 
 `unmunch` is deliberately not used as the reference. It over-generates — hunspell
 rejects some 800 k of the 3.6 M forms it emits — and under-generates at the same

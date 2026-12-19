@@ -22,8 +22,8 @@ jobs:
       - uses: actions/checkout@v4
 
       # The trimmed build is rebuilt from the committed plan, which names entries by their affix
-      # classes. Keep the current one to tell afterwards whether an entry hunspell-sk changed
-      # dropped out of the trim.
+      # classes. Keep the current one: the rebuild puts back the forms of it that an entry
+      # hunspell-sk changed would drop, and the checks below tell whether anything was lost.
       - name: Keep the current trimmed build
         run: |
           mkdir -p old
@@ -32,7 +32,8 @@ jobs:
       - name: Fetch hunspell-sk and rebuild
         run: |
           make fetch
-          make clean build retrim
+          make clean build retrim OLD_TRIM=old/dictionary.dict OLD_ANN=old/annotations.json \
+            REPAIRS=repairs.txt
 
       # The data-quality workflow does not run on a pull request opened by this bot until
       # someone approves it, so the rebuild checks itself before it proposes anything.
@@ -125,6 +126,20 @@ jobs:
           "
           fi
 
+          REPAIR_NOTE=""
+          if ! grep -q '^repair: 0 forms' repairs.txt; then
+            REPAIR_NOTE="**The trimmed build was repaired by forms.** Entries hunspell-sk changed
+          no longer match the trim plan; the rebuild kept the forms the old trimmed build had by
+          putting back the paradigm cells that produce them. The plan itself is unchanged, so
+          re-plan the trim (\`make trim\`) with a larger hunspell-sk release.
+
+          \`\`\`
+          $(cat repairs.txt)
+          \`\`\`
+
+          "
+          fi
+
           git checkout -b "$BRANCH"
           git add data/
           git commit -m "Rebuild data from hunspell-sk ${REV}"
@@ -133,7 +148,7 @@ jobs:
           gh pr create \
             --title "$TITLE" \
             --body "$(cat <<EOF
-          ${TRIM_NOTE}Automated rebuild: \`sk-spell/hunspell-sk\` moved to \`${REV}\`, and
+          ${TRIM_NOTE}${REPAIR_NOTE}Automated rebuild: \`sk-spell/hunspell-sk\` moved to \`${REV}\`, and
           regenerating the data produces a different result.
 
           The trimmed build is rebuilt from the committed selection
