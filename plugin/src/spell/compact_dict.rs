@@ -1,5 +1,5 @@
 //! Copied from Dronakurl/harper-german (`src/spell/compact_dict.rs` at 2bb4c08, Apache-2.0). Since
-//! then this copy reads its pack in place (format 3: [`CompactDictionary::from_static_pack`], the
+//! then this copy reads its pack in place (format 4, the spellings as UTF-8: [`CompactDictionary::from_static_pack`], the
 //! lookup table that ignores case probed by `folded_key`, the canonical one built on demand)
 //! and its tests use Slovak words. The numbers below are German; for Slovak see the plugin
 //! README.
@@ -32,7 +32,7 @@
 //! compares every word and its metadata against the expansion it was built from.
 
 use std::borrow::Cow;
-use std::sync::OnceLock;
+use std::sync::{Mutex, OnceLock};
 
 use fst::{IntoStreamer, Map as FstMap};
 use hashbrown::HashMap;
@@ -59,9 +59,33 @@ fn case_folded_id(word: &[char]) -> u64 {
 fn folded_key(word: &[char]) -> u64 {
     let normalized = word.normalized();
     let lower = normalized.to_lower();
-    // FNV-1a, 64 bits, over the characters as `u32`.
+    fnv(lower.iter().copied())
+}
+
+/// [`folded_key`] of a spelling stored as text, without decoding it into a
+/// buffer: the same folding, character by character. A test holds the two
+/// together over the whole dictionary.
+fn folded_key_str(word: &str) -> u64 {
+    // `CharExt::normalized`, which the core does not export.
+    let normalized = word.chars().map(|c| match c {
+        '\u{2018}' | '\u{2019}' | '\u{02BC}' | '\u{FF07}' => '\'',
+        '\u{201C}' | '\u{201D}' | '\u{FF02}' => '"',
+        '\u{2013}' | '\u{2014}' | '\u{2212}' | '\u{FF0D}' => '-',
+        c => c,
+    });
+    // `CharStringExt::to_lower` leaves a word alone when every character is
+    // lowercase, and lowercases each character otherwise.
+    if normalized.clone().all(char::is_lowercase) {
+        fnv(normalized)
+    } else {
+        fnv(normalized.flat_map(char::to_lowercase))
+    }
+}
+
+/// FNV-1a, 64 bits, over the characters as little-endian `u32`.
+fn fnv(chars: impl Iterator<Item = char>) -> u64 {
     let mut hash: u64 = 0xcbf2_9ce4_8422_2325;
-    for &c in lower.iter() {
+    for c in chars {
         for byte in u32::from(c).to_le_bytes() {
             hash ^= u64::from(byte);
             hash = hash.wrapping_mul(0x0000_0100_0000_01b3);
@@ -97,11 +121,17 @@ fn build_slots(n: usize, id_of: impl Fn(usize) -> u64) -> Vec<u32> {
 /// module ([`Self::from_static_pack`]) borrows all of them from the pack and
 /// copies nothing; one built from the word list owns them.
 pub struct CompactDictionary {
-    /// All spellings, concatenated.
-    chars: Cow<'static, [char]>,
-    /// `offsets[i]..offsets[i + 1]` is word `i` in `chars`. One longer than the
-    /// number of words.
+    /// All spellings, concatenated, as UTF-8. Always valid UTF-8: checked when
+    /// it comes from outside, trusted in a pack compiled into the module.
+    text: Cow<'static, [u8]>,
+    /// `offsets[i]..offsets[i + 1]` is word `i` in `text`, in bytes. One longer
+    /// than the number of words.
     offsets: Cow<'static, [u32]>,
+    /// The spellings that were asked for as `&[char]`, which is what the
+    /// [`Dictionary`] trait hands out: decoded at the first request and kept
+    /// as long as the dictionary, so the references stay valid. Entries are
+    /// never removed or replaced.
+    decoded: Mutex<HashMap<u32, Box<[char]>>>,
     /// Word indices, probed by `folded_key`. `EMPTY` is a free slot.
     slots: Cow<'static, [u32]>,
     /// The upper half of the `folded_key` of word `i`. A probe compares it
@@ -130,8 +160,36 @@ pub struct CompactDictionary {
 }
 
 impl CompactDictionary {
+    /// Word `index` as text.
+    fn spelling_str(&self, index: usize) -> &str {
+        let bytes = &self.text[self.offsets[index] as usize..self.offsets[index + 1] as usize];
+        // SAFETY: `text` is valid UTF-8 (see the field) and the offsets fall
+        // on character boundaries: `to_pack` writes them so, `from_pack`
+        // checks them, and the stamp vouches for a pack compiled in.
+        unsafe { std::str::from_utf8_unchecked(bytes) }
+    }
+
+    /// Word `index` as characters, in a buffer of its own.
+    fn decode(&self, index: usize) -> CharString {
+        self.spelling_str(index).chars().collect()
+    }
+
+    /// Word `index` as characters, kept for as long as the dictionary.
     fn spelling(&self, index: usize) -> &[char] {
-        &self.chars[self.offsets[index] as usize..self.offsets[index + 1] as usize]
+        let mut decoded = self.decoded.lock().unwrap_or_else(|e| e.into_inner());
+        let chars: &[char] = decoded
+            .entry(index as u32)
+            .or_insert_with(|| self.spelling_str(index).chars().collect());
+        let chars: *const [char] = chars;
+        drop(decoded);
+        // SAFETY: the box is never removed or replaced while `self` lives, and
+        // a box's contents do not move when the map grows.
+        unsafe { &*chars }
+    }
+
+    /// Whether word `index` is spelled exactly `word`.
+    fn spelled(&self, index: usize, word: &[char]) -> bool {
+        self.spelling_str(index).chars().eq(word.iter().copied())
     }
 
     fn bases_of(&self, index: usize) -> &[u32] {
@@ -165,7 +223,7 @@ impl CompactDictionary {
                 EMPTY => return found,
                 index => {
                     if self.key_tags[index as usize] == (id >> 32) as u32
-                        && folded_key(self.spelling(index as usize)) == id
+                        && folded_key_str(self.spelling_str(index as usize)) == id
                     {
                         found.push(index as usize);
                     }
@@ -179,12 +237,12 @@ impl CompactDictionary {
     fn exact_index_of(&self, word: &[char]) -> Option<usize> {
         self.indices_of(word)
             .into_iter()
-            .find(|&index| self.spelling(index) == word)
+            .find(|&index| self.spelled(index, word))
     }
 
     fn canonical_slots(&self) -> &[u32] {
         self.canonical_slots
-            .get_or_init(|| build_slots(self.len(), |i| canonical_id(self.spelling(i))))
+            .get_or_init(|| build_slots(self.len(), |i| canonical_id(&self.decode(i))))
     }
 
     fn index_of_canonical(&self, id: u64) -> Option<usize> {
@@ -194,7 +252,7 @@ impl CompactDictionary {
         loop {
             match canonical_slots[slot] {
                 EMPTY => return None,
-                index if canonical_id(self.spelling(index as usize)) == id => {
+                index if canonical_id(&self.decode(index as usize)) == id => {
                     return Some(index as usize);
                 }
                 _ => slot = (slot + 1) & mask,
@@ -225,9 +283,9 @@ impl CompactDictionary {
     /// The spellings of the words at the indices in `range`, in the dictionary's order; a range
     /// that runs past the end is cut short. For listing the dictionary page by page without
     /// walking it from the start each time.
-    pub fn spellings(&self, range: std::ops::Range<usize>) -> impl Iterator<Item = &[char]> + '_ {
+    pub fn spellings(&self, range: std::ops::Range<usize>) -> impl Iterator<Item = &str> + '_ {
         let end = range.end.min(self.len());
-        (range.start.min(end)..end).map(|i| self.spelling(i))
+        (range.start.min(end)..end).map(|i| self.spelling_str(i))
     }
 
     /// The number of words.
@@ -338,11 +396,23 @@ impl CompactBuilder {
             .collect();
         let canonical_slots = build_slots(n, |i| canonical_id(spelling(i)));
 
+        // The spellings as UTF-8, with byte offsets.
+        let mut text = String::with_capacity(chars.len());
+        let mut byte_offsets = Vec::with_capacity(n + 1);
+        byte_offsets.push(0);
+        for i in 0..n {
+            text.extend(spelling(i));
+            byte_offsets.push(u32::try_from(text.len()).expect("the spellings fit in 4 GB"));
+        }
+        drop(chars);
+        drop(offsets);
+
         // A lemma that is not a word of its own, such as a bare stem, has
         // nothing to point at and is dropped.
         let mut dictionary = CompactDictionary {
-            chars: Cow::Owned(chars),
-            offsets: Cow::Owned(offsets),
+            text: Cow::Owned(text.into_bytes()),
+            offsets: Cow::Owned(byte_offsets),
+            decoded: Mutex::default(),
             slots: Cow::Owned(slots),
             key_tags: Cow::Owned(key_tags),
             canonical_slots: OnceLock::from(canonical_slots),
@@ -392,10 +462,12 @@ impl std::error::Error for PackError {}
 const PACK_MAGIC: &[u8; 4] = b"HDPK";
 /// 3: the tables the dictionary needs to answer the linters are in the pack, each at an offset that is
 /// a multiple of eight, so that a pack compiled into the module is read in
-/// place ([`CompactDictionary::from_static_pack`]); the spellings are UTF-32.
+/// place ([`CompactDictionary::from_static_pack`]).
+/// 4: the spellings are UTF-8 (in 3 they were UTF-32), and the upper half of
+/// each word's lookup key is stored.
 /// 2: spellings that differ only in case are separate words, and a word may
 /// have several lemmas, stored as word indices.
-const PACK_FORMAT: u32 = 3;
+const PACK_FORMAT: u32 = 4;
 /// Every section of a pack starts at a multiple of this, counted from the start
 /// of the pack.
 const PACK_ALIGN: usize = 8;
@@ -489,7 +561,7 @@ struct PackParts<'a> {
     bases: &'a [u8],
     slots: &'a [u8],
     key_tags: &'a [u8],
-    chars: &'a [u8],
+    text: &'a [u8],
 }
 
 fn parse_pack(bytes: &[u8], stamp: u64) -> Result<PackParts<'_>, PackError> {
@@ -504,7 +576,7 @@ fn parse_pack(bytes: &[u8], stamp: u64) -> Result<PackParts<'_>, PackError> {
         return Err(PackError("built from another word list or another version"));
     }
     let n = reader.length()?;
-    let char_count = reader.length()?;
+    let text_len = reader.length()?;
     let fst_len = reader.length()?;
     let metas_len = reader.length()?;
     let base_count = reader.length()?;
@@ -524,7 +596,7 @@ fn parse_pack(bytes: &[u8], stamp: u64) -> Result<PackParts<'_>, PackError> {
         bases: reader.section(base_count, 4)?,
         slots: reader.section(slot_count, 4)?,
         key_tags: reader.section(n, 4)?,
-        chars: reader.section(char_count, 4)?,
+        text: reader.section(text_len, 1)?,
         metas,
     };
     if !reader.rest.is_empty() {
@@ -549,7 +621,7 @@ impl CompactDictionary {
         out.extend(stamp.to_le_bytes());
         for len in [
             self.len(),
-            self.chars.len(),
+            self.text.len(),
             fst.len(),
             metas.len(),
             self.bases.len(),
@@ -574,9 +646,7 @@ impl CompactDictionary {
         numbers(&mut out, &self.slots);
         numbers(&mut out, &self.key_tags);
         pad(&mut out);
-        self.chars
-            .iter()
-            .for_each(|&c| u32::from(c).write_le(&mut out));
+        out.extend(self.text.iter());
         out
     }
 
@@ -584,17 +654,12 @@ impl CompactDictionary {
     /// anywhere: everything is checked and copied.
     pub fn from_pack(bytes: &[u8], stamp: u64) -> Result<Self, PackError> {
         let parts = parse_pack(bytes, stamp)?;
-        let chars: Vec<char> = parts
-            .chars
-            .as_chunks::<4>()
-            .0
-            .iter()
-            .map(|&b| char::from_u32(u32::from_le_bytes(b)))
-            .collect::<Option<_>>()
-            .ok_or(PackError("a spelling is not text"))?;
+        let text = std::str::from_utf8(parts.text)
+            .map_err(|_| PackError("the spellings are not UTF-8"))?;
         let dictionary = Self {
-            chars: Cow::Owned(chars),
+            text: Cow::Owned(parts.text.to_vec()),
             offsets: Cow::Owned(copied(parts.offsets)),
+            decoded: Mutex::default(),
             slots: Cow::Owned(copied(parts.slots)),
             key_tags: Cow::Owned(copied(parts.key_tags)),
             canonical_slots: OnceLock::new(),
@@ -607,6 +672,13 @@ impl CompactDictionary {
             fingerprint: Some(stamp),
         };
         dictionary.check(parts.n)?;
+        if !dictionary
+            .offsets
+            .iter()
+            .all(|&o| text.is_char_boundary(o as usize))
+        {
+            return Err(PackError("an offset splits a character"));
+        }
         Ok(dictionary)
     }
 
@@ -618,27 +690,14 @@ impl CompactDictionary {
     /// `bytes` must start at a multiple of eight (see `PACK_ALIGN`), or the
     /// tables are copied after all. The pack is trusted to be what
     /// [`Self::to_pack`] wrote for `stamp`: its sizes are checked, its contents
-    /// are not walked, which would read every page of it.
+    /// are not walked, which would read every page of it. That trust covers
+    /// the spellings being UTF-8 with every offset on a character boundary.
     pub fn from_static_pack(bytes: &'static [u8], stamp: u64) -> Result<Self, PackError> {
         let parts = parse_pack(bytes, stamp)?;
-        let chars: Cow<'static, [u32]> = numbers(parts.chars);
-        let chars = match chars {
-            // SAFETY: `to_pack` writes every `char` as its `u32`, and the
-            // stamp says this pack was written by this code from these data;
-            // the pack is part of the module, not something read at run time.
-            Cow::Borrowed(units) => Cow::Borrowed(unsafe {
-                std::slice::from_raw_parts(units.as_ptr().cast::<char>(), units.len())
-            }),
-            Cow::Owned(units) => Cow::Owned(
-                units
-                    .into_iter()
-                    .map(char::from_u32)
-                    .collect::<Option<Vec<char>>>()
-                    .ok_or(PackError("a spelling is not text"))?,
-            ),
-        };
         let offsets: Cow<'static, [u32]> = numbers(parts.offsets);
-        if offsets.first() != Some(&0) || offsets.last().map(|&o| o as usize) != Some(chars.len()) {
+        if offsets.first() != Some(&0)
+            || offsets.last().map(|&o| o as usize) != Some(parts.text.len())
+        {
             return Err(PackError("the offsets are inconsistent"));
         }
         let base_offsets: Cow<'static, [u32]> = numbers(parts.base_offsets);
@@ -654,8 +713,9 @@ impl CompactDictionary {
             return Err(PackError("the FST and the word count disagree"));
         }
         Ok(Self {
-            chars,
+            text: Cow::Borrowed(parts.text),
             offsets,
+            decoded: Mutex::default(),
             slots: numbers(parts.slots),
             key_tags: numbers(parts.key_tags),
             canonical_slots: OnceLock::new(),
@@ -675,7 +735,7 @@ impl CompactDictionary {
             return Err(PackError("the FST and the word count disagree"));
         }
         if self.offsets.first() != Some(&0)
-            || self.offsets.last().map(|&o| o as usize) != Some(self.chars.len())
+            || self.offsets.last().map(|&o| o as usize) != Some(self.text.len())
             || !in_order(&self.offsets)
         {
             return Err(PackError("the offsets are inconsistent"));
@@ -887,24 +947,27 @@ impl Dictionary for CompactDictionary {
             );
         }
 
-        let mut merged: Vec<_> = best_distances
+        // Ranked and cut before anything is decoded: UTF-8 sorts in the order of
+        // its characters, so this is the order of `&[char]`.
+        let mut ranked: Vec<(usize, u8)> = best_distances
             .into_iter()
             .filter(|&(_, edit_distance)| edit_distance > 0)
-            .map(|(index, edit_distance)| FuzzyMatchResult {
-                word: self.spelling(index as usize),
-                edit_distance,
-                metadata: self.metadata(index as usize),
-            })
+            .map(|(index, edit_distance)| (index as usize, edit_distance))
             .collect();
-
-        merged.sort_unstable_by(|a, b| {
-            a.edit_distance
-                .cmp(&b.edit_distance)
-                .then_with(|| a.word.cmp(b.word))
+        ranked.sort_unstable_by(|&(a, da), &(b, db)| {
+            da.cmp(&db)
+                .then_with(|| self.spelling_str(a).cmp(self.spelling_str(b)))
         });
-        merged.truncate(max_results);
+        ranked.truncate(max_results);
 
-        merged
+        ranked
+            .into_iter()
+            .map(|(index, edit_distance)| FuzzyMatchResult {
+                word: self.spelling(index),
+                edit_distance,
+                metadata: self.metadata(index),
+            })
+            .collect()
     }
 
     fn fuzzy_match_str(
@@ -977,16 +1040,24 @@ impl Dictionary for CompactDictionary {
     }
 
     fn find_words_with_prefix(&self, prefix: &[char]) -> Vec<Cow<'_, [char]>> {
-        self.words_iter()
-            .filter(|word| word.starts_with(prefix))
-            .map(Cow::Borrowed)
+        (0..self.len())
+            .map(|i| self.spelling_str(i))
+            .filter(|item| {
+                let mut chars = item.chars();
+                prefix.iter().all(|&c| chars.next() == Some(c))
+            })
+            .map(|item| Cow::Owned(item.chars().collect()))
             .collect()
     }
 
     fn find_words_with_common_prefix(&self, word: &[char]) -> Vec<Cow<'_, [char]>> {
-        self.words_iter()
-            .filter(|item| word.starts_with(item))
-            .map(Cow::Borrowed)
+        (0..self.len())
+            .map(|i| self.spelling_str(i))
+            .filter(|item| {
+                let mut rest = word.iter();
+                item.chars().all(|c| rest.next() == Some(&c))
+            })
+            .map(|item| Cow::Owned(item.chars().collect()))
             .collect()
     }
 }
@@ -1177,7 +1248,7 @@ mod tests {
         let pack = leaked_aligned(&dict.to_pack(7));
         let back = CompactDictionary::from_static_pack(pack, 7).ok().unwrap();
 
-        assert!(matches!(back.chars, Cow::Borrowed(_)));
+        assert!(matches!(back.text, Cow::Borrowed(_)));
         assert!(matches!(back.slots, Cow::Borrowed(_)));
         assert!(matches!(back.meta_of, Cow::Borrowed(_)));
         assert!(matches!(back.fst.as_fst().as_inner(), Cow::Borrowed(_)));
@@ -1227,7 +1298,7 @@ mod tests {
         let copied = CompactDictionary::from_static_pack(&shifted[1..], 7)
             .ok()
             .unwrap();
-        assert!(matches!(copied.chars, Cow::Owned(_)));
+        assert!(matches!(copied.offsets, Cow::Owned(_)));
         assert_eq!(summary(&copied), summary(&dict));
     }
 
@@ -1248,6 +1319,68 @@ mod tests {
         let mut longer = pack.clone();
         longer.extend([0; 8]);
         assert!(refused(&longer, 7), "longer than the header says");
+    }
+
+    #[test]
+    fn prefix_searches_agree_with_the_spellings_and_decoded_words_stay_put() {
+        let dict = dictionary();
+        let chars = |w: &str| w.chars().collect::<Vec<char>>();
+        let found = |v: Vec<Cow<'_, [char]>>| {
+            let mut v: Vec<String> = v.iter().map(|w| w.iter().collect()).collect();
+            v.sort();
+            v
+        };
+        let prefix = chars("nezávisl");
+        let mut want: Vec<String> = (0..dict.len())
+            .map(|i| dict.spelling_str(i).to_owned())
+            .filter(|w| w.starts_with("nezávisl"))
+            .collect();
+        want.sort();
+        assert!(want.len() > 5);
+        assert_eq!(found(dict.find_words_with_prefix(&prefix)), want);
+        let word: Vec<char> = chars("nezávislejšie");
+        let mut want: Vec<String> = (1..=word.len())
+            .map(|end| word[..end].iter().collect::<String>())
+            .filter(|w| dict.contains_exact_word_str(w))
+            .collect();
+        assert!(want.len() >= 4);
+        want.sort();
+        assert_eq!(
+            found(dict.find_words_with_common_prefix(&chars("nezávislejšie"))),
+            want
+        );
+
+        // A spelling handed out stays where it is while many more are decoded.
+        let first = dict.spelling(0);
+        let (ptr, copy) = (first.as_ptr(), first.to_vec());
+        for i in 0..20_000 {
+            dict.spelling(i);
+        }
+        assert_eq!(dict.spelling(0).as_ptr(), ptr);
+        assert_eq!(first, &copy[..]);
+    }
+
+    #[test]
+    fn the_folded_key_of_text_matches_the_one_of_characters() {
+        let dict = dictionary();
+        for i in 0..dict.len() {
+            let text = dict.spelling_str(i);
+            let chars: Vec<char> = text.chars().collect();
+            assert_eq!(folded_key_str(text), folded_key(&chars), "{text}");
+        }
+        for word in [
+            "Don\u{2019}t",
+            "A\u{2013}B",
+            "\u{201C}X\u{201D}",
+            "ẞ",
+            "İstanbul",
+            "ǅ",
+            "ΣΑΣ",
+            "1a",
+        ] {
+            let chars: Vec<char> = word.chars().collect();
+            assert_eq!(folded_key_str(word), folded_key(&chars), "{word}");
+        }
     }
 
     /// The lookup table is baked on one machine and read on another (the
