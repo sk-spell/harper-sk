@@ -62,6 +62,8 @@ pub const NOMINATIVE: usize = 0;
 pub const VOCATIVE: usize = 4;
 pub const SINGULAR: usize = 0;
 pub const SECOND: usize = 1;
+pub const FEMININE: usize = 1;
+pub const NEUTER: usize = 2;
 
 /// The readings of one part of speech: a bit per value on every axis. An axis with no bit set
 /// is unknown.
@@ -81,6 +83,11 @@ impl Agreement {
     /// Whether the form can be in the case with this index in [`CASES`].
     pub fn has_case(self, case: usize) -> bool {
         self.axis("case") & 1 << case != 0
+    }
+
+    /// Whether the form can be of the gender with this index in [`GENDERS`].
+    pub fn has_gender(self, gender: usize) -> bool {
+        self.axis("gender") & 1 << gender != 0
     }
 
     pub fn has_number(self, number: usize) -> bool {
