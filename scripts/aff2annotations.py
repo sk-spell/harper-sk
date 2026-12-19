@@ -265,6 +265,12 @@ PERSON = {'1st_person': 'First', '2nd_person': 'Second', '3rd_person': 'Third'}
 # or '#', which Harper's word list treats specially.
 SPLIT_FLAG_BASE = 0xE000
 
+# Property flags for the case of a flag-less form. hunspell-sk writes many pronoun forms
+# as their own lines with a case tag, one line per case ("jeho po:pronoun … is:genitive",
+# "jeho … is:accusative"); dic2dict.py gives such a line the flag of its case, and the
+# readings of all lines of a form merge. Far above the sub-class flags (SPLIT_FLAG_BASE).
+CASE_PROPERTY_FLAG = {case: chr(0xE800 + i) for i, case in enumerate(CASE.values())}
+
 
 def rule_morphology(flag, is_tags, scope):
     """Harper `morphology` for one rule of class `flag`, or None if it says nothing."""
@@ -333,6 +339,141 @@ def base_morphology(flag, scope):
     return None
 
 
+# --- syncretism ---------------------------------------------------------------------
+#
+# hunspell-sk makes each form with one rule, tagged with one case, so a form that several
+# cases share in its declension pattern ("roku": G, D and L singular; "utorok": N and A;
+# "sociálnej": G, D and L) carries only one of them. The tables below add the others from
+# the declension patterns of Slovak: they depend on the class (gender, animacy), the number
+# and the ending the rule adds, never on single words. A sub-class gets the union over its
+# rules, which can over-state a case for some of its words ("duba" as D); a grammar rule
+# then misses an error rather than flagging a correct form. The class description (its
+# code in the trim plan) keeps the cases hunspell-sk gave, so the trim does not change.
+
+def _syncretic_noun(flag, gender, animacy, number, cases, ending):
+    out = set(cases)
+    non_personal = animacy != 'Personal' and gender is not None
+    if flag == 'L' and out & {'Genitive', 'Accusative'}:
+        # Animals and the like (pes, had, vôl): the accusative is the genitive.
+        out |= {'Genitive', 'Accusative'}
+    if number == 'Plural':
+        if non_personal and animacy is not None or gender in ('Feminine', 'Neuter'):
+            if out & {'Nominative', 'Accusative'}:
+                out |= {'Nominative', 'Accusative'}
+        if animacy == 'Personal' and out & {'Genitive', 'Accusative'}:
+            out |= {'Genitive', 'Accusative'}
+        return out
+    if gender == 'Neuter' or (gender == 'Masculine' and animacy == 'Inanimate'):
+        if out & {'Nominative', 'Accusative'}:
+            out |= {'Nominative', 'Accusative'}
+    if gender == 'Masculine' and animacy == 'Inanimate' and ending.endswith('u') \
+            and out & {'Genitive', 'Dative', 'Locative'}:
+        out |= {'Genitive', 'Dative', 'Locative'}
+    if gender == 'Neuter' and ending.endswith('u') and out & {'Dative', 'Locative'}:
+        out |= {'Dative', 'Locative'}
+    if animacy == 'Personal':
+        if out & {'Genitive', 'Accusative'} and not ending.endswith('u'):
+            out |= {'Genitive', 'Accusative'}
+        if ending.endswith('ovi') and out & {'Dative', 'Locative'}:
+            out |= {'Dative', 'Locative'}
+    if gender == 'Feminine':
+        if flag in ('D', 'K') and ending.endswith(('i', 'ej')) \
+                and out & {'Genitive', 'Dative', 'Locative'}:
+            out |= {'Genitive', 'Dative', 'Locative'}
+        elif ending.endswith(('e', 'i')) and out & {'Dative', 'Locative'}:
+            out |= {'Dative', 'Locative'}
+    return out
+
+
+def _syncretic_adjective(gender, number, cases, ending):
+    out = set(cases)
+    if number == 'Plural':
+        if out & {'Nominative', 'Accusative'} and not ending.endswith('í'):
+            out |= {'Nominative', 'Accusative'}
+        if ending.endswith(('ých', 'ích')):
+            out |= {'Genitive', 'Locative', 'Accusative'}
+        return out
+    if gender == 'Feminine':
+        if ending.endswith('ej'):
+            out |= {'Genitive', 'Dative', 'Locative'}
+        return out
+    if 'Nominative' in out:
+        out.add('Accusative')                 # inanimate masculine, neuter
+    if 'Genitive' in out and gender == 'Masculine':
+        out.add('Accusative')                 # animate masculine
+    if ending.endswith('om'):
+        out.add('Locative')
+    return out
+
+
+def _case_value(cases):
+    ordered = [CASE[t] for t in CASE if CASE[t] in cases]
+    return ordered[0] if len(ordered) == 1 else ordered
+
+
+def syncretic_morphology(flag, morph, rules):
+    """`morph` of a sub-class with the cases its rules' forms share in their pattern."""
+    for kind in ('noun', 'adjective'):
+        agr = morph.get(kind)
+        if not agr or 'case' not in agr:
+            continue
+        cases = set(agr['case'] if isinstance(agr['case'], list) else [agr['case']])
+        extra = set(cases)
+        for r in rules:
+            ending = r['add']
+            if kind == 'noun':
+                extra |= _syncretic_noun(flag, agr.get('gender'), agr.get('animacy'),
+                                         agr['number'], cases, ending)
+            else:
+                extra |= _syncretic_adjective(agr.get('gender'), agr['number'], cases, ending)
+        # Across numbers: -om is the instrumental singular and the dative plural of
+        # masculine and neuter nouns ("rastom"), -ým of adjectives; hunspell-sk often has
+        # only one of the two rules for a word.
+        numbers = {agr['number']}
+        # Feminine nouns: the genitive singular is the nominative and accusative plural
+        # ("obce", "ženy", "ulice", "kosti"), but not the adjectival -ej of gazdiná.
+        if kind == 'noun' and agr.get('gender') == 'Feminine' and agr['number'] == 'Singular' \
+                and 'Genitive' in cases \
+                and any(r['add'].endswith(('y', 'e', 'i')) for r in rules):
+            extra |= {'Nominative', 'Accusative'}
+            numbers.add('Plural')
+        cross = ('om',) if kind == 'noun' and agr.get('gender') in ('Masculine', 'Neuter') \
+            else ('ým', 'ím') if kind == 'adjective' else ()
+        if cross and any(r['add'].endswith(cross) for r in rules):
+            if agr['number'] == 'Plural' and 'Dative' in cases:
+                extra.add('Instrumental')
+                numbers.add('Singular')
+            if agr['number'] == 'Singular' and 'Instrumental' in cases:
+                extra.add('Dative')
+                numbers.add('Plural')
+        if extra != cases or len(numbers) > 1:
+            agr = OrderedDict(agr)
+            agr['case'] = _case_value(extra)
+            if len(numbers) > 1:
+                agr['number'] = ['Singular', 'Plural']
+            morph = OrderedDict(morph)
+            morph[kind] = agr
+    return morph
+
+
+def syncretic_base(flag, base):
+    """The lemma's morphology with the accusative where it equals the nominative."""
+    if not base:
+        return base
+    for kind in ('noun', 'adjective'):
+        agr = base.get(kind)
+        if not agr:
+            continue
+        same = (kind == 'adjective' or flag in PLURALE_TANTUM
+                or agr.get('gender') == 'Neuter' or agr.get('animacy') == 'Inanimate')
+        if same:
+            agr = OrderedDict(agr)
+            agr['case'] = ['Nominative', 'Accusative']
+            base = OrderedDict(base)
+            base[kind] = agr
+    return base
+
+
 def split_for_morphology(affixes, scope):
     """Split each class into one sub-class per morphology signature.
 
@@ -357,7 +498,7 @@ def split_for_morphology(affixes, scope):
                 continue
             key = json.dumps(morph, sort_keys=True)
             groups.setdefault(key, (morph, []))[1].append(r)
-        base = base_morphology(flag, scope)
+        base = syncretic_base(flag, base_morphology(flag, scope))
         if not groups:
             new[flag] = dict(a, base_morphology=base) if base else a
             continue
@@ -369,9 +510,10 @@ def split_for_morphology(affixes, scope):
             sub = chr(next_flag)
             next_flag += 1
             label = ', '.join(f"{k}: {v}" for k, v in _flatten(morph))
+            # The label keeps hunspell-sk's cases: it names the class in the trim plan.
             new[sub] = dict(a, rules=rules,
                             comment=f"sk affix class {flag} — {label}",
-                            morphology=morph)
+                            morphology=syncretic_morphology(flag, morph, rules))
             flags.append(sub)
         if base:
             new[flags[0]] = dict(new[flags[0]], base_morphology=base)
@@ -387,7 +529,7 @@ def _flatten(morph):
             yield k, '/'.join(v) if isinstance(v, list) else v
 
 
-def build_annotations(affixes, source_rev='unknown', suggestions=None):
+def build_annotations(affixes, source_rev='unknown', suggestions=None, case_properties=False):
     out_aff = OrderedDict()
     for flag, a in affixes.items():
         target = target_from_tags(a['rules'])
@@ -419,6 +561,12 @@ def build_annotations(affixes, source_rev='unknown', suggestions=None):
             props[flag] = OrderedDict([
                 ('#', f'{pos} property (Slovak)'),
                 ('metadata', dict(meta)),
+            ])
+    if case_properties:
+        for case, flag in CASE_PROPERTY_FLAG.items():
+            props[flag] = OrderedDict([
+                ('#', f'case property {case} (flag-less forms, Slovak)'),
+                ('metadata', {'morphology': {'noun': {'case': case}}}),
             ])
     out = OrderedDict([
         ('#', DATA_HEADER + [f'Source revision: {source_rev}']),
@@ -482,7 +630,8 @@ def main():
         print(f"⚠️  affix×POS flag COLLISION: {sorted(clash)} — adjust POS_FLAG!", file=sys.stderr)
 
     suggestions = None if a.no_suggestions else parse_suggestion_hints(a.aff)
-    ann = build_annotations(affixes, a.source_rev, suggestions)
+    ann = build_annotations(affixes, a.source_rev, suggestions,
+                            case_properties=a.morphology == 'full')
     with open(a.out, 'w', encoding='utf-8') as f:
         json.dump(ann, f, ensure_ascii=False, indent=2)
         f.write('\n')
