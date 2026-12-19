@@ -1,7 +1,9 @@
 //! Slovak spell check.
 
 use harper_core::linting::{Lint, LintKind, Linter, Suggestion};
-use harper_core::spell::{Dictionary, SuggestionHints, suggest_correct_spelling_with_hints};
+use harper_core::spell::{
+    Dictionary, EditKind, SuggestionHints, suggest_correct_spelling_with_hints,
+};
 use harper_core::{Document, Span, TokenStringExt};
 
 use crate::messages::MessageLanguage;
@@ -66,9 +68,18 @@ impl<T: Dictionary> SlovakSpellCheck<T> {
     /// order, so a small limit drops words with diacritics ("ťo" would never get "to" or "čo").
     const CANDIDATE_LIMIT: usize = 200;
 
-    /// Spelling suggestions for a word, ranked with the Slovak suggestion hints (REP, MAP, KEY,
-    /// TRY) imported from hunspell-sk, common words first among suggestions of the same kind.
+    /// `get_suggestions_at` for a word at the start of a sentence.
+    #[cfg(test)]
     fn get_suggestions(&self, word: &[char]) -> Vec<Vec<char>> {
+        self.get_suggestions_at(word, true)
+    }
+
+    /// Spelling suggestions for a word, ranked with the Slovak suggestion hints (REP, MAP, KEY,
+    /// TRY) imported from hunspell-sk, common words first among suggestions of the same kind,
+    /// and ways of splitting it into two words (`insert_splits`). `starts_sentence` tells
+    /// whether the word starts its sentence: a capitalized word inside a sentence is more
+    /// likely a name than two words written together.
+    fn get_suggestions_at(&self, word: &[char], starts_sentence: bool) -> Vec<Vec<char>> {
         let ranked = suggest_correct_spelling_with_hints(
             word,
             Self::CANDIDATE_LIMIT,
@@ -89,9 +100,114 @@ impl<T: Dictionary> SlovakSpellCheck<T> {
         suggestions.retain(|s| !by_case.contains(s));
         let at = usize::from(best_is_more_common).min(suggestions.len());
         suggestions.splice(at..at, by_case.drain(..));
+        self.insert_splits(word, starts_sentence, &mut suggestions);
         suggestions.truncate(Self::MAX_SUGGESTIONS);
 
         match_capitalization(word, suggestions)
+    }
+
+    /// Put the best ways of splitting `word` into two dictionary words ("nieje" → "nie je")
+    /// among the suggestions. Splits whose parts are both among the most common words come
+    /// first, unless an edit from the replacement table fits ("bezneho" is far more likely
+    /// "bežného" than "bez neho"), the best edit is itself one of the most common words or the
+    /// word is capitalized inside a sentence; otherwise the best split takes the last place shown.
+    fn insert_splits(
+        &self,
+        word: &[char],
+        starts_sentence: bool,
+        suggestions: &mut Vec<Vec<char>>,
+    ) {
+        let splits = self.split_suggestions(word);
+        if splits.is_empty() {
+            return;
+        }
+        // An edit with the hunspell-sk replacement table (diacritics, i and y, s and z) is a
+        // likelier fix than a split: "bezneho" is "bežného", "telefónnimi" is "telefónnymi".
+        let likely_fix = suggestions.iter().any(|s| {
+            same_but_for_diacritics_and_y(s, word)
+                || matches!(self.hints.classify(word, s), EditKind::Map | EditKind::Rep)
+        });
+        // A capitalized word inside a sentence is often a name ("Horemuž"); a split stays last.
+        let name = !starts_sentence && word.first().is_some_and(|c| c.is_uppercase());
+        // A very common word one edit away ("žein" → "žien") is a likelier fix than a split.
+        let common_edit = suggestions
+            .first()
+            .is_some_and(|best| frequency_class(best) >= SPLIT_FIRST);
+        let first: Vec<Vec<char>> = splits
+            .iter()
+            .filter(|(rank, _)| *rank >= SPLIT_FIRST && !likely_fix && !common_edit && !name)
+            .map(|(_, split)| split.clone())
+            .collect();
+        if !first.is_empty() {
+            suggestions.retain(|s| !first.contains(s));
+            suggestions.splice(0..0, first);
+            return;
+        }
+        let (_, best) = &splits[0];
+        if suggestions.contains(best) {
+            return;
+        }
+        let at = suggestions.len().min(Self::MAX_SUGGESTIONS - 1);
+        suggestions.insert(at, best.clone());
+    }
+
+    /// Ways of writing `word` as two dictionary words with a space between them, best first,
+    /// each with its rank (the frequency class of its rarer part). The parts must be common
+    /// words (`is_common_enough_split`), so that ordinary typos do not get odd splits; a
+    /// one-letter part is only a preposition or conjunction written together with the next
+    /// word ("vškole").
+    fn split_suggestions(&self, word: &[char]) -> Vec<(u8, Vec<char>)> {
+        let mut found: Vec<(u8, u8, Vec<char>)> = Vec::new();
+        // An all-capital word is an abbreviation or a code ("KSA"), not two words, and a word
+        // that looks foreign ("without", "sending") is not two Slovak words either.
+        if (word.len() > 1 && word.iter().all(|c| !c.is_lowercase())) || looks_foreign(word) {
+            return Vec::new();
+        }
+        for at in 1..word.len() {
+            let (left, right) = word.split_at(at);
+            if !is_split_part(left, true)
+                || !is_split_part(right, false)
+                || !one_letter_word_fits(left, right)
+                || is_compound_first_part(left)
+                || self.is_prefixed_verb(left, right)
+            {
+                continue;
+            }
+            if !is_spelled_correctly(&self.dictionary, left)
+                || !is_spelled_correctly(&self.dictionary, right)
+            {
+                continue;
+            }
+            let (l, r) = (frequency_class(left), frequency_class(right));
+            let rank = l.min(r);
+            if !is_common_enough_split(left, right, l, r) {
+                continue;
+            }
+            let mut split = left.to_vec();
+            split.push(' ');
+            split.extend_from_slice(right);
+            found.push((rank, l.max(r), split));
+        }
+        found.sort_by_key(|(rank, other, _)| std::cmp::Reverse((*rank, *other)));
+        found
+            .into_iter()
+            .take(MAX_SPLITS)
+            .map(|(rank, _, split)| (rank, split))
+            .collect()
+    }
+
+    /// Is `left` + `right` a prefixed verb missing from the dictionary ("dohľadať"), not a
+    /// preposition before a verb? Slovak does not write a preposition right before a verb.
+    fn is_prefixed_verb(&self, left: &[char], right: &[char]) -> bool {
+        const PREFIXES: &[&str] = &[
+            "do", "na", "o", "ob", "od", "po", "pre", "pri", "roz", "s", "u", "v", "vy", "z", "za",
+        ];
+        let lower: String = left.iter().flat_map(|c| c.to_lowercase()).collect();
+        PREFIXES.contains(&lower.as_str())
+            && self
+                .dictionary
+                .get_word_metadata(right)
+                .is_some_and(|m| m.is_verb())
     }
 
     /// Dictionary spellings of the same word that differ from `word` only in case ("USA" for
@@ -104,6 +220,133 @@ impl<T: Dictionary> SlovakSpellCheck<T> {
             }
         }
         out
+    }
+}
+
+/// Can the one-letter word `left` stand before `right`? Only before a word of four letters or
+/// more, and not where Slovak writes "vo", "so", "zo", "ku" before a word starting with the same
+/// or a similar sound ("vo vláde", "so sestrou"): "vvláda" is a doubled letter, not "v vláda".
+/// Longer words always fit.
+fn one_letter_word_fits(left: &[char], right: &[char]) -> bool {
+    let ([l], Some(r)) = (left, right.first()) else {
+        return true;
+    };
+    // A short word after it is more often a typo ("side" is not "s ide").
+    if right.len() < 4 {
+        return false;
+    }
+    let (l, r) = (base_letter(*l), base_letter(*r));
+    let clashes: &[char] = match l {
+        'v' => &['v', 'f'],
+        's' | 'z' => &['s', 'z'],
+        'k' => &['k', 'g'],
+        other => return other != r,
+    };
+    !clashes.contains(&r)
+}
+
+/// Is `a` the same as `b` but for diacritics and "i" or "y" ("telefónnymi" and
+/// "telefónnimi")? Case is ignored.
+fn same_but_for_diacritics_and_y(a: &[char], b: &[char]) -> bool {
+    let soft = |c: char| match base_letter(c) {
+        'y' => 'i',
+        other => other,
+    };
+    a.len() == b.len() && a.iter().zip(b).all(|(x, y)| soft(*x) == soft(*y))
+}
+
+/// Does `word` look foreign: letters Slovak does not use (w, q, x), letter pairs it almost
+/// never has ("th", "oo", "oi", "ck") or the English ending "ng"? Such words ("without",
+/// "sending", "endpoint") are missing from the dictionary because they are foreign, and any
+/// split of them into short dictionary words is wrong.
+fn looks_foreign(word: &[char]) -> bool {
+    let lower: String = word.iter().flat_map(|c| c.to_lowercase()).collect();
+    lower.contains(['w', 'q', 'x'])
+        || ["th", "oo", "oi", "ck"]
+            .iter()
+            .any(|pair| lower.contains(pair))
+        || lower.ends_with("ng")
+}
+
+/// The lowercase letter without its Slovak diacritic ("Ž" → 'z', "ô" → 'o').
+fn base_letter(c: char) -> char {
+    let lower = c.to_lowercase().next().unwrap_or(c);
+    match lower {
+        'á' | 'ä' => 'a',
+        'č' => 'c',
+        'ď' => 'd',
+        'é' | 'ě' => 'e',
+        'í' => 'i',
+        'ĺ' | 'ľ' => 'l',
+        'ň' => 'n',
+        'ó' | 'ô' => 'o',
+        'ŕ' | 'ř' => 'r',
+        'š' => 's',
+        'ť' => 't',
+        'ú' | 'ů' => 'u',
+        'ý' => 'y',
+        'ž' => 'z',
+        other => other,
+    }
+}
+
+/// Are the two parts of a split common enough to suggest it? Either both are common words
+/// (frequency class 2 or 3), or one of them is and the other is a listed word of at least three
+/// letters ("navrhujú teraz"). A short rare part matches too many typos.
+fn is_common_enough_split(left: &[char], right: &[char], l: u8, r: u8) -> bool {
+    match l.min(r) {
+        0 => false,
+        1 => l.max(r) >= 2 && left.len() >= 3 && right.len() >= 3,
+        _ => true,
+    }
+}
+
+/// A split whose parts are both at least this common comes before the edits.
+const SPLIT_FIRST: u8 = 3;
+
+/// The most splits offered for one word.
+const MAX_SPLITS: usize = 2;
+
+/// One-letter words that are written together with the next word by mistake ("vškole",
+/// "akeď"). Any other part of a split must have at least two letters.
+const ONE_LETTER_WORDS: &[char] = &['a', 'i', 'k', 'o', 's', 'u', 'v', 'z'];
+
+/// Two-letter words that may be a part of a split. Other two-letter forms in the dictionary and
+/// the frequency list are mostly foreign ("in", "it", "de") or rare, and would split English
+/// words ("into" → "in to").
+const TWO_LETTER_WORDS: &[&str] = &[
+    "aj", "ak", "až", "ba", "by", "či", "do", "ho", "ja", "je", "ju", "ku", "ma", "mi", "mu", "my",
+    "na", "no", "od", "on", "po", "sa", "si", "so", "ťa", "ti", "to", "tu", "ty", "už", "vo", "vy",
+    "za", "zo",
+];
+
+/// Words that begin compounds written as one word ("webstránka", "predvyplnený",
+/// "vysokočistý", "spoluinvestícia"). Such a compound missing from the dictionary is not two
+/// words written together. Adverbs in "-ko" ("nízko", "vysoko") count too.
+fn is_compound_first_part(part: &[char]) -> bool {
+    const PARTS: &[&str] = &[
+        "auto", "bio", "eko", "elektro", "euro", "foto", "hydro", "info", "mail", "makro", "medzi",
+        "mega", "mikro", "multi", "nad", "pod", "pred", "proti", "samo", "spolu", "super", "video",
+        "web",
+    ];
+    let lower: String = part.iter().flat_map(|c| c.to_lowercase()).collect();
+    PARTS.contains(&lower.as_str()) || (lower.chars().count() >= 5 && lower.ends_with("ko"))
+}
+
+/// May `part` be one of the two words of a split? Only letters; a one-letter part only as the
+/// first word and only from `ONE_LETTER_WORDS`, a two-letter part only from `TWO_LETTER_WORDS`.
+fn is_split_part(part: &[char], first: bool) -> bool {
+    if !part.iter().all(|c| c.is_alphabetic()) {
+        return false;
+    }
+    match part {
+        [] => false,
+        [c] => first && c.to_lowercase().all(|l| ONE_LETTER_WORDS.contains(&l)),
+        [_, _] => {
+            let lower: String = part.iter().flat_map(|c| c.to_lowercase()).collect();
+            TWO_LETTER_WORDS.contains(&lower.as_str())
+        }
+        _ => true,
     }
 }
 
@@ -270,7 +513,7 @@ impl<T: Dictionary> Linter for SlovakSpellCheck<T> {
 
         for paragraph in document.iter_paragraphs() {
             for sentence in paragraph.iter_sentences() {
-                for word in sentence.iter_words() {
+                for (position, word) in sentence.iter_words().enumerate() {
                     let word_chars = document.get_span_content(&word.span);
 
                     if is_designation_with_digits(word_chars)
@@ -281,7 +524,7 @@ impl<T: Dictionary> Linter for SlovakSpellCheck<T> {
                         continue;
                     }
 
-                    let suggestions = self.get_suggestions(word_chars);
+                    let suggestions = self.get_suggestions_at(word_chars, position == 0);
                     let word_str: String = word_chars.iter().collect();
 
                     let message = self.message(&word_str, &suggestions);
@@ -651,5 +894,81 @@ mod tests {
             messages,
             vec!["The word “qxzqxzqxzqxz” is not in the Slovak dictionary.".to_string()]
         );
+    }
+
+    #[test]
+    fn two_words_written_together_are_split() {
+        assert_eq!(
+            suggestions_for("nieje").first().map(String::as_str),
+            Some("nie je")
+        );
+        assert_eq!(
+            suggestions_for("užsme").first().map(String::as_str),
+            Some("už sme")
+        );
+        assert_eq!(suggestions_for("navrhujúteraz"), ["navrhujú teraz"]);
+        assert_eq!(suggestions_for("dobreurobené"), ["dobre urobené"]);
+        assert!(suggestions_for("vškole").contains(&"v škole".to_string()));
+        // Capitalization carries over to the split.
+        assert_eq!(
+            suggestions_for("Nieje").first().map(String::as_str),
+            Some("Nie je")
+        );
+    }
+
+    #[test]
+    fn a_likelier_edit_comes_before_a_split() {
+        // Diacritics and i/y: the edit, not the split, comes first.
+        assert_eq!(
+            suggestions_for("bezneho").first().map(String::as_str),
+            Some("bežného")
+        );
+        assert_eq!(
+            suggestions_for("telefónnimi").first().map(String::as_str),
+            Some("telefónnymi")
+        );
+        // An ordinary typo gets no split at all (positive control: it is still corrected).
+        let chybaa = suggestions_for("chybaa");
+        assert_eq!(chybaa.first().map(String::as_str), Some("chyba"));
+        assert!(chybaa.iter().all(|s| !s.contains(' ')));
+    }
+
+    #[test]
+    fn a_capitalized_word_inside_a_sentence_is_not_split_first() {
+        let check = SlovakSpellCheck::new(slovak_dictionary());
+        let inside = strings(check.get_suggestions_at(&chars("Nieje"), false));
+        assert_ne!(inside.first().map(String::as_str), Some("Nie je"));
+        assert!(inside.contains(&"Nie je".to_string()));
+        let messages = spell_check_messages("Nieje to pravda.");
+        assert!(messages[0].contains("Mysleli ste: Nie je,"), "{messages:?}");
+    }
+
+    #[test]
+    fn odd_splits_are_not_suggested() {
+        for (word, split) in [
+            // "vo vláde", not "v vláde": a doubled letter.
+            ("vvláde", "v vláde"),
+            // A one-letter word only before a longer word.
+            ("side", "s ide"),
+            // Foreign two-letter forms are not words of a split.
+            ("into", "in to"),
+            // Abbreviations in capitals.
+            ("KSA", "K SA"),
+            // Foreign words.
+            ("without", "with out"),
+            ("endpoint", "end point"),
+            ("sending", "sen ding"),
+            // Compounds written as one word.
+            ("webstránka", "web stránka"),
+            ("vysokočistý", "vysoko čistý"),
+            // A prefixed verb, not a preposition before a verb.
+            ("dohľadať", "do hľadať"),
+        ] {
+            assert!(
+                !suggestions_for(word).contains(&split.to_string()),
+                "{word}: {:?}",
+                suggestions_for(word)
+            );
+        }
     }
 }
