@@ -1,4 +1,4 @@
-103753
+103771
 # Slovak dictionary data for Harper — word list.
 # Derived from sk-spell/hunspell-sk <https://github.com/sk-spell/hunspell-sk>
 # by Zdenko Podobný and contributors.
@@ -9,7 +9,7 @@
 # obtain one at <https://mozilla.org/MPL/2.0/>.
 #
 # GENERATED FILE — do not edit by hand. Trimmed from data/dictionary.dict by scripts/apply_plan.py (make trim / make retrim).
-# Source revision: 355193c (2026-11-22)
+# Source revision: 8a3d091 (2026-12-15)
 a/i
 á/j
 Á/j
@@ -1056,6 +1056,7 @@ Aljašťanov/Yd
 alka/a
 alkália
 alkalický/YNd
+Bojnice/a
 alkálie/a
 alkaloid/a
 alkalóza
@@ -1157,7 +1158,7 @@ altruistov/Yd
 altruizmus/a
 altsaxofón
 ALU/m
-alumíniový/Yd
+alumíniový/Yd
 alumínium/a
 alunit
 alunogén
@@ -1286,7 +1287,7 @@ Ammán/a
 ammánsky
 amnestia/a
 amnestovanie/a
-amnestovaný/Yd
+amnestovaný/Yd
 amnestovať/e
 amnézia/a
 amniocentéza
@@ -1399,7 +1400,7 @@ analýzach
 analýzam
 analyzátor/a
 analyzovanie/Na
-analyzovaný/YNd
+analyzovaný/YNd
 analyzovať/WNe
 anamnestický/Yd
 anamnéza/a
@@ -1750,6 +1751,8 @@ antimonopolný/Yd
 antimónový/Yd
 antinómia/a
 antinomický/Yd
+Antiochia/
+Antiochia/a
 antioxidant
 antioxidantov
 antioxidantu
@@ -1819,7 +1822,7 @@ antropometria
 antropomorfický/Yd
 antropomorfizácia/a
 antropomorfizmus/a
-antropomorfný/Yd
+antropomorfný/Yd
 antropozofia
 antuka/a
 antukový/Yd
@@ -1888,13 +1891,13 @@ apík/ca
 apíkov/Yd
 apko/ca
 aplaudovať/e
-aplaudujúci/Yd
+aplaudujúci/Yd
 aplauz/a
 aplázia
 aplikácia/a
 aplikáciach
 aplikačne
-aplikačný/YNd
+aplikačný/YNd
 aplikátor/a
 aplikovanie/Na
 aplikovaný/YNd
@@ -2908,7 +2911,7 @@ aziatsky/Yd
 azimut/a
 azonálny/d
 azoospermia
-azorský/Yd
+azorský/Yd
 Azory/a
 Azov
 azovský/Yd
@@ -3740,7 +3743,7 @@ Beáta/a
 beatifikácia/a
 beatmi
 beatnik
-beatový/Yd
+beatový/Yd
 Beatrica
 Beatrice
 beaufort
@@ -4256,7 +4259,7 @@ bezprecedentný/Y
 bezpredmetný/YNd
 bezpríčinný/d
 bezpríkladne/f
-bezpríkladný/Yd
+bezpríkladný/Yd
 bezpríspevkový/Yd
 bezprístrešný/Yd
 bezpríznakovo/f
@@ -4328,7 +4331,7 @@ bezvetrie/a
 bezvízový/Yd
 bezvládie/a
 bezvládnosť/a
-bezvládny/YNd
+bezvládny/YNd
 bezvlasý/Yd
 bezvodný/Yd
 bezvodý/Yd
@@ -4759,7 +4762,7 @@ blamovať/e
 blán
 blana/a
 Blanc
-blanitý/Yd
+blanitý/Yd
 blanka/a
 Blanka/a
 blanketa/a
@@ -4810,7 +4813,7 @@ Blažejová/Y�
 Blažena/a
 blažene/Nf
 blaženosť/a
-blažený/YNd
+blažený/YNd
 Blažice
 blažiť/e
 blaživý/Yd
@@ -5352,7 +5355,7 @@ Bondrov/Yd
 Bonifác/ca
 Bonifácov/Yd
 bonifikácia/a
-bonifikačný/Yd
+bonifikačný/Yd
 bonifikovaný/Yd
 bonifikovať/e
 bonita/a
@@ -5579,7 +5582,7 @@ bradavkový/Yd
 bradička/a
 bradliansky/Yd
 bradlo/a
-bradlový/Yd
+bradlový/Yd
 Bradová/Yd
 bradykardia
 Brahma
@@ -5782,7 +5785,7 @@ Brezovicu
 Brezovička/a
 Brezovka
 Brezovo
-brezovský/Yd
+brezovský/Yd
 brezový/Yd
 brežný/d
 brhlík/a
@@ -7622,7 +7625,7 @@ cylindrový/Yd
 cynici
 cynickosť/a
 cynicky/Nf
-cynický/YNd
+cynický/YNd
 cynik/ca
 cynikov/Yd
 cynizmus/a
@@ -8272,7 +8275,7 @@ CZV/m
 čistenie/a
 čistený/YNd
 čisti
-čistiaci/YNd
+čistiaci/YNd
 čistiareň/a
 čistiarenský/Yd
 čistič/a
@@ -8650,7 +8653,7 @@ Dakoty
 ďakovací
 ďakovanie/a
 ďakovať/WNe
-ďakovný/YNd
+ďakovný/YNd
 dakto/Nf
 daktorý/YNd
 daktyl/a
@@ -8878,16 +8881,23 @@ dávkovaný/Yd
 dávkovať/Ne
 dávkovo
 dávkový/Yd
+davmi
 dávnominulý/Yd
 dávnovek/a
 dávnoveký/Yd
 dávny/YNd
+davoch
+davom
 Davos
 Davose
 davoský/Yd
 Davosom
 Davosu
+davov
+davový/YN
 davový/YNd
+davu
+davy
 dážď/a
 dažďa
 dažďami
@@ -9410,7 +9420,7 @@ demonštrant/a
 demonštrantka/a
 demonštrantov/Yd
 demonštratívny/Yd
-demonštrátor/a
+demonštrátor/a
 demonštrovanie/a
 demonštrovaný/Yd
 demonštrovať/WNe
@@ -10054,7 +10064,7 @@ deverbatívny
 deverbatívum/a
 deviácia/a
 deviant
-deviantný/Yd
+deviantný/Yd
 deviata
 deviatacký/Yd
 deviatačka/a
@@ -10381,7 +10391,7 @@ diferenciálny/Y�
 diferencovane/f
 diferencovanie/a
 diferencovanosť/a
-diferencovaný/YNd
+diferencovaný/YNd
 diferencovať/Ne
 diferencovateľný/Yd
 diferenčný/Yd
@@ -10461,7 +10471,7 @@ diletantizmus/a
 diletantka/a
 diletantov/Yd
 diletantsky/f
-diletantský/Yd
+diletantský/Yd
 diletantstvo/a
 dilina
 Dillí
@@ -11202,7 +11212,7 @@ dohľad/a
 dohľadanie/a
 dohľadne
 dohľadnosť/a
-dohľadný/YNd
+dohľadný/YNd
 dohlboka/f
 dohliadací/Id
 dohliadač/a
@@ -11241,7 +11251,7 @@ dohováranie/a
 dohovárať/Ne
 dohovor/a
 dohovorenie/a
-dohovorený/YNd
+dohovorený/YNd
 dohovoriť/Ne
 dohovorte
 dohra/a
@@ -11314,7 +11324,7 @@ dojička/a
 dojímať/Ne
 dojímavo/f
 dojímavosť/a
-dojímavý/YNd
+dojímavý/YNd
 dojiť/Ne
 dojivosť/a
 dojka/a
@@ -12085,7 +12095,7 @@ dostihoch
 dostihom
 dostihov
 dostihovať/e
-dostihový/YNd
+dostihový/YNd
 dostihy/
 dostižný/Nd
 dostratena
@@ -13115,7 +13125,7 @@ dumať/ENe
 ďumbier/a
 Ďumbier/a
 ďumbierový/Yd
-ďumbiersky/Yd
+ďumbiersky/Yd
 dumka/a
 dumping/a
 dumpingov
@@ -13666,9 +13676,9 @@ dvojkolesia
 dvojkolesový/YNd
 dvojkolovo
 dvojkolový/YNd
-dvojkomorový/Yd
+dvojkomorový/Yd
 dvojkorunový/Yd
-dvojkový/Yd
+dvojkový/Yd
 dvojkrídlový/Yd
 dvojkrídly/Yd
 dvojkríž
@@ -13810,7 +13820,7 @@ Dvorníkov
 Dvorníky
 dvornosť/a
 dvorný/YNd
-dvorový/Yd
+dvorový/Yd
 dvorský/YNd
 dvorte
 DX/m
@@ -14044,7 +14054,8 @@ efemérny/Y
 efendi
 eferentný/Yd
 Efez/a
-Efezanom
+Efezan/a
+Efezania/a
 efezký/d
 EFI
 eflorescencia
@@ -14713,7 +14724,7 @@ epizootológia
 EPM/m
 epoch
 epocha/a
-epochálny/Yd
+epochálny/Yd
 epoché
 epoleta
 epopej
@@ -15086,7 +15097,7 @@ evanjelista/a
 evanjelistov/Yd
 evanjelium/a
 evanjelizácia/a
-evanjelizačný/YNd
+evanjelizačný/YNd
 evanjelizovaný/Yd
 evanjelizovať/e
 evaporitov
@@ -16963,7 +16974,7 @@ fú
 fuč
 fučanie/a
 fučať/RNe
-fučiaci/Yd
+fučiaci/Yd
 fučka/a
 Fudžisan/a
 fufnať/e
@@ -17553,7 +17564,7 @@ generačne
 generačný/Yd
 generál/a
 generalissimus/a
-generalita/a
+generalita/a
 generalizácia/a
 generalizovanie/a
 generalizovaný/Yd
@@ -18983,7 +18994,7 @@ hektármi
 hektárový/YNd
 hektickosť/a
 hekticky
-hektický/YNd
+hektický/YNd
 hektoliter/a
 Helada
 Helén
@@ -19982,7 +19993,7 @@ holičstvo/a
 holievať/e
 holina/a
 holisticky/f
-holistický/Yd
+holistický/YNd
 Holiša
 holiť/Ne
 holizmus/a
@@ -20208,7 +20219,7 @@ horlivo/Nf
 horlivosť/a
 horlivý/YNd
 hormón/a
-hormonálny/YNd
+hormonálny/YNd
 hormónový/Yd
 horn
 Horn
@@ -21479,7 +21490,7 @@ charakterový/Y�
 chargé
 charita/a
 charitatívny/YNd
-charitný/YNd
+charitný/YNd
 charizma/a
 charizmaticky/f
 charizmatický/YNd
@@ -22013,8 +22024,7 @@ chriachať/e
 chriakať/e
 chriapa
 chriašteľ/a
-chripieť/e
-chripieť/e
+chripieť/e
 chrípka/a
 chrípkový/YNd
 chripľavo/f
@@ -22266,7 +22276,7 @@ chyrovať/Ne
 chýru
 chýry
 chystajúcej
-chystaný/YNd
+chystaný/YNd
 chystať/ENe
 chytač/a
 chytačka/a
@@ -22589,7 +22599,7 @@ imanencia/a
 imanentne
 imanentný/YNd
 imanie/a
-imatrikulácia/a
+imatrikulácia/a
 imatrikulačný/Yd
 imatrikulovaný/Yd
 imatrikulovať/e
@@ -22853,7 +22863,7 @@ indolentný/d
 Indom
 indonéz
 Indonézia/a
-indonézsky/Yd
+indonézsky/Yd
 indoor
 indosament
 Indov
@@ -23270,7 +23280,7 @@ intenzívnosť/a
 intenzívny/YNd
 Inter/a
 interakcia/a
-interakčný/Yd
+interakčný/Yd
 interaktívny/Yd
 interbrigád
 interbrigáda/a
@@ -24240,7 +24250,7 @@ jav/a
 Java/a
 Jáva/a
 Jávan
-Javascript/a
+JavaScript/a
 javeru
 javiaci
 javísk
@@ -24706,8 +24716,8 @@ Jičína
 jičínsky/d
 jidiš
 Jihlava/a
-jihlavský/Yd
-Jihlavský/Yd
+jihlavský/Yd
+Jihlavský/Yd
 jich
 jin
 Jitka/a
@@ -24893,7 +24903,7 @@ Juliána/a
 juliánsky/Yd
 Juliša
 Július/ca
-Júliusov/Yd
+Júliusov/Yd
 júlov/Yd
 júlový/YNd
 júlu
@@ -24983,6 +24993,7 @@ k/h
 ka
 ká
 KA/m
+kA/m
 Kaaba
 kába
 kabala
@@ -25228,7 +25239,7 @@ kalifov/Yd
 kaligraf/a
 kaligrafia/a
 kaligraficky
-kaligrafický/Yd
+kaligrafický/Yd
 kaligram
 kalich/a
 kalicha
@@ -25727,7 +25738,7 @@ karcer
 karcinogén/a
 karcinogenéza
 karcinogenita/a
-karcinogénny/Yd
+karcinogénny/Yd
 karcinóm/a
 karda
 kardamon
@@ -25764,7 +25775,7 @@ kardiopulmonálny/Yd
 kardiostimulátor
 kardiostimulátorom
 kardiostimulátorov
-kardiovaskulárny/YNd
+kardiovaskulárny/YNd
 karé
 karencia
 kareta
@@ -26225,7 +26236,7 @@ kazený/d
 kazeta/a
 kazetka/a
 kazetový/YNd
-kaziaci/Yd
+kaziaci/Yd
 Kazimír/ca
 Kazimírov/Yd
 Kazimírová/Yd
@@ -26236,7 +26247,8 @@ kazový/Yd
 kazuár/a
 kazuistika/a
 kazula
-Každe
+každá/g
+každé/g
 každodenne/f
 každodennosť/a
 každodenný/YNd
@@ -26245,9 +26257,11 @@ každoročne/f
 každoročný/YNd
 každučičký/Yd
 každučký/YNd
-každý/YNd
-Kb
+každý/g
+kB/m
 KB/m
+kb/m
+Kb/m
 KBr
 KBS/m
 kcal
@@ -26983,7 +26997,7 @@ kmotrovci/a
 kmotrovia
 kmotrovský/Yd
 kmotrovstvo/a
-KN/m
+kN/m
 kňaz/a
 kňazov/Yd
 kňazsky
@@ -27477,7 +27491,7 @@ kolonizátor/a
 kolonizátorov/Yd
 kolonizátorský/d
 kolonizovanie/a
-kolonizovaný/Yd
+kolonizovaný/Yd
 kolonizovať/We
 kolónka/a
 kolonky
@@ -27537,7 +27551,7 @@ Komárany
 komáre
 komárí/Id
 Komárik
-komárňanský/YNd
+komárňanský/YNd
 Komárno/a
 komárov/Yd
 komasácia/a
@@ -27859,7 +27873,7 @@ konceptmi
 konceptný/Yd
 konceptuálny/YNd
 koncern/a
-koncernový/Yd
+koncernový/YNd
 koncert/a
 koncertantný/Yd
 koncertmi
@@ -27978,7 +27992,7 @@ konflikt/a
 konfliktmi
 konfliktne/f
 konfliktnosť/a
-konfliktný/YNd
+konfliktný/YNd
 konfliktovosť/a
 konfliktový/Yd
 konformácia/a
@@ -28418,7 +28432,7 @@ koordinátorov/Yd
 koordinovane/Nf
 koordinovanie/Na
 koordinovanosť/a
-koordinovaný/YNd
+koordinovaný/YNd
 koordinovať/Ne
 koordinujúci/Yd
 kop/a
@@ -30134,7 +30148,7 @@ kulisárov/Yd
 kulisový/d
 kulma/a
 kulminácia/a
-kulminačný/Yd
+kulminačný/Yd
 kulminovať/Ne
 kulmovať/e
 kuloár/a
@@ -30674,7 +30688,7 @@ kWh
 KX/m
 ký/g
 kyanid/a
-kyanidový/Yd
+kyanidový/Yd
 kyanovodík/a
 kyanovodíkový/d
 kýbeľ/a
@@ -31474,7 +31488,7 @@ lehátko/a
 lehátok
 Lehocký/YNd
 lehota/a
-Lehotský/YNd
+Lehotský/YNd
 Lehôtka/a
 Lechnica
 lei
@@ -31575,7 +31589,7 @@ leňochod
 leňochov/Yd
 leňošenie/a
 leňoší/Id
-leňošiť/Ne
+leňošiť/Ne
 leňoška/a
 Lenou
 Lenský/Yd
@@ -31927,7 +31941,7 @@ lícam
 líce/Sa
 licencia/a
 licenciát/a
-licencovaný/YNd
+licencovaný/YNd
 licencovať/e
 licenčne
 licenčný/YNd
@@ -32095,7 +32109,7 @@ likvidita/a
 likvidnosť/a
 likvidný/YNd
 likvidovanie/a
-likvidovaný/Yd
+likvidovaný/Yd
 likvidovať/WNe
 likvor
 lila
@@ -32397,7 +32411,7 @@ LOB/m
 lobárny/d
 lobby
 Lobe
-lobektómia
+lobektómia/a
 lobelka/a
 lobing/a
 lobista/a
@@ -32405,7 +32419,7 @@ lobistický/Y�
 lobistov/Yd
 lobizmus/a
 loboda
-lobotómia
+lobotómia/a
 Lobov
 lobovanie/a
 lobovaný/Yd
@@ -32474,7 +32488,7 @@ Lojzík
 lok
 Lok
 lokácia/a
-lokačný/Yd
+lokačný/Yd
 lokaj/a
 lokajov/Yd
 Lokajová/Yd
@@ -33301,7 +33315,7 @@ magmový/d
 Magna
 magnát/a
 magnátov/Yd
-magnátsky/Yd
+magnátsky/Yd
 magnet/a
 magneťák/a
 magneticky
@@ -34087,7 +34101,7 @@ mariť/Ne
 Márius
 marivo
 marka/a
-markantne/f
+markantne/Nf
 markantnosť/a
 markantný/YNd
 market
@@ -34126,7 +34140,7 @@ márniť/Ne
 márnivec
 márnivo/f
 márnivosť/a
-márnivý/Yd
+márnivý/Yd
 márnomyseľne/f
 márnomyseľnosť/a
 márnomyseľný/Yd
@@ -34185,7 +34199,7 @@ Martini
 Martinický/Yd
 Martinka/a
 Martino
-Martinov/Yd
+Martinov/Yd
 Martinová/Yd
 Martinovský/Yd
 martinský/YNd
@@ -34330,7 +34344,7 @@ maškrtenie/a
 maškrtiť/Ne
 maškrtka/a
 maškrtne/f
-maškrtník/a
+maškrtník/a
 maškrtníkov/Yd
 maškrtnosť/a
 maškrtný/Yd
@@ -34864,7 +34878,7 @@ megera
 megery
 mech/a
 mecha
-mechanicky/YNd
+mechanicky/YNd
 mechanický/YNd
 mechanička/a
 mechanik/a
@@ -34996,7 +35010,7 @@ menisku
 meniskus/a
 meniť/ENe
 meniteľnosť/Na
-meniteľný/YNd
+meniteľný/YNd
 menivý/d
 menlivosť/a
 menlivý/Yd
@@ -35283,7 +35297,7 @@ metropolitov/Yd
 metrosexuál
 metrovica/a
 metrový/YNd
-metrum/a
+metrum/a
 metský/Yd
 metyl
 metylácia/a
@@ -35457,7 +35471,7 @@ Michaľanoch
 Michaľany
 Michalian
 michalka/a
-Michalková/Yd
+Michalková/Yd
 Michalok
 Michalov/Yd
 Michalová/Yd
@@ -35650,7 +35664,7 @@ milosrdne/Nf
 milosrdnosť/a
 milosrdný/YNd
 milosť/Na
-milostiplný/Yd
+milostiplný/Yd
 milostivo/f
 milostivý/YNd
 milostnica
@@ -35999,7 +36013,7 @@ mladosť/a
 mladoženáč/a
 mladoženích/a
 mladší/PFd
-mladučký/YNd
+mladučký/YNd
 mladucha/a
 mladulinký/d
 mladunký/d
@@ -36371,7 +36385,7 @@ modrobiely/Y�
 modro-biely/Yd
 modrofúz
 modrooký/YNd
-modrosivý/Yd
+modrosivý/Yd
 modrosť/a
 modrota/a
 modrotlač/a
@@ -36599,6 +36613,7 @@ monogram/a
 monogramový/d
 monochromaticky
 monochromatický/Yd
+monochrómia/a
 monokel/a
 monokracia
 monokratický/Yd
@@ -36845,7 +36860,7 @@ mošus
 mot
 moták/a
 motanica/a
-motať/Ne
+motať/Ne
 motel/a
 motela
 motelový/Yd
@@ -36868,7 +36883,7 @@ motocross
 motocykel/a
 motocyklista/a
 motocyklistov/Yd
-motocyklový/YNd
+motocyklový/YNd
 motohliadka/a
 motokár
 motokára/a
@@ -36980,7 +36995,7 @@ mramorovanie/a
 mramorovaný/Yd
 mramorovo
 mramorový/YNd
-mraštiť/e
+mraštiť/e
 mraučať/e
 mrav/a
 mravcov/Yd
@@ -37129,7 +37144,7 @@ mstili
 mstím
 mstiť
 MsÚ
-MSv
+mSv/m
 MsZ
 MŠ/m
 MŠK/m
@@ -38429,7 +38444,7 @@ nakláňanie/a
 nakláňať/Ne
 naklásť/Ne
 naklebetiť
-naklepaný/Yd
+naklepaný/Yd
 naklepať/e
 naklepávanie/a
 naklepávať/e
@@ -38488,7 +38503,7 @@ nakrúcanie/a
 nakrúcaný/Yd
 nakrúcať/Ne
 nakrútenie/a
-nakrútený/YNd
+nakrútený/YNd
 nakrútiť/Ne
 nakúkať/Ne
 nakukávať/e
@@ -38535,7 +38550,7 @@ naľahnúť/e
 naľakane/f
 nalákanie/a
 nalákaný/Yd
-naľakaný/Yd
+naľakaný/Yd
 naľakať/Ne
 nalákať/Ne
 nalakovanie/a
@@ -38564,7 +38579,7 @@ naleštiť
 naleť
 nálet/a
 naletieť/Ne
-náletový/Yd
+náletový/Yd
 nálev/a
 náleve
 nález/a
@@ -39204,7 +39219,7 @@ narazenie/a
 narazený/YNd
 naraziť/ENe
 nárazník/a
-nárazníkový/Yd
+nárazníkový/YNd
 nárazovito/f
 nárazovo/f
 nárazový/YNd
@@ -39519,7 +39534,7 @@ nasťahovanie/a
 nasťahovaný/Yd
 nasťahovať/Ne
 nastať/WNe
-nastáť/e
+nastáť/e
 nastávajúci/YNd
 nastavať/e
 nastávať/Ne
@@ -39838,7 +39853,7 @@ naubližovať/e
 naúčať/e
 naučene
 naučenie/a
-naučený/YNd
+naučený/YNd
 naučiť/ENe
 náučno
 náučný/YNd
@@ -39932,6 +39947,7 @@ navigátorský/d
 navíjací/Id
 navíjač/a
 navijak/a
+navijakom
 navíjanie/a
 navíjaný/Yd
 navíjať/e
@@ -40305,7 +40321,7 @@ nedočkavcov/Yd
 nedočkavec/a
 nedočkavo/Nf
 nedočkavosť/a
-nedočkavý/Yd
+nedočkavý/Yd
 nedodržanie/a
 nedohľadno/a
 nedochôdča/a
@@ -40387,7 +40403,7 @@ neférovosť/a
 neférový/Yd
 neforemne/f
 neformálnosť/a
-nefrektómia
+nefrektómia/a
 nefrit/a
 nefritída
 nefritový/Yd
@@ -40979,7 +40995,7 @@ nepotečú
 nepotizmus/a
 nepotrebne/f
 nepotvrdenie/a
-nepoučiteľný/Yd
+nepoučiteľný/Yd
 nepoužitie
 nepoužívajúci
 nepovedie
@@ -41535,7 +41551,7 @@ nevraživý/Y�
 nevrč
 nevrlo/f
 nevrlosť/a
-nevrlý/Yd
+nevrlý/Yd
 nevrť
 nevský/Yd
 nevšednosť/a
@@ -42054,7 +42070,7 @@ nízkoobrátkový/Yd
 nízkopodlažný/YNd
 nízkopríjmový/YNd
 nízkosť/a
-nízkotatranský/Yd
+nízkotatranský/Yd
 nízkotlakový/Yd
 nízkotlaký/d
 nízkoúrovňové
@@ -42140,7 +42156,7 @@ nomen
 nomenklatúra/a
 nomenklatúrny/Yd
 nominácia/a
-nominačný/YNd
+nominačný/YNd
 nominál
 nominále
 nominalizmus/a
@@ -42702,7 +42718,7 @@ obeda
 obedár/a
 obediencia
 obedík/a
-obedňajší/Id
+obedňajší/Id
 obedný/Yd
 obedovanie/a
 obedovať/Ne
@@ -42735,6 +42751,7 @@ obesený/Y�
 obesiť/Ne
 obeť/a
 obeta/a
+obetavec/
 obetavo/Nf
 obetavosť/a
 obetavý/YNd
@@ -42861,7 +42878,7 @@ obilný/Y�
 obilovina/a
 obísť/Ne
 obiť/e
-obitý/Yd
+obitý/YNd
 objasnenie/Na
 objasnenosť/Na
 objasnený/YNd
@@ -42895,7 +42912,7 @@ objedať/e
 objedený/d
 objednane/f
 objednanie/Na
-objednaný/YNd
+objednaný/YNd
 objednať/Ne
 objednávací/Id
 objednávanie/a
@@ -43267,7 +43284,7 @@ obratne/N
 obratník/a
 obratnosť/a
 obratný/YNd
-obratový/Yd
+obratový/Yd
 obratý/YNd
 obraz/a
 obrazáreň/a
@@ -43357,7 +43374,7 @@ obsadený/Y
 obsadiť/ENe
 obsadzovací/Id
 obsadzovanie/Na
-obsadzovaný/Yd
+obsadzovaný/Yd
 obsadzovať/Ne
 obsadzujúci/Yd
 obsah/a
@@ -43596,7 +43613,7 @@ obžrať/Ne
 ocajchovať/e
 Occidental
 oceán/a
-Oceánia/a
+Oceánia/a
 oceánograf
 oceánografia
 oceánografický/Yd
@@ -43620,7 +43637,7 @@ oceľotlač
 oceľou
 oceľovo
 oceľovomodrý/Yd
-oceľovosivý/Yd
+oceľovosivý/Yd
 oceľový/YNd
 ocenenie/a
 ocenený/YNd
@@ -43796,7 +43813,7 @@ odbojársky/Yd
 odbojne/f
 odbojník/a
 odbojnosť/a
-odbojný/Yd
+odbojný/Yd
 odbojový/YNd
 odboku
 odbor/a
@@ -44381,7 +44398,7 @@ odmeňovať/Ne
 odmerane
 odmeranie/a
 odmeranosť/a
-odmeraný/YNd
+odmeraný/YNd
 odmerať/Ne
 odmeriavanie/a
 odmeriavať/e
@@ -44633,7 +44650,7 @@ odpisovač/a
 odpisovanie/Na
 odpisovaný/YNd
 odpisovať/Ne
-odpisový/Yd
+odpisový/Yd
 odpíšu
 odpiť/Ne
 odplácanie/a
@@ -44963,7 +44980,7 @@ odstopkovať/e
 odstránenie/a
 odstránený/YNd
 odstrániť/XNe
-odstrániteľný/YNd
+odstrániteľný/YNd
 odstraňovač/a
 odstraňovanie/Na
 odstraňovaný/Yd
@@ -45174,7 +45191,7 @@ oduševnenie/a
 oduševnenosť/a
 oduševnený/YNd
 oduševniť/e
-oduševňovať/e
+oduševňovať/e
 odušu
 oduť/e
 oduto
@@ -46389,7 +46406,7 @@ opalizovať/e
 opalizujúci
 opálka/a
 opaľovací/Id
-opaľovanie/Na
+opaľovanie/Na
 opaľovať/Ne
 opálový/Yd
 opancierovanie/a
@@ -47744,7 +47761,7 @@ Ostrovany
 ostrovček/a
 ostrovid/a
 ostrovida
-ostrovný/Yd
+ostrovný/Yd
 Ostrovsky
 ostrovský/Yd
 Ostrovský/YNd
@@ -47930,7 +47947,7 @@ oštítkovať/e
 ošudiť/e
 ošúchane
 ošúchanosť/a
-ošúchaný/YNd
+ošúchaný/YNd
 ošúchať/Ne
 ošuchnúť/e
 ošumelo
@@ -48183,6 +48200,7 @@ ovanie/a
 ovanúť/Ne
 ovar
 ovariálny/Yd
+ovariektómia/a
 ovárium
 ovca/a
 ovčí/Id
@@ -48680,7 +48698,7 @@ palček/a
 palčiak/a
 pálčivo/f
 pálčivosť/a
-pálčivý/YNd
+pálčivý/YNd
 Pale
 palearktický/Yd
 palebný/YNd
@@ -48906,7 +48924,7 @@ panensky/f
 panenský/YNd
 panenstvo/a
 Paneurópa
-paneurópsky/Yd
+paneurópsky/Yd
 pangermánsky
 panghart/a
 panhelénsky/Yd
@@ -49471,7 +49489,7 @@ paskudný/Yd
 pásmach
 pásmam
 pásmo/a
-pásmový/Yd
+pásmový/Yd
 pásomnica/a
 pasovačka/a
 pasovanie/a
@@ -49870,7 +49888,7 @@ pätnásti/Y�
 pätnástka/a
 pätnásťkrát
 päťnásťročný/Yd
-pätnásťročný/YNd
+pätnásťročný/YNd
 pätnásťtisíc/nl
 pätnásty/YNd
 pätník/a
@@ -50671,7 +50689,7 @@ PET/m
 Peťa
 petala
 petarda/a
-pétepák/a
+pétepák/a
 Peter/ca
 peterburský/Yd
 Peterov/Yd
@@ -51771,7 +51789,7 @@ pluralistický/Y�
 pluralita/a
 pluralitný/YNd
 pluralizmus/a
-plurálový/Yd
+plurálový/Yd
 plus/a
 plus-mínus/a
 plusový/YNd
@@ -51886,7 +51904,7 @@ pobalamutiť/e
 pobalené
 pobalení
 pobaliť/Ne
-pobaltský/YNd
+pobaltský/YNd
 pobavene/Nf
 pobavenie/a
 pobavený/YNd
@@ -53535,7 +53553,7 @@ pokývať/Ne
 pokyvkať/e
 pokyvkávať/e
 pokývnuť/e
-pokyvovať/Ne
+pokyvovať/Ne
 pol
 pól/a
 poľa
@@ -53568,7 +53586,7 @@ polapiť/Ne
 polarimetrický/d
 polarita/a
 polarizácia/a
-polarizačný/Yd
+polarizačný/Yd
 polarizátor
 polarizovanie/a
 polarizovaný/YNd
@@ -54002,7 +54020,7 @@ polyetylénový/Yd
 polyfónia/a
 polyfonický/Yd
 polyfónny/Yd
-polyfunkčný/YNd
+polyfunkčný/YNd
 polygamia/a
 polygénny/Yd
 polyglot/a
@@ -54017,8 +54035,7 @@ polygraficky
 polygrafický/YNd
 polyhistor/a
 polychlórovaný/Yd
-polychrómia
-polychrómie
+polychrómia/a
 polychrómovaný/Yd
 polykarbonát
 polymér/a
@@ -57380,7 +57397,7 @@ Predmier
 Predmiera
 Predmieri
 predminuloročný/Yd
-predminulý/YNd
+predminulý/YNd
 predmníchovský/Yd
 predmostie/a
 prednádražie/a
@@ -57432,7 +57449,7 @@ predoperačný/Y�
 predostierať/e
 predostrená
 predostretie
-predostretý/Yd
+predostretý/Yd
 predostrieť/Ne
 predošle
 predošlo
@@ -57558,7 +57575,7 @@ predslov/a
 predsmrtný/Yd
 predspev/a
 predspevák/a
-predspevovať/e
+predspevovať/e
 predspisovný/Yd
 predspracovanie/a
 predst
@@ -57795,7 +57812,7 @@ prehlušiť/Ne
 prehlušovaný/Yd
 prehlušovať/e
 prehmat/a
-prehmatať/e
+prehmatať/e
 prehmatávať/e
 prehnane/Nf
 prehnanie/a
@@ -58095,7 +58112,7 @@ prekŕmiť/Ne
 prekrmovanie/a
 prekrmovať/e
 prekročenie/a
-prekročený/YNd
+prekročený/YNd
 prekročiť/ENe
 prekročiteľný/YNd
 prekrojiť/e
@@ -58291,7 +58308,7 @@ premenlivo/f
 premenlivosť/a
 premenlivý/YNd
 premenná/Yd
-premenný/YNd
+premenný/YNd
 premenovanie/Na
 premenovaný/YNd
 premenovať/Ne
@@ -58872,7 +58889,7 @@ presadzujúci
 presah/a
 presahovanie/a
 presahovať/Ne
-presahujúci/YNd
+presahujúci/YNd
 presakovanie/a
 presakovať/Ne
 presakujúca
@@ -59054,7 +59071,7 @@ prestrojiť/e
 prestrojovať/e
 prestup/a
 prestúpenie/a
-prestúpený/Yd
+prestúpený/Yd
 prestúpiť/Ne
 prestupný/YNd
 prestupovanie/a
@@ -59363,7 +59380,7 @@ prevádzací/d
 prevádzač/a
 prevádzačka/a
 prevádzačov/Yd
-prevádzačský/Yd
+prevádzačský/Yd
 prevádzačstvo/a
 prevádzanie/a
 prevádzaný/Yd
@@ -59570,7 +59587,7 @@ prezent/a
 prézent/a
 prezentácia/a
 prezentačno
-prezentačný/YNd
+prezentačný/YNd
 prézentný/Yd
 prezentovanie/Na
 prezentovaný/YNd
@@ -59749,7 +59766,7 @@ pribiť/Ne
 pribitý/YNd
 pribledý/Yd
 priblíženie/a
-priblížený/Yd
+priblížený/Yd
 priblížiť/ENe
 priblížiť/XNe
 približne/PFd
@@ -60042,7 +60059,7 @@ priesvit
 priesvitka/a
 priesvitne/f
 priesvitnosť/a
-priesvitný/YNd
+priesvitný/YNd
 prieť/Ne
 prieťah/a
 prietočný/Yd
@@ -60066,7 +60083,7 @@ prievozskom
 priezor/a
 priezračne/f
 priezračnosť/a
-priezračný/YNd
+priezračný/YNd
 priezvisko/a
 prifarbená
 prifarbené
@@ -60625,7 +60642,7 @@ pripisovať/Ne
 pripíšu
 pripiť/Ne
 prípitok/a
-pripitý/Yd
+pripitý/Yd
 priplácanie/a
 priplácať/Ne
 priplatiť/Ne
@@ -60649,7 +60666,7 @@ pripočítavať/e
 pripodobnený/Yd
 pripodobniť/Ne
 pripodobňovať/e
-pripochodovať/e
+pripochodovať/e
 pripoistenie/a
 pripoistený/Yd
 pripoistiť/e
@@ -61588,7 +61605,7 @@ prosiť/ENe
 proskribovaný/Yd
 proskripcia
 proslovensky
-proslovenský/Yd
+proslovenský/Yd
 prosný/Yd
 proso/a
 prosopagnózia
@@ -61618,7 +61635,7 @@ prospievanie/a
 prospievať/Ne
 prosta
 prostata/a
-prostatektómia
+prostatektómia/a
 prostatitída
 prostetický/d
 prostitúcia/a
@@ -61702,7 +61719,7 @@ protežovať/e
 proti
 protiakcia/a
 protialkoholický/YNd
-protiamerický/Yd
+protiamerický/Yd
 protiargument
 protiargumentom
 protiargumenty
@@ -61736,7 +61753,7 @@ protikladne/f
 protikladnosť/a
 protikladný/YNd
 protikoaličný/Yd
-protikomunistický/YNd
+protikomunistický/YNd
 protikorózny/Yd
 protikorupčný/YNd
 protikresťanský/Yd
@@ -62374,7 +62391,7 @@ pupček/a
 pupeň/a
 pupenec/a
 pupienok/a
-pupkáč/a
+pupkáč/a
 pupkatý/Yd
 pupočník/a
 pupočný/YNd
@@ -63651,7 +63668,7 @@ rekvalifikačný/Y�
 rekvalifikovať/Ne
 rekviem
 rekvirácia/a
-rekvirovať/e
+rekvirovať/e
 rekvizícia
 rekvizíciu
 rekvizita/a
@@ -63930,7 +63947,7 @@ rešeršovanie/a
 rešeto/a
 Rešica
 Rešov
-Rešovský/Yd
+Rešovský/Yd
 rešpekt/a
 rešpektovanie/Na
 rešpektovaný/YNd
@@ -64191,7 +64208,7 @@ rezumé
 rezumovať/e
 réžia/a
 režijne
-režijný/YNd
+režijný/YNd
 režim/a
 režimový/Yd
 režírovanie/a
@@ -64494,7 +64511,7 @@ robotovať/e
 robu
 robustne/f
 robustnosť/a
-robustný/YNd
+robustný/YNd
 roby
 rock/a
 rockandrollový/Yd
@@ -64915,7 +64932,7 @@ rozčapený/Yd
 rozčapiť/e
 rozčarovane/f
 rozčarovanie/Na
-rozčarovaný/YNd
+rozčarovaný/YNd
 rozčarovať/e
 rozčerenie/a
 rozčerený/Yd
@@ -65553,7 +65570,7 @@ rozohnať/Ne
 rozohnený/Yd
 rozohniť/Ne
 rozohnite
-rozohňovať/e
+rozohňovať/e
 rozohranie/a
 rozohraný/YNd
 rozohrať/Ne
@@ -66059,7 +66076,7 @@ rozsypať/Ne
 rozsýpať/Ne
 rozsypávať/e
 rozsypú
-rozšafne/Yd
+rozšafne/Yd
 rozšafnosť/a
 rozšafný/Yd
 rozšantený/Yd
@@ -66921,7 +66938,7 @@ rytier/a
 rytiera
 rytierov/Yd
 rytierskosť/a
-rytiersky/YNd
+rytiersky/YNd
 rytierstvo/a
 rytím
 rytina/a
@@ -67209,7 +67226,7 @@ samochodný/Yd
 samochvála/a
 samojediný/Yd
 samokontrola/a
-samolepiaci/Yd
+samolepiaci/Yd
 samolepka/a
 samoliečba/a
 samoliečebný/Yd
@@ -67399,7 +67416,7 @@ sanskritský/Yd
 sanskrt/a
 Santa
 santal/a
-santalový/Yd
+santalový/Yd
 Santiaga
 Santiago
 Santiagom
@@ -67465,7 +67482,7 @@ sarkofágy
 sarkóm/a
 sarma
 sarmat
-sarmatský/Yd
+sarmatský/Yd
 sarong
 SARS/m
 Sársko
@@ -67849,7 +67866,7 @@ sedemnásti/Y�
 sedemnástina/a
 sedemnástka/a
 sedemnásťkrát
-sedemnásťročný/YNd
+sedemnásťročný/YNd
 sedemnásťtisíc/nl
 sedemnásty/YNd
 sedempercentný/Yd
@@ -68135,7 +68152,7 @@ seizmograf/a
 seizmografický/Yd
 seizmológ/ca
 seizmológia/a
-seizmologický/Yd
+seizmologický/Yd
 seizmológov/Yd
 sejací/Id
 sejačka/a
@@ -68390,7 +68407,7 @@ separátor/a
 separé
 separovane/f
 separovanie/Na
-separovaný/YNd
+separovaný/YNd
 separovať/Ne
 sépia/a
 sépiový/Yd
@@ -69047,7 +69064,7 @@ sínus/a
 sinusitída
 sinusoida/a
 sínusoida/a
-sínusový/Yd
+sínusový/Yd
 siný/Yd
 Sion
 sionista/a
@@ -69346,7 +69363,7 @@ skladovací/I�
 skladovanie/Na
 skladovaný/YNd
 skladovať/Ne
-skladový/YNd
+skladový/YNd
 sklam
 sklamane/YNd
 sklamanie/a
@@ -70571,7 +70588,7 @@ smútočný/Y�
 smútok/a
 smyk/a
 Smyrna/a
-SN/m
+Sn/m
 snáď/k
 snaha/a
 snajper
@@ -70645,7 +70662,7 @@ snímkom
 snímkov
 snímkovanie/a
 snímkovať/e
-snímkový/Yd
+snímkový/Yd
 snímme
 snímu
 Snina/a
@@ -70877,9 +70894,8 @@ sólistka/a
 sólistov/Yd
 soliť/Ne
 solitárny/Yd
-solitér
+solitér/a
 solitérny/Yd
-solitéry
 solivar/a
 solmizačný/YNd
 soľnička/a
@@ -71064,7 +71080,7 @@ spací/I
 spacifikovanie/a
 spacifikovaný/Yd
 spacifikovať/Ne
-spackaný/YNd
+spackaný/YNd
 spackať/Ne
 spáč/a
 spáčka/a
@@ -71233,13 +71249,11 @@ spektákel
 spektakulárny/Yd
 spektier
 spektrálny/Yd
-spektrofotometria
 spektrograf
 spektrometer/a
-spektrometrie
-spektrometriu
+spektrometria/a
 spektroskop
-spektroskopia
+spektroskopia/a
 spektrum/a
 spekulum/a
 speleológ/ca
@@ -71289,7 +71303,7 @@ spevňovanie/a
 spevňovať/Ne
 spevňujúci
 spevný/Yd
-spevoherný/Yd
+spevoherný/Yd
 spevohra/a
 spevokol/a
 spiatky
@@ -71384,7 +71398,7 @@ spisovateľ/ca
 spisovateľka/a
 spisovateľkin/Yd
 spisovateľov/Yd
-spisovateľský/YNd
+spisovateľský/YNd
 spisovateľstvo/a
 spisovňa/a
 spisovne/YNd
@@ -71460,7 +71474,7 @@ splavovaný/Yd
 splavovať/e
 splavujúci
 spleen/a
-splenektómia
+splenektómia/a
 splenomegália
 splesnieť/e
 splesnivený/Yd
@@ -72019,7 +72033,7 @@ spravodlivosť/Na
 spravodlivý/YNd
 spravovací/Id
 spravovanie/Na
-spravovaný/YNd
+spravovaný/YNd
 spravovať/WNe
 spravujúci/Yd
 spray/a
@@ -72457,7 +72471,7 @@ Standard
 stanica/a
 Staníček/ca
 stanička/a
-staničný/YNd
+staničný/YNd
 Staník
 Staníková/Yd
 staniol/a
@@ -73114,7 +73128,7 @@ stolovací/Id
 stolovanie/Na
 stolovať/Ne
 stolovník/a
-stolový/YNd
+stolový/YNd
 stolujúcich
 stomachikum
 stomatitída
@@ -73477,10 +73491,10 @@ strávený/Y�
 stráviť/XNe
 stráviteľnosť/a
 stráviteľný/YNd
-stravné/Yd
+stravné/Yd
 stravník/a
 stravníkov/Yd
-stravný/YNd
+stravný/YNd
 stravovací/Id
 stravovanie/Na
 stravovať/Ne
@@ -73651,7 +73665,7 @@ strhávať/Ne
 strhnúť/WNe
 strhnutie/a
 strhnutý/YNd
-strhujúci/YNd
+strhujúci/YNd
 strhujúco
 stria
 striasať/Ne
@@ -73812,7 +73826,7 @@ strojník/a
 strojníkov/Yd
 strojno
 strojnotechnologický/Yd
-strojný/YNd
+strojný/YNd
 strojopis/a
 strojove
 strojovňa/a
@@ -74535,7 +74549,7 @@ surrealizmus/a
 súručenstvo/a
 sused/ca
 suseda/a
-susediaci/YNd
+susediaci/YNd
 susediť/Ne
 susedka/a
 susedko/ca
@@ -75066,13 +75080,14 @@ symbolizujúci
 symetria/a
 symetrickosť/a
 symetricky/Nf
-symetrický/YNd
+symetrický/YNd
 symfónia/a
 symfonicky
 symfonický/YNd
 sympaťáčka/a
 sympaťák/a
 sympaťákov/Yd
+sympatektómia/a
 sympatetický/Yd
 sympatia/a
 sympatickosť/a
@@ -75908,7 +75923,7 @@ SZTK/m
 šesťtisícový/Yd
 šesťtýždňový/Yd
 šesťuholník/a
-šesťuholníkový/Yd
+šesťuholníkový/Yd
 šesťvalcový/Yd
 šesťvalec/a
 šetrenie/a
@@ -76447,7 +76462,7 @@ SZTK/m
 šliach
 šliapací/Id
 šliapadlo/a
-šliapanie/a
+šliapanie/a
 šliapať/Ne
 šliapnuť/Ne
 šliapnutie/a
@@ -77094,7 +77109,7 @@ SZTK/m
 štipkať/Ne
 štipľavo/f
 štipľavosť/a
-štipľavý/YNd
+štipľavý/YNd
 štipnúť/Ne
 štipnutie/a
 štít/a
@@ -77328,7 +77343,7 @@ SZTK/m
 štvorčekovaný/Yd
 štvorčekový/Yd
 štvorčíslie/a
-štvorčlenný/YNd
+štvorčlenný/YNd
 štvordenný/Yd
 štvordielny/Yd
 štvordňový/YNd
@@ -77390,7 +77405,7 @@ SZTK/m
 štvorstranový/Yd
 štvorstrunový/Yd
 štvorstup/a
-štvorstupňový/Yd
+štvorstupňový/Yd
 štvorstý/Yd
 štvorštvrťový/Yd
 štvortakt/a
@@ -77457,7 +77472,7 @@ SZTK/m
 štylisticky
 štylistický/YNd
 štylistik/a
-štylistika/a
+štylistika/a
 štylistka/a
 štylistov/Yd
 štylizácia/a
@@ -78051,7 +78066,7 @@ tahara
 Tahiti
 Tahitské
 Tahitsky
-ťahový/Yd
+ťahový/Yd
 ťahúň/a
 ťahúni
 ťahúňov/Yd
@@ -78448,7 +78463,7 @@ tavný/Yd
 tavoľník
 taxa/a
 taxameter/a
-taxatívne/Yd
+taxatívne/YNd
 taxatívny/Yd
 taxi
 taxidermia
@@ -78605,7 +78620,7 @@ tekajúce
 tekať/e
 Tekov
 Tekova
-tekovský/Yd
+tekovský/Yd
 Tekovský/Yd
 tektonicky
 tektonický/YNd
@@ -79746,7 +79761,7 @@ tonus/a
 tonúť/e
 tonúť/e
 tonzila
-tonzilektómia
+tonzilektómia/a
 tonzilitída
 tonzúra/a
 tonžský/Yd
@@ -79813,7 +79828,7 @@ topy
 Tor
 tóra
 torakálny/Yd
-torakotómia
+torakotómia/a
 torax
 torba/a
 Tore
@@ -79872,7 +79887,7 @@ toryský/Yd
 torz
 torzia
 torzne
-torzný/Yd
+torzný/Yd
 torzo/a
 torzovito
 torzovitosť/a
@@ -79989,7 +80004,7 @@ tragikomický/Y�
 tragizmu
 trachea/a
 tracheálny/Yd
-tracheotómia
+tracheotómia/a
 trachóm/a
 trachyt
 trailer
@@ -80824,7 +80839,7 @@ triviálne/Y�
 triviálnosť/a
 triviálny/YNd
 trivium
-trizómia
+trizómia/a
 trkať/e
 trknúť/Ne
 trkotanie/a
@@ -81023,7 +81038,6 @@ trolejový/Y�
 troll
 trom
 troma
-trombektómia
 trombín
 trombocyt
 trombocytopénia
@@ -81510,7 +81524,7 @@ tútor/a
 tútorka/a
 tútorov/Yd
 tútorský/Yd
-tútorstvo/a
+tútorstvo/a
 tutovka/a
 Tuvalu
 túz/a
@@ -81551,7 +81565,7 @@ tvaroh/a
 tvarohovník/a
 tvarohovo
 tvarohový/YNd
-tvaroslovie/a
+tvaroslovie/a
 tvaroslovný/Yd
 tvarovací/Id
 tvarovanie/Na
@@ -82550,7 +82564,7 @@ uličnícky/Yd
 uličníctvo/a
 uličník/a
 uličníkov/Yd
-uličný/YNd
+uličný/YNd
 Uličskej
 ulietať/e
 ulievač/a
@@ -82724,7 +82738,7 @@ umorovací/Id
 umorovanie/a
 umorovať/e
 umožnenie/Na
-umožnený/YNd
+umožnený/YNd
 umožni
 umožnime
 umožniť/ENe
@@ -82941,7 +82955,7 @@ upečený/Y
 upelešiť/e
 úpenie/a
 úpenlivo/Nf
-úpenlivý/Yd
+úpenlivý/Yd
 upevnenie/a
 upevnený/YNd
 upevni
@@ -83335,7 +83349,7 @@ urovnaný/Y
 urovnať/Ne
 urovnávanie/a
 urovnávať/Ne
-úrovňový/Yd
+úrovňový/Yd
 Urpín
 Urpína
 Urpínom
@@ -83612,7 +83626,7 @@ ustanovujúci/Y�
 ustarane/Yd
 ustaranosť/a
 ustaraný/Yd
-ustarostene/YNd
+ustarostene/YNd
 ustarostenosť/a
 ustarostený/YNd
 ustašovec
@@ -83753,7 +83767,7 @@ uškrtenie/a
 uškrtiť/Ne
 uškvariť/Ne
 uškvariť/Ne
-ušľahaný/Yd
+ušľahaný/Yd
 ušľahať/e
 ušľachtilo
 ušľachtilosť/a
@@ -83966,7 +83980,7 @@ utrasú
 útrat
 útrata/a
 utratenie/a
-utratený/YNd
+utratený/YNd
 utratiť/Ne
 Utrecht
 Utrechte
@@ -84251,7 +84265,7 @@ uzdravovať/WNe
 uzdravujúci/Yd
 uzdravujúco
 úze
-územčistý/Yd
+územčistý/Yd
 územie/a
 územne
 uzemnenie/a
@@ -84270,7 +84284,7 @@ uzhodnúť/e
 uzimene/f
 uzimený/YNd
 úzkokoľajka/a
-úzkokoľajný/Yd
+úzkokoľajný/Yd
 úzkoprofilový/Yd
 úzkoprso/f
 úzkoprsosť/a
@@ -84605,7 +84619,7 @@ Valón
 valor
 Valor
 valorizácia/a
-valorizačný/Yd
+valorizačný/Yd
 valorizovaný/YNd
 valorizovať/Ne
 válov/a
@@ -84673,11 +84687,11 @@ vápenica/a
 Vápeník
 vápenka/a
 vápenkár
-vápenný/Yd
+vápenný/Yd
 vápnenie/a
 vápnik/a
 vápniť/e
-vápnitý/Yd
+vápnitý/Yd
 vápno/a
 vár
 var/a
@@ -84896,7 +84910,7 @@ včelár/a
 včelárenie/a
 včelárka/a
 včelárov/Yd
-včelársky/YNd
+včelársky/YNd
 včelárstvo/a
 včelí/Id
 včelička/a
@@ -85108,7 +85122,7 @@ veliký/Y�
 velín/a
 veliť/ENe
 veliteľ/ca
-veliteľka/a
+veliteľka/a
 veliteľov/Yd
 veliteľsky
 veliteľský/YNd
@@ -85148,7 +85162,7 @@ veľkolepý/Y�
 veľkomesto/a
 veľkomestsky/f
 veľkomestský/YNd
-veľkomoravský/YNd
+veľkomoravský/YNd
 veľkomožný/YNd
 veľkomyseľne/Yd
 veľkomyselnosť/a
@@ -85543,7 +85557,7 @@ vhodenie/a
 vhodený/Yd
 vhodiť/Ne
 vhodne/YNd
-vhodnosť/a
+vhodnosť/a
 vhodný/YNd
 vhŕknuť/e
 vhrnúť/e
@@ -86021,7 +86035,7 @@ víťazne/Y
 víťazný/YNd
 Víťazoslav/a
 Víťazoslava/a
-víťazoslávne/YNd
+víťazoslávne/YNd
 víťazoslávny/Yd
 víťazov/Yd
 víťazstvo/a
@@ -86481,7 +86495,7 @@ vodiaci/Y�
 vodič/a
 vodiče
 vodička/a
-vodičov/Yd
+vodičov/Yd
 vodičový/Yd
 vodičský/YNd
 vodidlo/a
@@ -87045,7 +87059,7 @@ vredovitý/d
 vredový/Yd
 vrele/f
 vrelosť/a
-vrelý/YNd
+vrelý/YNd
 vrenie/a
 vres/a
 vresk/a
@@ -87195,7 +87209,7 @@ vrúbik
 vrúbiť/e
 vrúbkovane
 vrúbkovanie/a
-vrúbkovaný/Yd
+vrúbkovaný/Yd
 vrúble
 vrúbľov
 vrúbľovanie/a
@@ -87539,7 +87553,7 @@ VW/m
 vy/g
 vyabstrahovať/e
 vyárendovaný/Yd
-vyárendovať/e
+vyárendovať/e
 vyargumentovať/e
 vyasfaltovanie/a
 vyasfaltovaný/Yd
@@ -87815,7 +87829,7 @@ vyčitovať/e
 vyčkanie/a
 vyčkať/Ne
 vyčkávací/Id
-vyčkávajúci/Yd
+vyčkávajúci/Yd
 vyčkávanie/a
 vyčkávaný/d
 vyčkávať/Ne
@@ -88421,7 +88435,7 @@ vyjmi
 vyjmite
 vyjsť/RNe
 vykadiť/Ne
-vykachličkovaný/Yd
+vykachličkovaný/Yd
 vykachličkovať/e
 výkal/a
 vykalkulovaný/Yd
@@ -88460,7 +88474,7 @@ vykladaný/Y�
 vykladať/ENe
 vykládka/a
 výkladný/YNd
-výkladový/YNd
+výkladový/YNd
 vyklamať
 vykláňať/Ne
 vyklápací/Id
@@ -88516,7 +88530,7 @@ vykoľajovať/e
 vykoledovať/e
 vykolíkovanie/a
 vykolíkovaný/Yd
-vykolíkovať/e
+vykolíkovať/e
 vykolísať
 vykombinovať/e
 vykompenzovanie/a
@@ -89004,7 +89018,7 @@ vymotať/�
 vymotávať/e
 vymoženie/a
 vymoženosť/a
-vymožený/Yd
+vymožený/Yd
 vymožiteľnosť/a
 vymožiteľný/YNd
 vymôcť/RNe
@@ -89337,7 +89351,7 @@ vypleštiť/Ne
 výplet/a
 vypletať/Ne
 vyplienenie/a
-vyplienený/Yd
+vyplienený/Yd
 vyplieniť/Ne
 vyplieskať/Ne
 vypliesť/e
@@ -90062,7 +90076,7 @@ vysťhovať/e
 vystielať/e
 vystierať/Ne
 vystihnúť/Ne
-vystihnutie/a
+vystihnutie/a
 vystihnutý/Yd
 vystihovať/WNe
 vystískať/e
@@ -90468,7 +90482,7 @@ vytipovanie/a
 vytipovaný/YNd
 vytipovať/Ne
 vytískať/e
-vytisnúť/Ne
+vytisnúť/Ne
 vytisnutý/Yd
 vytknúť/Ne
 vytknutie/a
@@ -90639,7 +90653,7 @@ vyúčtovanie/Na
 vyúčtovaný/YNd
 vyúčtovať/Ne
 vyúčtovávať
-vyučujúci/YNd
+vyučujúci/YNd
 vyúdiť/e
 vyúdiť/Ne
 výuka/a
@@ -90812,7 +90826,7 @@ vývratok/a
 vyvravieť/e
 vyvraždenie/a
 vyvraždiť/Ne
-vyvražďovanie/a
+vyvražďovanie/Na
 vyvražďovať/e
 vyvrč
 vyvrelina/a
@@ -91288,7 +91302,7 @@ vzpriečiť/e
 vzpruha/a
 vzpruženie/a
 vzpružiť/e
-vzpružovať/e
+vzpružovať/e
 vzrast/a
 vzrásť/RNe
 vzrastajúci/YNd
@@ -91383,7 +91397,7 @@ westcoast
 western/a
 westernový/YNd
 Westminsterský/Yd
-Whatsapp/a
+WhatsApp/a
 whippet
 whiskey
 whisky
@@ -91900,7 +91914,7 @@ zadĺženie/a
 zadlženosť/a
 zadĺženosť/a
 zadlžený/YNd
-zadĺžený/YNd
+zadĺžený/YNd
 zadĺžiť/Ne
 zadlžovanie/Na
 zadlžovať/Ne
@@ -92297,7 +92311,7 @@ zahrnutý/Y
 záhrobie/a
 záhrobný/Yd
 zahromžiť/e
-zahrotený/Yd
+zahrotený/Yd
 zahrotiť/e
 zahroziť/e
 zahrúžený/Yd
@@ -92811,7 +92825,7 @@ zákulisne
 zákulisný/YNd
 zakúpene
 zakúpenie/a
-zakúpený/YNd
+zakúpený/YNd
 zakúpiť/Ne
 zakupovať/e
 zakúrenie/a
@@ -93445,7 +93459,7 @@ zapätí
 zápätí
 zápecnícky/Yd
 zápecníctvo/a
-zápecník/a
+zápecník/a
 zapečatenie/a
 zapečatený/YNd
 zapečatiť/Ne
@@ -93671,7 +93685,7 @@ zapriahnutý/Y
 zapriasť
 zapriať/Ne
 zapríčinenie/a
-zapríčinený/YNd
+zapríčinený/YNd
 zapríčiniť/Ne
 zapríčiňovať/WNe
 zaprieť/Ne
@@ -93962,7 +93976,7 @@ zasluhujúci
 zaslúžene
 zaslúženie/a
 zaslúžený/YNd
-zaslúžilý/YNd
+zaslúžilý/YNd
 zaslúžiť/XNe
 záslužne/Pd
 záslužnosť/a
@@ -93988,7 +94002,7 @@ zasnežovať/e
 zasniť/e
 zasnite
 zasnívane/f
-zasnívaný/Yd
+zasnívaný/Yd
 zasnívať/Ne
 zásnub
 zasnúbenie/a
@@ -94004,7 +94018,7 @@ zásobený/Y�
 zásobiť/Ne
 zásobnica/a
 zásobník/a
-zásobníkový/Yd
+zásobníkový/Yd
 zásobný/Yd
 zásobovací/Id
 zásobovač/a
@@ -94241,7 +94255,7 @@ záškoláčka/a
 záškolák/a
 záškolákov/Yd
 zaškolenie/a
-zaškolený/YNd
+zaškolený/YNd
 zaškoliť/Ne
 zaškoľovací
 zaškoľovanie/a
@@ -94362,7 +94376,7 @@ zaťať/Ne
 zaťatie
 zaťato/f
 zaťatosť/a
-zaťatý/YNd
+zaťatý/YNd
 zatavenie/a
 zatavený/Yd
 zataviť/Ne
@@ -94533,7 +94547,7 @@ zátvorka/a
 zatvrdenie/a
 zatvrdilý/Yd
 zatvrdiť/e
-zatvrdnúť/e
+zatvrdnúť/e
 zatvrdnutosť/a
 zatvrdnutý/Yd
 zatvrdzovať/e
@@ -96146,7 +96160,7 @@ zlatko/a
 Zlatkov/Yd
 Zlatna
 Zlatná
-zlatnícky/Yd
+zlatnícky/YNd
 zlatníctvo/a
 zlatník/a
 zlatníkov/Yd
@@ -96306,7 +96320,7 @@ zlostiť/Ne
 zlostite
 zlostne/Nf
 zlostník/a
-zlostný/YNd
+zlostný/YNd
 zlosyn/ca
 zlosynov/Yd
 zlotý/YNd
@@ -97182,7 +97196,7 @@ zoonóza
 zoonózy
 zoopark
 zooplanktón
-zootechnický/Yd
+zootechnický/Yd
 zootechnik/a
 zootechnika/a
 zootechnikov/Yd
@@ -97288,7 +97302,7 @@ zosmiešniť/Ne
 zosmiešňovanie/a
 zosmiešňovaný/Yd
 zosmiešňovať/Ne
-zosmiešňujúci/Yd
+zosmiešňujúci/Yd
 zosmoliť/e
 zosmradnúť/e
 zosmutnieť/Ne
@@ -97718,8 +97732,8 @@ zreteľom
 zretia
 zretie
 zrevať/Ne
-zrevidovanie/a
-zrevidovaný/Yd
+zrevidovanie/a
+zrevidovaný/Yd
 zrevidovať/Ne
 zrevolucionizovať/e
 zrezanie/a
@@ -97843,9 +97857,9 @@ zrúcaný/Y
 zrúcať/Ne
 Zruč
 zručať/e
-zručne/YNd
+zručne/YNd
 zručnosť/a
-zručný/YNd
+zručný/YNd
 zruinovanie/a
 zruinovaný/Yd
 zruinovať/Ne
@@ -98070,7 +98084,7 @@ zváračov/Yd
 zváračský/YNd
 zvarák
 zváranie/a
-zváraný/Yd
+zváraný/Yd
 zvárať/Ne
 zvarený/Yd
 zvariť/e
@@ -98364,7 +98378,8 @@ zvolávateľka/a
 zvolávateľov/Yd
 zvolebnievať/e
 Zvolen/a
-Zvolenčania
+Zvolena/a
+Zvolenčan/ca
 zvolenie/a
 zvolenský/YNd
 zvolený/YNd
@@ -103756,10 +103771,13 @@ ten/g
 našom/g
 našou/g
 nášmu/g
-kB/m
-mSv/m
-kN/m
-kA/m
-Sn/m
-JavaScript/a
-WhatsApp/a
+každého/g
+každej/g
+každému/g
+každú/g
+každom/g
+každou/g
+každí/g
+každých/g
+každým/g
+každými/g
