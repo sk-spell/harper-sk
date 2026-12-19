@@ -19,8 +19,9 @@ use crate::messages::MessageLanguage;
 use crate::parsers::PlainSlovak;
 use crate::spell::slovak_dictionary;
 
-/// The `harper-core` this plugin is built against; kept in step with `Cargo.toml`.
-const HARPER_CORE_VERSION: &str = "3.3.0";
+/// The `harper-core` this plugin is built against. A test checks it against `Cargo.lock`, so it
+/// cannot fall behind the pinned core again (it said 3.3.0 on 3.4.0).
+const HARPER_CORE_VERSION: &str = "3.4.0";
 
 pub struct Slovak {
     base: Arc<dyn Dictionary>,
@@ -248,6 +249,18 @@ export_plugin!(Slovak);
 
 #[cfg(test)]
 mod tests {
+    /// `HARPER_CORE_VERSION` is the `harper-core` version locked in `Cargo.lock`.
+    #[test]
+    fn core_version_matches_the_lock_file() {
+        let lock = include_str!("../Cargo.lock");
+        let locked = lock
+            .split("[[package]]")
+            .find(|p| p.contains("name = \"harper-core\""))
+            .and_then(|p| p.lines().find_map(|l| l.strip_prefix("version = ")))
+            .map(|v| v.trim_matches('"'));
+        assert_eq!(locked, Some(super::HARPER_CORE_VERSION));
+    }
+
     use harper_plugin_api::{LanguagePlugin, LintRequest};
 
     use super::Slovak;
