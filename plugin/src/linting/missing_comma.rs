@@ -131,9 +131,22 @@ const KTORY_ALL: &[&str] = &[
 /// videl`) are left out. `keď` is in: the words that join it without a comma (`aj keď`, `až
 /// keď`, `len keď`, `a keď`) are among the conjunctions and particles above. `kde` and `prečo`
 /// open a clause too (`Neviem, kde je`, `dôvod, prečo prišiel`), except after `mať` with an
-/// infinitive (`nemajú kde spať`, see [`MAT`]).
+/// infinitive (`nemajú kde spať`, see [`MAT`]). `keby`, `pokiaľ` (not in `pokiaľ možno`) and
+/// `akonáhle` open a clause as well.
 const SUBORDINATORS: &[&str] = &[
-    "aby", "lebo", "pretože", "keďže", "hoci", "ak", "kým", "keď", "kde", "prečo",
+    "aby",
+    "lebo",
+    "pretože",
+    "keďže",
+    "hoci",
+    "ak",
+    "kým",
+    "keď",
+    "kde",
+    "prečo",
+    "keby",
+    "pokiaľ",
+    "akonáhle",
 ];
 
 /// Words that stand right before a subordinating conjunction as one unit: `čo ak`, `lenže ak`,
@@ -166,6 +179,7 @@ const BEFORE_SUBORDINATOR: &[&str] = &[
     "lenze",
     "ibaze",
     "zvlast",
+    "ved",
 ];
 
 /// Words that open a subordinate clause themselves. When the next clause starts right after one of
@@ -227,8 +241,8 @@ impl SlovakMissingComma {
         }
     }
 
-    /// The comma before `aby`, `lebo`, `pretože`, `keďže`, `hoci`, `ak`, `kým`, `keď`, `kde` and
-    /// `prečo`.
+    /// The comma before `aby`, `lebo`, `pretože`, `keďže`, `hoci`, `ak`, `kým`, `keď`, `kde`,
+    /// `prečo`, `keby`, `pokiaľ` and `akonáhle`.
     pub fn before_subordinator(language: MessageLanguage) -> Self {
         Self {
             clause_word: ClauseWord::Subordinator,
@@ -317,6 +331,14 @@ impl Linter for SlovakMissingComma {
                             if BEFORE_ZE.contains(&previous.as_str())
                                 || BEFORE_SUBORDINATOR.contains(&previous.as_str())
                                 || CLAUSE_WORDS.contains(&previous.as_str())
+                            {
+                                continue;
+                            }
+                            // `pokiaľ možno` ("if possible") is a fixed phrase, not a clause.
+                            if word == "pokiaľ"
+                                && tokens
+                                    .get(i + 1)
+                                    .is_some_and(|next| lower(document, &next.span) == "možno")
                             {
                                 continue;
                             }
@@ -591,6 +613,11 @@ mod tests {
         assert_eq!(subordinator("Daj vedieť keď prídeš."), vec!["vedieť"]);
         assert_eq!(subordinator("Je lepšie keď prší."), vec!["lepšie"]);
         assert_eq!(subordinator("Neviem kde je."), vec!["Neviem"]);
+        assert_eq!(subordinator("Bolo by dobré keby prišiel."), vec!["dobré"]);
+        assert_eq!(
+            subordinator("Je nenáročná pokiaľ ide o vodu."),
+            vec!["nenáročná"]
+        );
         assert_eq!(subordinator("Je to dôvod prečo prišiel."), vec!["dôvod"]);
     }
 
@@ -619,6 +646,8 @@ mod tests {
             "Napríklad keď prší, zostaneme doma.",
             "Nemajú kde spať.",
             "Nemáš prečo sa báť.",
+            "Mali by pokiaľ možno zostať doma.",
+            "Ved keby nebolo dažďa, išli by sme.",
             "Najlepší film, aký som kedy videl.",
             "Veď prečo nie?",
             "Kde je?",
