@@ -4,6 +4,7 @@
 use harper_core::Document;
 use harper_core::linting::Linter;
 use harper_sk::linting::missing_comma::SlovakMissingComma;
+use harper_sk::linting::relative_clause::SlovakCommaAfterRelativeClause;
 use harper_sk::linting::typography::{
     SlovakDash, SlovakGreetingComma, SlovakNumberUnit, SlovakSentenceStart, SlovakSpacing,
     SlovakStraightQuotes, SlovakVocativeComma,
@@ -54,6 +55,13 @@ fn main() {
             Box::new(SlovakVocativeComma::in_language(dictionary.clone(), l)),
         ),
         ("dash", Box::new(SlovakDash::in_language(l))),
+        (
+            "relative_end",
+            Box::new(SlovakCommaAfterRelativeClause::in_language(
+                dictionary.clone(),
+                l,
+            )),
+        ),
     ];
     let out = std::io::stdout();
     let mut out = out.lock();

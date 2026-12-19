@@ -1,6 +1,7 @@
 //! Slovak linters.
 
 pub mod missing_comma;
+pub mod relative_clause;
 pub mod slovak_spell_check;
 pub mod typography;
 pub mod vocalization;
@@ -13,6 +14,7 @@ use harper_core::linting::LintGroup;
 use harper_core::spell::Dictionary;
 
 use missing_comma::SlovakMissingComma;
+use relative_clause::SlovakCommaAfterRelativeClause;
 use slovak_spell_check::SlovakSpellCheck;
 use typography::{
     SlovakDash, SlovakGreetingComma, SlovakNumberUnit, SlovakSentenceStart, SlovakSpacing,
@@ -50,6 +52,10 @@ pub fn new_curated_slovak(
     group.add(
         "SlovakCommaBeforeSubordinator",
         SlovakMissingComma::before_subordinator(language),
+    );
+    group.add(
+        "SlovakCommaAfterRelativeClause",
+        SlovakCommaAfterRelativeClause::in_language(dictionary.clone(), language),
     );
     group.add(
         "SlovakCommaBeforeListEnding",
@@ -115,6 +121,7 @@ pub const RULE_GROUPS: &[(&str, &str, &[&str])] = &[
             "SlovakCommaBeforeKtory",
             "SlovakCommaBeforePrepositionKtory",
             "SlovakCommaBeforeSubordinator",
+            "SlovakCommaAfterRelativeClause",
             "SlovakCommaBeforeListEnding",
             "SlovakGreetingComma",
             "SlovakVocativeComma",
@@ -152,6 +159,10 @@ pub const RULE_LABELS: &[(&str, &str)] = &[
     (
         "SlovakCommaBeforeSubordinator",
         "Čiarka pred spojkou (aby, lebo, ak…)",
+    ),
+    (
+        "SlovakCommaAfterRelativeClause",
+        "Čiarka na konci vloženej vety",
     ),
     (
         "SlovakCommaBeforeListEnding",
