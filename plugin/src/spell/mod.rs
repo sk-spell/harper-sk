@@ -14,8 +14,14 @@ use compact_dict::{CompactDictionary, expand_in_blocks};
 pub const WORD_LIST: &str = include_str!(env!("SK_DICT_FILE"));
 /// The affixes, properties and suggestion hints (`annotations.json`).
 pub const ANNOTATIONS: &str = include_str!(env!("SK_ANNOTATIONS_FILE"));
-/// The expanded dictionary baked in by `build.rs`, or empty.
-const PACK: &[u8] = include_bytes!(env!("SK_PACK_FILE"));
+/// Puts what it holds at a multiple of eight bytes.
+#[repr(C, align(8))]
+struct Aligned<T: ?Sized>(T);
+
+static ALIGNED_PACK: &Aligned<[u8]> = &Aligned(*include_bytes!(env!("SK_PACK_FILE")));
+/// The expanded dictionary baked in by `build.rs`, or empty. Aligned so that its
+/// tables are read in place ([`CompactDictionary::from_static_pack`]).
+static PACK: &[u8] = &ALIGNED_PACK.0;
 
 /// What a pack must have been built from to be used: the data and the code that lays it out
 /// (computed by `build.rs`).
@@ -46,7 +52,7 @@ static DICTIONARY: LazyLock<Arc<CompactDictionary>> = LazyLock::new(|| {
     let dictionary = if PACK.is_empty() {
         None
     } else {
-        CompactDictionary::from_pack(PACK, pack_stamp()).ok()
+        CompactDictionary::from_static_pack(PACK, pack_stamp()).ok()
     };
     Arc::new(dictionary.unwrap_or_else(expand_dictionary))
 });
