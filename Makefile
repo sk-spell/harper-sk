@@ -111,11 +111,21 @@ $(TRIM)/dictionary.dict: $(TRIM)/keep_entries.tsv $(DATA)/dictionary.dict $(DATA
 # `make retrim` applies the committed plan (keep_entries.tsv) to the current full data and
 # needs no frequency lists, so the weekly rebuild can keep the trimmed build in step with
 # hunspell-sk. It does not re-plan: entries that hunspell-sk adds later stay out until
-# someone runs `make trim` with the lists again, and removed or changed ones simply drop.
+# someone runs `make trim` with the lists again, and removed ones simply drop.
+#
+# The result is repaired by forms (see scripts/apply_plan.py): the common words of
+# data/must_keep.txt always, and with OLD_TRIM=<dict> OLD_ANN=<annotations> every form of the
+# trimmed build before the rebuild that the full data still has. REPAIRS=<file> says what the
+# repair put back.
+OLD_TRIM ?=
+OLD_ANN  ?=
+REPAIRS  ?=
+
 retrim: $(DATA)/dictionary.dict $(DATA)/annotations.json
 	@test -f $(TRIM)/keep_entries.tsv || { echo "no $(TRIM)/keep_entries.tsv — run make trim first"; exit 1; }
 	$(PYTHON) scripts/apply_plan.py $(DATA)/dictionary.dict $(DATA)/annotations.json $(TRIM)/keep_entries.tsv \
-	  -o $(TRIM)/dictionary.dict --always $(DATA)/supplement.tsv
+	  -o $(TRIM)/dictionary.dict --always $(DATA)/supplement.tsv --keep-words $(DATA)/must_keep.txt \
+	  $(if $(OLD_TRIM),--keep-forms-of $(OLD_TRIM) $(OLD_ANN),) $(if $(REPAIRS),--repairs $(REPAIRS),)
 	$(PYTHON) scripts/check_data.py budget --dict $(TRIM)/dictionary.dict --annotations $(DATA)/annotations.json
 
 # `make freq-classes` writes the frequency classes the plugin uses to order suggestions

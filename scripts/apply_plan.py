@@ -53,8 +53,19 @@ listed: hunspell-sk removed them.
 plan says: forms the data adds because hunspell-sk lacks them, which no plan made before they
 were added can name.
 
+Pairing by id or word cannot follow every change: homographs that hunspell-sk merges, flag-less
+forms it replaces with an entry and a paradigm, an entry that takes over a supplement line. The
+weekly rebuild therefore repairs the result by forms (`--keep-forms-of`, `--keep-words`): every
+form of the trimmed build before the rebuild that the source still produces, and every word of
+data/must_keep.txt, gets back the entry and the affix class that produce it at the smallest cost
+in new forms. The plan itself does not change; the repair only says, in `--repairs`, what it put
+back, and `make trim` remains the way to re-plan. Words no source entry produces cannot be
+repaired: they belong in data/supplement.tsv and in a report to hunspell-sk.
+
 Usage: apply_plan.py data/dictionary.dict data/annotations.json data/trimmed/keep_entries.tsv \
            -o data/trimmed/dictionary.dict [--lost lost.txt] [--always data/supplement.tsv]
+           [--keep-words data/must_keep.txt] [--keep-forms-of OLD.dict OLD.json]
+           [--repairs repairs.txt]
 """
 import argparse
 import collections
@@ -108,6 +119,19 @@ def apply(body, plan, codes, always=frozenset()):
     `lost` lists the planned (word, entry id) pairs that matched no entry although the
     source still has the word. A flag-less entry whose word is in `always` stays in any case."""
     entries = [line.partition("/")[::2] for line in body]
+    kept, by_word, lost = apply_entries(entries, plan, codes, always)
+    return entry_lines(entries, kept), by_word, lost
+
+
+def entry_lines(entries, kept):
+    """The trimmed word-list lines: each kept entry with the flags it keeps."""
+    return [f"{word}/{flags}" if flags else word
+            for (word, _), flags in zip(entries, kept) if flags is not None]
+
+
+def apply_entries(entries, plan, codes, always=frozenset()):
+    """apply() on (word, flags) pairs; returns (kept, by-word matches, lost), where kept[i] is
+    the flags entry i keeps, or None when the entry is cut."""
     ids = [entry_id(flags, codes) for _, flags in entries]
     matched = {(word, eid) for (word, _), eid in zip(entries, ids) if (word, eid) in plan}
 
@@ -126,23 +150,99 @@ def apply(body, plan, codes, always=frozenset()):
             by_word[idx[0]] = (word, planned_by_word[word][0])
     matched |= set(by_word.values())
 
-    out = []
+    kept = []
     for i, ((word, flags), eid) in enumerate(zip(entries, ids)):
         key = by_word.get(i, (word, eid))
         if key not in plan:
-            if word in always and not any(c in codes for c in flags):
-                out.append(f"{word}/{flags}" if flags else word)
+            kept.append(flags if word in always and not any(c in codes for c in flags) else None)
             continue
         keep = plan[key]
         if keep is not None:
             mode, listed = keep
             flags = "".join(c for c in flags if c not in codes
                             or (codes[c] in listed) == (mode == "+"))
-        out.append(f"{word}/{flags}" if flags else word)
+        kept.append(flags)
 
     words = {word for word, _ in entries}
     lost = sorted(k for k in plan if k not in matched and k[0] in words)
-    return out, len(by_word), lost
+    return kept, len(by_word), lost
+
+
+def repair(entries, kept, affixes, forms=frozenset(), words=()):
+    """Put back the paradigm cells that produce forms the trimmed build has to keep.
+
+    `forms` stay when some source entry still produces them (the forms of the trimmed build
+    before a rebuild); `words` stay in any case, a word also counting in its capitalised form
+    as in check_data.py mustkeep (data/must_keep.txt). A missing form goes back through the
+    entry and the class, or prefix x suffix pair of classes, that produce it with the fewest
+    new forms. `kept` (flags per entry, None for a cut entry) is changed in place.
+
+    Returns ([(form, entry word, forms added)], [words of `words` no source entry produces])."""
+    from expand import expand_word
+
+    have = set()
+    for (word, _), flags in zip(entries, kept):
+        if flags is not None:
+            have |= expand_word(word, flags, affixes)
+    missing_words = [w for w in words if w not in have and w.capitalize() not in have]
+    wanted = {f for f in forms if f not in have}
+    for w in missing_words:
+        wanted |= {w, w.capitalize()}
+    if not wanted:
+        return [], []
+
+    producers = collections.defaultdict(list)
+    for i, (word, flags) in enumerate(entries):
+        for form in expand_word(word, flags, affixes) & wanted:
+            producers[form].append(i)
+
+    todo = {f for f in forms if f not in have and f in producers}
+    absent = []
+    for w in missing_words:
+        if w in producers:
+            todo.add(w)
+        elif w.capitalize() in producers:
+            todo.add(w.capitalize())
+        else:
+            absent.append(w)
+
+    repaired = []
+    for form in sorted(todo):
+        if form in have:
+            continue
+        best = None
+        for i in producers[form]:
+            word, flags = entries[i]
+            if kept[i] is None:
+                base, gained = "".join(c for c in flags if c not in affixes), set()
+            else:
+                base, gained = kept[i], expand_word(word, kept[i], affixes)
+            classes = [c for c in flags if c in affixes and c not in base]
+            options = [()] + [(c,) for c in classes] + [
+                (p, q) for p in classes for q in classes
+                if affixes[p]["kind"] == "prefix" and affixes[q]["kind"] == "suffix"]
+            for option in options:
+                new = expand_word(word, base + "".join(option), affixes)
+                if form in new:
+                    cost = len(new - gained - have)
+                    if best is None or cost < best[0]:
+                        best = (cost, i, set(base) | set(option), new)
+        cost, i, keep, new = best
+        kept[i] = "".join(c for c in entries[i][1] if c in keep)
+        have |= new
+        repaired.append((form, entries[i][0], cost))
+    return repaired, sorted(set(absent))
+
+
+def read_forms_of(dict_path, ann_path):
+    """Every form of a word list, expanded with its own annotations."""
+    from expand import expand_word, load_affixes, parse_word_list
+
+    affixes, _ = load_affixes(ann_path)
+    forms = set()
+    for word, flags in parse_word_list(dict_path):
+        forms |= expand_word(word, flags, affixes)
+    return forms
 
 
 def main():
@@ -153,6 +253,13 @@ def main():
     ap.add_argument("-o", "--out", required=True)
     ap.add_argument("--lost", help="write the planned entries that could not be matched here")
     ap.add_argument("--always", help="extra-entries file (data/supplement.tsv) whose words stay")
+    ap.add_argument("--keep-words", action="append", default=[], metavar="FILE",
+                    help="repair: words that must stay (data/must_keep.txt); repeatable")
+    ap.add_argument("--keep-forms-of", nargs=2, action="append", default=[],
+                    metavar=("DICT", "ANNOTATIONS"),
+                    help="repair: the forms of this word list stay where the source still has "
+                         "them (the trimmed build before a rebuild); repeatable")
+    ap.add_argument("--repairs", help="write what the repair put back to this file")
     a = ap.parse_args()
 
     codes = class_codes(a.annotations)
@@ -165,7 +272,21 @@ def main():
     if a.always:
         from dic2dict import read_extra_entries
         always = {form for form, _ in read_extra_entries(a.always)}
-    out, by_word, lost = apply(body, plan, codes, always)
+    entries = [line.partition("/")[::2] for line in body]
+    kept, by_word, lost = apply_entries(entries, plan, codes, always)
+    repaired, absent = [], []
+    if a.keep_words or a.keep_forms_of:
+        from expand import load_affixes
+        affixes, _ = load_affixes(a.annotations)
+        forms = set()
+        for dict_path, ann_path in a.keep_forms_of:
+            forms |= read_forms_of(dict_path, ann_path)
+        words = []
+        for path in a.keep_words:
+            with open(path, encoding="utf-8") as f:
+                words += [l.strip() for l in f if l.strip() and not l.startswith("#")]
+        repaired, absent = repair(entries, kept, affixes, forms, words)
+    out = entry_lines(entries, kept)
 
     with open(a.out, "w", encoding="utf-8") as f:
         f.write(f"{len(out)}\n")
@@ -177,6 +298,18 @@ def main():
     print(f"{len(out):,} entries kept from {len(plan):,} planned → {a.out}; "
           f"{by_word:,} matched by word, {len(lost):,} lost although the source has the word",
           file=sys.stderr)
+    if a.keep_words or a.keep_forms_of:
+        report = [f"repair: {len(repaired)} forms put back, "
+                  f"{sum(c for _, _, c in repaired):,} forms added in all"]
+        report += [f"   {form} ({word}, +{cost})" for form, word, cost in repaired]
+        if absent:
+            report.append(f"no source entry has {len(absent)} of the words that must stay: "
+                          f"add them to data/supplement.tsv and report them to hunspell-sk")
+            report += [f"   {w}" for w in absent]
+        print("\n".join(report), file=sys.stderr)
+        if a.repairs:
+            with open(a.repairs, "w", encoding="utf-8") as f:
+                f.write("\n".join(report) + "\n")
 
 
 if __name__ == "__main__":
