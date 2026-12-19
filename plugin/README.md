@@ -20,7 +20,8 @@ in this repository (`../scripts/`, `../data/`, MPL-2.0); the plugin code is Apac
 - `SlovakSpellCheck`: flags words that are not in the dictionary and suggests corrections, ranked
   with the hunspell-sk suggestion hints (REP, MAP, KEY, TRY) in `../data/annotations.json`.
 - Grammar and typography rules in `src/linting/` (vocalization of s, z, k, v, commas before
-  subordinate clauses and after a name that addresses someone, numerals such as "20-tich",
+  subordinate clauses, at the end of a relative clause and after a name that addresses someone,
+  numerals such as "20-tich",
   spacing, units and percent, dashes, quotation marks, a capital letter at the start of a
   sentence) and Weir rules in `src/linting/weir_rules/`. Each rule has a Slovak name for the
   settings (`RULE_LABELS` in `src/linting/mod.rs`) and can be turned off on its own.
