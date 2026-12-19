@@ -102,7 +102,10 @@
           "metadata": {
             "morphology": {
               "noun": {
-                "case": "Dative",
+                "case": [
+                  "Dative",
+                  "Locative"
+                ],
                 "number": "Singular",
                 "gender": "Feminine"
               }
@@ -161,7 +164,10 @@
           "metadata": {
             "morphology": {
               "noun": {
-                "case": "Locative",
+                "case": [
+                  "Dative",
+                  "Locative"
+                ],
                 "number": "Singular",
                 "gender": "Feminine"
               }
@@ -875,7 +881,10 @@
           "metadata": {
             "morphology": {
               "noun": {
-                "case": "Nominative",
+                "case": [
+                  "Nominative",
+                  "Accusative"
+                ],
                 "number": "Plural",
                 "gender": "Feminine"
               }
@@ -1014,7 +1023,10 @@
           "metadata": {
             "morphology": {
               "noun": {
-                "case": "Accusative",
+                "case": [
+                  "Nominative",
+                  "Accusative"
+                ],
                 "number": "Plural",
                 "gender": "Feminine"
               }
@@ -1255,7 +1267,10 @@
           "metadata": {
             "morphology": {
               "noun": {
-                "case": "Dative",
+                "case": [
+                  "Dative",
+                  "Locative"
+                ],
                 "number": "Singular",
                 "gender": "Feminine"
               }
@@ -1329,7 +1344,10 @@
           "metadata": {
             "morphology": {
               "noun": {
-                "case": "Locative",
+                "case": [
+                  "Dative",
+                  "Locative"
+                ],
                 "number": "Singular",
                 "gender": "Feminine"
               }
@@ -1403,7 +1421,10 @@
           "metadata": {
             "morphology": {
               "noun": {
-                "case": "Nominative",
+                "case": [
+                  "Nominative",
+                  "Accusative"
+                ],
                 "number": "Plural",
                 "gender": "Feminine"
               }
@@ -1559,7 +1580,10 @@
           "metadata": {
             "morphology": {
               "noun": {
-                "case": "Accusative",
+                "case": [
+                  "Nominative",
+                  "Accusative"
+                ],
                 "number": "Plural",
                 "gender": "Feminine"
               }
@@ -1815,7 +1839,11 @@
           "metadata": {
             "morphology": {
               "noun": {
-                "case": "Dative",
+                "case": [
+                  "Genitive",
+                  "Dative",
+                  "Locative"
+                ],
                 "number": "Singular",
                 "gender": "Feminine"
               }
@@ -1889,7 +1917,11 @@
           "metadata": {
             "morphology": {
               "noun": {
-                "case": "Locative",
+                "case": [
+                  "Genitive",
+                  "Dative",
+                  "Locative"
+                ],
                 "number": "Singular",
                 "gender": "Feminine"
               }
@@ -2043,7 +2075,10 @@
           "metadata": {
             "morphology": {
               "noun": {
-                "case": "Nominative",
+                "case": [
+                  "Nominative",
+                  "Accusative"
+                ],
                 "number": "Plural",
                 "gender": "Feminine"
               }
@@ -2474,7 +2509,10 @@
           "metadata": {
             "morphology": {
               "noun": {
-                "case": "Accusative",
+                "case": [
+                  "Nominative",
+                  "Accusative"
+                ],
                 "number": "Plural",
                 "gender": "Feminine"
               }
@@ -2875,7 +2913,11 @@
           "metadata": {
             "morphology": {
               "noun": {
-                "case": "Genitive",
+                "case": [
+                  "Genitive",
+                  "Dative",
+                  "Locative"
+                ],
                 "number": "Singular",
                 "gender": "Feminine"
               }
@@ -2920,7 +2962,11 @@
           "metadata": {
             "morphology": {
               "noun": {
-                "case": "Dative",
+                "case": [
+                  "Genitive",
+                  "Dative",
+                  "Locative"
+                ],
                 "number": "Singular",
                 "gender": "Feminine"
               }
@@ -2979,7 +3025,11 @@
           "metadata": {
             "morphology": {
               "noun": {
-                "case": "Locative",
+                "case": [
+                  "Genitive",
+                  "Dative",
+                  "Locative"
+                ],
                 "number": "Singular",
                 "gender": "Feminine"
               }
@@ -3048,7 +3098,10 @@
           "metadata": {
             "morphology": {
               "noun": {
-                "case": "Nominative",
+                "case": [
+                  "Nominative",
+                  "Accusative"
+                ],
                 "number": "Plural",
                 "gender": "Feminine"
               }
@@ -3184,7 +3237,10 @@
           "metadata": {
             "morphology": {
               "noun": {
-                "case": "Accusative",
+                "case": [
+                  "Nominative",
+                  "Accusative"
+                ],
                 "number": "Plural",
                 "gender": "Feminine"
               }
@@ -3366,7 +3422,10 @@
       "base_metadata": {
         "morphology": {
           "noun": {
-            "case": "Nominative",
+            "case": [
+              "Nominative",
+              "Accusative"
+            ],
             "number": "Singular",
             "gender": "Neuter"
           }
@@ -3430,7 +3489,10 @@
           "metadata": {
             "morphology": {
               "noun": {
-                "case": "Dative",
+                "case": [
+                  "Dative",
+                  "Locative"
+                ],
                 "number": "Singular",
                 "gender": "Neuter"
               }
@@ -3457,7 +3519,10 @@
           "metadata": {
             "morphology": {
               "noun": {
-                "case": "Accusative",
+                "case": [
+                  "Nominative",
+                  "Accusative"
+                ],
                 "number": "Singular",
                 "gender": "Neuter"
               }
@@ -3561,8 +3626,14 @@
           "metadata": {
             "morphology": {
               "noun": {
-                "case": "Instrumental",
-                "number": "Singular",
+                "case": [
+                  "Dative",
+                  "Instrumental"
+                ],
+                "number": [
+                  "Singular",
+                  "Plural"
+                ],
                 "gender": "Neuter"
               }
             }
@@ -3618,7 +3689,10 @@
           "metadata": {
             "morphology": {
               "noun": {
-                "case": "Nominative",
+                "case": [
+                  "Nominative",
+                  "Accusative"
+                ],
                 "number": "Plural",
                 "gender": "Neuter"
               }
@@ -3864,7 +3938,10 @@
           "metadata": {
             "morphology": {
               "noun": {
-                "case": "Accusative",
+                "case": [
+                  "Nominative",
+                  "Accusative"
+                ],
                 "number": "Plural",
                 "gender": "Neuter"
               }
@@ -4034,7 +4111,10 @@
       "base_metadata": {
         "morphology": {
           "noun": {
-            "case": "Nominative",
+            "case": [
+              "Nominative",
+              "Accusative"
+            ],
             "number": "Singular",
             "gender": "Neuter"
           }
@@ -4100,7 +4180,10 @@
           "metadata": {
             "morphology": {
               "noun": {
-                "case": "Dative",
+                "case": [
+                  "Dative",
+                  "Locative"
+                ],
                 "number": "Singular",
                 "gender": "Neuter"
               }
@@ -4127,7 +4210,10 @@
           "metadata": {
             "morphology": {
               "noun": {
-                "case": "Accusative",
+                "case": [
+                  "Nominative",
+                  "Accusative"
+                ],
                 "number": "Singular",
                 "gender": "Neuter"
               }
@@ -4186,8 +4272,14 @@
           "metadata": {
             "morphology": {
               "noun": {
-                "case": "Instrumental",
-                "number": "Singular",
+                "case": [
+                  "Dative",
+                  "Instrumental"
+                ],
+                "number": [
+                  "Singular",
+                  "Plural"
+                ],
                 "gender": "Neuter"
               }
             }
@@ -4228,7 +4320,10 @@
           "metadata": {
             "morphology": {
               "noun": {
-                "case": "Nominative",
+                "case": [
+                  "Nominative",
+                  "Accusative"
+                ],
                 "number": "Plural",
                 "gender": "Neuter"
               }
@@ -4339,7 +4434,10 @@
           "metadata": {
             "morphology": {
               "noun": {
-                "case": "Accusative",
+                "case": [
+                  "Nominative",
+                  "Accusative"
+                ],
                 "number": "Plural",
                 "gender": "Neuter"
               }
@@ -4436,7 +4534,10 @@
       "base_metadata": {
         "morphology": {
           "noun": {
-            "case": "Nominative",
+            "case": [
+              "Nominative",
+              "Accusative"
+            ],
             "number": "Singular",
             "gender": "Neuter"
           }
@@ -4460,7 +4561,10 @@
           "metadata": {
             "morphology": {
               "noun": {
-                "case": "Dative",
+                "case": [
+                  "Dative",
+                  "Locative"
+                ],
                 "number": "Singular",
                 "gender": "Neuter"
               }
@@ -4487,7 +4591,10 @@
           "metadata": {
             "morphology": {
               "noun": {
-                "case": "Accusative",
+                "case": [
+                  "Nominative",
+                  "Accusative"
+                ],
                 "number": "Singular",
                 "gender": "Neuter"
               }
@@ -4568,7 +4675,10 @@
           "metadata": {
             "morphology": {
               "noun": {
-                "case": "Nominative",
+                "case": [
+                  "Nominative",
+                  "Accusative"
+                ],
                 "number": "Plural",
                 "gender": "Neuter"
               }
@@ -4649,7 +4759,10 @@
           "metadata": {
             "morphology": {
               "noun": {
-                "case": "Accusative",
+                "case": [
+                  "Nominative",
+                  "Accusative"
+                ],
                 "number": "Plural",
                 "gender": "Neuter"
               }
@@ -4741,7 +4854,10 @@
       "base_metadata": {
         "morphology": {
           "noun": {
-            "case": "Nominative",
+            "case": [
+              "Nominative",
+              "Accusative"
+            ],
             "number": "Singular",
             "gender": "Neuter"
           }
@@ -4765,7 +4881,10 @@
           "metadata": {
             "morphology": {
               "noun": {
-                "case": "Dative",
+                "case": [
+                  "Dative",
+                  "Locative"
+                ],
                 "number": "Singular",
                 "gender": "Neuter"
               }
@@ -4792,7 +4911,10 @@
           "metadata": {
             "morphology": {
               "noun": {
-                "case": "Accusative",
+                "case": [
+                  "Nominative",
+                  "Accusative"
+                ],
                 "number": "Singular",
                 "gender": "Neuter"
               }
@@ -4846,8 +4968,14 @@
           "metadata": {
             "morphology": {
               "noun": {
-                "case": "Instrumental",
-                "number": "Singular",
+                "case": [
+                  "Dative",
+                  "Instrumental"
+                ],
+                "number": [
+                  "Singular",
+                  "Plural"
+                ],
                 "gender": "Neuter"
               }
             }
@@ -4888,7 +5016,10 @@
           "metadata": {
             "morphology": {
               "noun": {
-                "case": "Nominative",
+                "case": [
+                  "Nominative",
+                  "Accusative"
+                ],
                 "number": "Plural",
                 "gender": "Neuter"
               }
@@ -4982,8 +5113,14 @@
           "metadata": {
             "morphology": {
               "noun": {
-                "case": "Dative",
-                "number": "Plural",
+                "case": [
+                  "Dative",
+                  "Instrumental"
+                ],
+                "number": [
+                  "Singular",
+                  "Plural"
+                ],
                 "gender": "Neuter"
               }
             }
@@ -5024,7 +5161,10 @@
           "metadata": {
             "morphology": {
               "noun": {
-                "case": "Accusative",
+                "case": [
+                  "Nominative",
+                  "Accusative"
+                ],
                 "number": "Plural",
                 "gender": "Neuter"
               }
@@ -5292,7 +5432,10 @@
           "metadata": {
             "morphology": {
               "noun": {
-                "case": "Genitive",
+                "case": [
+                  "Genitive",
+                  "Accusative"
+                ],
                 "number": "Singular",
                 "gender": "Masculine",
                 "animacy": "Personal"
@@ -5410,7 +5553,10 @@
           "metadata": {
             "morphology": {
               "noun": {
-                "case": "Dative",
+                "case": [
+                  "Dative",
+                  "Locative"
+                ],
                 "number": "Singular",
                 "gender": "Masculine",
                 "animacy": "Personal"
@@ -5518,7 +5664,10 @@
           "metadata": {
             "morphology": {
               "noun": {
-                "case": "Accusative",
+                "case": [
+                  "Genitive",
+                  "Accusative"
+                ],
                 "number": "Singular",
                 "gender": "Masculine",
                 "animacy": "Personal"
@@ -5611,7 +5760,10 @@
           "metadata": {
             "morphology": {
               "noun": {
-                "case": "Locative",
+                "case": [
+                  "Dative",
+                  "Locative"
+                ],
                 "number": "Singular",
                 "gender": "Masculine",
                 "animacy": "Personal"
@@ -5649,8 +5801,14 @@
           "metadata": {
             "morphology": {
               "noun": {
-                "case": "Instrumental",
-                "number": "Singular",
+                "case": [
+                  "Dative",
+                  "Instrumental"
+                ],
+                "number": [
+                  "Singular",
+                  "Plural"
+                ],
                 "gender": "Masculine",
                 "animacy": "Personal"
               }
@@ -5950,7 +6108,10 @@
           "metadata": {
             "morphology": {
               "noun": {
-                "case": "Genitive",
+                "case": [
+                  "Genitive",
+                  "Accusative"
+                ],
                 "number": "Plural",
                 "gender": "Masculine",
                 "animacy": "Personal"
@@ -6068,8 +6229,14 @@
           "metadata": {
             "morphology": {
               "noun": {
-                "case": "Dative",
-                "number": "Plural",
+                "case": [
+                  "Dative",
+                  "Instrumental"
+                ],
+                "number": [
+                  "Singular",
+                  "Plural"
+                ],
                 "gender": "Masculine",
                 "animacy": "Personal"
               }
@@ -6121,7 +6288,10 @@
           "metadata": {
             "morphology": {
               "noun": {
-                "case": "Accusative",
+                "case": [
+                  "Genitive",
+                  "Accusative"
+                ],
                 "number": "Plural",
                 "gender": "Masculine",
                 "animacy": "Personal"
@@ -6415,7 +6585,10 @@
           "metadata": {
             "morphology": {
               "noun": {
-                "case": "Genitive",
+                "case": [
+                  "Genitive",
+                  "Accusative"
+                ],
                 "number": "Singular",
                 "gender": "Masculine",
                 "animacy": "Personal"
@@ -6497,7 +6670,10 @@
           "metadata": {
             "morphology": {
               "noun": {
-                "case": "Dative",
+                "case": [
+                  "Dative",
+                  "Locative"
+                ],
                 "number": "Singular",
                 "gender": "Masculine",
                 "animacy": "Personal"
@@ -6555,7 +6731,10 @@
           "metadata": {
             "morphology": {
               "noun": {
-                "case": "Accusative",
+                "case": [
+                  "Genitive",
+                  "Accusative"
+                ],
                 "number": "Singular",
                 "gender": "Masculine",
                 "animacy": "Personal"
@@ -6613,7 +6792,10 @@
           "metadata": {
             "morphology": {
               "noun": {
-                "case": "Locative",
+                "case": [
+                  "Dative",
+                  "Locative"
+                ],
                 "number": "Singular",
                 "gender": "Masculine",
                 "animacy": "Personal"
@@ -6681,8 +6863,14 @@
           "metadata": {
             "morphology": {
               "noun": {
-                "case": "Instrumental",
-                "number": "Singular",
+                "case": [
+                  "Dative",
+                  "Instrumental"
+                ],
+                "number": [
+                  "Singular",
+                  "Plural"
+                ],
                 "gender": "Masculine",
                 "animacy": "Personal"
               }
@@ -6892,7 +7080,10 @@
           "metadata": {
             "morphology": {
               "noun": {
-                "case": "Genitive",
+                "case": [
+                  "Genitive",
+                  "Accusative"
+                ],
                 "number": "Plural",
                 "gender": "Masculine",
                 "animacy": "Personal"
@@ -6955,8 +7146,14 @@
           "metadata": {
             "morphology": {
               "noun": {
-                "case": "Dative",
-                "number": "Plural",
+                "case": [
+                  "Dative",
+                  "Instrumental"
+                ],
+                "number": [
+                  "Singular",
+                  "Plural"
+                ],
                 "gender": "Masculine",
                 "animacy": "Personal"
               }
@@ -7023,7 +7220,10 @@
           "metadata": {
             "morphology": {
               "noun": {
-                "case": "Accusative",
+                "case": [
+                  "Genitive",
+                  "Accusative"
+                ],
                 "number": "Plural",
                 "gender": "Masculine",
                 "animacy": "Personal"
@@ -7239,7 +7439,10 @@
           "metadata": {
             "morphology": {
               "noun": {
-                "case": "Dative",
+                "case": [
+                  "Dative",
+                  "Locative"
+                ],
                 "number": "Singular",
                 "gender": "Masculine",
                 "animacy": "Personal"
@@ -7295,8 +7498,14 @@
           "metadata": {
             "morphology": {
               "noun": {
-                "case": "Instrumental",
-                "number": "Singular",
+                "case": [
+                  "Dative",
+                  "Instrumental"
+                ],
+                "number": [
+                  "Singular",
+                  "Plural"
+                ],
                 "gender": "Masculine",
                 "animacy": "Personal"
               }
@@ -7356,7 +7565,10 @@
           "metadata": {
             "morphology": {
               "noun": {
-                "case": "Genitive",
+                "case": [
+                  "Genitive",
+                  "Accusative"
+                ],
                 "number": "Plural",
                 "gender": "Masculine",
                 "animacy": "Personal"
@@ -7384,8 +7596,14 @@
           "metadata": {
             "morphology": {
               "noun": {
-                "case": "Dative",
-                "number": "Plural",
+                "case": [
+                  "Dative",
+                  "Instrumental"
+                ],
+                "number": [
+                  "Singular",
+                  "Plural"
+                ],
                 "gender": "Masculine",
                 "animacy": "Personal"
               }
@@ -7412,7 +7630,10 @@
           "metadata": {
             "morphology": {
               "noun": {
-                "case": "Accusative",
+                "case": [
+                  "Genitive",
+                  "Accusative"
+                ],
                 "number": "Plural",
                 "gender": "Masculine",
                 "animacy": "Personal"
@@ -7656,7 +7877,11 @@
           "metadata": {
             "morphology": {
               "noun": {
-                "case": "Genitive",
+                "case": [
+                  "Genitive",
+                  "Dative",
+                  "Locative"
+                ],
                 "number": "Singular",
                 "gender": "Masculine",
                 "animacy": "Inanimate"
@@ -7668,7 +7893,10 @@
       "base_metadata": {
         "morphology": {
           "noun": {
-            "case": "Nominative",
+            "case": [
+              "Nominative",
+              "Accusative"
+            ],
             "number": "Singular",
             "gender": "Masculine",
             "animacy": "Inanimate"
@@ -7778,7 +8006,11 @@
           "metadata": {
             "morphology": {
               "noun": {
-                "case": "Dative",
+                "case": [
+                  "Genitive",
+                  "Dative",
+                  "Locative"
+                ],
                 "number": "Singular",
                 "gender": "Masculine",
                 "animacy": "Inanimate"
@@ -7806,7 +8038,10 @@
           "metadata": {
             "morphology": {
               "noun": {
-                "case": "Accusative",
+                "case": [
+                  "Nominative",
+                  "Accusative"
+                ],
                 "number": "Singular",
                 "gender": "Masculine",
                 "animacy": "Inanimate"
@@ -7944,7 +8179,11 @@
           "metadata": {
             "morphology": {
               "noun": {
-                "case": "Locative",
+                "case": [
+                  "Genitive",
+                  "Dative",
+                  "Locative"
+                ],
                 "number": "Singular",
                 "gender": "Masculine",
                 "animacy": "Inanimate"
@@ -8047,8 +8286,14 @@
           "metadata": {
             "morphology": {
               "noun": {
-                "case": "Instrumental",
-                "number": "Singular",
+                "case": [
+                  "Dative",
+                  "Instrumental"
+                ],
+                "number": [
+                  "Singular",
+                  "Plural"
+                ],
                 "gender": "Masculine",
                 "animacy": "Inanimate"
               }
@@ -8215,7 +8460,10 @@
           "metadata": {
             "morphology": {
               "noun": {
-                "case": "Nominative",
+                "case": [
+                  "Nominative",
+                  "Accusative"
+                ],
                 "number": "Plural",
                 "gender": "Masculine",
                 "animacy": "Inanimate"
@@ -8506,8 +8754,14 @@
           "metadata": {
             "morphology": {
               "noun": {
-                "case": "Dative",
-                "number": "Plural",
+                "case": [
+                  "Dative",
+                  "Instrumental"
+                ],
+                "number": [
+                  "Singular",
+                  "Plural"
+                ],
                 "gender": "Masculine",
                 "animacy": "Inanimate"
               }
@@ -8619,7 +8873,10 @@
           "metadata": {
             "morphology": {
               "noun": {
-                "case": "Accusative",
+                "case": [
+                  "Nominative",
+                  "Accusative"
+                ],
                 "number": "Plural",
                 "gender": "Masculine",
                 "animacy": "Inanimate"
@@ -9055,7 +9312,10 @@
       "base_metadata": {
         "morphology": {
           "noun": {
-            "case": "Nominative",
+            "case": [
+              "Nominative",
+              "Accusative"
+            ],
             "number": "Singular",
             "gender": "Masculine",
             "animacy": "Inanimate"
@@ -9180,7 +9440,11 @@
           "metadata": {
             "morphology": {
               "noun": {
-                "case": "Dative",
+                "case": [
+                  "Genitive",
+                  "Dative",
+                  "Locative"
+                ],
                 "number": "Singular",
                 "gender": "Masculine",
                 "animacy": "Inanimate"
@@ -9426,8 +9690,14 @@
           "metadata": {
             "morphology": {
               "noun": {
-                "case": "Instrumental",
-                "number": "Singular",
+                "case": [
+                  "Dative",
+                  "Instrumental"
+                ],
+                "number": [
+                  "Singular",
+                  "Plural"
+                ],
                 "gender": "Masculine",
                 "animacy": "Inanimate"
               }
@@ -9554,7 +9824,10 @@
           "metadata": {
             "morphology": {
               "noun": {
-                "case": "Nominative",
+                "case": [
+                  "Nominative",
+                  "Accusative"
+                ],
                 "number": "Plural",
                 "gender": "Masculine",
                 "animacy": "Inanimate"
@@ -9790,8 +10063,14 @@
           "metadata": {
             "morphology": {
               "noun": {
-                "case": "Dative",
-                "number": "Plural",
+                "case": [
+                  "Dative",
+                  "Instrumental"
+                ],
+                "number": [
+                  "Singular",
+                  "Plural"
+                ],
                 "gender": "Masculine",
                 "animacy": "Inanimate"
               }
@@ -9903,7 +10182,10 @@
           "metadata": {
             "morphology": {
               "noun": {
-                "case": "Accusative",
+                "case": [
+                  "Nominative",
+                  "Accusative"
+                ],
                 "number": "Plural",
                 "gender": "Masculine",
                 "animacy": "Inanimate"
@@ -10177,7 +10459,10 @@
           "metadata": {
             "morphology": {
               "noun": {
-                "case": "Accusative",
+                "case": [
+                  "Nominative",
+                  "Accusative"
+                ],
                 "number": "Singular",
                 "gender": "Masculine",
                 "animacy": "Inanimate"
@@ -10399,8 +10684,14 @@
           "metadata": {
             "morphology": {
               "noun": {
-                "case": "Instrumental",
-                "number": "Singular",
+                "case": [
+                  "Dative",
+                  "Instrumental"
+                ],
+                "number": [
+                  "Singular",
+                  "Plural"
+                ],
                 "gender": "Masculine"
               }
             }
@@ -10595,8 +10886,14 @@
           "metadata": {
             "morphology": {
               "noun": {
-                "case": "Dative",
-                "number": "Plural",
+                "case": [
+                  "Dative",
+                  "Instrumental"
+                ],
+                "number": [
+                  "Singular",
+                  "Plural"
+                ],
                 "gender": "Masculine"
               }
             }
@@ -10868,7 +11165,11 @@
           "metadata": {
             "morphology": {
               "noun": {
-                "case": "Genitive",
+                "case": [
+                  "Genitive",
+                  "Dative",
+                  "Locative"
+                ],
                 "number": "Singular",
                 "gender": "Masculine",
                 "animacy": "Inanimate"
@@ -10880,7 +11181,10 @@
       "base_metadata": {
         "morphology": {
           "noun": {
-            "case": "Nominative",
+            "case": [
+              "Nominative",
+              "Accusative"
+            ],
             "number": "Singular",
             "gender": "Masculine",
             "animacy": "Inanimate"
@@ -10930,7 +11234,11 @@
           "metadata": {
             "morphology": {
               "noun": {
-                "case": "Dative",
+                "case": [
+                  "Genitive",
+                  "Dative",
+                  "Locative"
+                ],
                 "number": "Singular",
                 "gender": "Masculine",
                 "animacy": "Inanimate"
@@ -10958,7 +11266,10 @@
           "metadata": {
             "morphology": {
               "noun": {
-                "case": "Accusative",
+                "case": [
+                  "Nominative",
+                  "Accusative"
+                ],
                 "number": "Singular",
                 "gender": "Masculine",
                 "animacy": "Inanimate"
@@ -11094,8 +11405,14 @@
           "metadata": {
             "morphology": {
               "noun": {
-                "case": "Instrumental",
-                "number": "Singular",
+                "case": [
+                  "Dative",
+                  "Instrumental"
+                ],
+                "number": [
+                  "Singular",
+                  "Plural"
+                ],
                 "gender": "Masculine",
                 "animacy": "Inanimate"
               }
@@ -11172,7 +11489,10 @@
           "metadata": {
             "morphology": {
               "noun": {
-                "case": "Nominative",
+                "case": [
+                  "Nominative",
+                  "Accusative"
+                ],
                 "number": "Plural",
                 "gender": "Masculine",
                 "animacy": "Inanimate"
@@ -11318,8 +11638,14 @@
           "metadata": {
             "morphology": {
               "noun": {
-                "case": "Dative",
-                "number": "Plural",
+                "case": [
+                  "Dative",
+                  "Instrumental"
+                ],
+                "number": [
+                  "Singular",
+                  "Plural"
+                ],
                 "gender": "Masculine",
                 "animacy": "Inanimate"
               }
@@ -11391,7 +11717,10 @@
           "metadata": {
             "morphology": {
               "noun": {
-                "case": "Accusative",
+                "case": [
+                  "Nominative",
+                  "Accusative"
+                ],
                 "number": "Plural",
                 "gender": "Masculine",
                 "animacy": "Inanimate"
@@ -11665,7 +11994,10 @@
       "base_metadata": {
         "morphology": {
           "noun": {
-            "case": "Nominative",
+            "case": [
+              "Nominative",
+              "Accusative"
+            ],
             "number": "Plural"
           }
         }
@@ -12301,7 +12633,10 @@
       "base_metadata": {
         "morphology": {
           "noun": {
-            "case": "Nominative",
+            "case": [
+              "Nominative",
+              "Accusative"
+            ],
             "number": "Plural"
           }
         }
@@ -12487,8 +12822,14 @@
           "metadata": {
             "morphology": {
               "noun": {
-                "case": "Dative",
-                "number": "Plural",
+                "case": [
+                  "Dative",
+                  "Instrumental"
+                ],
+                "number": [
+                  "Singular",
+                  "Plural"
+                ],
                 "gender": "Masculine"
               }
             }
@@ -12703,7 +13044,10 @@
       "base_metadata": {
         "morphology": {
           "adjective": {
-            "case": "Nominative",
+            "case": [
+              "Nominative",
+              "Accusative"
+            ],
             "number": "Singular",
             "gender": "Masculine"
           }
@@ -12793,7 +13137,10 @@
             "adjective": {},
             "morphology": {
               "adjective": {
-                "case": "Nominative",
+                "case": [
+                  "Nominative",
+                  "Accusative"
+                ],
                 "number": "Plural",
                 "gender": "Neuter"
               }
@@ -12885,7 +13232,10 @@
           "metadata": {
             "morphology": {
               "adjective": {
-                "case": "Nominative",
+                "case": [
+                  "Nominative",
+                  "Accusative"
+                ],
                 "number": "Plural",
                 "gender": "Feminine"
               }
@@ -12978,7 +13328,10 @@
             "adjective": {},
             "morphology": {
               "adjective": {
-                "case": "Nominative",
+                "case": [
+                  "Nominative",
+                  "Accusative"
+                ],
                 "number": "Plural",
                 "gender": "Masculine"
               }
@@ -13169,7 +13522,10 @@
             "adjective": {},
             "morphology": {
               "adjective": {
-                "case": "Nominative",
+                "case": [
+                  "Nominative",
+                  "Accusative"
+                ],
                 "number": "Singular",
                 "gender": "Masculine"
               }
@@ -13277,7 +13633,10 @@
             "adjective": {},
             "morphology": {
               "adjective": {
-                "case": "Genitive",
+                "case": [
+                  "Genitive",
+                  "Accusative"
+                ],
                 "number": "Singular",
                 "gender": "Masculine"
               }
@@ -13496,7 +13855,11 @@
           "metadata": {
             "morphology": {
               "adjective": {
-                "case": "Genitive",
+                "case": [
+                  "Genitive",
+                  "Dative",
+                  "Locative"
+                ],
                 "number": "Singular",
                 "gender": "Feminine"
               }
@@ -13579,7 +13942,11 @@
             "adjective": {},
             "morphology": {
               "adjective": {
-                "case": "Genitive",
+                "case": [
+                  "Genitive",
+                  "Accusative",
+                  "Locative"
+                ],
                 "number": "Plural",
                 "gender": "Masculine"
               }
@@ -13662,7 +14029,11 @@
             "adjective": {},
             "morphology": {
               "adjective": {
-                "case": "Genitive",
+                "case": [
+                  "Genitive",
+                  "Accusative",
+                  "Locative"
+                ],
                 "number": "Plural",
                 "gender": "Neuter"
               }
@@ -13950,7 +14321,11 @@
             "adjective": {},
             "morphology": {
               "adjective": {
-                "case": "Dative",
+                "case": [
+                  "Genitive",
+                  "Dative",
+                  "Locative"
+                ],
                 "number": "Singular",
                 "gender": "Feminine"
               }
@@ -14033,8 +14408,14 @@
             "adjective": {},
             "morphology": {
               "adjective": {
-                "case": "Instrumental",
-                "number": "Singular",
+                "case": [
+                  "Dative",
+                  "Instrumental"
+                ],
+                "number": [
+                  "Singular",
+                  "Plural"
+                ],
                 "gender": "Masculine"
               }
             }
@@ -14120,8 +14501,14 @@
           "metadata": {
             "morphology": {
               "adjective": {
-                "case": "Instrumental",
-                "number": "Singular",
+                "case": [
+                  "Dative",
+                  "Instrumental"
+                ],
+                "number": [
+                  "Singular",
+                  "Plural"
+                ],
                 "gender": "Neuter"
               }
             }
@@ -14218,8 +14605,14 @@
             "adjective": {},
             "morphology": {
               "adjective": {
-                "case": "Dative",
-                "number": "Plural",
+                "case": [
+                  "Dative",
+                  "Instrumental"
+                ],
+                "number": [
+                  "Singular",
+                  "Plural"
+                ],
                 "gender": "Masculine"
               }
             }
@@ -14330,8 +14723,14 @@
           "metadata": {
             "morphology": {
               "adjective": {
-                "case": "Dative",
-                "number": "Plural",
+                "case": [
+                  "Dative",
+                  "Instrumental"
+                ],
+                "number": [
+                  "Singular",
+                  "Plural"
+                ],
                 "gender": "Feminine"
               }
             }
@@ -14428,8 +14827,14 @@
             "adjective": {},
             "morphology": {
               "adjective": {
-                "case": "Dative",
-                "number": "Plural",
+                "case": [
+                  "Dative",
+                  "Instrumental"
+                ],
+                "number": [
+                  "Singular",
+                  "Plural"
+                ],
                 "gender": "Neuter"
               }
             }
@@ -14550,7 +14955,12 @@
           "metadata": {
             "morphology": {
               "adjective": {
-                "case": "Accusative",
+                "case": [
+                  "Genitive",
+                  "Dative",
+                  "Accusative",
+                  "Locative"
+                ],
                 "number": "Singular",
                 "gender": "Feminine"
               }
@@ -14628,7 +15038,11 @@
             "adjective": {},
             "morphology": {
               "adjective": {
-                "case": "Locative",
+                "case": [
+                  "Genitive",
+                  "Accusative",
+                  "Locative"
+                ],
                 "number": "Plural",
                 "gender": "Masculine"
               }
@@ -14715,7 +15129,11 @@
           "metadata": {
             "morphology": {
               "adjective": {
-                "case": "Locative",
+                "case": [
+                  "Genitive",
+                  "Accusative",
+                  "Locative"
+                ],
                 "number": "Plural",
                 "gender": "Feminine"
               }
@@ -14797,7 +15215,11 @@
           "metadata": {
             "morphology": {
               "adjective": {
-                "case": "Locative",
+                "case": [
+                  "Genitive",
+                  "Accusative",
+                  "Locative"
+                ],
                 "number": "Plural",
                 "gender": "Neuter"
               }
@@ -15392,7 +15814,12 @@
             "noun": {},
             "morphology": {
               "adjective": {
-                "case": "Accusative",
+                "case": [
+                  "Nominative",
+                  "Genitive",
+                  "Accusative",
+                  "Locative"
+                ],
                 "number": "Plural",
                 "gender": "Feminine"
               }
@@ -15474,7 +15901,12 @@
           "metadata": {
             "morphology": {
               "adjective": {
-                "case": "Accusative",
+                "case": [
+                  "Nominative",
+                  "Genitive",
+                  "Accusative",
+                  "Locative"
+                ],
                 "number": "Plural",
                 "gender": "Neuter"
               }
@@ -15572,7 +16004,11 @@
             "noun": {},
             "morphology": {
               "adjective": {
-                "case": "Genitive",
+                "case": [
+                  "Genitive",
+                  "Accusative",
+                  "Locative"
+                ],
                 "number": "Plural",
                 "gender": "Feminine"
               }
@@ -15609,7 +16045,10 @@
           "metadata": {
             "morphology": {
               "adjective": {
-                "case": "Nominative",
+                "case": [
+                  "Nominative",
+                  "Accusative"
+                ],
                 "number": "Singular",
                 "gender": "Neuter"
               }
@@ -15893,7 +16332,12 @@
           "metadata": {
             "morphology": {
               "adjective": {
-                "case": "Accusative",
+                "case": [
+                  "Nominative",
+                  "Genitive",
+                  "Accusative",
+                  "Locative"
+                ],
                 "number": "Plural",
                 "gender": "Masculine"
               }
@@ -15935,7 +16379,11 @@
           "metadata": {
             "morphology": {
               "adjective": {
-                "case": "Locative",
+                "case": [
+                  "Genitive",
+                  "Dative",
+                  "Locative"
+                ],
                 "number": "Singular",
                 "gender": "Feminine"
               }
@@ -15972,7 +16420,10 @@
       "base_metadata": {
         "morphology": {
           "adjective": {
-            "case": "Nominative",
+            "case": [
+              "Nominative",
+              "Accusative"
+            ],
             "number": "Singular",
             "gender": "Masculine"
           }
@@ -16043,7 +16494,10 @@
           "metadata": {
             "morphology": {
               "adjective": {
-                "case": "Nominative",
+                "case": [
+                  "Nominative",
+                  "Accusative"
+                ],
                 "number": "Plural",
                 "gender": "Feminine"
               }
@@ -16080,7 +16534,10 @@
           "metadata": {
             "morphology": {
               "adjective": {
-                "case": "Genitive",
+                "case": [
+                  "Genitive",
+                  "Accusative"
+                ],
                 "number": "Singular",
                 "gender": "Masculine"
               }
@@ -16228,7 +16685,11 @@
           "metadata": {
             "morphology": {
               "adjective": {
-                "case": "Genitive",
+                "case": [
+                  "Genitive",
+                  "Dative",
+                  "Locative"
+                ],
                 "number": "Singular",
                 "gender": "Feminine"
               }
@@ -16265,7 +16726,11 @@
           "metadata": {
             "morphology": {
               "adjective": {
-                "case": "Dative",
+                "case": [
+                  "Genitive",
+                  "Dative",
+                  "Locative"
+                ],
                 "number": "Singular",
                 "gender": "Feminine"
               }
@@ -16302,7 +16767,11 @@
           "metadata": {
             "morphology": {
               "adjective": {
-                "case": "Genitive",
+                "case": [
+                  "Genitive",
+                  "Accusative",
+                  "Locative"
+                ],
                 "number": "Plural",
                 "gender": "Masculine"
               }
@@ -16339,7 +16808,11 @@
           "metadata": {
             "morphology": {
               "adjective": {
-                "case": "Genitive",
+                "case": [
+                  "Genitive",
+                  "Accusative",
+                  "Locative"
+                ],
                 "number": "Plural",
                 "gender": "Feminine"
               }
@@ -16376,7 +16849,11 @@
           "metadata": {
             "morphology": {
               "adjective": {
-                "case": "Genitive",
+                "case": [
+                  "Genitive",
+                  "Accusative",
+                  "Locative"
+                ],
                 "number": "Plural",
                 "gender": "Neuter"
               }
@@ -16413,7 +16890,12 @@
           "metadata": {
             "morphology": {
               "adjective": {
-                "case": "Accusative",
+                "case": [
+                  "Nominative",
+                  "Genitive",
+                  "Accusative",
+                  "Locative"
+                ],
                 "number": "Plural",
                 "gender": "Masculine"
               }
@@ -16524,8 +17006,14 @@
           "metadata": {
             "morphology": {
               "adjective": {
-                "case": "Dative",
-                "number": "Plural",
+                "case": [
+                  "Dative",
+                  "Instrumental"
+                ],
+                "number": [
+                  "Singular",
+                  "Plural"
+                ],
                 "gender": "Masculine"
               }
             }
@@ -16561,8 +17049,14 @@
           "metadata": {
             "morphology": {
               "adjective": {
-                "case": "Dative",
-                "number": "Plural",
+                "case": [
+                  "Dative",
+                  "Instrumental"
+                ],
+                "number": [
+                  "Singular",
+                  "Plural"
+                ],
                 "gender": "Feminine"
               }
             }
@@ -16598,8 +17092,14 @@
           "metadata": {
             "morphology": {
               "adjective": {
-                "case": "Dative",
-                "number": "Plural",
+                "case": [
+                  "Dative",
+                  "Instrumental"
+                ],
+                "number": [
+                  "Singular",
+                  "Plural"
+                ],
                 "gender": "Neuter"
               }
             }
@@ -16889,7 +17389,10 @@
           "metadata": {
             "morphology": {
               "adjective": {
-                "case": "Nominative",
+                "case": [
+                  "Nominative",
+                  "Accusative"
+                ],
                 "number": "Plural",
                 "gender": "Neuter"
               }
@@ -16931,7 +17434,12 @@
           "metadata": {
             "morphology": {
               "adjective": {
-                "case": "Accusative",
+                "case": [
+                  "Nominative",
+                  "Genitive",
+                  "Accusative",
+                  "Locative"
+                ],
                 "number": "Plural",
                 "gender": "Feminine"
               }
@@ -16973,7 +17481,12 @@
           "metadata": {
             "morphology": {
               "adjective": {
-                "case": "Accusative",
+                "case": [
+                  "Nominative",
+                  "Genitive",
+                  "Accusative",
+                  "Locative"
+                ],
                 "number": "Plural",
                 "gender": "Neuter"
               }
@@ -17005,7 +17518,10 @@
           "metadata": {
             "morphology": {
               "adjective": {
-                "case": "Nominative",
+                "case": [
+                  "Nominative",
+                  "Accusative"
+                ],
                 "number": "Singular",
                 "gender": "Masculine"
               }
@@ -17037,7 +17553,11 @@
           "metadata": {
             "morphology": {
               "adjective": {
-                "case": "Locative",
+                "case": [
+                  "Genitive",
+                  "Dative",
+                  "Locative"
+                ],
                 "number": "Singular",
                 "gender": "Feminine"
               }
@@ -17069,8 +17589,14 @@
           "metadata": {
             "morphology": {
               "adjective": {
-                "case": "Instrumental",
-                "number": "Singular",
+                "case": [
+                  "Dative",
+                  "Instrumental"
+                ],
+                "number": [
+                  "Singular",
+                  "Plural"
+                ],
                 "gender": "Masculine"
               }
             }
@@ -17101,8 +17627,14 @@
           "metadata": {
             "morphology": {
               "adjective": {
-                "case": "Instrumental",
-                "number": "Singular",
+                "case": [
+                  "Dative",
+                  "Instrumental"
+                ],
+                "number": [
+                  "Singular",
+                  "Plural"
+                ],
                 "gender": "Neuter"
               }
             }
@@ -17133,7 +17665,11 @@
           "metadata": {
             "morphology": {
               "adjective": {
-                "case": "Locative",
+                "case": [
+                  "Genitive",
+                  "Accusative",
+                  "Locative"
+                ],
                 "number": "Plural",
                 "gender": "Masculine"
               }
@@ -17165,7 +17701,11 @@
           "metadata": {
             "morphology": {
               "adjective": {
-                "case": "Locative",
+                "case": [
+                  "Genitive",
+                  "Accusative",
+                  "Locative"
+                ],
                 "number": "Plural",
                 "gender": "Feminine"
               }
@@ -17197,7 +17737,11 @@
           "metadata": {
             "morphology": {
               "adjective": {
-                "case": "Locative",
+                "case": [
+                  "Genitive",
+                  "Accusative",
+                  "Locative"
+                ],
                 "number": "Plural",
                 "gender": "Neuter"
               }
@@ -17234,7 +17778,10 @@
       "base_metadata": {
         "morphology": {
           "adjective": {
-            "case": "Nominative",
+            "case": [
+              "Nominative",
+              "Accusative"
+            ],
             "number": "Singular",
             "gender": "Masculine"
           }
@@ -17273,7 +17820,10 @@
           "metadata": {
             "morphology": {
               "adjective": {
-                "case": "Nominative",
+                "case": [
+                  "Nominative",
+                  "Accusative"
+                ],
                 "number": "Plural",
                 "gender": "Feminine"
               }
@@ -17315,7 +17865,10 @@
           "metadata": {
             "morphology": {
               "adjective": {
-                "case": "Accusative",
+                "case": [
+                  "Nominative",
+                  "Accusative"
+                ],
                 "number": "Plural",
                 "gender": "Feminine"
               }
@@ -17379,7 +17932,10 @@
           "metadata": {
             "morphology": {
               "adjective": {
-                "case": "Nominative",
+                "case": [
+                  "Nominative",
+                  "Accusative"
+                ],
                 "number": "Plural",
                 "gender": "Neuter"
               }
@@ -17411,7 +17967,10 @@
           "metadata": {
             "morphology": {
               "adjective": {
-                "case": "Accusative",
+                "case": [
+                  "Nominative",
+                  "Accusative"
+                ],
                 "number": "Plural",
                 "gender": "Neuter"
               }
@@ -17443,7 +18002,10 @@
           "metadata": {
             "morphology": {
               "adjective": {
-                "case": "Genitive",
+                "case": [
+                  "Genitive",
+                  "Accusative"
+                ],
                 "number": "Singular",
                 "gender": "Masculine"
               }
@@ -17507,7 +18069,11 @@
           "metadata": {
             "morphology": {
               "adjective": {
-                "case": "Genitive",
+                "case": [
+                  "Genitive",
+                  "Dative",
+                  "Locative"
+                ],
                 "number": "Singular",
                 "gender": "Feminine"
               }
@@ -17539,7 +18105,11 @@
           "metadata": {
             "morphology": {
               "adjective": {
-                "case": "Locative",
+                "case": [
+                  "Genitive",
+                  "Dative",
+                  "Locative"
+                ],
                 "number": "Singular",
                 "gender": "Feminine"
               }
@@ -25192,7 +25762,11 @@
           "metadata": {
             "morphology": {
               "noun": {
-                "case": "Genitive",
+                "case": [
+                  "Genitive",
+                  "Dative",
+                  "Locative"
+                ],
                 "number": "Singular",
                 "gender": "Masculine",
                 "animacy": "Inanimate"
@@ -25204,7 +25778,10 @@
       "base_metadata": {
         "morphology": {
           "noun": {
-            "case": "Nominative",
+            "case": [
+              "Nominative",
+              "Accusative"
+            ],
             "number": "Singular",
             "gender": "Masculine",
             "animacy": "Inanimate"
@@ -25229,7 +25806,11 @@
           "metadata": {
             "morphology": {
               "noun": {
-                "case": "Dative",
+                "case": [
+                  "Genitive",
+                  "Dative",
+                  "Locative"
+                ],
                 "number": "Singular",
                 "gender": "Masculine",
                 "animacy": "Inanimate"
@@ -25257,7 +25838,10 @@
           "metadata": {
             "morphology": {
               "noun": {
-                "case": "Accusative",
+                "case": [
+                  "Nominative",
+                  "Accusative"
+                ],
                 "number": "Singular",
                 "gender": "Masculine",
                 "animacy": "Inanimate"
@@ -25313,8 +25897,14 @@
           "metadata": {
             "morphology": {
               "noun": {
-                "case": "Instrumental",
-                "number": "Singular",
+                "case": [
+                  "Dative",
+                  "Instrumental"
+                ],
+                "number": [
+                  "Singular",
+                  "Plural"
+                ],
                 "gender": "Masculine",
                 "animacy": "Inanimate"
               }
@@ -25341,7 +25931,10 @@
           "metadata": {
             "morphology": {
               "noun": {
-                "case": "Nominative",
+                "case": [
+                  "Nominative",
+                  "Accusative"
+                ],
                 "number": "Plural",
                 "gender": "Masculine",
                 "animacy": "Inanimate"
@@ -25397,8 +25990,14 @@
           "metadata": {
             "morphology": {
               "noun": {
-                "case": "Dative",
-                "number": "Plural",
+                "case": [
+                  "Dative",
+                  "Instrumental"
+                ],
+                "number": [
+                  "Singular",
+                  "Plural"
+                ],
                 "gender": "Masculine",
                 "animacy": "Inanimate"
               }
@@ -25425,7 +26024,10 @@
           "metadata": {
             "morphology": {
               "noun": {
-                "case": "Accusative",
+                "case": [
+                  "Nominative",
+                  "Accusative"
+                ],
                 "number": "Plural",
                 "gender": "Masculine",
                 "animacy": "Inanimate"
@@ -25653,6 +26255,76 @@
       "#": "participle property (Slovak)",
       "metadata": {
         "verb": {}
+      }
+    },
+    "": {
+      "#": "case property Nominative (flag-less forms, Slovak)",
+      "metadata": {
+        "morphology": {
+          "noun": {
+            "case": "Nominative"
+          }
+        }
+      }
+    },
+    "": {
+      "#": "case property Genitive (flag-less forms, Slovak)",
+      "metadata": {
+        "morphology": {
+          "noun": {
+            "case": "Genitive"
+          }
+        }
+      }
+    },
+    "": {
+      "#": "case property Dative (flag-less forms, Slovak)",
+      "metadata": {
+        "morphology": {
+          "noun": {
+            "case": "Dative"
+          }
+        }
+      }
+    },
+    "": {
+      "#": "case property Accusative (flag-less forms, Slovak)",
+      "metadata": {
+        "morphology": {
+          "noun": {
+            "case": "Accusative"
+          }
+        }
+      }
+    },
+    "": {
+      "#": "case property Locative (flag-less forms, Slovak)",
+      "metadata": {
+        "morphology": {
+          "noun": {
+            "case": "Locative"
+          }
+        }
+      }
+    },
+    "": {
+      "#": "case property Instrumental (flag-less forms, Slovak)",
+      "metadata": {
+        "morphology": {
+          "noun": {
+            "case": "Instrumental"
+          }
+        }
+      }
+    },
+    "": {
+      "#": "case property Vocative (flag-less forms, Slovak)",
+      "metadata": {
+        "morphology": {
+          "noun": {
+            "case": "Vocative"
+          }
+        }
       }
     }
   },

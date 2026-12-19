@@ -51,6 +51,7 @@ POS_FLAG = {
     'adjectiv': 'd',   # typo in the source sk_SK.dic (occurs once)
 }
 POS_RE = re.compile(r'\bpo:([a-z_]+)')
+CASE_RE = re.compile(r'\bis:(nominative|genitive|dative|accusative|locative|instrumental|vocative)\b')
 
 # Licence header for the generated data. Harper's `parse_word_list` skips lines
 # starting with '#', but the FIRST line must be the entry count, so the header
@@ -69,8 +70,8 @@ GENERATED FILE — do not edit by hand. Rebuild with scripts/dic2dict.py.
 Source revision: {rev}"""
 
 
-def parse_dic(path):
-    """Yield (stem, affix_flags, pos) for every entry."""
+def parse_dic(path, with_cases=False):
+    """Yield (stem, affix_flags, pos) for every entry; with_cases adds the case tags."""
     with open(path, encoding='utf-8') as f:
         lines = f.read().splitlines()
     # The first line is the entry count (when it is a number).
@@ -89,7 +90,8 @@ def parse_dic(path):
         else:
             stem, flags = word_part, ''
         m = POS_RE.search(morph)
-        yield stem.strip(), flags.strip(), (m.group(1) if m else None)
+        entry = (stem.strip(), flags.strip(), (m.group(1) if m else None))
+        yield entry + (CASE_RE.findall(morph),) if with_cases else entry
 
 
 def read_extra_entries(path):
@@ -140,7 +142,7 @@ def main():
     stats = Counter()
     out = []
     stems = set()
-    for i, (stem, flags, pos) in enumerate(parse_dic(a.dic)):
+    for i, (stem, flags, pos, cases) in enumerate(parse_dic(a.dic, with_cases=True)):
         if a.limit and i >= a.limit:
             break
         if keep is not None and stem not in keep:
@@ -152,8 +154,13 @@ def main():
         pos_flag = '' if a.no_pos else POS_FLAG.get(pos or '', '')
         if pos and pos not in POS_FLAG:
             stats[f'unknown_pos:{pos}'] += 1
+        # A flag-less form with a case tag (a pronoun form) carries that case.
+        case_flags = ''.join(aff2annotations.CASE_PROPERTY_FLAG[aff2annotations.CASE[c]]
+                             for c in cases) if a.morphology == 'full' and not flags else ''
+        if case_flags:
+            stats['flagless_with_case'] += 1
         flags = ''.join(''.join(split_map.get(f, f)) for f in flags)
-        all_flags = flags + pos_flag
+        all_flags = flags + pos_flag + case_flags
         out.append(f"{stem}/{all_flags}" if all_flags else stem)
         stats['written'] += 1
 
