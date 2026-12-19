@@ -1,6 +1,8 @@
-//! Copied from Dronakurl/harper-german (`src/spell/compact_dict.rs` at 2bb4c08, Apache-2.0); only
-//! this note and the tests (Slovak words instead of German ones) differ. The numbers below are
-//! German; for Slovak see the plugin README.
+//! Copied from Dronakurl/harper-german (`src/spell/compact_dict.rs` at 2bb4c08, Apache-2.0). Since
+//! then this copy reads its pack in place (format 3: [`CompactDictionary::from_static_pack`], the
+//! lookup table that ignores case probed by `folded_key`, the canonical one built on demand)
+//! and its tests use Slovak words. The numbers below are German; for Slovak see the plugin
+//! README.
 //!
 //! A memory-lean dictionary for the expanded German word list.
 //!
@@ -30,6 +32,7 @@
 //! compares every word and its metadata against the expansion it was built from.
 
 use std::borrow::Cow;
+use std::sync::OnceLock;
 
 use fst::{IntoStreamer, Map as FstMap};
 use hashbrown::HashMap;
@@ -47,6 +50,24 @@ const EMPTY: u32 = u32::MAX;
 /// The id that every capitalization of `word` shares.
 fn case_folded_id(word: &[char]) -> u64 {
     CaseFoldedWordId::from_word_chars(word).0.hash
+}
+
+/// What the lookup table that ignores case is probed by: `word` folded the way
+/// [`CaseFoldedWordId`] folds it, hashed the same on every platform. The core's
+/// ids are not: they hash a `usize` length, so a table baked on a 64-bit machine
+/// would not be found again in the 32-bit WebAssembly module.
+fn folded_key(word: &[char]) -> u64 {
+    let normalized = word.normalized();
+    let lower = normalized.to_lower();
+    // FNV-1a, 64 bits, over the characters as `u32`.
+    let mut hash: u64 = 0xcbf2_9ce4_8422_2325;
+    for &c in lower.iter() {
+        for byte in u32::from(c).to_le_bytes() {
+            hash ^= u64::from(byte);
+            hash = hash.wrapping_mul(0x0000_0100_0000_01b3);
+        }
+    }
+    hash
 }
 
 /// The id of exactly this spelling.
@@ -71,32 +92,41 @@ fn build_slots(n: usize, id_of: impl Fn(usize) -> u64) -> Vec<u32> {
 }
 
 /// See the [module documentation](self).
+///
+/// Every table is a [`Cow`]: a dictionary read from a pack compiled into the
+/// module ([`Self::from_static_pack`]) borrows all of them from the pack and
+/// copies nothing; one built from the word list owns them.
 pub struct CompactDictionary {
     /// All spellings, concatenated.
-    chars: Vec<char>,
+    chars: Cow<'static, [char]>,
     /// `offsets[i]..offsets[i + 1]` is word `i` in `chars`. One longer than the
     /// number of words.
-    offsets: Vec<u32>,
-    /// The [`CaseFoldedWordId`] of word `i`, as its `u64`.
-    ids: Vec<u64>,
-    /// Word indices, probed by case-folded id. `EMPTY` is a free slot.
-    slots: Vec<u32>,
-    /// Word indices, probed by canonical id. The id is recomputed from the
-    /// spelling on a probe rather than stored: it is only needed to resolve the
-    /// lemma a form records.
-    canonical_slots: Vec<u32>,
+    offsets: Cow<'static, [u32]>,
+    /// Word indices, probed by `folded_key`. `EMPTY` is a free slot.
+    slots: Cow<'static, [u32]>,
+    /// The upper half of the `folded_key` of word `i`. A probe compares it
+    /// first and recomputes the whole key from the spelling only when it
+    /// matches; the lower half is what picks the slot, so it says little.
+    key_tags: Cow<'static, [u32]>,
+    /// Word indices, probed by canonical id, likewise without stored ids: it is
+    /// only needed to resolve the lemma a form records, which the linters do
+    /// not ask for, so it is built at the first [`Dictionary::get_word_from_id`].
+    canonical_slots: OnceLock<Vec<u32>>,
     /// Index into `metas` for word `i`.
-    meta_of: Vec<u32>,
+    meta_of: Cow<'static, [u16]>,
     /// Each distinct metadata value once, without `derived_from`.
     metas: Vec<DictWordMetadata>,
     /// The lemmas of word `i` are `bases[base_offsets[i]..base_offsets[i + 1]]`,
     /// as word indices. Kept apart from the metadata: they differ for nearly
     /// every word and would stop the rest of it from being shared.
-    base_offsets: Vec<u32>,
-    bases: Vec<u32>,
+    base_offsets: Cow<'static, [u32]>,
+    bases: Cow<'static, [u32]>,
     /// Spelling to word index, for fuzzy matching. The FST wants its keys
     /// sorted; the arrays above are not, so this is the only place that is.
-    fst: FstMap<Vec<u8>>,
+    fst: FstMap<Cow<'static, [u8]>>,
+    /// What [`Dictionary::cached_word_hash`] answers: the stamp of the pack the
+    /// dictionary was read from, if it was.
+    fingerprint: Option<u64>,
 }
 
 impl CompactDictionary {
@@ -126,7 +156,7 @@ impl CompactDictionary {
 
     /// Every word that is `word` in some capitalization, in probe order.
     fn indices_of(&self, word: &[char]) -> Vec<usize> {
-        let id = case_folded_id(word);
+        let id = folded_key(word);
         let mask = self.slots.len() - 1;
         let mut slot = id as usize & mask;
         let mut found = Vec::new();
@@ -134,7 +164,9 @@ impl CompactDictionary {
             match self.slots[slot] {
                 EMPTY => return found,
                 index => {
-                    if self.ids[index as usize] == id {
+                    if self.key_tags[index as usize] == (id >> 32) as u32
+                        && folded_key(self.spelling(index as usize)) == id
+                    {
                         found.push(index as usize);
                     }
                     slot = (slot + 1) & mask;
@@ -150,11 +182,17 @@ impl CompactDictionary {
             .find(|&index| self.spelling(index) == word)
     }
 
+    fn canonical_slots(&self) -> &[u32] {
+        self.canonical_slots
+            .get_or_init(|| build_slots(self.len(), |i| canonical_id(self.spelling(i))))
+    }
+
     fn index_of_canonical(&self, id: u64) -> Option<usize> {
-        let mask = self.canonical_slots.len() - 1;
+        let canonical_slots = self.canonical_slots();
+        let mask = canonical_slots.len() - 1;
         let mut slot = id as usize & mask;
         loop {
-            match self.canonical_slots[slot] {
+            match canonical_slots[slot] {
                 EMPTY => return None,
                 index if canonical_id(self.spelling(index as usize)) == id => {
                     return Some(index as usize);
@@ -194,11 +232,11 @@ impl CompactDictionary {
 
     /// The number of words.
     pub fn len(&self) -> usize {
-        self.ids.len()
+        self.meta_of.len()
     }
 
     pub fn is_empty(&self) -> bool {
-        self.ids.is_empty()
+        self.meta_of.is_empty()
     }
 
     /// The number of distinct metadata values the words share.
@@ -219,8 +257,7 @@ impl CompactDictionary {
 pub struct CompactBuilder {
     chars: Vec<char>,
     offsets: Vec<u32>,
-    ids: Vec<u64>,
-    meta_of: Vec<u32>,
+    meta_of: Vec<u16>,
     /// The canonical ids of each word's lemmas, resolved to word indices in
     /// [`Self::finish`], when every word is known.
     base_offsets: Vec<u32>,
@@ -250,7 +287,6 @@ impl CompactBuilder {
 
     /// Add a finished word. Every spelling must be added once only.
     pub fn push(&mut self, entry: WordMapEntry) {
-        let id = case_folded_id(&entry.canonical_spelling);
         let mut metadata = entry.metadata;
         self.base_ids.extend(
             std::mem::take(&mut metadata.derived_from)
@@ -261,8 +297,8 @@ impl CompactBuilder {
         let meta = self.intern(metadata);
         self.chars.extend_from_slice(&entry.canonical_spelling);
         self.offsets.push(self.chars.len() as u32);
-        self.ids.push(id);
-        self.meta_of.push(meta);
+        self.meta_of
+            .push(u16::try_from(meta).expect("fewer than 65 536 distinct metadata values"));
     }
 
     /// Build the lookup structures.
@@ -270,7 +306,6 @@ impl CompactBuilder {
         let Self {
             mut chars,
             mut offsets,
-            mut ids,
             mut meta_of,
             metas,
             base_offsets: id_offsets,
@@ -279,9 +314,8 @@ impl CompactBuilder {
         } = self;
         chars.shrink_to_fit();
         offsets.shrink_to_fit();
-        ids.shrink_to_fit();
         meta_of.shrink_to_fit();
-        let n = ids.len();
+        let n = meta_of.len();
         let spelling = |i: usize| &chars[offsets[i] as usize..offsets[i + 1] as usize];
 
         // The FST needs its keys in order. That order is all the sorting there is.
@@ -298,23 +332,29 @@ impl CompactBuilder {
         }
         drop(order);
 
-        let slots = build_slots(n, |i| ids[i]);
+        let slots = build_slots(n, |i| folded_key(spelling(i)));
+        let key_tags: Vec<u32> = (0..n)
+            .map(|i| (folded_key(spelling(i)) >> 32) as u32)
+            .collect();
         let canonical_slots = build_slots(n, |i| canonical_id(spelling(i)));
 
         // A lemma that is not a word of its own, such as a bare stem, has
         // nothing to point at and is dropped.
         let mut dictionary = CompactDictionary {
-            chars,
-            offsets,
-            ids,
-            slots,
-            canonical_slots,
-            meta_of,
+            chars: Cow::Owned(chars),
+            offsets: Cow::Owned(offsets),
+            slots: Cow::Owned(slots),
+            key_tags: Cow::Owned(key_tags),
+            canonical_slots: OnceLock::from(canonical_slots),
+            meta_of: Cow::Owned(meta_of),
             metas,
-            base_offsets: Vec::new(),
-            bases: Vec::new(),
-            fst: FstMap::new(fst_builder.into_inner().expect("in-memory FST build"))
-                .expect("Unable to build FST map."),
+            base_offsets: Cow::Owned(Vec::new()),
+            bases: Cow::Owned(Vec::new()),
+            fst: FstMap::new(Cow::Owned(
+                fst_builder.into_inner().expect("in-memory FST build"),
+            ))
+            .expect("Unable to build FST map."),
+            fingerprint: None,
         };
         let mut base_offsets = Vec::with_capacity(n + 1);
         let mut bases = Vec::new();
@@ -331,8 +371,8 @@ impl CompactBuilder {
             base_offsets.push(bases.len() as u32);
         }
         bases.shrink_to_fit();
-        dictionary.base_offsets = base_offsets;
-        dictionary.bases = bases;
+        dictionary.base_offsets = Cow::Owned(base_offsets);
+        dictionary.bases = Cow::Owned(bases);
         dictionary
     }
 }
@@ -350,20 +390,31 @@ impl std::fmt::Display for PackError {
 impl std::error::Error for PackError {}
 
 const PACK_MAGIC: &[u8; 4] = b"HDPK";
+/// 3: the tables the dictionary needs to answer the linters are in the pack, each at an offset that is
+/// a multiple of eight, so that a pack compiled into the module is read in
+/// place ([`CompactDictionary::from_static_pack`]); the spellings are UTF-32.
 /// 2: spellings that differ only in case are separate words, and a word may
 /// have several lemmas, stored as word indices.
-const PACK_FORMAT: u32 = 2;
+const PACK_FORMAT: u32 = 3;
+/// Every section of a pack starts at a multiple of this, counted from the start
+/// of the pack.
+const PACK_ALIGN: usize = 8;
 
 /// Cuts a byte slice into the pieces a pack is made of, without ever reading past its end.
-struct PackReader<'a>(&'a [u8]);
+struct PackReader<'a> {
+    rest: &'a [u8],
+    /// How far into the pack `rest` starts.
+    at: usize,
+}
 
 impl<'a> PackReader<'a> {
     fn take(&mut self, len: usize) -> Result<&'a [u8], PackError> {
-        if len > self.0.len() {
+        if len > self.rest.len() {
             return Err(PackError("the file is shorter than its header says"));
         }
-        let (head, tail) = self.0.split_at(len);
-        self.0 = tail;
+        let (head, tail) = self.rest.split_at(len);
+        self.rest = tail;
+        self.at += len;
         Ok(head)
     }
 
@@ -376,141 +427,277 @@ impl<'a> PackReader<'a> {
             .map_err(|_| PackError("a length does not fit in memory"))
     }
 
-    fn records(
-        &mut self,
-        count: usize,
-        size: usize,
-    ) -> Result<std::slice::ChunksExact<'a, u8>, PackError> {
+    /// The next section, `count` items of `size` bytes, after the padding that
+    /// puts it at a multiple of [`PACK_ALIGN`].
+    fn section(&mut self, count: usize, size: usize) -> Result<&'a [u8], PackError> {
+        self.take(self.at.next_multiple_of(PACK_ALIGN) - self.at)?;
         let len = count
             .checked_mul(size)
             .ok_or(PackError("a length overflows"))?;
-        Ok(self.take(len)?.chunks_exact(size))
+        self.take(len)
     }
 }
 
+/// A table of plain numbers in a pack, as a slice of `T`.
+trait PackNumber: Copy + 'static {
+    const SIZE: usize;
+    fn read_le(bytes: &[u8]) -> Self;
+    fn write_le(self, out: &mut Vec<u8>);
+}
+
+macro_rules! pack_number {
+    ($($t:ty),*) => {$(
+        impl PackNumber for $t {
+            const SIZE: usize = std::mem::size_of::<$t>();
+            fn read_le(bytes: &[u8]) -> Self {
+                <$t>::from_le_bytes(bytes.try_into().expect("SIZE bytes"))
+            }
+            fn write_le(self, out: &mut Vec<u8>) {
+                out.extend(self.to_le_bytes());
+            }
+        }
+    )*};
+}
+pack_number!(u16, u32);
+
+/// `bytes` as a slice of `T`, borrowed when the pack lies in memory as the
+/// numbers would (little-endian and aligned), else copied out.
+fn numbers<T: PackNumber>(bytes: &'static [u8]) -> Cow<'static, [T]> {
+    if cfg!(target_endian = "little") {
+        // SAFETY: `u16` and `u32` have no invalid bit patterns, and `align_to`
+        // only puts into the middle what is aligned for `T`.
+        let (head, middle, tail) = unsafe { bytes.align_to::<T>() };
+        if head.is_empty() && tail.is_empty() {
+            return Cow::Borrowed(middle);
+        }
+    }
+    Cow::Owned(copied(bytes))
+}
+
+fn copied<T: PackNumber>(bytes: &[u8]) -> Vec<T> {
+    bytes.chunks_exact(T::SIZE).map(T::read_le).collect()
+}
+
+/// The sections of a pack, checked against each other but not yet turned into tables.
+struct PackParts<'a> {
+    n: usize,
+    metas: Vec<DictWordMetadata>,
+    fst: &'a [u8],
+    offsets: &'a [u8],
+    meta_of: &'a [u8],
+    base_offsets: &'a [u8],
+    bases: &'a [u8],
+    slots: &'a [u8],
+    key_tags: &'a [u8],
+    chars: &'a [u8],
+}
+
+fn parse_pack(bytes: &[u8], stamp: u64) -> Result<PackParts<'_>, PackError> {
+    let mut reader = PackReader { rest: bytes, at: 0 };
+    if &reader.take_array::<4>()? != PACK_MAGIC {
+        return Err(PackError("not a dictionary pack"));
+    }
+    if u32::from_le_bytes(reader.take_array()?) != PACK_FORMAT {
+        return Err(PackError("written in another format"));
+    }
+    if u64::from_le_bytes(reader.take_array()?) != stamp {
+        return Err(PackError("built from another word list or another version"));
+    }
+    let n = reader.length()?;
+    let char_count = reader.length()?;
+    let fst_len = reader.length()?;
+    let metas_len = reader.length()?;
+    let base_count = reader.length()?;
+    let slot_count = reader.length()?;
+    if !slot_count.is_power_of_two() || slot_count <= n {
+        return Err(PackError("the lookup tables have the wrong size"));
+    }
+
+    let metas: Vec<DictWordMetadata> = serde_json::from_slice(reader.section(metas_len, 1)?)
+        .map_err(|_| PackError("the metadata does not parse"))?;
+    let parts = PackParts {
+        n,
+        fst: reader.section(fst_len, 1)?,
+        offsets: reader.section(n + 1, 4)?,
+        meta_of: reader.section(n, 2)?,
+        base_offsets: reader.section(n + 1, 4)?,
+        bases: reader.section(base_count, 4)?,
+        slots: reader.section(slot_count, 4)?,
+        key_tags: reader.section(n, 4)?,
+        chars: reader.section(char_count, 4)?,
+        metas,
+    };
+    if !reader.rest.is_empty() {
+        return Err(PackError("the file is longer than its header says"));
+    }
+    Ok(parts)
+}
+
 impl CompactDictionary {
-    /// The dictionary as bytes that [`Self::from_pack`] reads back without expanding anything.
+    /// The dictionary as bytes that [`Self::from_pack`] and
+    /// [`Self::from_static_pack`] read back without expanding anything.
     ///
     /// `stamp` identifies what the dictionary was built from. A pack is only
     /// read back by a caller that presents the same stamp, so a pack that no
     /// longer matches the word list or the code is never used.
     pub fn to_pack(&self, stamp: u64) -> Vec<u8> {
         let metas = serde_json::to_vec(&self.metas).expect("metadata serializes");
-        let text: String = self.chars.iter().collect();
         let fst = self.fst.as_fst().as_bytes();
-        let mut out = Vec::with_capacity(text.len() + fst.len() + self.len() * 14 + metas.len());
+        let mut out = Vec::new();
         out.extend(PACK_MAGIC);
         out.extend(PACK_FORMAT.to_le_bytes());
         out.extend(stamp.to_le_bytes());
         for len in [
             self.len(),
             self.chars.len(),
-            text.len(),
             fst.len(),
             metas.len(),
+            self.bases.len(),
+            self.slots.len(),
         ] {
             out.extend((len as u64).to_le_bytes());
         }
+        let pad = |out: &mut Vec<u8>| out.resize(out.len().next_multiple_of(PACK_ALIGN), 0);
+        let numbers = |out: &mut Vec<u8>, values: &[u32]| {
+            pad(out);
+            values.iter().for_each(|v| v.write_le(out));
+        };
+        pad(&mut out);
         out.extend(&metas);
+        pad(&mut out);
         out.extend(fst);
-        out.extend(self.offsets.iter().flat_map(|o| o.to_le_bytes()));
-        for &meta in &self.meta_of {
-            let meta = u16::try_from(meta).expect("fewer than 65 536 distinct metadata values");
-            out.extend(meta.to_le_bytes());
-        }
-        out.extend((self.bases.len() as u64).to_le_bytes());
-        out.extend(self.base_offsets.iter().flat_map(|o| o.to_le_bytes()));
-        out.extend(self.bases.iter().flat_map(|b| b.to_le_bytes()));
-        out.extend(text.as_bytes());
+        numbers(&mut out, &self.offsets);
+        pad(&mut out);
+        self.meta_of.iter().for_each(|v| v.write_le(&mut out));
+        numbers(&mut out, &self.base_offsets);
+        numbers(&mut out, &self.bases);
+        numbers(&mut out, &self.slots);
+        numbers(&mut out, &self.key_tags);
+        pad(&mut out);
+        self.chars
+            .iter()
+            .for_each(|&c| u32::from(c).write_le(&mut out));
         out
     }
 
-    /// Read what [`Self::to_pack`] wrote. The ids and the lookup table are
-    /// rebuilt rather than stored; that takes about a tenth of a second.
+    /// Read what [`Self::to_pack`] wrote, from bytes that may come from
+    /// anywhere: everything is checked and copied.
     pub fn from_pack(bytes: &[u8], stamp: u64) -> Result<Self, PackError> {
-        let mut reader = PackReader(bytes);
-        if &reader.take_array::<4>()? != PACK_MAGIC {
-            return Err(PackError("not a dictionary pack"));
-        }
-        if u32::from_le_bytes(reader.take_array()?) != PACK_FORMAT {
-            return Err(PackError("written in another format"));
-        }
-        if u64::from_le_bytes(reader.take_array()?) != stamp {
-            return Err(PackError("built from another word list or another version"));
-        }
-        let n = reader.length()?;
-        let char_count = reader.length()?;
-        let text_len = reader.length()?;
-        let fst_len = reader.length()?;
-        let metas_len = reader.length()?;
+        let parts = parse_pack(bytes, stamp)?;
+        let chars: Vec<char> = parts
+            .chars
+            .as_chunks::<4>()
+            .0
+            .iter()
+            .map(|&b| char::from_u32(u32::from_le_bytes(b)))
+            .collect::<Option<_>>()
+            .ok_or(PackError("a spelling is not text"))?;
+        let dictionary = Self {
+            chars: Cow::Owned(chars),
+            offsets: Cow::Owned(copied(parts.offsets)),
+            slots: Cow::Owned(copied(parts.slots)),
+            key_tags: Cow::Owned(copied(parts.key_tags)),
+            canonical_slots: OnceLock::new(),
+            meta_of: Cow::Owned(copied(parts.meta_of)),
+            base_offsets: Cow::Owned(copied(parts.base_offsets)),
+            bases: Cow::Owned(copied(parts.bases)),
+            fst: FstMap::new(Cow::Owned(parts.fst.to_vec()))
+                .map_err(|_| PackError("the FST is damaged"))?,
+            metas: parts.metas,
+            fingerprint: Some(stamp),
+        };
+        dictionary.check(parts.n)?;
+        Ok(dictionary)
+    }
 
-        let metas: Vec<DictWordMetadata> = serde_json::from_slice(reader.take(metas_len)?)
-            .map_err(|_| PackError("the metadata does not parse"))?;
-        let fst = FstMap::new(reader.take(fst_len)?.to_vec())
-            .map_err(|_| PackError("the FST is damaged"))?;
-        if fst.len() != n {
-            return Err(PackError("the FST and the word count disagree"));
-        }
-        let offsets: Vec<u32> = reader
-            .records(n + 1, 4)?
-            .map(|b| u32::from_le_bytes(b.try_into().expect("4 bytes")))
-            .collect();
-        let in_order = offsets.windows(2).all(|w| w[0] <= w[1]);
-        if offsets.first() != Some(&0) || offsets.last() != Some(&(char_count as u32)) || !in_order
-        {
+    /// Read a pack that is compiled into the module, in place: the tables are
+    /// slices of `bytes`, and only the few thousand metadata values are
+    /// decoded. Nothing is built, and the pages of the pack that no lookup
+    /// touches are never read.
+    ///
+    /// `bytes` must start at a multiple of eight (see `PACK_ALIGN`), or the
+    /// tables are copied after all. The pack is trusted to be what
+    /// [`Self::to_pack`] wrote for `stamp`: its sizes are checked, its contents
+    /// are not walked, which would read every page of it.
+    pub fn from_static_pack(bytes: &'static [u8], stamp: u64) -> Result<Self, PackError> {
+        let parts = parse_pack(bytes, stamp)?;
+        let chars: Cow<'static, [u32]> = numbers(parts.chars);
+        let chars = match chars {
+            // SAFETY: `to_pack` writes every `char` as its `u32`, and the
+            // stamp says this pack was written by this code from these data;
+            // the pack is part of the module, not something read at run time.
+            Cow::Borrowed(units) => Cow::Borrowed(unsafe {
+                std::slice::from_raw_parts(units.as_ptr().cast::<char>(), units.len())
+            }),
+            Cow::Owned(units) => Cow::Owned(
+                units
+                    .into_iter()
+                    .map(char::from_u32)
+                    .collect::<Option<Vec<char>>>()
+                    .ok_or(PackError("a spelling is not text"))?,
+            ),
+        };
+        let offsets: Cow<'static, [u32]> = numbers(parts.offsets);
+        if offsets.first() != Some(&0) || offsets.last().map(|&o| o as usize) != Some(chars.len()) {
             return Err(PackError("the offsets are inconsistent"));
         }
-        let meta_of: Vec<u32> = reader
-            .records(n, 2)?
-            .map(|b| u32::from(u16::from_le_bytes(b.try_into().expect("2 bytes"))))
-            .collect();
-        if meta_of.iter().any(|&m| m as usize >= metas.len()) {
-            return Err(PackError("a word points at metadata that is not there"));
-        }
-        let base_count = reader.length()?;
-        let base_offsets: Vec<u32> = reader
-            .records(n + 1, 4)?
-            .map(|b| u32::from_le_bytes(b.try_into().expect("4 bytes")))
-            .collect();
-        let bases: Vec<u32> = reader
-            .records(base_count, 4)?
-            .map(|b| u32::from_le_bytes(b.try_into().expect("4 bytes")))
-            .collect();
-        let bases_in_order = base_offsets.windows(2).all(|w| w[0] <= w[1]);
+        let base_offsets: Cow<'static, [u32]> = numbers(parts.base_offsets);
+        let bases: Cow<'static, [u32]> = numbers(parts.bases);
         if base_offsets.first() != Some(&0)
-            || base_offsets.last() != Some(&(base_count as u32))
-            || !bases_in_order
-            || bases.iter().any(|&b| b as usize >= n)
+            || base_offsets.last().map(|&o| o as usize) != Some(bases.len())
         {
             return Err(PackError("the lemmas are inconsistent"));
         }
-        let text = std::str::from_utf8(reader.take(text_len)?)
-            .map_err(|_| PackError("the spellings are not UTF-8"))?;
-        let chars: Vec<char> = text.chars().collect();
-        if chars.len() != char_count {
-            return Err(PackError("the spellings and the character count disagree"));
+        let fst =
+            FstMap::new(Cow::Borrowed(parts.fst)).map_err(|_| PackError("the FST is damaged"))?;
+        if fst.len() != parts.n {
+            return Err(PackError("the FST and the word count disagree"));
         }
-
-        let ids: Vec<u64> = offsets
-            .windows(2)
-            .map(|w| case_folded_id(&chars[w[0] as usize..w[1] as usize]))
-            .collect();
-        let slots = build_slots(n, |i| ids[i]);
-        let canonical_slots = build_slots(n, |i| {
-            canonical_id(&chars[offsets[i] as usize..offsets[i + 1] as usize])
-        });
         Ok(Self {
             chars,
             offsets,
-            ids,
-            slots,
-            canonical_slots,
-            meta_of,
-            metas,
+            slots: numbers(parts.slots),
+            key_tags: numbers(parts.key_tags),
+            canonical_slots: OnceLock::new(),
+            meta_of: numbers(parts.meta_of),
             base_offsets,
             bases,
             fst,
+            metas: parts.metas,
+            fingerprint: Some(stamp),
         })
+    }
+
+    /// Everything [`Self::from_pack`] must know before it trusts a pack.
+    fn check(&self, n: usize) -> Result<(), PackError> {
+        let in_order = |o: &[u32]| o.windows(2).all(|w| w[0] <= w[1]);
+        if self.fst.len() != n {
+            return Err(PackError("the FST and the word count disagree"));
+        }
+        if self.offsets.first() != Some(&0)
+            || self.offsets.last().map(|&o| o as usize) != Some(self.chars.len())
+            || !in_order(&self.offsets)
+        {
+            return Err(PackError("the offsets are inconsistent"));
+        }
+        if self.meta_of.iter().any(|&m| m as usize >= self.metas.len()) {
+            return Err(PackError("a word points at metadata that is not there"));
+        }
+        if self.base_offsets.first() != Some(&0)
+            || self.base_offsets.last().map(|&o| o as usize) != Some(self.bases.len())
+            || !in_order(&self.base_offsets)
+            || self.bases.iter().any(|&b| b as usize >= n)
+        {
+            return Err(PackError("the lemmas are inconsistent"));
+        }
+        let in_range = |slots: &[u32]| slots.iter().all(|&s| s == EMPTY || (s as usize) < n);
+        if !in_range(&self.slots) {
+            return Err(PackError("a lookup table points past the words"));
+        }
+        if !self.slots.contains(&EMPTY) {
+            return Err(PackError("a lookup table has no free slot"));
+        }
+        Ok(())
     }
 }
 
@@ -741,6 +928,20 @@ impl Dictionary for CompactDictionary {
         self.len()
     }
 
+    /// [`MergedDictionary`](harper_core::spell::MergedDictionary) fingerprints
+    /// each dictionary it is given, by hashing every word unless the dictionary
+    /// answers here; for 900 000 words that walk reads the whole pack and is
+    /// half the time the module needs for its first word. A pack's stamp
+    /// identifies the data and the code it was baked from, so it changes
+    /// exactly when the words do, which is all the fingerprint is compared for
+    /// (equality of merged dictionaries). It is not the value `word_hash`
+    /// would give, as the trait asks: that value depends on the platform
+    /// (foldhash), so it cannot be baked on one machine for the WebAssembly
+    /// module.
+    fn cached_word_hash(&self) -> Option<u64> {
+        self.fingerprint
+    }
+
     fn contains_exact_word(&self, word: &[char]) -> bool {
         let normalized = word.normalized();
 
@@ -942,7 +1143,6 @@ mod tests {
         assert_eq!(back.len(), dict.len());
         for index in 0..dict.len() {
             assert_eq!(back.spelling(index), dict.spelling(index));
-            assert_eq!(back.ids[index], dict.ids[index]);
             assert_eq!(back.metadata(index), dict.metadata(index));
         }
         for word in ["dom", "domy", "šťastní", "Bratislava", "tomu", "xyzzy"] {
@@ -959,6 +1159,78 @@ mod tests {
         assert_eq!(a.len(), b.len());
     }
 
+    /// `bytes` copied to memory that starts at a multiple of eight and lives as
+    /// long as the test binary, as a pack compiled into the module does.
+    fn leaked_aligned(bytes: &[u8]) -> &'static [u8] {
+        let words: &'static mut [u64] = Box::leak(vec![0u64; bytes.len().div_ceil(8)].into());
+        // SAFETY: the `u64`s are plain memory at least `bytes.len()` long.
+        let all: &'static mut [u8] = unsafe {
+            std::slice::from_raw_parts_mut(words.as_mut_ptr().cast::<u8>(), words.len() * 8)
+        };
+        all[..bytes.len()].copy_from_slice(bytes);
+        &all[..bytes.len()]
+    }
+
+    #[test]
+    fn a_static_pack_is_read_in_place_and_answers_like_the_dictionary() {
+        let dict = dictionary();
+        let pack = leaked_aligned(&dict.to_pack(7));
+        let back = CompactDictionary::from_static_pack(pack, 7).ok().unwrap();
+
+        assert!(matches!(back.chars, Cow::Borrowed(_)));
+        assert!(matches!(back.slots, Cow::Borrowed(_)));
+        assert!(matches!(back.meta_of, Cow::Borrowed(_)));
+        assert!(matches!(back.fst.as_fst().as_inner(), Cow::Borrowed(_)));
+        assert_eq!(back.cached_word_hash(), Some(7));
+        assert_eq!(dict.cached_word_hash(), None);
+        assert_eq!(back.len(), dict.len());
+        for index in 0..dict.len() {
+            assert_eq!(back.spelling(index), dict.spelling(index));
+            assert_eq!(back.metadata(index), dict.metadata(index));
+        }
+        for word in [
+            "dom",
+            "Dom",
+            "domy",
+            "šťastní",
+            "Šťastní",
+            "tomu",
+            "xyzzy",
+            "usa",
+        ] {
+            assert_eq!(back.contains_word_str(word), dict.contains_word_str(word));
+            assert_eq!(
+                back.get_word_metadata_str(word),
+                dict.get_word_metadata_str(word)
+            );
+            let chars: Vec<char> = word.chars().collect();
+            let caps = |d: &CompactDictionary| {
+                let mut v: Vec<String> = d
+                    .get_correct_capitalizations_of(&chars)
+                    .map(|w| w.iter().collect())
+                    .collect();
+                v.sort();
+                v
+            };
+            assert_eq!(caps(&back), caps(&dict), "{word}");
+        }
+        let summary = |d: &CompactDictionary| {
+            d.fuzzy_match_str("domm", 2, 20)
+                .into_iter()
+                .map(|m| (m.word.iter().collect::<String>(), m.edit_distance))
+                .collect::<Vec<_>>()
+        };
+        assert_eq!(summary(&back), summary(&dict));
+
+        // The same bytes one byte off alignment are copied, with the same answers.
+        let shifted = leaked_aligned(&[&[0u8][..], &dict.to_pack(7)].concat());
+        let copied = CompactDictionary::from_static_pack(&shifted[1..], 7)
+            .ok()
+            .unwrap();
+        assert!(matches!(copied.chars, Cow::Owned(_)));
+        assert_eq!(summary(&copied), summary(&dict));
+    }
+
     #[test]
     fn a_pack_that_does_not_fit_is_refused_and_never_read_past_its_end() {
         let pack = dictionary().to_pack(7);
@@ -973,6 +1245,18 @@ mod tests {
         for cut in [3, 20, 60, 5_000, pack.len() / 2, pack.len() - 1] {
             assert!(refused(&pack[..cut], 7), "cut at {cut}");
         }
+        let mut longer = pack.clone();
+        longer.extend([0; 8]);
+        assert!(refused(&longer, 7), "longer than the header says");
+    }
+
+    /// The lookup table is baked on one machine and read on another (the
+    /// WebAssembly module is 32-bit), so its key must not depend on the platform.
+    #[test]
+    fn the_folded_key_is_the_same_on_every_platform() {
+        let key = |w: &str| folded_key(&w.chars().collect::<Vec<_>>());
+        assert_eq!(key("Šťastní"), key("šťastní"));
+        assert_eq!(key("šťastní"), 7_108_510_656_572_132_096);
     }
 
     #[test]

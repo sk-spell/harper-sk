@@ -45,14 +45,22 @@ just release-files 0.3.0
 and `../data/annotations.json`, or the directory in `SK_DATA_DIR`. A pack is used only if it was
 baked from exactly these data and this code; otherwise the dictionary is expanded at first use.
 
-Measured on 8 November 2026 (trimmed list, 900,007 word forms): the module is 43.9 MB, the
-first load compiles it in about 2 s (then cached), and the first check after loading takes
-0.2 s.
+The pack holds the dictionary's tables ready to use, and the module reads them where they are
+(`CompactDictionary::from_static_pack`): nothing is built or copied when the dictionary is first
+needed. In a host that maps the compiled module from a file (`harper-ls`, `harper-cli`, the
+Sonnet plugin, all through wasmtime with its cache on disk) those pages belong to the file and
+are shared by every process that loads the module.
+
+Measured on 19 December 2026 (trimmed list, 900,014 word forms, `harper-plugin-host` with a warm
+cache): the module is 85.6 MB (26.4 MB compressed); the first load compiles it in about 2.5 s
+(then cached), loading it from the cache takes about 35 ms and the first check after that about
+22 ms. The dictionary then takes 2 MB of the process's own memory; before the pack was read in
+place it took 92 MB and the first check 0.23 s.
 
 ## Known differences from the built-in module
 
 - The dictionary is `CompactDictionary` from harper-german, which keeps the Slovak word forms in
-  about a third of the memory of `FstDictionary`.
+  about a third of the memory of `FstDictionary`, extended to read its pack in place.
 - The morphology in the data (case, number, gender, animacy, person, imperative) is carried
   into Harper's `LanguageBits` by the plugin (`src/morphology.rs`), because the core of the
   plugin branch drops the Slavic cases.
