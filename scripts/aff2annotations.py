@@ -353,6 +353,9 @@ def base_morphology(flag, scope):
 def _syncretic_noun(flag, gender, animacy, number, cases, ending):
     out = set(cases)
     non_personal = animacy != 'Personal' and gender is not None
+    if flag == 'L' and out & {'Genitive', 'Accusative'}:
+        # Animals and the like (pes, had, vôl): the accusative is the genitive.
+        out |= {'Genitive', 'Accusative'}
     if number == 'Plural':
         if non_personal and animacy is not None or gender in ('Feminine', 'Neuter'):
             if out & {'Nominative', 'Accusative'}:
@@ -427,6 +430,13 @@ def syncretic_morphology(flag, morph, rules):
         # masculine and neuter nouns ("rastom"), -ým of adjectives; hunspell-sk often has
         # only one of the two rules for a word.
         numbers = {agr['number']}
+        # Feminine nouns: the genitive singular is the nominative and accusative plural
+        # ("obce", "ženy", "ulice", "kosti"), but not the adjectival -ej of gazdiná.
+        if kind == 'noun' and agr.get('gender') == 'Feminine' and agr['number'] == 'Singular' \
+                and 'Genitive' in cases \
+                and any(r['add'].endswith(('y', 'e', 'i')) for r in rules):
+            extra |= {'Nominative', 'Accusative'}
+            numbers.add('Plural')
         cross = ('om',) if kind == 'noun' and agr.get('gender') in ('Masculine', 'Neuter') \
             else ('ým', 'ím') if kind == 'adjective' else ()
         if cross and any(r['add'].endswith(cross) for r in rules):

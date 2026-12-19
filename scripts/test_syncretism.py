@@ -77,10 +77,21 @@ class Syncretism(unittest.TestCase):
         self.assertEqual(cases(sub["morphology"], "adjective"),
                          {"Genitive", "Dative", "Locative"})
 
-    def test_feminine_e_genitive_gets_nothing_more(self):
-        # "ulice" is the genitive singular; the dative is "ulici".
+    def test_feminine_genitive_singular_is_nominative_accusative_plural(self):
+        # "ulice": genitive singular and nominative/accusative plural, but not the dative
+        # ("ulici").
         sub = [v for v in split("U", [rule("e", "genitive")]).values() if v.get("morphology")][0]
-        self.assertEqual(cases(sub["morphology"]), {"Genitive"})
+        self.assertEqual(cases(sub["morphology"]), {"Nominative", "Genitive", "Accusative"})
+        self.assertEqual(sub["morphology"]["noun"]["number"], ["Singular", "Plural"])
+
+    def test_gazdina_ej_is_not_plural(self):
+        sub = [v for v in split("K", [rule("ej", "genitive")]).values() if v.get("morphology")][0]
+        self.assertEqual(sub["morphology"]["noun"]["number"], "Singular")
+
+    def test_animals_accusative_is_genitive(self):
+        # pes/L: "psa" is the genitive and the accusative.
+        sub = [v for v in split("L", [rule("a", "genitive")]).values() if v.get("morphology")][0]
+        self.assertEqual(cases(sub["morphology"]), {"Genitive", "Accusative"})
 
     def test_base_forms_that_equal_the_accusative(self):
         self.assertEqual(set(a2a.syncretic_base("B", a2a.base_morphology("B", "full"))

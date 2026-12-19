@@ -62,8 +62,15 @@
           "metadata": {
             "morphology": {
               "noun": {
-                "case": "Genitive",
-                "number": "Singular",
+                "case": [
+                  "Nominative",
+                  "Genitive",
+                  "Accusative"
+                ],
+                "number": [
+                  "Singular",
+                  "Plural"
+                ],
                 "gender": "Feminine"
               }
             }
@@ -1212,8 +1219,15 @@
           "metadata": {
             "morphology": {
               "noun": {
-                "case": "Genitive",
-                "number": "Singular",
+                "case": [
+                  "Nominative",
+                  "Genitive",
+                  "Accusative"
+                ],
+                "number": [
+                  "Singular",
+                  "Plural"
+                ],
                 "gender": "Feminine"
               }
             }
@@ -1754,8 +1768,15 @@
           "metadata": {
             "morphology": {
               "noun": {
-                "case": "Genitive",
-                "number": "Singular",
+                "case": [
+                  "Nominative",
+                  "Genitive",
+                  "Accusative"
+                ],
+                "number": [
+                  "Singular",
+                  "Plural"
+                ],
                 "gender": "Feminine"
               }
             }
@@ -2914,11 +2935,16 @@
             "morphology": {
               "noun": {
                 "case": [
+                  "Nominative",
                   "Genitive",
                   "Dative",
+                  "Accusative",
                   "Locative"
                 ],
-                "number": "Singular",
+                "number": [
+                  "Singular",
+                  "Plural"
+                ],
                 "gender": "Feminine"
               }
             }
@@ -10525,7 +10551,10 @@
           "metadata": {
             "morphology": {
               "noun": {
-                "case": "Genitive",
+                "case": [
+                  "Genitive",
+                  "Accusative"
+                ],
                 "number": "Singular",
                 "gender": "Masculine"
               }
@@ -10622,7 +10651,10 @@
           "metadata": {
             "morphology": {
               "noun": {
-                "case": "Accusative",
+                "case": [
+                  "Genitive",
+                  "Accusative"
+                ],
                 "number": "Singular",
                 "gender": "Masculine"
               }
@@ -10824,7 +10856,10 @@
           "metadata": {
             "morphology": {
               "noun": {
-                "case": "Genitive",
+                "case": [
+                  "Genitive",
+                  "Accusative"
+                ],
                 "number": "Plural",
                 "gender": "Masculine"
               }
@@ -10964,7 +10999,10 @@
           "metadata": {
             "morphology": {
               "noun": {
-                "case": "Accusative",
+                "case": [
+                  "Genitive",
+                  "Accusative"
+                ],
                 "number": "Plural",
                 "gender": "Masculine"
               }
