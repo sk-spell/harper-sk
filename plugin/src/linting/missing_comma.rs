@@ -127,8 +127,27 @@ const KTORY_ALL: &[&str] = &[
 ];
 
 /// Subordinating conjunctions that always open a clause (sk-spell/harper-sk#46). `ako` (also a
-/// comparison: `väčší ako`), `keď` (`aj keď`) and `čo` (many uses) are left out.
-const SUBORDINATORS: &[&str] = &["aby", "lebo", "pretože", "keďže", "hoci", "ak", "kým"];
+/// comparison: `väčší ako`), `čo` (many uses) and `kedy` (also "ever": `najlepší, aký som kedy
+/// videl`) are left out. `keď` is in: the words that join it without a comma (`aj keď`, `až
+/// keď`, `len keď`, `a keď`) are among the conjunctions and particles above. `kde` and `prečo`
+/// open a clause too (`Neviem, kde je`, `dôvod, prečo prišiel`), except after `mať` with an
+/// infinitive (`nemajú kde spať`, see [`MAT`]). `keby`, `pokiaľ` (not in `pokiaľ možno`) and
+/// `akonáhle` open a clause as well.
+const SUBORDINATORS: &[&str] = &[
+    "aby",
+    "lebo",
+    "pretože",
+    "keďže",
+    "hoci",
+    "ak",
+    "kým",
+    "keď",
+    "kde",
+    "prečo",
+    "keby",
+    "pokiaľ",
+    "akonáhle",
+];
 
 /// Words that stand right before a subordinating conjunction as one unit: `čo ak`, `lenže ak`,
 /// `zvlášť ak`, `jedine ak`, `čiže aby`, `miesto aby`.
@@ -150,12 +169,17 @@ const BEFORE_SUBORDINATOR: &[&str] = &[
     "akurát",
     "obzvlášť",
     "hlavne",
+    "takže",
+    "napríklad",
+    "akože",
+    "veď",
     // The same words typed without diacritics.
     "ze",
     "cize",
     "lenze",
     "ibaze",
     "zvlast",
+    "ved",
 ];
 
 /// Words that open a subordinate clause themselves. When the next clause starts right after one of
@@ -167,6 +191,13 @@ const CLAUSE_WORDS: &[&str] = &[
     "ktorým", "ktorou", "ktorom", "ktorými", "kde", "kam", "kadiaľ", "odkiaľ", "kedy", "keď",
     "prečo", "kto", "koho", "komu", "kým", "čo", "čoho", "čomu", "čom", "čím", "aký", "aká", "aké",
     "akí", "akú", "aby", "pretože", "keďže", "hoci", "ak", "keby", "akoby", "pokiaľ",
+];
+
+/// Forms of `mať` before `kde` or `prečo` with an infinitive, which take no comma: `nemajú kde
+/// spať`, `nemáš prečo sa báť`.
+const MAT: &[&str] = &[
+    "mať", "mám", "máš", "má", "máme", "máte", "majú", "mal", "mala", "malo", "mali", "nemať",
+    "nemám", "nemáš", "nemá", "nemáme", "nemáte", "nemajú", "nemal", "nemala", "nemalo", "nemali",
 ];
 
 /// Words after `hoci` that make it the particle "even": `hoci aj 50 rokov`.
@@ -210,7 +241,8 @@ impl SlovakMissingComma {
         }
     }
 
-    /// The comma before `aby`, `lebo`, `pretože`, `keďže`, `hoci`, `ak` and `kým`.
+    /// The comma before `aby`, `lebo`, `pretože`, `keďže`, `hoci`, `ak`, `kým`, `keď`, `kde`,
+    /// `prečo`, `keby`, `pokiaľ` and `akonáhle`.
     pub fn before_subordinator(language: MessageLanguage) -> Self {
         Self {
             clause_word: ClauseWord::Subordinator,
@@ -299,6 +331,19 @@ impl Linter for SlovakMissingComma {
                             if BEFORE_ZE.contains(&previous.as_str())
                                 || BEFORE_SUBORDINATOR.contains(&previous.as_str())
                                 || CLAUSE_WORDS.contains(&previous.as_str())
+                            {
+                                continue;
+                            }
+                            // `pokiaľ možno` ("if possible") is a fixed phrase, not a clause.
+                            if word == "pokiaľ"
+                                && tokens
+                                    .get(i + 1)
+                                    .is_some_and(|next| lower(document, &next.span) == "možno")
+                            {
+                                continue;
+                            }
+                            if matches!(word.as_str(), "kde" | "prečo")
+                                && MAT.contains(&previous.as_str())
                             {
                                 continue;
                             }
@@ -565,6 +610,15 @@ mod tests {
         assert_eq!(subordinator("Zavolaj mi ak budeš mať čas."), vec!["mi"]);
         assert_eq!(subordinator("Počkaj tu kým prídem."), vec!["tu"]);
         assert_eq!(subordinator("Išiel von hoci pršalo."), vec!["von"]);
+        assert_eq!(subordinator("Daj vedieť keď prídeš."), vec!["vedieť"]);
+        assert_eq!(subordinator("Je lepšie keď prší."), vec!["lepšie"]);
+        assert_eq!(subordinator("Neviem kde je."), vec!["Neviem"]);
+        assert_eq!(subordinator("Bolo by dobré keby prišiel."), vec!["dobré"]);
+        assert_eq!(
+            subordinator("Je nenáročná pokiaľ ide o vodu."),
+            vec!["nenáročná"]
+        );
+        assert_eq!(subordinator("Je to dôvod prečo prišiel."), vec!["dôvod"]);
     }
 
     #[test]
@@ -583,6 +637,20 @@ mod tests {
             "Miesto aby pomohol, odišiel.",
             "Obavam sa, ze ak ho nebudeme presadzovat, prehra.",
             "Aby to stihol, vstal skoro.",
+            "Daj vedieť, keď prídeš.",
+            "Keď prídeš, zavolaj.",
+            "Prídem, aj keď prší.",
+            "Ozvi sa až keď budeš doma.",
+            "Pomôže len keď ho poprosíš.",
+            "Takže keď prídeš, zavolaj.",
+            "Napríklad keď prší, zostaneme doma.",
+            "Nemajú kde spať.",
+            "Nemáš prečo sa báť.",
+            "Mali by pokiaľ možno zostať doma.",
+            "Ved keby nebolo dažďa, išli by sme.",
+            "Najlepší film, aký som kedy videl.",
+            "Veď prečo nie?",
+            "Kde je?",
         ] {
             assert_eq!(subordinator(text), Vec::<String>::new(), "{text}");
         }
