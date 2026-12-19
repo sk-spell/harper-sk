@@ -498,6 +498,25 @@ fn is_designation_with_digits(word: &[char]) -> bool {
     true
 }
 
+/// Is the word at `span` the ending of an adjective written with a sign, "ný" in "20 %-ný" or
+/// "ného" in "5 ‰-ného" (STN 01 6910, as `SlovakNumberUnit` suggests)? The ending must be one
+/// of "percentný": "percent" + ending must be in the dictionary, so "20 %-nyy" is still flagged.
+fn is_suffix_after_sign(dictionary: &impl Dictionary, source: &[char], span: Span<char>) -> bool {
+    if span.start < 2
+        || source[span.start - 1] != '-'
+        || !matches!(source[span.start - 2], '%' | '‰')
+    {
+        return false;
+    }
+    let mut adjective: Vec<char> = "percent".chars().collect();
+    adjective.extend(
+        source[span.start..span.end]
+            .iter()
+            .flat_map(|c| c.to_lowercase()),
+    );
+    is_spelled_correctly(dictionary, &adjective)
+}
+
 /// Is the word at `span` an abbreviation whose full stop the parser gave back as the end of the
 /// sentence ("a pod" in "… a pod. Kúpili sme …")? The stop right after it completes it.
 fn is_abbreviation_before_its_stop(source: &[char], span: Span<char>) -> bool {
@@ -520,6 +539,7 @@ impl<T: Dictionary> Linter for SlovakSpellCheck<T> {
                         || is_spelled_correctly(&self.dictionary, word_chars)
                         || is_abbreviation(word_chars)
                         || is_abbreviation_before_its_stop(document.get_source(), word.span)
+                        || is_suffix_after_sign(&self.dictionary, document.get_source(), word.span)
                     {
                         continue;
                     }
@@ -807,6 +827,21 @@ mod tests {
     fn single_capital_letter_is_not_treated_as_all_uppercase() {
         let out = match_capitalization(&chars("A"), vec![chars("ab")]);
         assert_eq!(strings(out), vec!["Ab"]);
+    }
+
+    #[test]
+    fn adjective_ending_after_a_percent_sign_is_accepted() {
+        for text in [
+            "Je to 20 %-ný roztok.",
+            "Bola 5 %-ná daň a 10 %-ného rastu.",
+            "Obsah 3 ‰-ný.",
+            "Je to 20%-ný podiel.",
+        ] {
+            assert_eq!(flagged_words(text), Vec::<String>::new(), "{text}");
+        }
+        // A wrong ending and a word after a plain hyphen are still checked.
+        assert_eq!(flagged_words("Bola 5 %-nyy daň."), ["nyy"]);
+        assert_eq!(flagged_words("Je to modro-ný."), ["ný"]);
     }
 
     #[test]
