@@ -52,10 +52,11 @@ Sonnet plugin, all through wasmtime with its cache on disk) those pages belong t
 are shared by every process that loads the module.
 
 Measured on 19 December 2026 (trimmed list, 900,014 word forms, `harper-plugin-host` with a warm
-cache): the module is 85.6 MB (26.4 MB compressed); the first load compiles it in about 2.5 s
-(then cached), loading it from the cache takes about 35 ms and the first check after that about
-22 ms. The dictionary then takes 2 MB of the process's own memory; before the pack was read in
-place it took 92 MB and the first check 0.23 s.
+cache): the module is 56.9 MB (25.0 MB compressed); the first load compiles it in about 2.5 s
+(then cached), loading it from the cache takes about 20 ms and the first check after that about
+22 ms. The dictionary then takes 2 MB of the process's own memory, plus the spellings that were
+asked for as characters (about 2 MB after 5,000 sentences); before the pack was read in place it
+took 92 MB and the first check 0.23 s.
 
 ## Known differences from the built-in module
 

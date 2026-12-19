@@ -231,7 +231,7 @@ impl LanguagePlugin for Slovak {
         Some(
             dictionary
                 .spellings(offset..offset.saturating_add(limit))
-                .map(|word| word.iter().collect())
+                .map(str::to_owned)
                 .collect(),
         )
     }
