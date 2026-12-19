@@ -158,8 +158,9 @@ impl<T: Dictionary> SlovakSpellCheck<T> {
     /// word ("vškole").
     fn split_suggestions(&self, word: &[char]) -> Vec<(u8, Vec<char>)> {
         let mut found: Vec<(u8, u8, Vec<char>)> = Vec::new();
-        // An all-capital word is an abbreviation or a code ("KSA"), not two words.
-        if word.len() > 1 && word.iter().all(|c| !c.is_lowercase()) {
+        // An all-capital word is an abbreviation or a code ("KSA"), not two words, and a word
+        // that looks foreign ("without", "sending") is not two Slovak words either.
+        if (word.len() > 1 && word.iter().all(|c| !c.is_lowercase())) || looks_foreign(word) {
             return Vec::new();
         }
         for at in 1..word.len() {
@@ -252,6 +253,19 @@ fn same_but_for_diacritics_and_y(a: &[char], b: &[char]) -> bool {
         other => other,
     };
     a.len() == b.len() && a.iter().zip(b).all(|(x, y)| soft(*x) == soft(*y))
+}
+
+/// Does `word` look foreign: letters Slovak does not use (w, q, x), letter pairs it almost
+/// never has ("th", "oo", "oi", "ck") or the English ending "ng"? Such words ("without",
+/// "sending", "endpoint") are missing from the dictionary because they are foreign, and any
+/// split of them into short dictionary words is wrong.
+fn looks_foreign(word: &[char]) -> bool {
+    let lower: String = word.iter().flat_map(|c| c.to_lowercase()).collect();
+    lower.contains(['w', 'q', 'x'])
+        || ["th", "oo", "oi", "ck"]
+            .iter()
+            .any(|pair| lower.contains(pair))
+        || lower.ends_with("ng")
 }
 
 /// The lowercase letter without its Slovak diacritic ("Ž" → 'z', "ô" → 'o').
@@ -940,6 +954,10 @@ mod tests {
             ("into", "in to"),
             // Abbreviations in capitals.
             ("KSA", "K SA"),
+            // Foreign words.
+            ("without", "with out"),
+            ("endpoint", "end point"),
+            ("sending", "sen ding"),
             // Compounds written as one word.
             ("webstránka", "web stránka"),
             ("vysokočistý", "vysoko čistý"),
