@@ -74,7 +74,10 @@ pub fn new_curated_slovak(
         "SlovakStraightQuotes",
         SlovakStraightQuotes::in_language(language),
     );
-    group.add("SlovakNumberUnit", SlovakNumberUnit::in_language(language));
+    group.add(
+        "SlovakNumberUnit",
+        SlovakNumberUnit::in_language(dictionary.clone(), language),
+    );
     group.add("SlovakDash", SlovakDash::in_language(language));
     group.add(
         "SlovakGreetingComma",

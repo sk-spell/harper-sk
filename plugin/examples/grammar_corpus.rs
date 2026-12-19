@@ -48,7 +48,10 @@ fn main() {
             "straight_quotes",
             Box::new(SlovakStraightQuotes::in_language(l)),
         ),
-        ("number_unit", Box::new(SlovakNumberUnit::in_language(l))),
+        (
+            "number_unit",
+            Box::new(SlovakNumberUnit::in_language(dictionary.clone(), l)),
+        ),
         ("greeting", Box::new(SlovakGreetingComma::in_language(l))),
         (
             "vocative",
