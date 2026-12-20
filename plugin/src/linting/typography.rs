@@ -856,8 +856,8 @@ const BEFORE_VERB: &[&str] = &[
 
 /// Words the dictionary has as an imperative of a rare verb, but which are mostly something
 /// else: `boli` (past of `byť`), `pri` (preposition; `priť sa`), `proste` (colloquial
-/// `simply`). `buď` is left out of the irregular imperatives: it is mostly `buď … alebo`.
-const NOT_IMPERATIVES: &[&str] = &["boli", "pri", "proste"];
+/// `simply`), `nič` (pronoun; `ničiť`). `buď` is left out of the irregular imperatives: it is mostly `buď … alebo`.
+const NOT_IMPERATIVES: &[&str] = &["boli", "pri", "proste", "nič"];
 
 /// Adjectives that start a name addressing someone: `Milý Peter`.
 const ADDRESS_ADJECTIVES: &[&str] = &[
@@ -878,6 +878,32 @@ const ADDRESS_ADJECTIVES: &[&str] = &[
     "ctení",
     "milovaný",
     "milovaná",
+];
+
+/// The index of the accusative in the cases of the morphology.
+const ACCUSATIVE: usize = 3;
+
+/// Feminine and neuter nouns of time that start a sentence as an adverb (`Ráno príď`), which
+/// the dictionary has only as nouns.
+const TIME_NOUNS: &[&str] = &[
+    "ráno",
+    "dopoludnie",
+    "poludnie",
+    "popoludnie",
+    "noc",
+    "streda",
+    "sobota",
+    "nedeľa",
+    "jar",
+    "jeseň",
+    "zima",
+    "leto",
+    "chvíľa",
+    "hodina",
+    "minúta",
+    "sekunda",
+    "dnes",
+    "zajtra",
 ];
 
 /// Words that join a name to another one: `Peter a Jana prídete?` is left alone.
@@ -957,6 +983,59 @@ impl<T: Dictionary> SlovakVocativeComma<T> {
         let nominative = m.noun.has_case(crate::morphology::NOMINATIVE)
             || m.noun.has_case(crate::morphology::VOCATIVE);
         nominative && (after_greeting || m.noun.is_personal()) && !self.is_verb(word)
+    }
+
+    /// A feminine or neuter noun in the nominative or vocative that is not also an adverb
+    /// (`Mama`, `Sestra`, `Dieťa`, but not `Ráno`). The dictionary marks only masculine nouns as
+    /// naming a person, so these address someone only when an imperative follows
+    /// (`Mama poď sem`), see `imperative_follows`.
+    fn is_feminine_or_neuter_noun(&self, word: &[char]) -> bool {
+        let Some(metadata) = self.dictionary.get_word_metadata(word) else {
+            return false;
+        };
+        let m = crate::morphology::of(&metadata);
+        let nominative = m.noun.has_case(crate::morphology::NOMINATIVE)
+            || m.noun.has_case(crate::morphology::VOCATIVE);
+        let gender = m.noun.has_gender(crate::morphology::FEMININE)
+            || m.noun.has_gender(crate::morphology::NEUTER);
+        let lower: String = word.iter().collect::<String>().to_lowercase();
+        // A form that is also accusative (`Vrecko vytiahnite`, `Fotky nechaj`) is more likely the
+        // object put first than a name: `mama` (accusative `mamu`) qualifies, `vrecko` does not.
+        let accusative = m.noun.has_case(ACCUSATIVE);
+        nominative
+            && gender
+            && !accusative
+            && !TIME_NOUNS.contains(&lower.as_str())
+            && metadata.adverb.is_none()
+            && m.adjective.is_empty()
+            && !self.is_verb(word)
+    }
+
+    /// The first verb after the name, before any punctuation, is an imperative (`poď`, `príď`).
+    fn imperative_follows(&self, document: &Document, rest: &[&Token]) -> bool {
+        for token in rest {
+            if !matches!(token.kind, TokenKind::Word(_)) {
+                return false;
+            }
+            let word = document.get_span_content(&token.span);
+            let text: String = word.iter().collect::<String>().to_lowercase();
+            if IRREGULAR_IMPERATIVES.contains(&text.as_str()) {
+                return true;
+            }
+            if self.is_verb(word) {
+                // A capitalized "imperative" is a name or a title (`Edícia Naši rodáci`).
+                return word.first().is_some_and(|c| c.is_lowercase())
+                    && self
+                        .dictionary
+                        .get_word_metadata(word)
+                        .is_some_and(|m| crate::morphology::of(&m).imperative)
+                    && !NOT_IMPERATIVES.contains(&text.as_str());
+            }
+            if !BEFORE_VERB.contains(&text.as_str()) {
+                return false;
+            }
+        }
+        false
     }
 
     /// The first verb after the name, before any punctuation, is in the second person only.
@@ -1049,11 +1128,17 @@ impl<T: Dictionary> Linter for SlovakVocativeComma<T> {
                             head += 1;
                         }
                     }
-                    if !is_word(head)
-                        || !self.is_addressee(
-                            document.get_span_content(&words[head].span),
-                            after_greeting || head > start,
-                        )
+                    if !is_word(head) {
+                        continue;
+                    }
+                    let head_word = document.get_span_content(&words[head].span);
+                    // A feminine or neuter noun counts only with an imperative after it.
+                    let needs_imperative = start == 0
+                        && head == 0
+                        && !self.is_addressee(head_word, after_greeting || head > start)
+                        && self.is_feminine_or_neuter_noun(head_word);
+                    if !needs_imperative
+                        && !self.is_addressee(head_word, after_greeting || head > start)
                     {
                         continue;
                     }
@@ -1072,6 +1157,8 @@ impl<T: Dictionary> Linter for SlovakVocativeComma<T> {
                     if !matches!(after.kind, TokenKind::Word(_))
                         || JOINING.contains(&text(after).as_str())
                         || !self.second_person_follows(document, &words[end + 1..])
+                        || (needs_imperative
+                            && !self.imperative_follows(document, &words[end + 1..]))
                     {
                         continue;
                     }
@@ -1451,6 +1538,8 @@ mod tests {
             ("Ahoj, mama prídeš na obed?", "mama"),
             ("Už je neskoro, Peter poď domov.", "Peter"),
             ("Ak chceš, Jana príď zajtra.", "Jana"),
+            ("Mama poď sem.", "Mama"),
+            ("Sestra príď zajtra.", "Sestra"),
         ] {
             assert_eq!(run(&mut r, text), vec![pair(name, "+,")], "{text}");
         }
@@ -1484,6 +1573,14 @@ mod tests {
             "Ked sa mu dari, je to dobre.",
             // After a comma: the verb is in the third person, or the comma is there.
             "Keď prídeš, Peter ti otvorí.",
+            // A feminine or neuter noun only with an imperative.
+            "Ráno príď.",
+            "Mama prídeš zajtra?",
+            "Voda tečie.",
+            "Vrecko vytiahnite až cez okraj.",
+            "Fotky nechaj tak.",
+            "Edícia Naši rodáci.",
+            "Bolo to inak, vláda nič nežiadala.",
             "Už je neskoro, Peter, poď domov.",
             // After "a" the rule does not look (it would need a comma before the name too).
             "Prídem a Peter poď sem.",
