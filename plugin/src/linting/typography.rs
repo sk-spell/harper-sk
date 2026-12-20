@@ -572,13 +572,72 @@ fn ends_unit(source: &[char], at: usize) -> bool {
     source.get(at).is_none_or(|c| !c.is_alphanumeric())
 }
 
-pub struct SlovakNumberUnit {
+/// Common English words that are not Slovak words. The Slovak dictionary has some English words
+/// too ("the", "is", "in"), so a sentence with several of these is English even when the
+/// dictionary knows most of its words.
+const ENGLISH_WORDS: &[&str] = &[
+    "the", "and", "of", "is", "are", "for", "with", "from", "this", "that", "will", "be", "have",
+    "has", "was", "were", "per", "our", "your", "we", "you", "it", "at", "an", "as", "in", "or",
+    "not", "can", "which", "price", "please",
+];
+
+pub struct SlovakNumberUnit<T: Dictionary> {
+    dictionary: T,
     language: MessageLanguage,
 }
 
-impl SlovakNumberUnit {
-    pub fn in_language(language: MessageLanguage) -> Self {
-        Self { language }
+impl<T: Dictionary> SlovakNumberUnit<T> {
+    pub fn in_language(dictionary: T, language: MessageLanguage) -> Self {
+        Self {
+            dictionary,
+            language,
+        }
+    }
+
+    /// The sentences of `document` written in English: among their words (three or more) is a
+    /// common English word (`ENGLISH_WORDS`), and such words make a fifth of them or most of
+    /// the words are missing from the Slovak dictionary. Missing words alone would not do:
+    /// Slovak typed without diacritics has as many. `Cr 65% min` in an English specification inside
+    /// a Slovak mail follows English rules, not the Slovak space before `%`.
+    fn foreign_sentences(&self, document: &Document) -> Vec<Span<char>> {
+        let mut out = Vec::new();
+        for paragraph in document.iter_paragraphs() {
+            for sentence in paragraph.iter_sentences() {
+                let words: Vec<&[char]> = sentence
+                    .iter()
+                    .filter(|t| matches!(t.kind, TokenKind::Word(_)))
+                    .map(|t| document.get_span_content(&t.span))
+                    .filter(|w| w.iter().filter(|c| c.is_alphabetic()).count() >= 2)
+                    .collect();
+                if words.len() < 3 {
+                    continue;
+                }
+                // Exact spelling: case-insensitive lookup would take "Cr" for the
+                // abbreviation "CR".
+                let unknown = words
+                    .iter()
+                    .filter(|w| {
+                        let lower: Vec<char> = w.iter().flat_map(|c| c.to_lowercase()).collect();
+                        !self.dictionary.contains_exact_word(w)
+                            && !self.dictionary.contains_exact_word(&lower)
+                    })
+                    .count();
+                let english = words
+                    .iter()
+                    .filter(|w| {
+                        let lower: String = w.iter().flat_map(|c| c.to_lowercase()).collect();
+                        ENGLISH_WORDS.contains(&lower.as_str())
+                    })
+                    .count();
+                if english >= 1
+                    && (english * 5 >= words.len() || unknown * 2 > words.len())
+                    && let (Some(first), Some(last)) = (sentence.first(), sentence.last())
+                {
+                    out.push(Span::new(first.span.start, last.span.end));
+                }
+            }
+        }
+        out
     }
 
     fn message(&self, fixed: &str) -> String {
@@ -602,12 +661,16 @@ impl SlovakNumberUnit {
     }
 }
 
-impl Linter for SlovakNumberUnit {
+impl<T: Dictionary> Linter for SlovakNumberUnit<T> {
     fn lint(&mut self, document: &Document) -> Vec<Lint> {
         let source = document.get_source();
         let mut lints = Vec::new();
+        let foreign = self.foreign_sentences(document);
 
         for i in 0..source.len() {
+            if foreign.iter().any(|s| s.start <= i && i < s.end) {
+                continue;
+            }
             // `§12` → `§ 12`.
             if source[i] == '§' && source.get(i + 1).is_some_and(|c| c.is_ascii_digit()) {
                 lints.push(lint(
@@ -1308,7 +1371,7 @@ mod tests {
 
     #[test]
     fn number_unit() {
-        let mut r = SlovakNumberUnit::in_language(SK);
+        let mut r = SlovakNumberUnit::in_language(slovak_dictionary(), SK);
         assert_eq!(run(&mut r, "Rast bol 11%."), vec![pair("11%", "11 %")]);
         assert_eq!(run(&mut r, "Vonku je 12°C."), vec![pair("12°C", "12 °C")]);
         assert_eq!(
@@ -1331,6 +1394,8 @@ mod tests {
             "Model A4 a cesta D1 a 3D tlač.",
             "Volal 5x a mal 4G sieť.",
             "Podľa § 12 zákona.",
+            // An English sentence inside a Slovak text.
+            "The price is 5% more or less in the owner's option.",
         ] {
             assert_eq!(run(&mut r, text), vec![], "{text}");
         }
@@ -1338,7 +1403,7 @@ mod tests {
 
     #[test]
     fn unit_full_stop() {
-        let mut r = SlovakNumberUnit::in_language(SK);
+        let mut r = SlovakNumberUnit::in_language(slovak_dictionary(), SK);
         assert_eq!(run(&mut r, "Kúpil 15 kg. jabĺk."), vec![pair(".", "-")]);
         assert_eq!(
             run(&mut r, "Chata stojí vo výške 900 m. n. m. pod lesom."),
