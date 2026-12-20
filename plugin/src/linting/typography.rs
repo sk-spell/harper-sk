@@ -24,7 +24,8 @@
 //!   `Ahoj, Peter` (sk-spell/harper-sk#57).
 //! - `SlovakVocativeComma`: no comma after a name that addresses someone, when the sentence goes
 //!   on with a verb in the second person: `Ahoj, Peter ako sa máš?` → `Ahoj, Peter, ako sa máš?`,
-//!   also after a comma inside the sentence: `Už je neskoro, Peter poď domov`
+//!   also after a comma inside the sentence: `Už je neskoro, Peter poď domov`, and right after a
+//!   greeting and its comma with a verb in any person: `Dobrý deň, pán Novák posielam zmluvu`
 //!   (uses the morphology of sk-spell/harper-sk#31).
 //! - `SlovakDash`: a hyphen with a space on both sides, where Slovak writes a dash:
 //!   `Praha - Brno` → `Praha – Brno` (Pravidlá slovenského pravopisu, VIII.1 item 2 note,
@@ -750,6 +751,12 @@ const GREETINGS: &[&[&str]] = &[
     &["Dobré", "popoludnie"],
 ];
 
+/// Forms of `byť` and `mať` without morphology in the dictionary (`som`, `je`).
+const IRREGULAR_FINITE: &[&str] = &[
+    "som", "si", "je", "sme", "ste", "sú", "bol", "bola", "bolo", "boli", "budem", "bude",
+    "budeme", "budete", "budú",
+];
+
 /// Capitalized pronouns of politeness after a greeting: `Dobrý deň Vám prajem`.
 const PRONOUNS: &[&str] = &[
     "Vám", "Vás", "Vy", "Ti", "Ťa", "Tebe", "Teba", "Tebou", "Vami", "Váš", "Vaša", "Vaše",
@@ -1039,6 +1046,47 @@ impl<T: Dictionary> SlovakVocativeComma<T> {
         false
     }
 
+    /// The first verb after the name, before any punctuation, is in some person (`posielam`,
+    /// `posiela`), used after a greeting with its comma, where a name or a title is the person
+    /// addressed whatever verb follows (`Dobrý deň, pán Novák posielam zmluvu`).
+    fn finite_verb_follows(&self, document: &Document, rest: &[&Token]) -> bool {
+        for token in rest {
+            if !matches!(token.kind, TokenKind::Word(_)) {
+                return false;
+            }
+            let word = document.get_span_content(&token.span);
+            let text: String = word.iter().collect::<String>().to_lowercase();
+            if IRREGULAR_IMPERATIVES.contains(&text.as_str())
+                || IRREGULAR_FINITE.contains(&text.as_str())
+            {
+                return true;
+            }
+            if self.is_verb(word) {
+                let Some(metadata) = self.dictionary.get_word_metadata(word) else {
+                    return false;
+                };
+                let m = crate::morphology::of(&metadata);
+                let other = metadata.noun.is_some()
+                    || metadata.adjective.is_some()
+                    || metadata.adverb.is_some()
+                    || metadata.pronoun.is_some()
+                    || metadata.determiner.is_some()
+                    || metadata.conjunction.is_some()
+                    || metadata.preposition;
+                return (0..3).any(|p| m.verb.has_person(p))
+                    && word.first().is_some_and(|c| c.is_lowercase())
+                    && m.noun.is_empty()
+                    && m.adjective.is_empty()
+                    && !other
+                    && !NOT_IMPERATIVES.contains(&text.as_str());
+            }
+            if !BEFORE_VERB.contains(&text.as_str()) {
+                return false;
+            }
+        }
+        false
+    }
+
     /// The first verb after the name, before any punctuation, is in the second person only.
     fn second_person_follows(&self, document: &Document, rest: &[&Token]) -> bool {
         for token in rest {
@@ -1093,6 +1141,7 @@ impl<T: Dictionary> Linter for SlovakVocativeComma<T> {
                 // Where the name may start: at the start, or after a greeting (and its comma).
                 let mut start = 0;
                 let mut after_greeting = false;
+                let mut greeting_comma = false;
                 for greeting in GREETINGS {
                     if words.len() > greeting.len()
                         && greeting.iter().zip(&words).all(|(g, t)| text(t) == *g)
@@ -1101,6 +1150,7 @@ impl<T: Dictionary> Linter for SlovakVocativeComma<T> {
                         after_greeting = true;
                         if words[start].kind.is_comma() {
                             start += 1;
+                            greeting_comma = true;
                         }
                         break;
                     }
@@ -1155,9 +1205,21 @@ impl<T: Dictionary> Linter for SlovakVocativeComma<T> {
                     let Some(after) = words.get(end + 1) else {
                         continue;
                     };
+                    // Right after a greeting and its comma a name or a title addresses someone
+                    // whatever the person of the verb (`Dobrý deň, pán Novák posielam`).
+                    let head_text: String = head_word.iter().collect();
+                    let any_person = after_greeting
+                        && greeting_comma
+                        && (self.is_name(head_word)
+                            || TITLES.contains(&head_text.to_lowercase().as_str()));
+                    let verb_follows = if any_person {
+                        self.finite_verb_follows(document, &words[end + 1..])
+                    } else {
+                        self.second_person_follows(document, &words[end + 1..])
+                    };
                     if !matches!(after.kind, TokenKind::Word(_))
                         || JOINING.contains(&text(after).as_str())
-                        || !self.second_person_follows(document, &words[end + 1..])
+                        || !verb_follows
                         || (needs_imperative
                             && !self.imperative_follows(document, &words[end + 1..]))
                     {
@@ -1582,6 +1644,13 @@ mod tests {
             ("Ak chceš, Jana príď zajtra.", "Jana"),
             ("Mama poď sem.", "Mama"),
             ("Sestra príď zajtra.", "Sestra"),
+            // After a greeting and its comma, a name or a title with a verb in any person.
+            ("Dobrý deň, pán Novák posielam zmluvu.", "Novák"),
+            ("Ahoj, Janka posielam fotky.", "Janka"),
+            (
+                "Dobrý deň, pani Kováčová som rád, že ste prišli.",
+                "Kováčová",
+            ),
         ] {
             assert_eq!(run(&mut r, text), vec![pair(name, "+,")], "{text}");
         }
@@ -1608,8 +1677,10 @@ mod tests {
             "Peter.",
             "Mama varí obed.",
             "Peter si to kúpil.",
-            // The first verb is in the first person; the rule does not see this one.
-            "Dobrý deň, pán Novák posielam zmluvu.",
+            // Any person only for a name or a title right after a greeting and its comma.
+            "Dobrý deň, faktúra je v prílohe.",
+            "Dobrý deň pán Novák posielam zmluvu.",
+            "Dobrý deň, pán Novák, posielam zmluvu.",
             "Dostupná buď vo verzii s pohonom 4x4.",
             "Peter to má proste ťažké.",
             "Ked sa mu dari, je to dobre.",
