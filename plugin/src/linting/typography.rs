@@ -30,6 +30,7 @@
 //!   `Praha - Brno` → `Praha – Brno` (Pravidlá slovenského pravopisu, VIII.1 item 2 note,
 //!   VIII.2.8 item 16 and note 2). A hyphen without spaces (`Poprad-Tatry`, `1980-1990`) is left
 //!   alone: it is right in compound names and cannot be told apart from a range without meaning.
+//!   Between two numbers (`10 - 4`) it suggests both the dash of a range and the minus sign.
 
 use harper_core::linting::{Lint, LintKind, Linter, Suggestion};
 use harper_core::spell::Dictionary;
@@ -1223,6 +1224,24 @@ impl Linter for SlovakDash {
                 && may_precede_dash(source[i - 2])
                 && may_follow_dash(source[i + 2])
             {
+                // Between two numbers the hyphen is either a range (`10 – 15`) or a subtraction
+                // (`10 − 4`); only the meaning tells them apart, so offer both.
+                if source[i - 2].is_ascii_digit() && source[i + 2].is_ascii_digit() {
+                    let mut l = lint(
+                        Span::new(i, i + 1),
+                        LintKind::Formatting,
+                        self.language
+                            .pick(
+                                "Medzi číslami sa namiesto spojovníka píše pomlčka „–“ pri rozsahu alebo znamienko mínus „−“ pri odčítaní.",
+                                "Between numbers, Slovak writes a dash “–” for a range or a minus sign “−” for a subtraction, not a hyphen.",
+                            )
+                            .to_owned(),
+                        replace("–"),
+                    );
+                    l.suggestions.push(replace("−"));
+                    lints.push(l);
+                    continue;
+                }
                 lints.push(lint(
                     Span::new(i, i + 1),
                     LintKind::Formatting,
@@ -1298,6 +1317,29 @@ mod tests {
             run(&mut r, "Bratislava\u{a0}- Viedeň"),
             vec![pair("-", "–")]
         );
+    }
+
+    #[test]
+    fn hyphen_between_numbers_may_also_be_a_minus() {
+        let dictionary = slovak_dictionary();
+        let mut r = SlovakDash::in_language(SK);
+        for (text, flagged) in [("10 - 4 = 6.", 3), ("Cena je 10 - 15 eur.", 11)] {
+            let document = Document::new(text, &PlainSlovak, &*dictionary);
+            let lints = r.lint(&document);
+            assert_eq!(lints.len(), 1, "{text}");
+            assert_eq!(lints[0].span.start, flagged, "{text}");
+            assert_eq!(
+                lints[0].suggestions,
+                vec![replace("–"), replace("−")],
+                "{text}"
+            );
+            assert!(lints[0].message.contains("mínus"), "{text}");
+        }
+        // Between words only the dash.
+        let document = Document::new("Praha - Brno", &PlainSlovak, &*dictionary);
+        let lints = r.lint(&document);
+        assert_eq!(lints[0].suggestions, vec![replace("–")]);
+        assert!(!lints[0].message.contains("mínus"));
     }
 
     #[test]
