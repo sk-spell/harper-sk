@@ -73,7 +73,42 @@ z nastavenia `fallbackLanguage` (predvolene angličtina), preto ho nastavte na `
 
 ### Kate
 
-V Kate otvorte Nastavenia, Nastaviť Kate…, LSP klient, kartu Nastavenia servera používateľa a vložte:
+V Kate otvorte Nastavenia, Nastaviť Kate…, LSP klient, kartu Nastavenia servera používateľa a vložte nastavenie
+podľa verzie Kate. Verziu nájdete v ponuke Pomocník, O aplikácii Kate.
+
+Kate 26.12 a novšia:
+
+    {
+      "servers": {
+        "plaintext": {
+          "highlightingModeRegex": "^Normal$",
+          "servers": {
+            "harper-ls": {
+              "command": ["harper-ls", "--stdio"],
+              "priority": 1,
+              "settings": { "harper-ls": { "language": "auto", "fallbackLanguage": "sk" } }
+            }
+          }
+        },
+        "markdown": {
+          "highlightingModeRegex": "^Markdown$",
+          "servers": {
+            "harper-ls": {
+              "command": ["harper-ls", "--stdio"],
+              "priority": 1,
+              "settings": { "harper-ls": { "language": "auto", "fallbackLanguage": "sk" } }
+            }
+          }
+        }
+      }
+    }
+
+Kate použije pre jazyk jediný server: skúša ich od najvyššej hodnoty `priority` a zostane pri prvom, ktorý sa
+spustí. `"priority": 1` zaručí, že pri Markdowne má `harper-ls` prednosť pred predvoleným serverom Kate. Hlásenie
+„Found old LSP config format for language…“ znamená, že Kate 26.12 dostala nastavenie v staršom formáte nižšie
+a server nespustí.
+
+Kate 26.08 a staršia:
 
     {
       "servers": {
