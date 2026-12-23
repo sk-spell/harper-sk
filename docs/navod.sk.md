@@ -148,6 +148,12 @@ súbory v `~/.config/harper-ls/` (`dictionary.txt` pre angličtinu, `dictionary-
 Doplnky odstránite v správcovi doplnkov prehliadača alebo Thunderbirdu. Programy zmažte z `~/.local/bin`, modul
 príkazom `harper-cli plugin remove sk` alebo zmazaním `~/.config/harper/plugins/harper-sk.wasm`.
 
+## Čo nie je chyba
+
+Podčiarknutie niekedy nesiaha až na koniec posledného písmena. Pri „ť“, „ľ“ a „ď“ trčí za čiaru mäkčeň, pred čiarkou
+a bodkou najmä „r“. Čiara sa kreslí podľa šírky, ktorú slovu určuje písmo, a kresba niektorých písmen ju trochu
+presahuje. Slovo je označené správne a pri oprave sa nahradí celé, takže to netreba hlásiť.
+
 ## Chyby a návrhy
 
 Chýbajúce alebo zle skloňované slovo patrí do [hunspell-sk](https://github.com/sk-spell/hunspell-sk/issues), lebo tam
