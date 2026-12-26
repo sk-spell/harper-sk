@@ -8,6 +8,7 @@
 //! the clause word (`a že`, `len že`, `nielen že`, `a ktorý`), and in a few fixed phrases.
 
 use harper_core::linting::{Lint, LintKind, Linter, Suggestion};
+use harper_core::spell::Dictionary;
 use harper_core::{Document, Punctuation, Span, Token, TokenKind, TokenStringExt};
 
 use crate::messages::MessageLanguage;
@@ -130,8 +131,8 @@ const KTORY_ALL: &[&str] = &[
 /// comparison: `väčší ako`), `čo` (many uses) and `kedy` (also "ever": `najlepší, aký som kedy
 /// videl`) are left out. `keď` is in: the words that join it without a comma (`aj keď`, `až
 /// keď`, `len keď`, `a keď`) are among the conjunctions and particles above. `kde` and `prečo`
-/// open a clause too (`Neviem, kde je`, `dôvod, prečo prišiel`), except after `mať` with an
-/// infinitive (`nemajú kde spať`, see [`MAT`]). `keby`, `pokiaľ` (not in `pokiaľ možno`) and
+/// open a clause too (`Neviem, kde je`, `dôvod, prečo prišiel`), except where they have no
+/// predicate of their own (see [`SlovakMissingComma::opens_no_clause`]). `keby`, `pokiaľ` (not in `pokiaľ možno`) and
 /// `akonáhle` open a clause as well.
 const SUBORDINATORS: &[&str] = &[
     "aby",
@@ -200,6 +201,34 @@ const MAT: &[&str] = &[
     "nemám", "nemáš", "nemá", "nemáme", "nemáte", "nemajú", "nemal", "nemala", "nemalo", "nemali",
 ];
 
+/// Words that, like `mať`, take `kde` or `prečo` with an infinitive and no comma: `niet kde
+/// spať`, `nebolo kde sedieť` (Pravidlá slovenského pravopisu, VIII.2.4.1, item 10, note 2).
+const EXISTS: &[&str] = &[
+    "niet", "nieto", "je", "bolo", "nebolo", "bude", "nebude", "byť",
+];
+
+/// Short words that may stand between those verbs and `kde`: `nemal som kde spať`.
+const AFTER_EXISTS: &[&str] = &["som", "si", "sme", "ste", "by", "sa", "tu", "už", "ani"];
+
+/// Nouns and adverbs that `prečo` or `kde` right after them describes, so that it opens a clause
+/// even in a question without a verb before it: `Nejaký dôvod, prečo neprišiel?`, `Tam, kde
+/// býva?`. The nouns are given by how their forms start.
+const DESCRIBED: &[&str] = &["dôvod", "príčin", "otázk", "vysvetlen", "argument"];
+const DESCRIBED_ADVERBS: &[&str] = &["tam", "všade"];
+
+/// The auxiliaries of the past tense, singular and plural. They are also the verb "to be".
+const SINGULAR_AUXILIARIES: &[&str] = &["som", "si"];
+const PLURAL_AUXILIARIES: &[&str] = &["sme", "ste"];
+
+/// Other forms of `byť`, without the negative ones.
+const BE_PRESENT: &[&str] = &["je", "sú"];
+const BE_PAST: &[&str] = &["bol", "bola", "bolo", "boli"];
+const BE_FUTURE: &[&str] = &["budem", "budeš", "bude", "budeme", "budete", "budú"];
+
+/// How the forms of the modal verbs start: they make one predicate with an infinitive (`Auto
+/// môžem kde nechať?`). `mať` is in [`MAT`].
+const MODAL_STEMS: &[&str] = &["môž", "moh", "chc", "mus", "smie", "smel"];
+
 /// Words after `hoci` that make it the particle "even": `hoci aj 50 rokov`.
 const AFTER_HOCI: &[&str] = &["aj", "len", "i", "už"];
 
@@ -211,31 +240,66 @@ enum ClauseWord {
     Subordinator,
 }
 
-pub struct SlovakMissingComma {
+/// What a word can be in the predicate of a clause.
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum VerbForm {
+    /// `som`, `si`, `sme`, `ste`.
+    Auxiliary,
+    /// The other forms of `byť`, and the past ones among them.
+    Be {
+        past: bool,
+    },
+    Infinitive,
+    /// `prišiel`, `prišli`; `modal` for `mohol`, `chcel`.
+    Past {
+        modal: bool,
+    },
+    /// A form with a person: `vieš`, `býva`, `povedz`; `modal` for `môžem`, `chce`.
+    Personal {
+        modal: bool,
+    },
+}
+
+impl VerbForm {
+    /// A form that can be the predicate of a clause without another verb.
+    fn is_finite(self) -> bool {
+        !matches!(self, VerbForm::Auxiliary | VerbForm::Infinitive)
+    }
+
+    fn is_past(self) -> bool {
+        matches!(self, VerbForm::Past { .. } | VerbForm::Be { past: true })
+    }
+}
+
+pub struct SlovakMissingComma<T: Dictionary> {
+    dictionary: T,
     clause_word: ClauseWord,
     language: MessageLanguage,
 }
 
-impl SlovakMissingComma {
+impl<T: Dictionary> SlovakMissingComma<T> {
     /// The comma before `že`.
-    pub fn before_ze(language: MessageLanguage) -> Self {
+    pub fn before_ze(dictionary: T, language: MessageLanguage) -> Self {
         Self {
+            dictionary,
             clause_word: ClauseWord::Ze,
             language,
         }
     }
 
     /// The comma before `ktorý`, `ktorá`, `ktoré`, `ktorí` and `ktorú`.
-    pub fn before_ktory(language: MessageLanguage) -> Self {
+    pub fn before_ktory(dictionary: T, language: MessageLanguage) -> Self {
         Self {
+            dictionary,
             clause_word: ClauseWord::Ktory,
             language,
         }
     }
 
     /// The comma before a preposition with `ktorý`: `mesto, v ktorom` (sk-spell/harper-sk#45).
-    pub fn before_preposition_ktory(language: MessageLanguage) -> Self {
+    pub fn before_preposition_ktory(dictionary: T, language: MessageLanguage) -> Self {
         Self {
+            dictionary,
             clause_word: ClauseWord::PrepositionKtory,
             language,
         }
@@ -243,8 +307,9 @@ impl SlovakMissingComma {
 
     /// The comma before `aby`, `lebo`, `pretože`, `keďže`, `hoci`, `ak`, `kým`, `keď`, `kde`,
     /// `prečo`, `keby`, `pokiaľ` and `akonáhle`.
-    pub fn before_subordinator(language: MessageLanguage) -> Self {
+    pub fn before_subordinator(dictionary: T, language: MessageLanguage) -> Self {
         Self {
+            dictionary,
             clause_word: ClauseWord::Subordinator,
             language,
         }
@@ -266,6 +331,158 @@ impl SlovakMissingComma {
         }
     }
 
+    /// The form of `word`, when it can only be a verb.
+    fn verb_form(&self, word: &str) -> Option<VerbForm> {
+        if SINGULAR_AUXILIARIES.contains(&word) || PLURAL_AUXILIARIES.contains(&word) {
+            return Some(VerbForm::Auxiliary);
+        }
+        let positive = word.strip_prefix("ne").unwrap_or(word);
+        if BE_PRESENT.contains(&positive) || BE_FUTURE.contains(&positive) {
+            return Some(VerbForm::Be { past: false });
+        }
+        if BE_PAST.contains(&positive) {
+            return Some(VerbForm::Be { past: true });
+        }
+
+        let chars: Vec<char> = word.chars().collect();
+        let metadata = self.dictionary.get_word_metadata(&chars)?;
+        let m = crate::morphology::of(&metadata);
+        let verb = metadata.verb.is_some() || !m.verb.is_empty();
+        let other = metadata.noun.is_some()
+            || metadata.adjective.is_some()
+            || metadata.adverb.is_some()
+            || metadata.pronoun.is_some()
+            || metadata.determiner.is_some()
+            || metadata.conjunction.is_some()
+            || metadata.preposition
+            || !m.noun.is_empty()
+            || !m.adjective.is_empty();
+        if !verb || other {
+            return None;
+        }
+        if word.ends_with('ť') {
+            return Some(VerbForm::Infinitive);
+        }
+        let modal = MAT.contains(&word) || MODAL_STEMS.iter().any(|s| positive.starts_with(s));
+        let has_person = (0..3).any(|person| m.verb.has_person(person));
+        let past = !has_person && ["l", "la", "lo", "li"].iter().any(|e| word.ends_with(e));
+        Some(if past {
+            VerbForm::Past { modal }
+        } else {
+            VerbForm::Personal { modal }
+        })
+    }
+
+    /// Can `word` be a verb? A word the dictionary does not know can.
+    fn may_be_verb(&self, word: &str) -> bool {
+        let chars: Vec<char> = word.chars().collect();
+        self.dictionary
+            .get_word_metadata(&chars)
+            .is_none_or(|m| m.verb.is_some() || !crate::morphology::of(&m).verb.is_empty())
+    }
+
+    /// Does `kde` or `prečo` at `tokens[i]` open no subordinate clause, so that no comma goes
+    /// before it? A clause of its own needs a predicate of its own (Pravidlá slovenského
+    /// pravopisu, VIII.2.4.1, item 10a), and the word has none when:
+    ///
+    /// - it stands alone after the main clause: `Nepýtaj sa prečo.` (note 1),
+    /// - it goes with `mať`, `byť` or `niet` and an infinitive: `Niet kde spať.` (note 2),
+    /// - it asks inside the only clause of a question: `Ty si prečo neprišiel?`
+    ///   (sk-spell/harper-sk#126).
+    fn opens_no_clause(&self, document: &Document, tokens: &[&Token], i: usize) -> bool {
+        let is_word = |t: &&&Token| matches!(t.kind, TokenKind::Word(_));
+        // The words of the same clause before `tokens[i]`, the nearest first.
+        let before: Vec<String> = tokens[..i]
+            .iter()
+            .rev()
+            .take_while(is_word)
+            .map(|t| lower(document, &t.span))
+            .take_while(|w| !matches!(w.as_str(), "a" | "ale" | "no"))
+            .collect();
+        let previous = before.first().map_or("", String::as_str);
+        if MAT.contains(&previous) {
+            return true;
+        }
+
+        let after: Vec<String> = tokens[i + 1..]
+            .iter()
+            .take_while(is_word)
+            .map(|t| lower(document, &t.span))
+            .collect();
+        if after.is_empty() {
+            return tokens.get(i + 1).is_none_or(|t| ends_clause(&t.kind));
+        }
+        let forms_after: Vec<VerbForm> = after.iter().filter_map(|w| self.verb_form(w)).collect();
+        let finite_after = forms_after.iter().any(|form| form.is_finite());
+
+        if !finite_after
+            && forms_after.contains(&VerbForm::Infinitive)
+            && before
+                .iter()
+                .find(|w| !AFTER_EXISTS.contains(&w.as_str()))
+                .is_some_and(|w| MAT.contains(&w.as_str()) || EXISTS.contains(&w.as_str()))
+        {
+            return true;
+        }
+
+        if !is_question(tokens) {
+            return false;
+        }
+        let may_have_verb_after = after.iter().any(|w| self.may_be_verb(w));
+        if DESCRIBED.iter().any(|stem| previous.starts_with(stem))
+            || DESCRIBED_ADVERBS.contains(&previous)
+        {
+            return !may_have_verb_after;
+        }
+
+        // Does the clause before the word have a predicate that nothing after the word belongs to?
+        let mut own_predicate = false;
+        for (n, word) in before.iter().enumerate() {
+            own_predicate |= match self.verb_form(word) {
+                None => false,
+                // `Nevieš kde býva?`, `Chceš vedieť prečo?`
+                Some(
+                    VerbForm::Infinitive
+                    | VerbForm::Past { modal: false }
+                    | VerbForm::Personal { modal: false },
+                ) => may_have_verb_after,
+                // `Je jasné prečo neprišiel?`, but `To je kde?`, `Môžem kde zaparkovať?`
+                Some(
+                    VerbForm::Be { .. }
+                    | VerbForm::Past { modal: true }
+                    | VerbForm::Personal { modal: true },
+                ) => finite_after,
+                // `Vy ste kde boli?` is one predicate, `Ste si istí kde býva?` two. Past the
+                // start of the clause `si` is mostly the pronoun (`Peter si prečo kupuje auto?`).
+                Some(VerbForm::Auxiliary) => {
+                    let endings: &[&str] = if PLURAL_AUXILIARIES.contains(&word.as_str()) {
+                        &["li"]
+                    } else {
+                        &["l", "la", "lo"]
+                    };
+                    let joins = after.iter().any(|w| {
+                        self.verb_form(w).is_some_and(VerbForm::is_past)
+                            && endings.iter().any(|e| w.ends_with(e))
+                    });
+                    finite_after && !joins && (word != "si" || n + 1 == before.len())
+                }
+            };
+        }
+        if own_predicate {
+            return false;
+        }
+
+        // `Dom kde bývaš patrí komu?`: two predicates after the word, so one is the main clause's.
+        after
+            .iter()
+            .take_while(|w| {
+                !CONJUNCTIONS.contains(&w.as_str()) && !CLAUSE_WORDS.contains(&w.as_str())
+            })
+            .filter(|w| self.verb_form(w).is_some_and(VerbForm::is_finite))
+            .count()
+            < 2
+    }
+
     fn message(&self, word: &str) -> String {
         match self.language {
             MessageLanguage::Slovak => format!("Pred „{word}“ chýba čiarka."),
@@ -282,7 +499,33 @@ fn lower(document: &Document, span: &Span<char>) -> String {
     text(document, span).to_lowercase()
 }
 
-impl Linter for SlovakMissingComma {
+/// Does this token close the clause before it?
+fn ends_clause(kind: &TokenKind) -> bool {
+    matches!(
+        kind,
+        TokenKind::Punctuation(
+            Punctuation::Period
+                | Punctuation::Question
+                | Punctuation::Bang
+                | Punctuation::Ellipsis
+                | Punctuation::Comma
+                | Punctuation::Semicolon
+                | Punctuation::Colon
+                | Punctuation::CloseRound
+        )
+    )
+}
+
+/// Does the sentence end with a question mark, on its own or in `?!`, `?“`, `?)`?
+fn is_question(tokens: &[&Token]) -> bool {
+    tokens
+        .iter()
+        .rev()
+        .take_while(|t| matches!(t.kind, TokenKind::Punctuation(_)))
+        .any(|t| matches!(t.kind, TokenKind::Punctuation(Punctuation::Question)))
+}
+
+impl<T: Dictionary> Linter for SlovakMissingComma<T> {
     fn lint(&mut self, document: &Document) -> Vec<Lint> {
         let mut lints = Vec::new();
 
@@ -343,7 +586,7 @@ impl Linter for SlovakMissingComma {
                                 continue;
                             }
                             if matches!(word.as_str(), "kde" | "prečo")
-                                && MAT.contains(&previous.as_str())
+                                && self.opens_no_clause(document, &tokens, i)
                             {
                                 continue;
                             }
@@ -428,7 +671,7 @@ mod tests {
     use crate::spell::slovak_dictionary;
 
     /// The words after which each rule asks for a comma in `text`.
-    fn flagged(rule: &mut SlovakMissingComma, text: &str) -> Vec<String> {
+    fn flagged(rule: &mut impl Linter, text: &str) -> Vec<String> {
         let dictionary = slovak_dictionary();
         let document = Document::new(text, &PlainSlovak, &*dictionary);
         rule.lint(&document)
@@ -442,14 +685,14 @@ mod tests {
 
     fn ze(text: &str) -> Vec<String> {
         flagged(
-            &mut SlovakMissingComma::before_ze(MessageLanguage::Slovak),
+            &mut SlovakMissingComma::before_ze(slovak_dictionary(), MessageLanguage::Slovak),
             text,
         )
     }
 
     fn ktory(text: &str) -> Vec<String> {
         flagged(
-            &mut SlovakMissingComma::before_ktory(MessageLanguage::Slovak),
+            &mut SlovakMissingComma::before_ktory(slovak_dictionary(), MessageLanguage::Slovak),
             text,
         )
     }
@@ -538,14 +781,20 @@ mod tests {
 
     fn prep_ktory(text: &str) -> Vec<String> {
         flagged(
-            &mut SlovakMissingComma::before_preposition_ktory(MessageLanguage::Slovak),
+            &mut SlovakMissingComma::before_preposition_ktory(
+                slovak_dictionary(),
+                MessageLanguage::Slovak,
+            ),
             text,
         )
     }
 
     fn subordinator(text: &str) -> Vec<String> {
         flagged(
-            &mut SlovakMissingComma::before_subordinator(MessageLanguage::Slovak),
+            &mut SlovakMissingComma::before_subordinator(
+                slovak_dictionary(),
+                MessageLanguage::Slovak,
+            ),
             text,
         )
     }
@@ -657,6 +906,68 @@ mod tests {
     }
 
     #[test]
+    fn a_question_word_of_the_only_clause_takes_no_comma() {
+        // sk-spell/harper-sk#126
+        for text in [
+            "Ty si prečo neprišiel?",
+            "Vy ste kde boli včera?",
+            "Peter prečo neprišiel?",
+            "Peter si prečo kupuje auto?",
+            "My sme kde skončili?!",
+            "Zajtra budeš kde spať?",
+            "Auto môžem kde nechať?",
+            "Auto je kde zaparkované?",
+            "On je prečo smutný?",
+            "Ty bývaš kde v Martine?",
+            "Podľa teba prečo asi?",
+            "Keď sme prišli, ty si kde bol?",
+            "Prišli sme domov a ty si kde bol?",
+        ] {
+            assert_eq!(subordinator(text), Vec::<String>::new(), "{text}");
+        }
+    }
+
+    #[test]
+    fn a_question_with_a_subordinate_clause_is_still_flagged() {
+        for (text, before) in [
+            ("Nevieš prečo neprišiel?", "Nevieš"),
+            ("Ty vieš kde je?", "vieš"),
+            ("Vieš kde zaparkovať?", "Vieš"),
+            ("Chceš vedieť prečo neprišiel?", "vedieť"),
+            ("Povedal ti prečo neprišiel?", "ti"),
+            ("Je jasné prečo neprišiel?", "jasné"),
+            ("Si si istý kde býva?", "istý"),
+            ("Ste si istí prečo neprišiel?", "istí"),
+            ("Nejaký dôvod prečo neprišiel?", "dôvod"),
+            ("Tam kde býva?", "Tam"),
+            ("Firma kde robíš platí dobre?", "Firma"),
+        ] {
+            assert_eq!(subordinator(text), vec![before], "{text}");
+        }
+        assert_eq!(subordinator("Neviem prečo neprišiel."), vec!["Neviem"]);
+        assert_eq!(subordinator("Dom kde bývam je starý."), vec!["Dom"]);
+    }
+
+    #[test]
+    fn a_clause_word_without_a_clause_takes_no_comma() {
+        // Pravidlá slovenského pravopisu, VIII.2.4.1, item 10, notes 1 and 2.
+        for text in [
+            "Hneval sa a nevedel prečo.",
+            "Niekde to je, len neviem kde.",
+            "Netuším prečo, ale funguje to.",
+            "Povedal ti prečo?",
+            "Kľúče sú neviem kde",
+            "V tme nebolo kde zaparkovať.",
+            "Nemali sme kde prespať.",
+            "Nemáme kde „spať“.",
+            "Niet prečo smútiť.",
+        ] {
+            assert_eq!(subordinator(text), Vec::<String>::new(), "{text}");
+        }
+        assert_eq!(subordinator("Jasné je kde býva."), vec!["je"]);
+    }
+
+    #[test]
     fn the_message_names_the_clause_word() {
         let dictionary = slovak_dictionary();
         let document = Document::new("Dúfam že príde.", &PlainSlovak, &*dictionary);
@@ -664,7 +975,7 @@ mod tests {
             (MessageLanguage::Slovak, "Pred „že“ chýba čiarka."),
             (MessageLanguage::English, "A comma is missing before “že”."),
         ] {
-            let mut rule = SlovakMissingComma::before_ze(language);
+            let mut rule = SlovakMissingComma::before_ze(slovak_dictionary(), language);
             let messages: Vec<String> = rule
                 .lint(&document)
                 .into_iter()
