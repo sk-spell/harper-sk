@@ -1287,15 +1287,16 @@ impl Linter for SlovakDash {
                 && may_follow_dash(source[i + 2])
             {
                 // Between two numbers the hyphen is either a range (`10 – 15`) or a subtraction
-                // (`10 − 4`); only the meaning tells them apart, so offer both.
+                // (`10 − 4`); only the meaning tells them apart, so offer both. The two signs look almost the
+                // same in a list of suggestions, so the message says which one is which.
                 if source[i - 2].is_ascii_digit() && source[i + 2].is_ascii_digit() {
                     let mut l = lint(
                         Span::new(i, i + 1),
                         LintKind::Formatting,
                         self.language
                             .pick(
-                                "Medzi číslami sa namiesto spojovníka píše pomlčka „–“ pri rozsahu alebo znamienko mínus „−“ pri odčítaní.",
-                                "Between numbers, Slovak writes a dash “–” for a range or a minus sign “−” for a subtraction, not a hyphen.",
+                                "Medzi číslami sa nepíše spojovník. Prvý návrh je pomlčka „–“ pre rozsah (10 – 15), druhý je znamienko mínus „−“ pre odčítanie (10 − 4).",
+                                "Slovak writes no hyphen between numbers. The first suggestion is the dash “–” for a range (10 – 15), the second is the minus sign “−” for a subtraction (10 − 4).",
                             )
                             .to_owned(),
                         replace("–"),
@@ -1402,6 +1403,31 @@ mod tests {
         let lints = r.lint(&document);
         assert_eq!(lints[0].suggestions, vec![replace("–")]);
         assert!(!lints[0].message.contains("mínus"));
+    }
+
+    #[test]
+    fn the_message_between_numbers_names_the_suggestions_in_their_order() {
+        // sk-spell/harper-sk#125: the two signs look almost the same in a list of suggestions.
+        let dictionary = slovak_dictionary();
+        let document = Document::new("10 - 4 = 6.", &PlainSlovak, &*dictionary);
+        for (language, first, second) in [
+            (
+                SK,
+                "Prvý návrh je pomlčka „–“",
+                "druhý je znamienko mínus „−“",
+            ),
+            (
+                MessageLanguage::English,
+                "The first suggestion is the dash “–”",
+                "the second is the minus sign “−”",
+            ),
+        ] {
+            let lints = SlovakDash::in_language(language).lint(&document);
+            assert_eq!(lints[0].suggestions, vec![replace("–"), replace("−")]);
+            let message = &lints[0].message;
+            assert!(message.contains(first), "{message}");
+            assert!(message.contains(second), "{message}");
+        }
     }
 
     #[test]
