@@ -45,19 +45,19 @@ pub fn new_curated_slovak(
     );
     group.add(
         "SlovakCommaBeforeZe",
-        SlovakMissingComma::before_ze(language),
+        SlovakMissingComma::before_ze(dictionary.clone(), language),
     );
     group.add(
         "SlovakCommaBeforeKtory",
-        SlovakMissingComma::before_ktory(language),
+        SlovakMissingComma::before_ktory(dictionary.clone(), language),
     );
     group.add(
         "SlovakCommaBeforePrepositionKtory",
-        SlovakMissingComma::before_preposition_ktory(language),
+        SlovakMissingComma::before_preposition_ktory(dictionary.clone(), language),
     );
     group.add(
         "SlovakCommaBeforeSubordinator",
-        SlovakMissingComma::before_subordinator(language),
+        SlovakMissingComma::before_subordinator(dictionary.clone(), language),
     );
     group.add(
         "SlovakCommaAfterRelativeClause",
