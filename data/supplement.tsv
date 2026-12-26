@@ -11,17 +11,12 @@
 #
 # When hunspell-sk gets the word as an entry, dic2dict.py skips the line and says so; delete
 # it then. Report every line here to hunspell-sk as well.
-ten	pronoun	deleted from hunspell-sk in 961b77c (2026-11-08)
-našom	pronoun	missing in hunspell-sk (vašom is there)
-našou	pronoun	missing in hunspell-sk (vašou is there)
-nášmu	pronoun	missing in hunspell-sk (vášmu is there)
-každého	pronoun	hunspell-sk 08ff352 (2026-12-12) made každý a flag-less pronoun; only každý, každá, každé are left (hunspell-sk#71)
-každej	pronoun	hunspell-sk 08ff352 (2026-12-12) made každý a flag-less pronoun; only každý, každá, každé are left (hunspell-sk#71)
-každému	pronoun	hunspell-sk 08ff352 (2026-12-12) made každý a flag-less pronoun; only každý, každá, každé are left (hunspell-sk#71)
-každú	pronoun	hunspell-sk 08ff352 (2026-12-12) made každý a flag-less pronoun; only každý, každá, každé are left (hunspell-sk#71)
-každom	pronoun	hunspell-sk 08ff352 (2026-12-12) made každý a flag-less pronoun; only každý, každá, každé are left (hunspell-sk#71)
-každou	pronoun	hunspell-sk 08ff352 (2026-12-12) made každý a flag-less pronoun; only každý, každá, každé are left (hunspell-sk#71)
-každí	pronoun	hunspell-sk 08ff352 (2026-12-12) made každý a flag-less pronoun; only každý, každá, každé are left (hunspell-sk#71)
-každých	pronoun	hunspell-sk 08ff352 (2026-12-12) made každý a flag-less pronoun; only každý, každá, každé are left (hunspell-sk#71)
-každým	pronoun	hunspell-sk 08ff352 (2026-12-12) made každý a flag-less pronoun; only každý, každá, každé are left (hunspell-sk#71)
-každými	pronoun	hunspell-sk 08ff352 (2026-12-12) made každý a flag-less pronoun; only každý, každá, každé are left (hunspell-sk#71)
+# TEMPORARY (hunspell-sk#68): the generator does not report these, because hunspell-sk would
+# give them through an affix rule and not as entries. Delete them when `hunspell -l` with the
+# source dictionary accepts them.
+balónu	noun	TEMPORARY: missing since hunspell-sk 0e06109 moved balón from flag B to L (hunspell-sk#68)
+balóne	noun	TEMPORARY: missing since hunspell-sk 0e06109 moved balón from flag B to L (hunspell-sk#68)
+komínu	noun	TEMPORARY: missing since hunspell-sk 0e06109 moved komín from flag B to L (hunspell-sk#68)
+komíne	noun	TEMPORARY: missing since hunspell-sk 0e06109 moved komín from flag B to L (hunspell-sk#68)
+motíve	noun	TEMPORARY: missing since hunspell-sk 0e06109 moved motív from flag B to L (hunspell-sk#68)
+nápodobne	adverb	missing in hunspell-sk (hunspell-sk#67)
