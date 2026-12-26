@@ -133,7 +133,7 @@ const KTORY_ALL: &[&str] = &[
 /// keď`, `len keď`, `a keď`) are among the conjunctions and particles above. `kde` and `prečo`
 /// open a clause too (`Neviem, kde je`, `dôvod, prečo prišiel`), except where they have no
 /// predicate of their own (see [`SlovakMissingComma::opens_no_clause`]). `keby`, `pokiaľ` (not in `pokiaľ možno`) and
-/// `akonáhle` open a clause as well.
+/// `akonáhle` open a clause as well. `či` does so only after some words (see [`WHETHER_STEMS`]).
 const SUBORDINATORS: &[&str] = &[
     "aby",
     "lebo",
@@ -229,6 +229,79 @@ const BE_FUTURE: &[&str] = &["budem", "budeš", "bude", "budeme", "budete", "bud
 /// môžem kde nechať?`). `mať` is in [`MAT`].
 const MODAL_STEMS: &[&str] = &["môž", "moh", "chc", "mus", "smie", "smel"];
 
+/// `či` opens a clause ("whether") only after certain words; elsewhere it means "or" and takes no
+/// comma: `dnes či zajtra` (sk-spell/harper-sk#136). The lists below hold those words. Nouns such
+/// as `otázka` and `rozhodnutie` are left out, because after them `či` often joins two nouns.
+///
+/// Verbs of knowing, asking, finding out and deciding, by how their forms start without `ne-`.
+const WHETHER_STEMS: &[&str] = &[
+    "tuš",
+    "pýta",
+    "spýta",
+    "opýta",
+    "zist",
+    "zisť",
+    "over",
+    "prever",
+    "kontrol",
+    "skontrol",
+    "skúm",
+    "preskúm",
+    "test",
+    "otest",
+    "zváž",
+    "zvaž",
+    "uvaž",
+    "rozmýšľ",
+    "premýšľ",
+    "váha",
+    "pochyb",
+    "posúd",
+    "posudz",
+    "rozhod",
+    "urč",
+    "potvrd",
+    "poved",
+    "povie",
+    "ukáž",
+    "ukáza",
+    "uvid",
+    "zaujím",
+    "zálež",
+    "závis",
+];
+
+/// The forms of `vedieť`, which start like those of `viesť`, and words made from them.
+const WHETHER_KNOW: &[&str] = &[
+    "viem", "vieš", "vie", "vieme", "viete", "vedia", "vedieť", "vedel", "vedela", "vedelo",
+    "vedeli", "vedno", "ktovie", "bohvie",
+];
+
+/// Adjectives and `jedno` that do the same after `byť`: `nie je jasné, či`, `je mi jedno, či`,
+/// `som zvedavá, či`.
+const WHETHER_ADJECTIVES: &[&str] = &[
+    "jasné", "nejasné", "isté", "neisté", "istý", "istá", "istí", "zrejmé", "známe", "otázne",
+    "sporné", "jedno", "zvedavý", "zvedavá", "zvedaví",
+];
+
+/// Verbs other than `byť` that link such an adjective: `zostáva otázne, či`.
+const LINKING_STEMS: &[&str] = &["ostáv", "zostáv"];
+
+/// The present forms of `ísť`, which the dictionary does not mark as verbs.
+const GO: &[&str] = &["idem", "ideš", "ide", "ideme", "idete", "idú", "nejdú"];
+
+/// The forms of `to` that stand for the clause: `bez ohľadu na to, či`, `záleží na tom, či`.
+const WHETHER_TO: &[&str] = &["to", "toho", "tomu", "tom", "tým"];
+
+/// `ten`, `istý` and the like: `to isté` means "the same" and says nothing about knowing.
+const DEMONSTRATIVES: &[&str] = &["ten", "tá", "to", "tí", "tie"];
+
+/// Short words that may stand between the verb and `či`: `spýtaj sa ho, či`.
+const CLITICS: &[&str] = &[
+    "sa", "si", "ma", "ťa", "ho", "ju", "to", "mi", "ti", "mu", "jej", "nás", "vás", "ich", "nám",
+    "vám", "im", "som", "sme", "ste", "by",
+];
+
 /// Words after `hoci` that make it the particle "even": `hoci aj 50 rokov`.
 const AFTER_HOCI: &[&str] = &["aj", "len", "i", "už"];
 
@@ -306,7 +379,7 @@ impl<T: Dictionary> SlovakMissingComma<T> {
     }
 
     /// The comma before `aby`, `lebo`, `pretože`, `keďže`, `hoci`, `ak`, `kým`, `keď`, `kde`,
-    /// `prečo`, `keby`, `pokiaľ` and `akonáhle`.
+    /// `prečo`, `keby`, `pokiaľ` and `akonáhle`, and before `či` where it means "whether".
     pub fn before_subordinator(dictionary: T, language: MessageLanguage) -> Self {
         Self {
             dictionary,
@@ -321,7 +394,9 @@ impl<T: Dictionary> SlovakMissingComma<T> {
         match self.clause_word {
             ClauseWord::Ze => (word == "že").then_some(word),
             ClauseWord::Ktory => KTORY.contains(&word.as_str()).then_some(word),
-            ClauseWord::Subordinator => SUBORDINATORS.contains(&word.as_str()).then_some(word),
+            ClauseWord::Subordinator => {
+                (SUBORDINATORS.contains(&word.as_str()) || word == "či").then_some(word)
+            }
             ClauseWord::PrepositionKtory => {
                 let next = tokens.get(i + 1)?;
                 let pronoun = text(document, &next.span);
@@ -483,6 +558,154 @@ impl<T: Dictionary> SlovakMissingComma<T> {
             < 2
     }
 
+    /// Does `či` at `tokens[i]` open a clause ("whether") rather than mean "or"
+    /// (sk-spell/harper-sk#136)?
+    fn opens_whether_clause(&self, document: &Document, tokens: &[&Token], i: usize) -> bool {
+        let is_word = |t: &&&Token| matches!(t.kind, TokenKind::Word(_));
+        // The words of the same clause before `či`, the nearest first.
+        let before: Vec<String> = tokens[..i]
+            .iter()
+            .rev()
+            .take_while(is_word)
+            .map(|t| lower(document, &t.span))
+            .collect();
+        // Those after it. A number or a quotation mark does not end the clause.
+        let after: Vec<String> = tokens[i + 1..]
+            .iter()
+            .take_while(|t| {
+                matches!(
+                    t.kind,
+                    TokenKind::Word(_)
+                        | TokenKind::Number(_)
+                        | TokenKind::Punctuation(Punctuation::Quote(_))
+                )
+            })
+            .filter(is_word)
+            .map(|t| lower(document, &t.span))
+            .collect();
+        let (Some(previous), Some(next)) = (before.first(), after.first()) else {
+            return false;
+        };
+        // `Vieš to či nie?` is "or not".
+        if next == "nie" && after.len() == 1 {
+            return false;
+        }
+        // `známe` is also a form of a verb ("we know"), but not in `známe či menej známe`.
+        let finite_after = after
+            .iter()
+            .any(|w| !WHETHER_ADJECTIVES.contains(&w.as_str()) && self.may_be_finite(w));
+
+        // `na to, či príde`, `To, či príde`, but `v tom či onom`.
+        if WHETHER_TO.contains(&previous.as_str()) {
+            let after_preposition = before
+                .get(1)
+                .is_some_and(|w| PREPOSITIONS.contains(&w.as_str()));
+            let starts_sentence = previous == "to" && i == 1;
+            if after_preposition || starts_sentence {
+                return finite_after
+                    && !next.starts_with("on")
+                    && !WHETHER_TO.contains(&next.as_str());
+            }
+        }
+
+        // `nie je jasné, či príde`, but `farby jasné či tmavé`, `o jedno či dve`.
+        if WHETHER_ADJECTIVES.contains(&previous.as_str()) {
+            let same = previous.starts_with("ist")
+                && before
+                    .get(1)
+                    .is_some_and(|w| DEMONSTRATIVES.contains(&w.as_str()));
+            let linked = before.iter().any(|w| {
+                matches!(
+                    self.verb_form(w),
+                    Some(VerbForm::Be { .. } | VerbForm::Auxiliary)
+                ) || LINKING_STEMS.iter().any(|stem| w.starts_with(stem))
+            });
+            return finite_after && linked && !same;
+        }
+
+        let Some(verb) = before.iter().find(|w| !CLITICS.contains(&w.as_str())) else {
+            return false;
+        };
+        self.asks_whether(verb)
+            .is_some_and(|form| !self.joins_verbs(verb, form, &after))
+    }
+
+    /// The form of `word`, when it is a verb of knowing, asking, finding out or deciding.
+    fn asks_whether(&self, word: &str) -> Option<VerbForm> {
+        const PERSONAL: VerbForm = VerbForm::Personal { modal: false };
+        let positive = word.strip_prefix("ne").unwrap_or(word);
+        let know = WHETHER_KNOW.contains(&positive);
+        if !know && !WHETHER_STEMS.iter().any(|stem| positive.starts_with(stem)) {
+            return None;
+        }
+        if let Some(form) = self.verb_form(word) {
+            return Some(form);
+        }
+        if know {
+            return Some(PERSONAL);
+        }
+        // `rozhodne` is also an adverb, and `zisti` has no word class in the dictionary.
+        let chars: Vec<char> = word.chars().collect();
+        let metadata = self.dictionary.get_word_metadata(&chars)?;
+        let m = crate::morphology::of(&metadata);
+        let noun = metadata.noun.is_some() || !m.noun.is_empty();
+        let adjective = metadata.adjective.is_some() || !m.adjective.is_empty();
+        let other = noun || adjective || metadata.adverb.is_some();
+        (!m.verb.is_empty() && !noun || !other).then_some(PERSONAL)
+    }
+
+    /// Can `word` be the predicate of a clause? Unlike [`Self::verb_form`], this takes a word that
+    /// can also be something else (`pustí`, `chutí`).
+    fn may_be_finite(&self, word: &str) -> bool {
+        if let Some(form) = self.verb_form(word) {
+            return form.is_finite();
+        }
+        let chars: Vec<char> = word.chars().collect();
+        GO.contains(&word)
+            || !word.ends_with('ť')
+                && self
+                    .dictionary
+                    .get_word_metadata(&chars)
+                    .is_some_and(|m| !crate::morphology::of(&m).verb.is_empty())
+    }
+
+    /// Does `či` between `verb` and the words `after` it join two verbs: `potvrdiť či vyvrátiť`,
+    /// `nevie či nechce`, `vie či nevie`? Two positive forms (`skúmajú či vyvíjajú lieky`) look
+    /// the same as a clause (`pýta sa, či príde`), so they are not told apart.
+    fn joins_verbs(&self, verb: &str, form: VerbForm, after: &[String]) -> bool {
+        if form == VerbForm::Infinitive {
+            return after.iter().find_map(|w| self.verb_form(w)) == Some(VerbForm::Infinitive);
+        }
+        // `Neviem, či to nestihnem`: a short word after `či` belongs to a clause of its own.
+        let Some(other) = after.first() else {
+            return false;
+        };
+        match (verb.strip_prefix("ne"), other.strip_prefix("ne")) {
+            (None, Some(positive)) => positive == verb,
+            (Some(positive), None) => positive == other,
+            (Some(_), Some(_)) => match self.verb_form(other) {
+                Some(VerbForm::Past { .. }) => matches!(form, VerbForm::Past { .. }),
+                Some(VerbForm::Personal { .. }) => {
+                    let (a, b) = (self.persons(verb), self.persons(other));
+                    (0..3).any(|person| a[person] && b[person])
+                }
+                _ => false,
+            },
+            (None, None) => false,
+        }
+    }
+
+    /// The persons the verb form `word` can be in.
+    fn persons(&self, word: &str) -> [bool; 3] {
+        let chars: Vec<char> = word.chars().collect();
+        let verb = self
+            .dictionary
+            .get_word_metadata(&chars)
+            .map(|m| crate::morphology::of(&m).verb)
+            .unwrap_or_default();
+        [0, 1, 2].map(|person| verb.has_person(person))
+    }
+
     fn message(&self, word: &str) -> String {
         match self.language {
             MessageLanguage::Slovak => format!("Pred „{word}“ chýba čiarka."),
@@ -570,6 +793,11 @@ impl<T: Dictionary> Linter for SlovakMissingComma<T> {
                                 continue;
                             }
                         }
+                        ClauseWord::Subordinator if word == "či" => {
+                            if !self.opens_whether_clause(document, &tokens, i) {
+                                continue;
+                            }
+                        }
                         ClauseWord::Subordinator => {
                             if BEFORE_ZE.contains(&previous.as_str())
                                 || BEFORE_SUBORDINATOR.contains(&previous.as_str())
@@ -652,8 +880,8 @@ impl<T: Dictionary> Linter for SlovakMissingComma<T> {
             }
             ClauseWord::Subordinator => {
                 self.language.pick(
-            "Hľadá chýbajúcu čiarku pred spojkami aby, lebo, pretože, keďže, hoci, ak a kým.",
-            "Checks for a missing comma before the conjunctions aby, lebo, pretože, keďže, hoci, ak and kým",
+            "Hľadá chýbajúcu čiarku pred spojkami aby, lebo, pretože, keďže, hoci, ak, kým a či.",
+            "Checks for a missing comma before the conjunctions aby, lebo, pretože, keďže, hoci, ak, kým and či",
         )
             }
         }
@@ -965,6 +1193,72 @@ mod tests {
             assert_eq!(subordinator(text), Vec::<String>::new(), "{text}");
         }
         assert_eq!(subordinator("Jasné je kde býva."), vec!["je"]);
+    }
+
+    #[test]
+    fn a_missing_comma_before_ci_that_means_whether_is_flagged() {
+        // sk-spell/harper-sk#136
+        for (text, before) in [
+            ("Neviem či prídem.", "Neviem"),
+            ("Nevieme či bude pršať.", "Nevieme"),
+            ("Nevedel či má ísť domov.", "Nevedel"),
+            ("Neviem či mám čas.", "Neviem"),
+            ("Vieš či príde?", "Vieš"),
+            ("Ktovie či to stihneme.", "Ktovie"),
+            ("Musíme zistiť či motor funguje.", "zistiť"),
+            ("Uvidíme či sa počasie zlepší.", "Uvidíme"),
+            ("Spýtaj sa či prídu.", "sa"),
+            ("Opýtal som sa ho či má čas.", "ho"),
+            ("Nevedel som či mám ostať.", "som"),
+            ("Nie je jasné či vlak príde.", "jasné"),
+            ("Nie som si istý či je to pravda.", "istý"),
+            ("Je mi jedno či prší.", "jedno"),
+            ("Zostáva otázne či to stačí.", "otázne"),
+            ("Prídem bez ohľadu na to či bude pršať.", "to"),
+            ("Záleží na tom či máme čas.", "tom"),
+            ("To či príde, je jedno.", "To"),
+            ("Neviem či nepríde sestra.", "Neviem"),
+            ("Neviem či to nestihnem skôr.", "Neviem"),
+            ("Nie je jasné či ide o chybu.", "jasné"),
+            ("Som zvedavá či pustí deti von.", "zvedavá"),
+            ("Mesto rozhodne či cestu opraví.", "rozhodne"),
+            ("Zisti či sú doma.", "Zisti"),
+            ("Neviem či 10 eur stačí.", "Neviem"),
+            ("Pýta sa či „nový“ znamená lepší.", "sa"),
+        ] {
+            assert_eq!(subordinator(text), vec![before], "{text}");
+        }
+    }
+
+    #[test]
+    fn ci_that_means_or_or_has_its_comma_is_left_alone() {
+        for text in [
+            "Neviem, či prídem.",
+            "Spýtaj sa, či prídu.",
+            "Príde dnes či zajtra.",
+            "Dáš si kávu či čaj?",
+            "Rozhodné či nerozhodné výsledky sú tu.",
+            "Kontrola či pokuta ho neminie.",
+            "Príde určite či pravdepodobne neskôr.",
+            "Je to otázka či problém.",
+            "Prijal rozhodnutie či stanovisko.",
+            "Správu treba potvrdiť či vyvrátiť.",
+            "Úlohou je kontrolovať či priamo riadiť výrobu.",
+            "Nevie či nechce odpovedať.",
+            "Nevedel či nechcel odpovedať.",
+            "Vie či nevie, musí ísť.",
+            "Vieš to či nie?",
+            "Rozhodneš sa či nie?",
+            "Zostalo jedno či dve miesta.",
+            "Vzrástlo to o jedno či dve percentá.",
+            "Kúpila jasné či tmavé farby.",
+            "Meno je známe či menej známe.",
+            "Je to isté či podobné riešenie, aké máme my.",
+            "V tom či onom meste prší.",
+            "Na to či ono sa zabudlo.",
+        ] {
+            assert_eq!(subordinator(text), Vec::<String>::new(), "{text}");
+        }
     }
 
     #[test]
