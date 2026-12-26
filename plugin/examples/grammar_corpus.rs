@@ -25,15 +25,27 @@ fn main() {
             "vocalization",
             Box::new(SlovakVocalization::in_language(dictionary.clone(), l)),
         ),
-        ("ze", Box::new(SlovakMissingComma::before_ze(l))),
-        ("ktory", Box::new(SlovakMissingComma::before_ktory(l))),
+        (
+            "ze",
+            Box::new(SlovakMissingComma::before_ze(dictionary.clone(), l)),
+        ),
+        (
+            "ktory",
+            Box::new(SlovakMissingComma::before_ktory(dictionary.clone(), l)),
+        ),
         (
             "prep_ktory",
-            Box::new(SlovakMissingComma::before_preposition_ktory(l)),
+            Box::new(SlovakMissingComma::before_preposition_ktory(
+                dictionary.clone(),
+                l,
+            )),
         ),
         (
             "subordinator",
-            Box::new(SlovakMissingComma::before_subordinator(l)),
+            Box::new(SlovakMissingComma::before_subordinator(
+                dictionary.clone(),
+                l,
+            )),
         ),
         (
             "list_ending",
