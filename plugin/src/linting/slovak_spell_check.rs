@@ -80,6 +80,9 @@ impl<T: Dictionary> SlovakSpellCheck<T> {
     /// whether the word starts its sentence: a capitalized word inside a sentence is more
     /// likely a name than two words written together.
     fn get_suggestions_at(&self, word: &[char], starts_sentence: bool) -> Vec<Vec<char>> {
+        if word.len() > MAX_SUGGESTED_LEN {
+            return Vec::new();
+        }
         let ranked = suggest_correct_spelling_with_hints(
             word,
             Self::CANDIDATE_LIMIT,
@@ -300,6 +303,12 @@ fn is_common_enough_split(left: &[char], right: &[char], l: u8, r: u8) -> bool {
         _ => true,
     }
 }
+
+/// The longest word that gets suggestions. Nothing longer can have one: a suggestion is a
+/// dictionary word a few letters away or two dictionary words, and no dictionary word is half
+/// this long. Looking for one, though, gets very expensive with the length: 17 seconds and over
+/// 800 MB for a pasted block of 10 000 letters.
+const MAX_SUGGESTED_LEN: usize = 100;
 
 /// A split whose parts are both at least this common comes before the edits.
 const SPLIT_FIRST: u8 = 3;
@@ -578,8 +587,12 @@ impl<T: Dictionary> Linter for SlovakSpellCheck<T> {
 mod tests {
     use harper_core::Document;
     use harper_core::linting::Linter;
+    use harper_core::spell::Dictionary;
 
-    use super::{SlovakSpellCheck, match_capitalization, merge_case_variants, order_by_frequency};
+    use super::{
+        MAX_SUGGESTED_LEN, SlovakSpellCheck, match_capitalization, merge_case_variants,
+        order_by_frequency,
+    };
     use crate::messages::MessageLanguage;
     use crate::parsers::{MAY_END_A_SENTENCE, PlainSlovak};
     use crate::spell::{slovak_dictionary, slovak_suggestion_hints};
@@ -948,6 +961,22 @@ mod tests {
         assert_eq!(
             suggestions_for("Nieje").first().map(String::as_str),
             Some("Nie je")
+        );
+    }
+
+    #[test]
+    fn a_very_long_word_is_flagged_without_searching_for_suggestions() {
+        // The limit leaves room for two of the longest words and an edit of each.
+        let dictionary = slovak_dictionary();
+        let longest = dictionary.words_iter().map(<[char]>::len).max().unwrap();
+        assert!(longest > 20, "{longest}");
+        assert!(2 * (longest + 2) <= MAX_SUGGESTED_LEN, "{longest}");
+
+        // A pasted block of letters; without the limit this would take minutes.
+        let block = "bcdfghjkl".repeat(5_000);
+        assert_eq!(
+            flagged_words(&format!("Pán povedal {block} a odišiel.")),
+            [block]
         );
     }
 
