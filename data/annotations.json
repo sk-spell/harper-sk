@@ -8,7 +8,7 @@
     "v. 2.0. If a copy of the MPL was not distributed with this file, You can",
     "obtain one at <https://mozilla.org/MPL/2.0/>.",
     "GENERATED FILE — do not edit by hand. Rebuild with scripts/aff2annotations.py.",
-    "Source revision: 73ec02f (2026-12-24)"
+    "Source revision: de404c3 (2026-12-27)"
   ],
   "affixes": {
     "N": {
@@ -9212,6 +9212,1206 @@
           }
         }
       ],
+      "base_metadata": {},
+      "rename_ok": true
+    },
+    "G": {
+      "#": "sk affix class G",
+      "kind": "suffix",
+      "cross_product": true,
+      "replacements": [
+        {
+          "remove": "",
+          "add": "a",
+          "condition": "ák"
+        },
+        {
+          "remove": "",
+          "add": "u",
+          "condition": "ák"
+        },
+        {
+          "remove": "",
+          "add": "u",
+          "condition": "ák"
+        },
+        {
+          "remove": "",
+          "add": "om",
+          "condition": "ák"
+        },
+        {
+          "remove": "",
+          "add": "y",
+          "condition": "ák"
+        },
+        {
+          "remove": "",
+          "add": "ov",
+          "condition": "ák"
+        },
+        {
+          "remove": "",
+          "add": "om",
+          "condition": "ák"
+        },
+        {
+          "remove": "",
+          "add": "y",
+          "condition": "ák"
+        },
+        {
+          "remove": "",
+          "add": "och",
+          "condition": "ák"
+        },
+        {
+          "remove": "",
+          "add": "mi",
+          "condition": "ák"
+        },
+        {
+          "remove": "",
+          "add": "a",
+          "condition": "čik"
+        },
+        {
+          "remove": "",
+          "add": "u",
+          "condition": "čik"
+        },
+        {
+          "remove": "",
+          "add": "u",
+          "condition": "čik"
+        },
+        {
+          "remove": "",
+          "add": "om",
+          "condition": "čik"
+        },
+        {
+          "remove": "",
+          "add": "y",
+          "condition": "čik"
+        },
+        {
+          "remove": "",
+          "add": "ov",
+          "condition": "čik"
+        },
+        {
+          "remove": "",
+          "add": "om",
+          "condition": "čik"
+        },
+        {
+          "remove": "",
+          "add": "y",
+          "condition": "čik"
+        },
+        {
+          "remove": "",
+          "add": "och",
+          "condition": "čik"
+        },
+        {
+          "remove": "",
+          "add": "mi",
+          "condition": "čik"
+        },
+        {
+          "remove": "",
+          "add": "u",
+          "condition": "[^čn]ik"
+        },
+        {
+          "remove": "",
+          "add": "u",
+          "condition": "[^čn]ik"
+        },
+        {
+          "remove": "",
+          "add": "u",
+          "condition": "[^čn]ik"
+        },
+        {
+          "remove": "",
+          "add": "om",
+          "condition": "[^čn]ik"
+        },
+        {
+          "remove": "",
+          "add": "y",
+          "condition": "[^čn]ik"
+        },
+        {
+          "remove": "",
+          "add": "ov",
+          "condition": "[^čn]ik"
+        },
+        {
+          "remove": "",
+          "add": "om",
+          "condition": "[^čn]ik"
+        },
+        {
+          "remove": "",
+          "add": "y",
+          "condition": "[^čn]ik"
+        },
+        {
+          "remove": "",
+          "add": "och",
+          "condition": "[^čn]ik"
+        },
+        {
+          "remove": "",
+          "add": "mi",
+          "condition": "[^čn]ik"
+        },
+        {
+          "remove": "",
+          "add": "a",
+          "condition": "nik"
+        },
+        {
+          "remove": "",
+          "add": "u",
+          "condition": "nik"
+        },
+        {
+          "remove": "",
+          "add": "u",
+          "condition": "nik"
+        },
+        {
+          "remove": "",
+          "add": "om",
+          "condition": "nik"
+        },
+        {
+          "remove": "",
+          "add": "y",
+          "condition": "nik"
+        },
+        {
+          "remove": "",
+          "add": "ov",
+          "condition": "nik"
+        },
+        {
+          "remove": "",
+          "add": "om",
+          "condition": "nik"
+        },
+        {
+          "remove": "",
+          "add": "y",
+          "condition": "nik"
+        },
+        {
+          "remove": "",
+          "add": "och",
+          "condition": "nik"
+        },
+        {
+          "remove": "",
+          "add": "mi",
+          "condition": "nik"
+        },
+        {
+          "remove": "",
+          "add": "a",
+          "condition": "jazyk"
+        },
+        {
+          "remove": "",
+          "add": "u",
+          "condition": "jazyk"
+        },
+        {
+          "remove": "",
+          "add": "u",
+          "condition": "jazyk"
+        },
+        {
+          "remove": "",
+          "add": "om",
+          "condition": "jazyk"
+        },
+        {
+          "remove": "",
+          "add": "y",
+          "condition": "jazyk"
+        },
+        {
+          "remove": "",
+          "add": "ov",
+          "condition": "jazyk"
+        },
+        {
+          "remove": "",
+          "add": "om",
+          "condition": "jazyk"
+        },
+        {
+          "remove": "",
+          "add": "y",
+          "condition": "jazyk"
+        },
+        {
+          "remove": "",
+          "add": "och",
+          "condition": "jazyk"
+        },
+        {
+          "remove": "",
+          "add": "mi",
+          "condition": "jazyk"
+        },
+        {
+          "remove": "",
+          "add": "u",
+          "condition": "[^a]yk"
+        },
+        {
+          "remove": "",
+          "add": "u",
+          "condition": "[^a]yk"
+        },
+        {
+          "remove": "",
+          "add": "u",
+          "condition": "[^a]yk"
+        },
+        {
+          "remove": "",
+          "add": "om",
+          "condition": "[^a]yk"
+        },
+        {
+          "remove": "",
+          "add": "y",
+          "condition": "[^a]yk"
+        },
+        {
+          "remove": "",
+          "add": "ov",
+          "condition": "[^a]yk"
+        },
+        {
+          "remove": "",
+          "add": "om",
+          "condition": "[^a]yk"
+        },
+        {
+          "remove": "",
+          "add": "y",
+          "condition": "[^a]yk"
+        },
+        {
+          "remove": "",
+          "add": "och",
+          "condition": "[^a]yk"
+        },
+        {
+          "remove": "",
+          "add": "mi",
+          "condition": "[^a]yk"
+        },
+        {
+          "remove": "",
+          "add": "a",
+          "condition": "uk"
+        },
+        {
+          "remove": "",
+          "add": "u",
+          "condition": "uk"
+        },
+        {
+          "remove": "",
+          "add": "u",
+          "condition": "uk"
+        },
+        {
+          "remove": "",
+          "add": "om",
+          "condition": "uk"
+        },
+        {
+          "remove": "",
+          "add": "y",
+          "condition": "uk"
+        },
+        {
+          "remove": "",
+          "add": "ov",
+          "condition": "uk"
+        },
+        {
+          "remove": "",
+          "add": "om",
+          "condition": "uk"
+        },
+        {
+          "remove": "",
+          "add": "y",
+          "condition": "uk"
+        },
+        {
+          "remove": "",
+          "add": "och",
+          "condition": "uk"
+        },
+        {
+          "remove": "",
+          "add": "mi",
+          "condition": "uk"
+        },
+        {
+          "remove": "",
+          "add": "a",
+          "condition": "úk"
+        },
+        {
+          "remove": "",
+          "add": "u",
+          "condition": "úk"
+        },
+        {
+          "remove": "",
+          "add": "u",
+          "condition": "úk"
+        },
+        {
+          "remove": "",
+          "add": "om",
+          "condition": "úk"
+        },
+        {
+          "remove": "",
+          "add": "y",
+          "condition": "úk"
+        },
+        {
+          "remove": "",
+          "add": "ov",
+          "condition": "úk"
+        },
+        {
+          "remove": "",
+          "add": "om",
+          "condition": "úk"
+        },
+        {
+          "remove": "",
+          "add": "y",
+          "condition": "úk"
+        },
+        {
+          "remove": "",
+          "add": "och",
+          "condition": "úk"
+        },
+        {
+          "remove": "",
+          "add": "mi",
+          "condition": "úk"
+        },
+        {
+          "remove": "",
+          "add": "u",
+          "condition": "ng"
+        },
+        {
+          "remove": "",
+          "add": "u",
+          "condition": "ng"
+        },
+        {
+          "remove": "",
+          "add": "u",
+          "condition": "ng"
+        },
+        {
+          "remove": "",
+          "add": "om",
+          "condition": "ng"
+        },
+        {
+          "remove": "",
+          "add": "u",
+          "condition": "[^n]g"
+        },
+        {
+          "remove": "",
+          "add": "u",
+          "condition": "[^n]g"
+        },
+        {
+          "remove": "",
+          "add": "u",
+          "condition": "[^n]g"
+        },
+        {
+          "remove": "",
+          "add": "om",
+          "condition": "[^n]g"
+        },
+        {
+          "remove": "",
+          "add": "u",
+          "condition": "ín"
+        },
+        {
+          "remove": "",
+          "add": "u",
+          "condition": "ín"
+        },
+        {
+          "remove": "",
+          "add": "u",
+          "condition": "ín"
+        },
+        {
+          "remove": "",
+          "add": "om",
+          "condition": "ín"
+        },
+        {
+          "remove": "",
+          "add": "y",
+          "condition": "ín"
+        },
+        {
+          "remove": "",
+          "add": "ov",
+          "condition": "ín"
+        },
+        {
+          "remove": "",
+          "add": "om",
+          "condition": "ín"
+        },
+        {
+          "remove": "",
+          "add": "y",
+          "condition": "ín"
+        },
+        {
+          "remove": "",
+          "add": "och",
+          "condition": "ín"
+        },
+        {
+          "remove": "",
+          "add": "mi",
+          "condition": "ín"
+        },
+        {
+          "remove": "",
+          "add": "u",
+          "condition": "ív"
+        },
+        {
+          "remove": "",
+          "add": "u",
+          "condition": "ív"
+        },
+        {
+          "remove": "",
+          "add": "e",
+          "condition": "ív"
+        },
+        {
+          "remove": "",
+          "add": "om",
+          "condition": "ív"
+        },
+        {
+          "remove": "",
+          "add": "y",
+          "condition": "ív"
+        },
+        {
+          "remove": "",
+          "add": "ov",
+          "condition": "ív"
+        },
+        {
+          "remove": "",
+          "add": "om",
+          "condition": "ív"
+        },
+        {
+          "remove": "",
+          "add": "y",
+          "condition": "ív"
+        },
+        {
+          "remove": "",
+          "add": "och",
+          "condition": "ív"
+        },
+        {
+          "remove": "",
+          "add": "mi",
+          "condition": "ív"
+        },
+        {
+          "remove": "",
+          "add": "u",
+          "condition": "[^i]ak"
+        },
+        {
+          "remove": "",
+          "add": "u",
+          "condition": "[^i]ak"
+        },
+        {
+          "remove": "",
+          "add": "u",
+          "condition": "[^i]ak"
+        },
+        {
+          "remove": "",
+          "add": "om",
+          "condition": "[^i]ak"
+        },
+        {
+          "remove": "",
+          "add": "y",
+          "condition": "[^i]ak"
+        },
+        {
+          "remove": "",
+          "add": "ov",
+          "condition": "[^i]ak"
+        },
+        {
+          "remove": "",
+          "add": "om",
+          "condition": "[^i]ak"
+        },
+        {
+          "remove": "",
+          "add": "y",
+          "condition": "[^i]ak"
+        },
+        {
+          "remove": "",
+          "add": "och",
+          "condition": "[^i]ak"
+        },
+        {
+          "remove": "",
+          "add": "mi",
+          "condition": "[^i]ak"
+        },
+        {
+          "remove": "et",
+          "add": "tu",
+          "condition": "čet"
+        },
+        {
+          "remove": "et",
+          "add": "tu",
+          "condition": "čet"
+        },
+        {
+          "remove": "et",
+          "add": "te",
+          "condition": "čet"
+        },
+        {
+          "remove": "et",
+          "add": "tom",
+          "condition": "čet"
+        },
+        {
+          "remove": "et",
+          "add": "ty",
+          "condition": "čet"
+        },
+        {
+          "remove": "et",
+          "add": "tov",
+          "condition": "čet"
+        },
+        {
+          "remove": "et",
+          "add": "tom",
+          "condition": "čet"
+        },
+        {
+          "remove": "et",
+          "add": "ty",
+          "condition": "čet"
+        },
+        {
+          "remove": "et",
+          "add": "toch",
+          "condition": "čet"
+        },
+        {
+          "remove": "et",
+          "add": "tami",
+          "condition": "čet"
+        },
+        {
+          "remove": "",
+          "add": "a",
+          "condition": "vk"
+        },
+        {
+          "remove": "",
+          "add": "u",
+          "condition": "vk"
+        },
+        {
+          "remove": "",
+          "add": "u",
+          "condition": "vk"
+        },
+        {
+          "remove": "",
+          "add": "om",
+          "condition": "vk"
+        },
+        {
+          "remove": "",
+          "add": "y",
+          "condition": "vk"
+        },
+        {
+          "remove": "",
+          "add": "ov",
+          "condition": "vk"
+        },
+        {
+          "remove": "",
+          "add": "om",
+          "condition": "vk"
+        },
+        {
+          "remove": "",
+          "add": "y",
+          "condition": "vk"
+        },
+        {
+          "remove": "",
+          "add": "och",
+          "condition": "vk"
+        },
+        {
+          "remove": "",
+          "add": "mi",
+          "condition": "vk"
+        },
+        {
+          "remove": "",
+          "add": "u",
+          "condition": "sk"
+        },
+        {
+          "remove": "",
+          "add": "u",
+          "condition": "sk"
+        },
+        {
+          "remove": "",
+          "add": "u",
+          "condition": "sk"
+        },
+        {
+          "remove": "",
+          "add": "om",
+          "condition": "sk"
+        },
+        {
+          "remove": "",
+          "add": "y",
+          "condition": "sk"
+        },
+        {
+          "remove": "",
+          "add": "ov",
+          "condition": "sk"
+        },
+        {
+          "remove": "",
+          "add": "om",
+          "condition": "sk"
+        },
+        {
+          "remove": "",
+          "add": "y",
+          "condition": "sk"
+        },
+        {
+          "remove": "",
+          "add": "och",
+          "condition": "sk"
+        },
+        {
+          "remove": "",
+          "add": "mi",
+          "condition": "sk"
+        },
+        {
+          "remove": "",
+          "add": "a",
+          "condition": "ek"
+        },
+        {
+          "remove": "",
+          "add": "u",
+          "condition": "ek"
+        },
+        {
+          "remove": "",
+          "add": "u",
+          "condition": "ek"
+        },
+        {
+          "remove": "",
+          "add": "om",
+          "condition": "ek"
+        },
+        {
+          "remove": "",
+          "add": "y",
+          "condition": "ek"
+        },
+        {
+          "remove": "",
+          "add": "ov",
+          "condition": "ek"
+        },
+        {
+          "remove": "",
+          "add": "om",
+          "condition": "ek"
+        },
+        {
+          "remove": "",
+          "add": "y",
+          "condition": "ek"
+        },
+        {
+          "remove": "",
+          "add": "och",
+          "condition": "ek"
+        },
+        {
+          "remove": "",
+          "add": "mi",
+          "condition": "ek"
+        },
+        {
+          "remove": "",
+          "add": "a",
+          "condition": "iak"
+        },
+        {
+          "remove": "",
+          "add": "u",
+          "condition": "iak"
+        },
+        {
+          "remove": "",
+          "add": "u",
+          "condition": "iak"
+        },
+        {
+          "remove": "",
+          "add": "om",
+          "condition": "iak"
+        },
+        {
+          "remove": "",
+          "add": "y",
+          "condition": "iak"
+        },
+        {
+          "remove": "",
+          "add": "ov",
+          "condition": "iak"
+        },
+        {
+          "remove": "",
+          "add": "om",
+          "condition": "iak"
+        },
+        {
+          "remove": "",
+          "add": "y",
+          "condition": "iak"
+        },
+        {
+          "remove": "",
+          "add": "och",
+          "condition": "iak"
+        },
+        {
+          "remove": "",
+          "add": "mi",
+          "condition": "iak"
+        },
+        {
+          "remove": "",
+          "add": "u",
+          "condition": "ail"
+        },
+        {
+          "remove": "",
+          "add": "u",
+          "condition": "ail"
+        },
+        {
+          "remove": "",
+          "add": "u",
+          "condition": "ail"
+        },
+        {
+          "remove": "",
+          "add": "om",
+          "condition": "ail"
+        },
+        {
+          "remove": "",
+          "add": "y",
+          "condition": "ail"
+        },
+        {
+          "remove": "",
+          "add": "ov",
+          "condition": "ail"
+        },
+        {
+          "remove": "",
+          "add": "om",
+          "condition": "ail"
+        },
+        {
+          "remove": "",
+          "add": "y",
+          "condition": "ail"
+        },
+        {
+          "remove": "",
+          "add": "och",
+          "condition": "ail"
+        },
+        {
+          "remove": "",
+          "add": "mi",
+          "condition": "ail"
+        },
+        {
+          "remove": "",
+          "add": "u",
+          "condition": "us"
+        },
+        {
+          "remove": "",
+          "add": "u",
+          "condition": "us"
+        },
+        {
+          "remove": "",
+          "add": "u",
+          "condition": "us"
+        },
+        {
+          "remove": "",
+          "add": "om",
+          "condition": "us"
+        },
+        {
+          "remove": "",
+          "add": "u",
+          "condition": "art"
+        },
+        {
+          "remove": "",
+          "add": "u",
+          "condition": "art"
+        },
+        {
+          "remove": "",
+          "add": "u",
+          "condition": "art"
+        },
+        {
+          "remove": "",
+          "add": "om",
+          "condition": "art"
+        },
+        {
+          "remove": "",
+          "add": "u",
+          "condition": "on"
+        },
+        {
+          "remove": "",
+          "add": "u",
+          "condition": "on"
+        },
+        {
+          "remove": "",
+          "add": "u",
+          "condition": "on"
+        },
+        {
+          "remove": "",
+          "add": "om",
+          "condition": "on"
+        },
+        {
+          "remove": "",
+          "add": "u",
+          "condition": "an"
+        },
+        {
+          "remove": "",
+          "add": "u",
+          "condition": "an"
+        },
+        {
+          "remove": "",
+          "add": "u",
+          "condition": "an"
+        },
+        {
+          "remove": "",
+          "add": "om",
+          "condition": "an"
+        },
+        {
+          "remove": "",
+          "add": "u",
+          "condition": "op"
+        },
+        {
+          "remove": "",
+          "add": "u",
+          "condition": "op"
+        },
+        {
+          "remove": "",
+          "add": "u",
+          "condition": "op"
+        },
+        {
+          "remove": "",
+          "add": "om",
+          "condition": "op"
+        },
+        {
+          "remove": "",
+          "add": "u",
+          "condition": "rk"
+        },
+        {
+          "remove": "",
+          "add": "u",
+          "condition": "rk"
+        },
+        {
+          "remove": "",
+          "add": "u",
+          "condition": "rk"
+        },
+        {
+          "remove": "",
+          "add": "om",
+          "condition": "rk"
+        },
+        {
+          "remove": "",
+          "add": "y",
+          "condition": "rk"
+        },
+        {
+          "remove": "",
+          "add": "ov",
+          "condition": "rk"
+        },
+        {
+          "remove": "",
+          "add": "om",
+          "condition": "rk"
+        },
+        {
+          "remove": "",
+          "add": "y",
+          "condition": "rk"
+        },
+        {
+          "remove": "",
+          "add": "och",
+          "condition": "rk"
+        },
+        {
+          "remove": "",
+          "add": "mi",
+          "condition": "rk"
+        },
+        {
+          "remove": "",
+          "add": "a",
+          "condition": "ôl"
+        },
+        {
+          "remove": "",
+          "add": "u",
+          "condition": "ôl"
+        },
+        {
+          "remove": "",
+          "add": "e",
+          "condition": "ôl"
+        },
+        {
+          "remove": "",
+          "add": "om",
+          "condition": "ôl"
+        },
+        {
+          "remove": "",
+          "add": "y",
+          "condition": "ôl"
+        },
+        {
+          "remove": "",
+          "add": "ov",
+          "condition": "ôl"
+        },
+        {
+          "remove": "",
+          "add": "om",
+          "condition": "ôl"
+        },
+        {
+          "remove": "",
+          "add": "y",
+          "condition": "ôl"
+        },
+        {
+          "remove": "",
+          "add": "och",
+          "condition": "ôl"
+        },
+        {
+          "remove": "",
+          "add": "mi",
+          "condition": "ôl"
+        },
+        {
+          "remove": "",
+          "add": "u",
+          "condition": "enk"
+        },
+        {
+          "remove": "",
+          "add": "u",
+          "condition": "enk"
+        },
+        {
+          "remove": "",
+          "add": "u",
+          "condition": "enk"
+        },
+        {
+          "remove": "",
+          "add": "om",
+          "condition": "enk"
+        },
+        {
+          "remove": "",
+          "add": "y",
+          "condition": "enk"
+        },
+        {
+          "remove": "",
+          "add": "ov",
+          "condition": "enk"
+        },
+        {
+          "remove": "",
+          "add": "om",
+          "condition": "enk"
+        },
+        {
+          "remove": "",
+          "add": "y",
+          "condition": "enk"
+        },
+        {
+          "remove": "",
+          "add": "och",
+          "condition": "enk"
+        },
+        {
+          "remove": "",
+          "add": "mi",
+          "condition": "enk"
+        },
+        {
+          "remove": "",
+          "add": "u",
+          "condition": "ér"
+        },
+        {
+          "remove": "",
+          "add": "u",
+          "condition": "ér"
+        },
+        {
+          "remove": "",
+          "add": "i",
+          "condition": "ér"
+        },
+        {
+          "remove": "",
+          "add": "om",
+          "condition": "ér"
+        },
+        {
+          "remove": "",
+          "add": "y",
+          "condition": "ér"
+        },
+        {
+          "remove": "",
+          "add": "ov",
+          "condition": "ér"
+        },
+        {
+          "remove": "",
+          "add": "om",
+          "condition": "ér"
+        },
+        {
+          "remove": "",
+          "add": "y",
+          "condition": "ér"
+        },
+        {
+          "remove": "",
+          "add": "och",
+          "condition": "ér"
+        },
+        {
+          "remove": "",
+          "add": "mi",
+          "condition": "ér"
+        }
+      ],
+      "target": [],
       "base_metadata": {},
       "rename_ok": true
     },
