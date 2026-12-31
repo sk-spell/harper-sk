@@ -17,7 +17,7 @@
 # limitations under the License.
 """check_data.py — guard the generated data against translation regressions.
 
-Two checks, both using **hunspell itself** as the oracle, because it is the reference
+Two checks use **hunspell itself** as the oracle, because it is the reference
 implementation of the source dictionary:
 
   precision  Every form we generate must be a word hunspell accepts. Catches a translated
@@ -35,34 +35,16 @@ losing `Alma-atanásobný` are not the same event.
                             --hunspell upstream/hunspell-sk/sk_SK
     check_data.py coverage  --dict ... --annotations ... --hunspell ... --freq sk_full.txt
 
-A third check guards the trimmed build's memory rather than its translation:
-
-  budget     How many words does Harper hold? Counted as Harper does (case folded, see
-             HARPER_NORMALISE) and failed below the size at which Harper's word table doubles.
-
-    check_data.py budget --dict data/trimmed/dictionary.dict --annotations data/annotations.json
-
-And one guards the trimmed build against the weekly rebuild, which applies the committed plan
-(`make retrim`) without re-planning:
-
-  trimloss   Which forms did the trimmed build have before that it no longer has, although the
-             full data still has them? An entry whose flags hunspell-sk changed may no longer
-             match the plan, and then it drops out. Any loss means the trim needs `make trim`.
-
-    check_data.py trimloss --old-dict old/trimmed.dict --old-annotations old/annotations.json \
-                           --dict data/trimmed/dictionary.dict --annotations data/annotations.json \
-                           --full-dict data/dictionary.dict
-
-And one guards the trimmed build against words hunspell-sk loses by mistake, which the
-coverage check cannot see because it asks hunspell which words exist:
+A third check guards against words hunspell-sk loses by mistake, which the coverage check
+cannot see because it asks hunspell which words exist:
 
   mustkeep   Is every word of data/must_keep.txt (the most common forms, frozen when the list
-             was written by gen_must_keep.py) in the trimmed build?
+             was written by gen_must_keep.py) in the data?
 
-    check_data.py mustkeep --dict data/trimmed/dictionary.dict --annotations data/annotations.json \
+    check_data.py mustkeep --dict data/dictionary.dict --annotations data/annotations.json \
                            --words data/must_keep.txt
 
-Exit code 1 when a threshold is exceeded, or when trimloss or mustkeep finds a loss.
+Exit code 1 when a threshold is exceeded, or when mustkeep finds a word missing.
 """
 import argparse
 import os
@@ -162,47 +144,6 @@ def cmd_coverage(a):
     return 0
 
 
-# Harper's WordId (harper-core/src/spell/word_id.rs): the spelling with typographic quotes and
-# dashes normalised, then lower-cased. Two forms with the same key are one word in Harper.
-HARPER_NORMALISE = str.maketrans({"\u2018": "'", "\u2019": "'", "\u02BC": "'", "\uFF07": "'",
-                                  "\u201C": '"', "\u201D": '"', "\uFF02": '"',
-                                  "\u2013": "-", "\u2014": "-", "\u2212": "-", "\uFF0D": "-"})
-
-# Harper keeps its words in a hashbrown HashMap (power-of-two buckets, 7/8 load), and holds
-# the curated dictionary twice (Automattic/harper#4071). At 2^20 buckets the table takes
-# 917 504 words; one word more doubles it, and Slovak's resident memory jumps from ~415 MB to
-# ~785 MB (measured 2026-11-05: 914 267 words 414.9 MB, 919 260 words 785.2 MB).
-HASHMAP_LIMIT = 917_504
-
-
-def cmd_budget(a):
-    forms = expand_all(a.dict, a.annotations)
-    words = len({f.translate(HARPER_NORMALISE).lower() for f in forms})
-    print(f"distinct forms: {len(forms):,} · words as Harper counts them: {words:,} · "
-          f"limit {a.max_words:,} (table doubles above {HASHMAP_LIMIT:,})")
-    if words > a.max_words:
-        print(f"FAIL: {words - a.max_words:,} words over the limit — lower BUDGET in the Makefile "
-              f"and re-plan (make trim)")
-        return 1
-    print(f"OK: {a.max_words - words:,} words of headroom")
-    return 0
-
-
-def cmd_trimloss(a):
-    old = expand_all(a.old_dict, a.old_annotations)
-    lost = (old - expand_all(a.dict, a.annotations)) & expand_all(a.full_dict, a.annotations)
-    if not lost:
-        print(f"trimmed build keeps all {len(old):,} forms it had that the full data still has")
-        return 0
-    print(f"LOSS: {len(lost):,} forms of the old trimmed build are missing from the new one, "
-          f"although the full data has them — re-plan the trim (make trim)")
-    for form in sorted(lost)[:a.show]:
-        print(f"   {form}")
-    if len(lost) > a.show:
-        print(f"   … and {len(lost) - a.show:,} more")
-    return 1
-
-
 def read_words(path):
     with open(path, encoding="utf-8") as f:
         return [l.strip() for l in f if l.strip() and not l.startswith("#")]
@@ -217,7 +158,7 @@ def cmd_mustkeep(a):
         return 0
     print(f"MISSING: {len(missing):,} of the {len(words):,} common words of {a.words} are not in "
           f"{a.dict}. If hunspell-sk lost them, add them to data/supplement.tsv and report them "
-          f"there; if the trim dropped them, re-plan it (make trim).")
+          f"there.")
     for w in missing[:a.show]:
         print(f"   {w}")
     if len(missing) > a.show:
@@ -229,23 +170,8 @@ def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
 
-    p = sub.add_parser("budget")
-    p.add_argument("--dict", required=True)
-    p.add_argument("--annotations", required=True)
-    p.add_argument("--max-words", type=int, default=910_000,
-                   help="fail above this many words as Harper counts them "
-                        f"(default 910 000, below the {HASHMAP_LIMIT:,} at which memory doubles)")
-
-    p = sub.add_parser("trimloss")
-    p.add_argument("--old-dict", required=True, help="the trimmed word list before the rebuild")
-    p.add_argument("--old-annotations", required=True, help="the annotations it was built with")
-    p.add_argument("--dict", required=True, help="the trimmed word list after the rebuild")
-    p.add_argument("--annotations", required=True)
-    p.add_argument("--full-dict", required=True, help="the full word list after the rebuild")
-    p.add_argument("--show", type=int, default=40, help="list at most this many lost forms")
-
     p = sub.add_parser("mustkeep")
-    p.add_argument("--dict", required=True, help="the trimmed word list")
+    p.add_argument("--dict", required=True, help="the word list")
     p.add_argument("--annotations", required=True)
     p.add_argument("--words", required=True, help="data/must_keep.txt")
     p.add_argument("--show", type=int, default=40, help="list at most this many missing words")
@@ -266,10 +192,6 @@ def main():
                            help="fail above this share of known running text left uncovered")
 
     a = ap.parse_args()
-    if a.cmd == "budget":
-        return cmd_budget(a)
-    if a.cmd == "trimloss":
-        return cmd_trimloss(a)
     if a.cmd == "mustkeep":
         return cmd_mustkeep(a)
     return cmd_precision(a) if a.cmd == "precision" else cmd_coverage(a)

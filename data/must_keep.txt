@@ -1,4 +1,4 @@
-# The most common Slovak word forms, which the trimmed data must always have
+# The most common Slovak word forms, which the data must always have
 # (scripts/check_data.py mustkeep). Written by scripts/gen_must_keep.py: the 5000 most frequent
 # forms of the OpenSubtitles list that hunspell-sk 355193c accepts, plus data/supplement.tsv.
 # 4606 forms, in order of frequency.

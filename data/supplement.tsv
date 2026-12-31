@@ -5,9 +5,8 @@
 #
 # One form per line: <form> TAB <part of speech> TAB <why>. The part of speech is one of
 # aff2annotations.POS_FLAG (noun, verb, adjective, adverb, pronoun, …). Each form becomes a
-# flag-less entry of data/dictionary.dict and always stays in the trimmed build
-# (apply_plan.py --always). Only single forms go here, not whole paradigms; a missing
-# paradigm belongs in hunspell-sk.
+# flag-less entry of data/dictionary.dict. Only single forms go here, not whole paradigms; a
+# missing paradigm belongs in hunspell-sk.
 #
 # When hunspell-sk gets the word as an entry, dic2dict.py skips the line and says so; delete
 # it then. Report every line here to hunspell-sk as well.

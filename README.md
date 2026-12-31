@@ -19,14 +19,12 @@ A guide in Slovak on installing and using Harper with Slovak is in
 |---|---|
 | `data/dictionary.dict` | word list — 802 516 entries, expanding to 2 894 157 word forms |
 | `data/annotations.json` | affix classes — 30 classes, 3 458 rules; suggestion hints (REP, MAP, KEY, TRY) |
-| `data/trimmed/dictionary.dict` | the same, trimmed to a budget of word forms (see below); the plugin does not use it |
 | `scripts/dic2dict.py` | `sk_SK.dic` → `dictionary.dict` |
 | `scripts/aff2annotations.py` | `sk_SK.aff` → `annotations.json` |
 | `scripts/gen_superlatives.py` | the `naj-` forms Harper's format cannot express |
 | `scripts/expand.py` | expand the data into word forms, without building Harper |
-| `scripts/check_data.py` | precision and coverage checks against hunspell, memory budget of the trim, losses of the trim |
-| `scripts/freq_join.py`, `plan_partial.py`, `apply_plan.py` | the trim |
-| `Makefile` | fetch the source, rebuild, trim |
+| `scripts/check_data.py` | precision and coverage checks against hunspell, common words that must not go missing |
+| `Makefile` | fetch the source, rebuild |
 
 Both data files are generated. Do not edit them by hand — fix the generator, or
 report the issue against hunspell-sk if the source data is wrong.
@@ -80,7 +78,8 @@ A scheduled workflow (`.github/workflows/sync-upstream.yml`) rebuilds the data
 every Monday against the current hunspell-sk and opens a pull request if the
 result differs. Picking up a new release of the dictionary is therefore a review
 of a generated diff, not a task anyone has to remember — and it costs the
-hunspell-sk side nothing. The workflow can also be triggered by hand from the
+hunspell-sk side nothing. The plugin embeds the data, so what a rebuild adds or removes
+reaches the module with its next release. The workflow can also be triggered by hand from the
 Actions tab.
 
 ## What the releases contain
@@ -145,101 +144,24 @@ cp data/dictionary.dict data/annotations.json path/to/harper/harper-core/
 cargo build --release
 ```
 
-## Trimming it down
+Harper's own dictionary holds every word form separately, and Slovak has 2.9 M of them, so such a
+build needs more than 1 GB of memory. The plugin stores the same list as one automaton; the
+whole module is about 10 MB. Until December 2026 it embedded a list trimmed to 900 000 forms;
+the trim and its scripts are in the history of this repository, last in `e04895d`.
 
-The plugin embeds the full word list. It stores the dictionary as an automaton, in which the
-full list takes about 0.4 MB more than the trimmed one. The trim described here is for Harper's
-own dictionary, which holds every form separately.
+## Frequency classes and words added by hand
 
-Harper keeps its dictionary in memory, and memory scales with *expanded word
-forms*. Slovak inflects heavily — 2.9 M forms out of 800 k entries, roughly 1.5 GB
-resident — which is more than an editor plugin can ask for. `make trim` therefore
-produces a smaller build under a budget of forms:
-
-```sh
-make trim FREQ_SNK=../snk_lemma.txt.bz2 FREQ_OS=../sk_full.txt \
-  FREQ_NEWS="../slk_news_2020_100K-words.txt ../slk_newscrawl_2016_100K-words.txt \
-             ../slk_wikipedia_2021_100K-words.txt" BUDGET=900000
-```
-
-The trim keeps paradigm cells, not whole entries. With `--morphology full` every
-inflection class is split into sub-classes, one per case, number and gender, each
-with its own flag, so an entry can keep the cells running text uses and drop the
-rest: plain data, nothing Harper has to support. A whole adjective costs about 50
-forms and text uses a handful of them, so the same memory holds far more words.
-Each cell is valued by how often its forms occur in subtitles, news and Wikipedia,
-and where none of them saw a form, by the lemma's frequency times the share such a
-cell usually carries. The subtitles alone hardly know place names: until 2026-12-08
-the trim dropped `Pezinku`, `Piešťanoch` and `Tatier`. Adding the news and
-Wikipedia lists, and no longer lowering the value of capitalised entries, cut the
-forms lost to the trim by 40 % on a news corpus the selection did not see, at the
-same budget and without losing a form the subtitles know. The
-flags that hold the base form's own morphology always stay with it, and so does every
-class whose forms are in the build anyway, so a kept form keeps all its readings
-(`pekného` stays both accusative and genitive). Closed classes (pronouns,
-prepositions, conjunctions, particles, numerals) are kept whole.
-Valuing forms rather than lemmas also keeps frequent words that hunspell-sk only has
-as a form of a rare entry: `tomu` is the genitive of `tomus` there, `späť` an
-imperative of `spätiť`, and a cut by lemma frequency dropped both.
-
-Measured on text that played no part in the selection (office documents and
-Slovak news), cells instead of entries halved the words the trim wrongly flags at
-the same memory. The cost is a new kind of miss: an entry is in, one of its rarer
-forms is not, and the first suggestion is then often another form of the same
-word. A larger budget reduces both, which is why it is set close to Harper's limit.
-
-`BUDGET` counts distinct word forms, which is what Harper's memory scales with.
-Harper keeps its words in a hash table that doubles above 917 504 words; resident
-memory for Slovak then jumps from about 415 MB to about 785 MB. 900 000 forms are
-about 898 000 words in Harper. `check_data.py budget` counts the words the way
-Harper does (case folded) and fails above 910 000, in `make trim`, `make retrim`
-and in CI, so a re-plan or a growing source cannot cross the line unnoticed.
-`data/trimmed/report.txt` shows how many entries are kept whole and how many in part.
-
-`data/trimmed/keep_entries.tsv` records the plan entry by entry: which entries stay,
-and of a partial one, which affix classes. Classes are named by a short hash of
-their description in `annotations.json`, so the plan survives a renumbering of the
-sub-class flags. A trim can therefore be reproduced without the frequency lists:
-`make retrim` applies the plan to the current data, and the weekly rebuild does
-exactly that. It does not re-plan, so entries hunspell-sk adds later stay out of
-the trimmed build until someone runs `make trim` with the lists again.
-
-When hunspell-sk changes an entry's flags, its classes no longer match the plan.
-`apply_plan.py` then matches the entry by its word, as long as the word has one
-such entry in the source and one in the plan. Homographs that were merged or split
-cannot be matched that way and drop out, and so do flag-less forms that hunspell-sk
-replaces with an entry and a paradigm. The weekly rebuild therefore repairs the
-result by forms (`make retrim OLD_TRIM=… OLD_ANN=…`): every form of the old trimmed
-build that the full data still has, and every word of `data/must_keep.txt`, gets
-back the entry and the affix class that produce it at the smallest cost in new
-forms, and the pull request lists what was put back. The plan itself does not
-change. The rebuild then compares the new trimmed build with the old one
-(`check_data.py trimloss`); if it still lost forms the full data has, the pull
-request says so in its title and asks for a re-plan.
-
-**For the trim, the frequency lists are a selection criterion only.** Not one word from them
-enters the data: every word still comes from hunspell-sk (or from
-`data/supplement.tsv`, see below), and the lists merely decide which of those
-entries to keep. Entry selection was filtered using the
-lemma frequency list of the prim-11.0-public-all corpus, Slovak National Corpus,
-Ľ. Štúr Institute of Linguistics, Slovak Academy of Sciences, v. v. i.,
-<https://korpus.sk>, with the OpenSubtitles frequency list
-([hermitdave/FrequencyWords](https://github.com/hermitdave/FrequencyWords);
-content CC BY-SA 4.0, code MIT) and the word lists of three Slovak samples of the
-[Leipzig Corpora Collection](https://wortschatz.uni-leipzig.de/en/download/Slovak)
-(news 2020, news crawl 2016, Wikipedia 2021; CC BY 4.0) valuing individual word forms.
-
-The plugin also orders spelling suggestions by how common a word is: among
+The plugin orders spelling suggestions by how common a word is: among
 suggestions of the same kind, "ľudia" comes before the rare "lúdia" for "ludia".
-It uses four coarse frequency classes derived from the same OpenSubtitles list,
-in [`data/frequency/classes.tsv`](data/frequency/README.md), under CC BY-SA 4.0.
+It uses four coarse frequency classes derived from the OpenSubtitles frequency list of
+[hermitdave/FrequencyWords](https://github.com/hermitdave/FrequencyWords), in
+[`data/frequency/classes.tsv`](data/frequency/README.md), under CC BY-SA 4.0.
 
 A few words hunspell-sk lacks are added by hand in
 [`data/supplement.tsv`](data/supplement.tsv), one form per line with its part of
 speech: `ten`, which hunspell-sk deleted in 961b77c, and `našom`, `našou`,
-`nášmu`, which it never had. They always stay in the trimmed build, and a line
-whose word hunspell-sk gets back is skipped with a note. Every line is reported
-to hunspell-sk as well.
+`nášmu`, which it never had. A line whose word hunspell-sk gets back is skipped
+with a note. Every line is reported to hunspell-sk as well.
 
 ## How faithful is the translation
 
@@ -250,7 +172,7 @@ below the table):
 
 | Check | Question | Current |
 |---|---|---|
-| precision | is every form we generate a word hunspell accepts? | 809 are not, 0.028 % |
+| precision | is every form we generate a word hunspell accepts? | 752 are not, 0.026 % |
 | coverage | of the running text hunspell covers, how much do we lose? | 0.05 % |
 
 Coverage is weighted by frequency on purpose: losing `už` and losing
@@ -258,13 +180,11 @@ Coverage is weighted by frequency on purpose: losing `už` and losing
 
 Because coverage asks hunspell which words exist, it cannot see a word
 hunspell-sk deletes by mistake, as happened to `ten`. `check_data.py mustkeep`
-therefore holds the trimmed build to a committed list of the 4 606 most common
-forms ([`data/must_keep.txt`](data/must_keep.txt), written by
+therefore holds the data to a committed list of the 4 606 most common forms
+([`data/must_keep.txt`](data/must_keep.txt), written by
 `scripts/gen_must_keep.py`); it runs in CI and in the weekly rebuild, whose pull
-request then says "common words missing" in its title. A common word the trim
-merely dropped is put back by the repair above, so what is left are words the full
-data does not have at all: they belong in `data/supplement.tsv` and in a report to
-hunspell-sk.
+request then says "common words missing" in its title. Such words belong in
+`data/supplement.tsv` and in a report to hunspell-sk.
 
 `unmunch` is deliberately not used as the reference. It over-generates — hunspell
 rejects some 800 k of the 3.6 M forms it emits — and under-generates at the same
@@ -275,8 +195,8 @@ correctness.
 One known gap is not ours: Harper folds case when building its dictionary, so
 when the source holds both a lower-case word and a capitalised spelling of it —
 `kde` and the acronym `KDE`, `urán` and the planet `Urán` — only one survives,
-taking every inflected form of the other with it. Of the 2 877 771 forms this
-data expands to, Harper therefore builds 2 870 065: the 7 706 it drops all have
+taking every inflected form of the other with it. Of the 2 894 157 forms this
+data expands to, Harper therefore builds 2 886 445: the 7 712 it drops all have
 a case twin in the build, and they include words as common as `už` and `kde`.
 It is tracked upstream in
 [Automattic/harper#2411](https://github.com/Automattic/harper/issues/2411).
