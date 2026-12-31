@@ -29,11 +29,6 @@ fst = "0.4.7"
 [dev-dependencies]
 harper-plugin-host = { git = "https://github.com/Dronakurl/harper", rev = "5a2f0a9956d9289b61cd75d3f4f6543cc8b91113" }
 
-[features]
-# Build with the full hunspell-sk word list (data/dictionary.dict) instead of the trimmed one
-# (data/trimmed/dictionary.dict). Which one ships is not decided yet.
-full = []
-
 [profile.release]
 opt-level = 3
 panic = "abort"

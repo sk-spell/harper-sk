@@ -17,9 +17,9 @@ A guide in Slovak on installing and using Harper with Slovak is in
 
 | Path | What it is |
 |---|---|
-| `data/dictionary.dict` | word list — 800 386 entries, expanding to 2 877 771 word forms |
+| `data/dictionary.dict` | word list — 802 516 entries, expanding to 2 894 157 word forms |
 | `data/annotations.json` | affix classes — 30 classes, 3 458 rules; suggestion hints (REP, MAP, KEY, TRY) |
-| `data/trimmed/dictionary.dict` | the same, trimmed to a budget of word forms (see below) |
+| `data/trimmed/dictionary.dict` | the same, trimmed to a budget of word forms (see below); the plugin does not use it |
 | `scripts/dic2dict.py` | `sk_SK.dic` → `dictionary.dict` |
 | `scripts/aff2annotations.py` | `sk_SK.aff` → `annotations.json` |
 | `scripts/gen_superlatives.py` | the `naj-` forms Harper's format cannot express |
@@ -146,6 +146,10 @@ cargo build --release
 ```
 
 ## Trimming it down
+
+The plugin embeds the full word list. It stores the dictionary as an automaton, in which the
+full list takes about 0.4 MB more than the trimmed one. The trim described here is for Harper's
+own dictionary, which holds every form separately.
 
 Harper keeps its dictionary in memory, and memory scales with *expanded word
 forms*. Slovak inflects heavily — 2.9 M forms out of 800 k entries, roughly 1.5 GB
