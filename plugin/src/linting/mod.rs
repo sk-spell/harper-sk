@@ -21,7 +21,7 @@ use slovak_spell_check::SlovakSpellCheck;
 use typography::{
     SlovakDash, SlovakDecimalComma, SlovakGreetingComma, SlovakNumberUnit, SlovakOrdinalSpace,
     SlovakQuotationMarks, SlovakSentenceStart, SlovakSpacing, SlovakStraightQuotes,
-    SlovakVocativeComma,
+    SlovakThousandsSpace, SlovakVocativeComma,
 };
 use vocalization::SlovakVocalization;
 use written_forms::{SlovakCommaBeforeListEnding, SlovakNumeralEnding};
@@ -94,6 +94,10 @@ pub fn new_curated_slovak(
         SlovakDecimalComma::in_language(dictionary.clone(), language),
     );
     group.add(
+        "SlovakThousandsSpace",
+        SlovakThousandsSpace::in_language(dictionary.clone(), language),
+    );
+    group.add(
         "SlovakOrdinalSpace",
         SlovakOrdinalSpace::in_language(dictionary.clone(), language),
     );
@@ -159,6 +163,7 @@ pub const RULE_GROUPS: &[(&str, &str, &[&str])] = &[
             "SlovakNumeralEnding",
             "SlovakNumberUnit",
             "SlovakDecimalComma",
+            "SlovakThousandsSpace",
             "SlovakOrdinalSpace",
         ],
     ),
@@ -209,6 +214,7 @@ pub const RULE_LABELS: &[(&str, &str)] = &[
     ("SlovakNumeralEnding", "Číslovky s koncovkou (20-tich)"),
     ("SlovakNumberUnit", "Medzera pred %, °C, € a jednotkou"),
     ("SlovakDecimalComma", "Desatinná čiarka namiesto bodky"),
+    ("SlovakThousandsSpace", "Medzera v tisícoch namiesto bodky"),
     ("SlovakOrdinalSpace", "Medzera za radovou číslovkou"),
     ("SlovakSpacing", "Medzery medzi slovami a pri interpunkcii"),
     ("SlovakQuotationMarks", "Nesprávne úvodzovky (“…”, „…”)"),

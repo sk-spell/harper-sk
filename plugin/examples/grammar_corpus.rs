@@ -9,7 +9,7 @@ use harper_sk::linting::relative_clause::SlovakCommaAfterRelativeClause;
 use harper_sk::linting::typography::{
     SlovakDash, SlovakDecimalComma, SlovakGreetingComma, SlovakNumberUnit, SlovakOrdinalSpace,
     SlovakQuotationMarks, SlovakSentenceStart, SlovakSpacing, SlovakStraightQuotes,
-    SlovakVocativeComma,
+    SlovakThousandsSpace, SlovakVocativeComma,
 };
 use harper_sk::linting::vocalization::SlovakVocalization;
 use harper_sk::linting::written_forms::{SlovakCommaBeforeListEnding, SlovakNumeralEnding};
@@ -73,6 +73,10 @@ fn main() {
         (
             "decimal_comma",
             Box::new(SlovakDecimalComma::in_language(dictionary.clone(), l)),
+        ),
+        (
+            "thousands_space",
+            Box::new(SlovakThousandsSpace::in_language(dictionary.clone(), l)),
         ),
         (
             "ordinal_space",

@@ -12,8 +12,8 @@ use harper_core::spell::Dictionary;
 use harper_core::{Document, Token, TokenKind, TokenStringExt};
 
 use crate::messages::MessageLanguage;
+use crate::morphology::GENITIVE;
 
-const GENITIVE: usize = 1;
 const ACCUSATIVE: usize = 3;
 const INSTRUMENTAL: usize = 6;
 
