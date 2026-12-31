@@ -51,7 +51,8 @@ fn data(out_dir: &Path) -> u64 {
     // The pack is the expanded dictionary in the layout of this code; another version of it
     // must not read an old pack.
     for code in [
-        "src/spell/compact_dict.rs",
+        "src/spell/automaton_dict.rs",
+        "src/spell/expand.rs",
         "src/spell/mod.rs",
         "src/morphology.rs",
         "Cargo.lock",
@@ -89,7 +90,7 @@ fn pack(out_dir: &Path, stamp: u64) {
     println!("cargo:rerun-if-changed={}", source.display());
     let dest = out_dir.join(name);
     let bytes = fs::read(&source).unwrap_or_default();
-    // A pack starts with a magic, its format and its stamp (see `CompactDictionary::to_pack`);
+    // A pack starts with a magic, its format and its stamp (see `PackBuilder::finish`);
     // one baked from other data is left out rather than rejected at run time.
     let current = bytes.len() >= 16 && bytes[8..16] == stamp.to_le_bytes();
     if !bytes.is_empty() && !current {

@@ -228,13 +228,7 @@ impl LanguagePlugin for Slovak {
     /// The forms in the Slovak dictionary, for `harper-cli words --language sk`. The user's
     /// words are not part of it.
     fn words(&mut self, offset: usize, limit: usize) -> Option<Vec<String>> {
-        let dictionary = slovak_dictionary();
-        Some(
-            dictionary
-                .spellings(offset..offset.saturating_add(limit))
-                .map(str::to_owned)
-                .collect(),
-        )
+        Some(slovak_dictionary().spellings(offset..offset.saturating_add(limit)))
     }
 
     fn detect(text: &str, english_ratio: Option<f32>) -> Option<f32> {

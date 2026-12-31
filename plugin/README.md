@@ -46,23 +46,24 @@ just release-files 0.3.0
 and `../data/annotations.json`, or the directory in `SK_DATA_DIR`. A pack is used only if it was
 baked from exactly these data and this code; otherwise the dictionary is expanded at first use.
 
-The pack holds the dictionary's tables ready to use, and the module reads them where they are
-(`CompactDictionary::from_static_pack`): nothing is built or copied when the dictionary is first
-needed. In a host that maps the compiled module from a file (`harper-ls`, `harper-cli`, the
-Sonnet plugin, all through wasmtime with its cache on disk) those pages belong to the file and
-are shared by every process that loads the module.
+The pack holds the dictionary as one automaton (`src/spell/automaton_dict.rs`): it leads from a
+form in lowercase to the capitalizations the form has and to their metadata. The forms of a word
+share their stem and their endings there, so the text of the forms is not stored anywhere, and
+the module reads the automaton where it is. In a host that maps the compiled module from a file
+(`harper-ls`, `harper-cli`, the Sonnet plugin, all through wasmtime with its cache on disk) those
+pages belong to the file and are shared by every process that loads the module.
 
-Measured on 19 December 2026 (trimmed list, 900,014 word forms, `harper-plugin-host` with a warm
-cache): the module is 56.9 MB (25.0 MB compressed); the first load compiles it in about 2.5 s
-(then cached), loading it from the cache takes about 20 ms and the first check after that about
-22 ms. The dictionary then takes 2 MB of the process's own memory, plus the spellings that were
-asked for as characters (about 2 MB after 5,000 sentences); before the pack was read in place it
-took 92 MB and the first check 0.23 s.
+Measured on 31 December 2026 (trimmed list, 902,297 word forms, `harper-plugin-host` with a warm
+cache): the module is 10.9 MB, and 9.7 MB (4.0 MB compressed) after `wasm-opt`; the first load
+compiles it in about 2.6 s (then cached), loading it from the cache takes about 5 ms and the first
+check after that about 21 ms. After 3,000 sentences the process has 34 MB in memory, 19 MB of it
+its own. With the text of every form in the pack the module was 57.1 MB and the process had 77 MB.
 
 ## Known differences from the built-in module
 
-- The dictionary is `CompactDictionary` from harper-german, which keeps the Slovak word forms in
-  about a third of the memory of `FstDictionary`, extended to read its pack in place.
+- The dictionary is an automaton of its own instead of `FstDictionary`. It gives the same answers,
+  except that the metadata of a form do not name its lemma (`derived_from`), which no Slovak rule
+  uses.
 - The morphology in the data (case, number, gender, animacy, person, imperative) is carried
   into Harper's `LanguageBits` by the plugin (`src/morphology.rs`), because the core of the
   plugin branch drops the Slavic cases.

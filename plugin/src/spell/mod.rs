@@ -1,27 +1,27 @@
 //! The Slovak dictionary and suggestion hints.
 
-pub mod compact_dict;
+pub mod automaton_dict;
+mod expand;
 pub mod frequency;
 
+use std::borrow::Cow;
 use std::sync::{Arc, LazyLock};
 
 use harper_core::spell::SuggestionHints;
 use harper_core::spell::rune::{AttributeList, parse_word_list};
 
-use compact_dict::{CompactDictionary, expand_in_blocks};
+use automaton_dict::{AutomatonDictionary, PackBuilder};
+use expand::expand_in_blocks;
 
 /// The word list (`dictionary.dict`) the plugin is built with.
 pub const WORD_LIST: &str = include_str!(env!("SK_DICT_FILE"));
 /// The affixes, properties and suggestion hints (`annotations.json`).
 pub const ANNOTATIONS: &str = include_str!(env!("SK_ANNOTATIONS_FILE"));
-/// Puts what it holds at a multiple of eight bytes.
-#[repr(C, align(8))]
-struct Aligned<T: ?Sized>(T);
-
-static ALIGNED_PACK: &Aligned<[u8]> = &Aligned(*include_bytes!(env!("SK_PACK_FILE")));
-/// The expanded dictionary baked in by `build.rs`, or empty. Aligned so that its
-/// tables are read in place ([`CompactDictionary::from_static_pack`]).
-static PACK: &[u8] = &ALIGNED_PACK.0;
+/// The dictionary pack baked in by `build.rs`, or empty.
+static PACK: &[u8] = include_bytes!(env!("SK_PACK_FILE"));
+/// Known while compiling, so that a module with a pack carries neither the word list nor the
+/// code that expands it.
+const HAS_PACK: bool = !include_bytes!(env!("SK_PACK_FILE")).is_empty();
 
 /// What a pack must have been built from to be used: the data and the code that lays it out
 /// (computed by `build.rs`).
@@ -36,35 +36,31 @@ pub fn attributes() -> AttributeList {
     AttributeList::parse(&annotations).expect("Failed to parse the Slovak annotations")
 }
 
-/// Expand the word list through the annotations.
-pub fn expand_dictionary() -> CompactDictionary {
-    let attributes = attributes();
-    let words = parse_word_list(WORD_LIST).expect("Failed to parse the Slovak word list");
-    expand_in_blocks(&attributes, &words)
-}
-
-/// The expanded dictionary, written as a pack (see `just bake-pack`).
+/// The word list expanded through the annotations, written as a pack (see `just bake-pack`).
 pub fn bake_pack() -> Vec<u8> {
-    expand_dictionary().to_pack(pack_stamp())
+    let words = parse_word_list(WORD_LIST).expect("Failed to parse the Slovak word list");
+    let mut pack = PackBuilder::default();
+    expand_in_blocks(&attributes(), &words, |entry| pack.push(entry));
+    pack.finish(pack_stamp())
 }
 
-static DICTIONARY: LazyLock<Arc<CompactDictionary>> = LazyLock::new(|| {
-    let dictionary = if PACK.is_empty() {
-        None
+static DICTIONARY: LazyLock<Arc<AutomatonDictionary>> = LazyLock::new(|| {
+    let pack = if HAS_PACK {
+        Cow::Borrowed(PACK)
     } else {
-        CompactDictionary::from_static_pack(PACK, pack_stamp()).ok()
+        Cow::Owned(bake_pack())
     };
-    Arc::new(dictionary.unwrap_or_else(expand_dictionary))
+    Arc::new(AutomatonDictionary::from_pack(pack, pack_stamp()).expect("a pack of this build"))
 });
 
 /// The Slovak dictionary, built once.
-pub fn slovak_dictionary() -> Arc<CompactDictionary> {
+pub fn slovak_dictionary() -> Arc<AutomatonDictionary> {
     Arc::clone(&DICTIONARY)
 }
 
 /// Whether the dictionary comes from a baked pack rather than from expanding the word list.
 pub fn has_pack() -> bool {
-    !PACK.is_empty()
+    HAS_PACK
 }
 
 static HINTS: LazyLock<SuggestionHints> = LazyLock::new(|| {
