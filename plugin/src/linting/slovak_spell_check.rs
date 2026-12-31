@@ -272,7 +272,7 @@ fn looks_foreign(word: &[char]) -> bool {
 }
 
 /// The lowercase letter without its Slovak diacritic ("Ž" → 'z', "ô" → 'o').
-fn base_letter(c: char) -> char {
+pub(crate) fn base_letter(c: char) -> char {
     let lower = c.to_lowercase().next().unwrap_or(c);
     match lower {
         'á' | 'ä' => 'a',
@@ -535,42 +535,58 @@ fn is_abbreviation_before_its_stop(source: &[char], span: Span<char>) -> bool {
             .is_some_and(is_abbreviation)
 }
 
+/// Calls `f` with every word of `document`: where it is, whether it starts its sentence, and
+/// whether the spell check accepts it. The spell check and the plugin's answer to "which words
+/// do you not know" both go through here, so they cannot disagree.
+pub(crate) fn for_each_word(
+    document: &Document,
+    dictionary: &impl Dictionary,
+    mut f: impl FnMut(Span<char>, bool, bool),
+) {
+    for paragraph in document.iter_paragraphs() {
+        for sentence in paragraph.iter_sentences() {
+            for (position, word) in sentence.iter_words().enumerate() {
+                let word_chars = document.get_span_content(&word.span);
+                let known = is_designation_with_digits(word_chars)
+                    || is_spelled_correctly(dictionary, word_chars)
+                    || is_abbreviation(word_chars)
+                    || is_abbreviation_before_its_stop(document.get_source(), word.span)
+                    || is_suffix_after_sign(dictionary, document.get_source(), word.span);
+                f(word.span, position == 0, known);
+            }
+        }
+    }
+}
+
 impl<T: Dictionary> Linter for SlovakSpellCheck<T> {
     fn lint(&mut self, document: &Document) -> Vec<Lint> {
         let mut lints = Vec::new();
 
-        for paragraph in document.iter_paragraphs() {
-            for sentence in paragraph.iter_sentences() {
-                for (position, word) in sentence.iter_words().enumerate() {
-                    let word_chars = document.get_span_content(&word.span);
-
-                    if is_designation_with_digits(word_chars)
-                        || is_spelled_correctly(&self.dictionary, word_chars)
-                        || is_abbreviation(word_chars)
-                        || is_abbreviation_before_its_stop(document.get_source(), word.span)
-                        || is_suffix_after_sign(&self.dictionary, document.get_source(), word.span)
-                    {
-                        continue;
-                    }
-
-                    let suggestions = self.get_suggestions_at(word_chars, position == 0);
-                    let word_str: String = word_chars.iter().collect();
-
-                    let message = self.message(&word_str, &suggestions);
-
-                    lints.push(Lint {
-                        span: word.span,
-                        lint_kind: LintKind::Spelling,
-                        suggestions: suggestions
-                            .into_iter()
-                            .map(Suggestion::ReplaceWith)
-                            .collect(),
-                        priority: 20,
-                        message,
-                    });
+        for_each_word(
+            document,
+            &self.dictionary,
+            |span, starts_sentence, known| {
+                if known {
+                    return;
                 }
-            }
-        }
+                let word_chars = document.get_span_content(&span);
+                let suggestions = self.get_suggestions_at(word_chars, starts_sentence);
+                let word_str: String = word_chars.iter().collect();
+
+                let message = self.message(&word_str, &suggestions);
+
+                lints.push(Lint {
+                    span,
+                    lint_kind: LintKind::Spelling,
+                    suggestions: suggestions
+                        .into_iter()
+                        .map(Suggestion::ReplaceWith)
+                        .collect(),
+                    priority: 20,
+                    message,
+                });
+            },
+        );
 
         lints
     }
