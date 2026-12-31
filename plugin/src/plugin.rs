@@ -21,7 +21,7 @@ use crate::spell::slovak_dictionary;
 
 /// The `harper-core` this plugin is built against. A test checks it against `Cargo.lock`, so it
 /// cannot fall behind the pinned core again (it said 3.3.0 on 3.4.0).
-const HARPER_CORE_VERSION: &str = "3.4.0";
+const HARPER_CORE_VERSION: &str = "3.5.0";
 
 pub struct Slovak {
     base: Arc<dyn Dictionary>,
