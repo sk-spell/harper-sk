@@ -88,7 +88,10 @@ pub fn new_curated_slovak(
         "SlovakOrdinalSpace",
         SlovakOrdinalSpace::in_language(dictionary.clone(), language),
     );
-    group.add("SlovakDash", SlovakDash::in_language(language));
+    group.add(
+        "SlovakDash",
+        SlovakDash::in_language(dictionary.clone(), language),
+    );
     group.add(
         "SlovakGreetingComma",
         SlovakGreetingComma::in_language(language),

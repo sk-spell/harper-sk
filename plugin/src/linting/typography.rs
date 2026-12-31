@@ -37,8 +37,9 @@
 //!   (uses the morphology of sk-spell/harper-sk#31).
 //! - `SlovakDash`: a hyphen with a space on both sides, where Slovak writes a dash:
 //!   `Praha - Brno` → `Praha – Brno` (Pravidlá slovenského pravopisu, VIII.1 item 2 note,
-//!   VIII.2.8 item 16 and note 2). A hyphen without spaces (`Poprad-Tatry`, `1980-1990`) is left
-//!   alone: it is right in compound names and cannot be told apart from a range without meaning.
+//!   VIII.2.8 item 16 and note 2). A hyphen without spaces (`Poprad-Tatry`, `10-15`) is
+//!   left alone: it is right in compound names and cannot be told apart from a range without
+//!   meaning. A range of years can: `1980-1990` → `1980 – 1990` (item 16a, sk-spell/harper-sk#145).
 //!   Between two numbers (`10 - 4`) it suggests both the dash of a range and the minus sign.
 
 use harper_core::linting::{Lint, LintKind, Linter, Suggestion};
@@ -1437,14 +1438,61 @@ impl<T: Dictionary> Linter for SlovakVocativeComma<T> {
     }
 }
 
-pub struct SlovakDash {
+pub struct SlovakDash<T: Dictionary> {
+    dictionary: T,
     language: MessageLanguage,
 }
 
-impl SlovakDash {
-    pub fn in_language(language: MessageLanguage) -> Self {
-        Self { language }
+impl<T: Dictionary> SlovakDash<T> {
+    pub fn in_language(dictionary: T, language: MessageLanguage) -> Self {
+        Self {
+            dictionary,
+            language,
+        }
     }
+
+    fn range_message(&self, fixed: &str) -> String {
+        match self.language {
+            MessageLanguage::Slovak => {
+                format!("V rozsahu sa píše pomlčka s medzerami, nie spojovník: „{fixed}“.")
+            }
+            MessageLanguage::English => {
+                format!("Slovak writes a range with a dash and spaces, not a hyphen: “{fixed}”.")
+            }
+        }
+    }
+}
+
+/// A range of years with the hyphen at `hyphen`, `1990-1992`: two numbers from 1000 to 2099, the
+/// second one greater. Other numbers with a hyphen are too often a code, a score or a telephone
+/// number, and a longer chain (`EN 1992-1-1`, `2025-2026-12`), a path or a file name is not a range.
+fn year_range(source: &[char], hyphen: usize) -> Option<Span<char>> {
+    let (start, end) = (hyphen.checked_sub(4)?, hyphen + 5);
+    let year = |digits: &[char]| -> Option<u32> {
+        let text: String = digits.iter().collect();
+        text.parse().ok().filter(|y| (1000..2100).contains(y))
+    };
+    if year(source.get(start..hyphen)?)? >= year(source.get(hyphen + 1..end)?)? {
+        return None;
+    }
+    let before = start.checked_sub(1).map(|b| source[b]);
+    let further = start.checked_sub(2).map(|b| source[b]);
+    let starts = match before {
+        None => true,
+        // `r.1948-1960`, but not `12.1948-1960`.
+        Some('.') => further.is_some_and(char::is_alphabetic),
+        // `02 1234-1567`
+        Some(c) if is_space(c) => !further.is_some_and(|c| c.is_ascii_digit()),
+        Some(c) => c.is_whitespace() || "([„“\"'‚".contains(c),
+    };
+    let next = source.get(end);
+    let ends = match next {
+        None => true,
+        // `2014-2020.pdf`, `1200-1500,50`
+        Some('.' | ',') => !source.get(end + 1).is_some_and(|c| c.is_alphanumeric()),
+        Some(c) => c.is_whitespace() || ";:!?)]“”\"'…".contains(*c),
+    };
+    (starts && ends).then_some(Span::new(start, end))
 }
 
 /// Can `c` end the text before a dash: a word, a number, or a closing mark after one?
@@ -1457,12 +1505,30 @@ fn may_follow_dash(c: char) -> bool {
     c.is_alphanumeric() || matches!(c, '(' | '„' | '"' | '§')
 }
 
-impl Linter for SlovakDash {
+impl<T: Dictionary> Linter for SlovakDash<T> {
     fn lint(&mut self, document: &Document) -> Vec<Lint> {
         let source = document.get_source();
         let mut lints = Vec::new();
+        let mut foreign = None;
 
         for i in 2..source.len().saturating_sub(2) {
+            if source[i] == '-'
+                && let Some(span) = year_range(source, i)
+            {
+                let foreign =
+                    foreign.get_or_insert_with(|| foreign_sentences(&self.dictionary, document));
+                if !foreign.iter().any(|s| s.start <= i && i < s.end) {
+                    let (from, to) = (&source[span.start..i], &source[i + 1..span.end]);
+                    let fixed: String = from.iter().chain(&[' ', '–', ' ']).chain(to).collect();
+                    lints.push(lint(
+                        span,
+                        LintKind::Formatting,
+                        self.range_message(&fixed),
+                        replace(&fixed),
+                    ));
+                }
+                continue;
+            }
             // `slovo - slovo`: one space on each side, text on the same line before and after.
             // A hyphen at the start of a line (a list item), with a space on one side only (a
             // heading `LONDÝN -`) or next to another hyphen (`--`, `- -`) is something else.
@@ -1510,8 +1576,8 @@ impl Linter for SlovakDash {
 
     fn description(&self) -> &str {
         self.language.pick(
-            "Hľadá spojovník s medzerami, napríklad Praha - Brno, kde sa píše pomlčka.",
-            "Checks for a hyphen with spaces, as in Praha - Brno, where Slovak writes a dash",
+            "Hľadá spojovník s medzerami, napríklad Praha - Brno, a v rozsahu rokov 1990-1992, kde sa píše pomlčka.",
+            "Checks for a hyphen with spaces, as in Praha - Brno, and in a range of years, 1990-1992, where Slovak writes a dash",
         )
     }
 }
@@ -1551,7 +1617,7 @@ mod tests {
 
     #[test]
     fn hyphen_with_spaces_becomes_a_dash() {
-        let mut r = SlovakDash::in_language(SK);
+        let mut r = SlovakDash::in_language(slovak_dictionary(), SK);
         assert_eq!(
             run(&mut r, "Vlak ide na trase Košice - Žilina - Praha."),
             vec![pair("-", "–"), pair("-", "–")]
@@ -1569,9 +1635,35 @@ mod tests {
     }
 
     #[test]
+    fn range_of_years() {
+        let mut r = SlovakDash::in_language(slovak_dictionary(), SK);
+        for (text, written, fixed) in [
+            ("Žil tam v rokoch 1990-1992.", "1990-1992", "1990 – 1992"),
+            ("Maliar (1838-1883) tam žil.", "1838-1883", "1838 – 1883"),
+            ("Eurofondy 2014-2020, vraj.", "2014-2020", "2014 – 2020"),
+            ("Bol tam v r.1948-1960.", "1948-1960", "1948 – 1960"),
+            ("1405-1408", "1405-1408", "1405 – 1408"),
+        ] {
+            assert_eq!(run(&mut r, text), vec![pair(written, fixed)], "{text}");
+        }
+        for text in [
+            "Žil tam v rokoch 1990 – 1992 a 1995–1997.",
+            "Norma EN 1992-1-1 a kód 2025-2026-12.",
+            "Zmluva OFZ-1234-2026 a 1234/2015-2026.",
+            "Súbor sprava_2014-2020 a plan 2014-2020.pdf.",
+            "Volajte 02 1234-1567 alebo 5555-6666.",
+            "Skóre 10-15 a sezóna 2006-07.",
+            "Dátum 12.1948-1960 a rok 1992-1990.",
+            "The programme for the years 2014-2020 is over.",
+        ] {
+            assert_eq!(run(&mut r, text), vec![], "{text}");
+        }
+    }
+
+    #[test]
     fn hyphen_between_numbers_may_also_be_a_minus() {
         let dictionary = slovak_dictionary();
-        let mut r = SlovakDash::in_language(SK);
+        let mut r = SlovakDash::in_language(slovak_dictionary(), SK);
         for (text, flagged) in [("10 - 4 = 6.", 3), ("Cena je 10 - 15 eur.", 11)] {
             let document = Document::new(text, &PlainSlovak, &*dictionary);
             let lints = r.lint(&document);
@@ -1608,7 +1700,7 @@ mod tests {
                 "the second is the minus sign “−”",
             ),
         ] {
-            let lints = SlovakDash::in_language(language).lint(&document);
+            let lints = SlovakDash::in_language(slovak_dictionary(), language).lint(&document);
             assert_eq!(lints[0].suggestions, vec![replace("–"), replace("−")]);
             let message = &lints[0].message;
             assert!(message.contains(first), "{message}");
@@ -1618,9 +1710,9 @@ mod tests {
 
     #[test]
     fn hyphen_that_is_not_a_dash_is_left_alone() {
-        let mut r = SlovakDash::in_language(SK);
+        let mut r = SlovakDash::in_language(slovak_dictionary(), SK);
         for text in [
-            "Stanica Štrba-Tatry a roky 1990-1995.",
+            "Stanica Štrba-Tatry a rozsah 10-15.",
             "Nákup:\n- chlieb\n- mlieko",
             "  - odrážka v zozname",
             "SPRÁVY -\nDnes sa nič nestalo.",
