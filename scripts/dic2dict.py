@@ -29,9 +29,7 @@ The part-of-speech flags must match the `properties` block in annotations.json
 (see aff2annotations.POS_FLAG). The first output line is the entry count, which
 is a hunspell convention Harper also expects.
 
-Optional coverage trimming: --keep-stems <file with lemmas> or --limit N.
-
-Usage: dic2dict.py <sk_SK.dic> [-o dictionary.dict] [--keep-stems f] [--limit N]
+Usage: dic2dict.py <sk_SK.dic> [-o dictionary.dict] [--limit N]
                    [--morphology none|verbs|full --aff sk_SK.aff]
 
 With --morphology, each affix flag is replaced by the flags of its sub-classes
@@ -110,7 +108,6 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('dic')
     ap.add_argument('-o', '--out', default='dictionary.dict')
-    ap.add_argument('--keep-stems', help='file listing the lemmas to keep (trimmed build)')
     ap.add_argument('--extra-entries', action='append', default=[],
                     help='extra flag-less entries as <form>TAB<pos>[TAB<note>], may be given '
                          'more than once: superlatives from gen_superlatives.py (Harper cannot '
@@ -134,20 +131,12 @@ def main():
         affixes, _ = aff2annotations.parse_aff(a.aff)
         _, split_map = aff2annotations.split_for_morphology(affixes, a.morphology)
 
-    keep = None
-    if a.keep_stems:
-        with open(a.keep_stems, encoding='utf-8') as f:
-            keep = {l.strip() for l in f if l.strip()}
-
     stats = Counter()
     out = []
     stems = set()
     for i, (stem, flags, pos, cases) in enumerate(parse_dic(a.dic, with_cases=True)):
         if a.limit and i >= a.limit:
             break
-        if keep is not None and stem not in keep:
-            stats['skipped_by_keep'] += 1
-            continue
         if not stem:
             continue
         stems.add(stem)
@@ -170,9 +159,6 @@ def main():
                 stats['extra_already_in_source'] += 1
                 print(f"note: {path}: '{form}' is now an entry of the source — "
                       f"the line can go", file=sys.stderr)
-                continue
-            if keep is not None and form not in keep:
-                stats['extra_skipped_by_keep'] += 1
                 continue
             pos_flag = '' if a.no_pos else POS_FLAG.get(pos, '')
             if pos and pos not in POS_FLAG:

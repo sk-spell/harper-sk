@@ -31,12 +31,12 @@ substitute: Harper would cross-multiply `naj-` with the entire declension and ac
 `najpekný`, `najpekného`… which are not words.
 
 So the superlatives are materialised here: every form produced by a rule whose continuation
-flag contains `F` gets `naj` and `najne` variants, emitted as flag-less entries. They cost one
-word form each, so the frequency cut (`plan_partial.py`) can price them individually and keep the
-common ones (`najlepší`, `najväčšia`) while dropping the long tail.
+flag contains `F` gets `naj` and `najne` variants, emitted as flag-less entries.
 
-Verified against the source: `hunspell -d sk_SK -l` accepts `najčastejšie`, `najkrajší`,
-`najnekrajší` and `najnečastejšie`, i.e. both prefixes are genuinely licensed.
+Verified against the source: `hunspell -d sk_SK -l` accepts `najčastejšie` and `najnečastejšie`,
+i.e. both prefixes are genuinely licensed. It accepts `najkrajší` and `najnekrajší` only up to
+hunspell 1.7.3: later versions enforce CIRCUMFIX, which rejects the prefix on entries that are
+comparatives already (sk-spell/hunspell-sk#86).
 
 Usage:
     gen_superlatives.py sk_SK.aff sk_SK.dic -o superlatives.tsv

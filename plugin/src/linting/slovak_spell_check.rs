@@ -857,7 +857,7 @@ mod tests {
         assert_eq!(flagged_words("Je to modro-ný."), ["ný"]);
     }
 
-    /// `data/trimmed/` had "editovateľný" without its declension (#143).
+    /// The trimmed word list the module had before had "editovateľný" without its declension (#143).
     #[test]
     fn a_rare_adjective_is_known_in_every_case() {
         let text = "Editovateľný text, editovateľná tabuľka, editovateľné pole. \

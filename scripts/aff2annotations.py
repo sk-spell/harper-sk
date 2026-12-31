@@ -347,8 +347,8 @@ def base_morphology(flag, scope):
 # the declension patterns of Slovak: they depend on the class (gender, animacy), the number
 # and the ending the rule adds, never on single words. A sub-class gets the union over its
 # rules, which can over-state a case for some of its words ("duba" as D); a grammar rule
-# then misses an error rather than flagging a correct form. The class description (its
-# code in the trim plan) keeps the cases hunspell-sk gave, so the trim does not change.
+# then misses an error rather than flagging a correct form. The class description keeps the
+# cases hunspell-sk gave.
 
 def _syncretic_noun(flag, gender, animacy, number, cases, ending):
     out = set(cases)
@@ -510,7 +510,7 @@ def split_for_morphology(affixes, scope):
             sub = chr(next_flag)
             next_flag += 1
             label = ', '.join(f"{k}: {v}" for k, v in _flatten(morph))
-            # The label keeps hunspell-sk's cases: it names the class in the trim plan.
+            # The label keeps hunspell-sk's cases.
             new[sub] = dict(a, rules=rules,
                             comment=f"sk affix class {flag} — {label}",
                             morphology=syncretic_morphology(flag, morph, rules))
@@ -627,7 +627,9 @@ def main():
     # do the affix flags and the POS flags collide?
     clash = set(affixes) & set(POS_FLAG.values())
     if clash:
-        print(f"⚠️  affix×POS flag COLLISION: {sorted(clash)} — adjust POS_FLAG!", file=sys.stderr)
+        # Every word of that part of speech would get the affix as well, so write nothing.
+        sys.exit(f"{a.aff}: affix flags {sorted(clash)} are part-of-speech flags here — "
+                 f"change them in POS_FLAG, here and in dic2dict.py")
 
     suggestions = None if a.no_suggestions else parse_suggestion_hints(a.aff)
     ann = build_annotations(affixes, a.source_rev, suggestions,

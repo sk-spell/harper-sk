@@ -26,9 +26,10 @@ of its own.
 Frequency lists used for selection — acknowledgement
 ----------------------------------------------------
 
-The trimmed build (data/trimmed/) keeps a subset of the entries. Entry
-selection was filtered using the lemma frequency list of the
-prim-11.0-public-all corpus, Slovak National Corpus, Ľ. Štúr Institute of
+Until December 2026 this repository also had a trimmed build (data/trimmed/),
+which kept a subset of the entries, and the plugin embedded it up to release
+plugin-v0.5.0. Entry selection was filtered using the lemma frequency list of
+the prim-11.0-public-all corpus, Slovak National Corpus, Ľ. Štúr Institute of
 Linguistics, Slovak Academy of Sciences, v. v. i. <https://korpus.sk>, with
 the OpenSubtitles frequency list (hermitdave/FrequencyWords; content
 CC BY-SA 4.0, code MIT) and the word lists of the Leipzig Corpora Collection
@@ -37,11 +38,9 @@ samples slk_news_2020_100K, slk_newscrawl_2016_100K and slk_wikipedia_2021_100K
 at the Leipzig Corpora Collection: From 100 to 200 Languages, LREC 2012; CC BY 4.0
 <https://wortschatz.uni-leipzig.de/en/download>) as secondary sources.
 
-For the trim, those lists are a selection criterion only: no word and no
-frequency figure from them is contained in data/dictionary.dict,
-data/annotations.json or data/trimmed/. Every word comes from hunspell-sk,
-except the few forms added by hand in data/supplement.tsv.
-The lists themselves are not redistributed here.
+Those lists were a selection criterion only: no word and no frequency figure
+from them was contained in the trimmed build. The data in this repository are
+not selected by frequency any more.
 
 
 Frequency classes — Creative Commons Attribution-ShareAlike 4.0
@@ -63,7 +62,7 @@ licensed under CC BY-SA 4.0; see data/frequency/README.md.
 
 This file lists the about 4,600 most frequent forms of the same OpenSubtitles
 list that hunspell-sk accepts (written by scripts/gen_must_keep.py), which a
-check (scripts/check_data.py mustkeep) requires the trimmed build to contain.
+check (scripts/check_data.py mustkeep) requires the data to contain.
 It is derived from that list and licensed under CC BY-SA 4.0 as well. It is not
 compiled into the plugin.
 
@@ -84,10 +83,8 @@ Generator and build tooling — Apache License 2.0
     scripts/gen_superlatives.py
     scripts/expand.py
     scripts/check_data.py
-    scripts/freq_join.py
-    scripts/plan_partial.py
-    scripts/apply_plan.py
     scripts/freq_classes.py
+    scripts/gen_must_keep.py
     Makefile
 
 Copyright 2026 Branislav Klocok.

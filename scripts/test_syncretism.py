@@ -51,7 +51,7 @@ class Syncretism(unittest.TestCase):
         new = split("B", [rule("u", "dative")])
         sub = [v for k, v in new.items() if v.get("morphology")][0]
         self.assertEqual(cases(sub["morphology"]), {"Genitive", "Dative", "Locative"})
-        # The description, which names the class in the trim plan, keeps hunspell-sk's case.
+        # The description keeps hunspell-sk's case.
         self.assertIn("case: Dative,", sub["comment"])
         self.assertNotIn("Genitive", sub["comment"])
 

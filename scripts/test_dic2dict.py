@@ -15,7 +15,8 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
-"""Tests for the extra entries of dic2dict.py (superlatives, data/supplement.tsv).
+"""Tests for the extra entries of dic2dict.py (superlatives, data/supplement.tsv) and for the
+part-of-speech flags both scripts share.
 
     python3 -m unittest discover -s scripts -p 'test_*.py'
 """
@@ -27,6 +28,8 @@ import unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import aff2annotations  # noqa: E402
+import dic2dict  # noqa: E402
 from dic2dict import read_extra_entries  # noqa: E402
 
 
@@ -64,6 +67,22 @@ class ExtraEntries(unittest.TestCase):
                               os.path.join(self.dir.name, "o"), "--extra-entries", sup],
                              capture_output=True, text=True)
         self.assertNotEqual(res.returncode, 0)
+
+
+class PartOfSpeechFlags(unittest.TestCase):
+    def test_both_scripts_use_the_same_flags(self):
+        self.assertEqual(aff2annotations.POS_FLAG, dic2dict.POS_FLAG)
+
+    def test_an_affix_with_a_part_of_speech_flag_fails(self):
+        with tempfile.TemporaryDirectory() as d:
+            for flag, ok in (("x", True), (aff2annotations.POS_FLAG["adverb"], False)):
+                aff, out = os.path.join(d, "sk.aff"), os.path.join(d, f"{flag}.json")
+                with open(aff, "w", encoding="utf-8") as f:
+                    f.write(f"SET UTF-8\n\nPFX {flag} Y 1\nPFX {flag}   0   naj   .\n")
+                res = subprocess.run([sys.executable, os.path.join(HERE, "aff2annotations.py"),
+                                      aff, "-o", out], capture_output=True, text=True)
+                self.assertEqual(res.returncode == 0, ok, res.stderr)
+                self.assertEqual(os.path.exists(out), ok)
 
 
 if __name__ == "__main__":

@@ -23,7 +23,7 @@
 `check_data.py coverage` asks hunspell which words exist, so a word hunspell-sk deletes by
 mistake leaves the data without a trace: `ten` went missing that way in 961b77c. The list this
 script writes is frozen when it is committed, and `check_data.py mustkeep` then holds the
-trimmed build to it whatever hunspell-sk does later.
+data to it whatever hunspell-sk does later.
 
 The words are the N most frequent forms of the OpenSubtitles list that hunspell-sk accepts,
 which leaves out names, English, text without diacritics and most slang, plus the forms of
@@ -43,7 +43,7 @@ from check_data import hunspell_rejects, read_freq  # noqa: E402
 from dic2dict import read_extra_entries  # noqa: E402
 
 HEADER = """\
-# The most common Slovak word forms, which the trimmed data must always have
+# The most common Slovak word forms, which the data must always have
 # (scripts/check_data.py mustkeep). Written by scripts/gen_must_keep.py: the {top} most frequent
 # forms of the OpenSubtitles list that hunspell-sk {rev} accepts, plus data/supplement.tsv.
 # {count} forms, in order of frequency.

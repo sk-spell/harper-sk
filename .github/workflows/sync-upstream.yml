@@ -21,19 +21,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # The trimmed build is rebuilt from the committed plan, which names entries by their affix
-      # classes. Keep the current one: the rebuild puts back the forms of it that an entry
-      # hunspell-sk changed would drop, and the checks below tell whether anything was lost.
-      - name: Keep the current trimmed build
-        run: |
-          mkdir -p old
-          cp data/trimmed/dictionary.dict data/annotations.json old/
-
       - name: Fetch hunspell-sk and rebuild
         run: |
           make fetch
-          make clean build retrim OLD_TRIM=old/dictionary.dict OLD_ANN=old/annotations.json \
-            REPAIRS=repairs.txt
+          make clean build
 
       # The data-quality workflow does not run on a pull request opened by this bot until
       # someone approves it, so the rebuild checks itself before it proposes anything.
@@ -53,24 +44,12 @@ jobs:
             echo '```'
           } 2>&1 | tee checks.md
 
-      - name: Check that the trimmed build lost nothing
-        run: |
-          if python3 scripts/check_data.py trimloss \
-               --old-dict old/dictionary.dict --old-annotations old/annotations.json \
-               --dict data/trimmed/dictionary.dict --annotations data/annotations.json \
-               --full-dict data/dictionary.dict > trimloss.txt 2>&1; then
-            echo "TRIMLOSS=" >> "$GITHUB_ENV"
-          else
-            echo "TRIMLOSS=1" >> "$GITHUB_ENV"
-          fi
-          cat trimloss.txt
-
       # hunspell-sk can delete a common word by mistake (`ten`, 961b77c); the coverage check
       # asks hunspell and cannot see it.
       - name: Check that no common word went missing
         run: |
           if python3 scripts/check_data.py mustkeep \
-               --dict data/trimmed/dictionary.dict --annotations data/annotations.json \
+               --dict data/dictionary.dict --annotations data/annotations.json \
                --words data/must_keep.txt > mustkeep.txt 2>&1; then
             echo "MUSTKEEP=" >> "$GITHUB_ENV"
           else
@@ -96,45 +75,15 @@ jobs:
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           TITLE="Rebuild data from hunspell-sk ${REV}"
-          TRIM_NOTE=""
-          if [ -n "$TRIMLOSS" ]; then
-            TITLE="${TITLE} (trim needs a re-plan)"
-            TRIM_NOTE="**Do not merge as it is: the trimmed build lost word forms.** Some entries
-          hunspell-sk changed no longer match the trim plan, so they dropped out of
-          \`data/trimmed/\`. Run \`make trim\` against this revision with the frequency
-          lists and open a pull request with the new plan that replaces this one. Do not push
-          to this branch: the next weekly run force-pushes it again.
-
-          \`\`\`
-          $(cat trimloss.txt)
-          \`\`\`
-
-          "
-          fi
-
+          NOTE=""
           if [ -n "$MUSTKEEP" ]; then
             TITLE="${TITLE} (common words missing)"
-            TRIM_NOTE="${TRIM_NOTE}**Do not merge as it is: common words are missing.** If
+            NOTE="**Do not merge as it is: common words are missing.** If
           hunspell-sk lost them, add them to \`data/supplement.tsv\` in a pull request of your
-          own and report them to hunspell-sk; if the trim dropped them, re-plan it
-          (\`make trim\`).
+          own and report them to hunspell-sk.
 
           \`\`\`
           $(cat mustkeep.txt)
-          \`\`\`
-
-          "
-          fi
-
-          REPAIR_NOTE=""
-          if ! grep -q '^repair: 0 forms' repairs.txt; then
-            REPAIR_NOTE="**The trimmed build was repaired by forms.** Entries hunspell-sk changed
-          no longer match the trim plan; the rebuild kept the forms the old trimmed build had by
-          putting back the paradigm cells that produce them. The plan itself is unchanged, so
-          re-plan the trim (\`make trim\`) with a larger hunspell-sk release.
-
-          \`\`\`
-          $(cat repairs.txt)
           \`\`\`
 
           "
@@ -148,13 +97,11 @@ jobs:
           gh pr create \
             --title "$TITLE" \
             --body "$(cat <<EOF
-          ${TRIM_NOTE}${REPAIR_NOTE}Automated rebuild: \`sk-spell/hunspell-sk\` moved to \`${REV}\`, and
+          ${NOTE}Automated rebuild: \`sk-spell/hunspell-sk\` moved to \`${REV}\`, and
           regenerating the data produces a different result.
 
-          The trimmed build is rebuilt from the committed selection
-          (\`data/trimmed/keep_entries.tsv\`), so entries hunspell-sk adds are not in it
-          until the trim is re-planned with \`make trim\`. A pull request that
-          deletes \`data/trimmed/\` is a bug in this workflow — do not merge it.
+          The plugin embeds this data, so the next release of the module has every entry
+          hunspell-sk added and lacks every entry it removed.
 
           Checks against hunspell, run by this workflow:
 
