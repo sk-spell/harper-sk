@@ -15,6 +15,10 @@
 //!   paragraph is left alone.
 //! - `SlovakStraightQuotes`: straight quotation marks `"…"` for Slovak `„…“`. Off by default,
 //!   because code and technical text use them on purpose (sk-spell/harper-sk#55).
+//! - `SlovakQuotationMarks`: a pair of quotation marks that is not Slovak: `“áno”`, `„áno”`,
+//!   `„áno"`, `"áno“` → `„áno“` (Pravidlá slovenského pravopisu, VIII.2.7;
+//!   sk-spell/harper-sk#145). Only a whole pair inside one paragraph; two straight marks are left
+//!   to `SlovakStraightQuotes`.
 //! - `SlovakNumberUnit`: a number written together with `%`, `°C`, a unit, a currency or after
 //!   `§`: `11%` → `11 %`, `12°C` → `12 °C`, `500MHz` → `500 MHz`, `100€` → `100 €`, `§12` →
 //!   `§ 12` (sk-spell/harper-sk#56, #145). The space belongs there also when the number and the sign stand for
@@ -574,6 +578,138 @@ impl Linter for SlovakStraightQuotes {
         self.language.pick(
             "Hľadá rovné úvodzovky namiesto slovenských „…“.",
             "Checks for straight quotation marks instead of Slovak ones",
+        )
+    }
+}
+
+/// Where a quotation mark stands in the text.
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum QuoteSide {
+    Opening,
+    Closing,
+    /// `slovo"slovo`, a mark between two spaces: it cannot be told.
+    Unclear,
+}
+
+fn quote_side(source: &[char], i: usize) -> QuoteSide {
+    let before = i.checked_sub(1).map(|j| source[j]);
+    let after = source.get(i + 1).copied();
+    let opening = before.is_none_or(|c| c.is_whitespace() || "([{–—-/‚'>".contains(c))
+        && after.is_some_and(|c| !c.is_whitespace());
+    let closing = before.is_some_and(|c| !c.is_whitespace())
+        && after.is_none_or(|c| c.is_whitespace() || ".,;:!?)]}…–—-/'‘<".contains(c));
+    match (opening, closing) {
+        (true, false) => QuoteSide::Opening,
+        (false, true) => QuoteSide::Closing,
+        _ => QuoteSide::Unclear,
+    }
+}
+
+pub struct SlovakQuotationMarks<T: Dictionary> {
+    dictionary: T,
+    language: MessageLanguage,
+}
+
+impl<T: Dictionary> SlovakQuotationMarks<T> {
+    pub fn in_language(dictionary: T, language: MessageLanguage) -> Self {
+        Self {
+            dictionary,
+            language,
+        }
+    }
+
+    /// The pairs of quotation marks in `span`, as the positions of the two marks.
+    fn pairs(source: &[char], span: Span<char>) -> Vec<(usize, usize)> {
+        let marks: Vec<(usize, QuoteSide)> = (span.start..span.end)
+            .filter(|&i| matches!(source[i], '„' | '“' | '”' | '"'))
+            .map(|i| (i, quote_side(source, i)))
+            .collect();
+        let mut pairs = Vec::new();
+        let mut open: Option<usize> = None;
+        for (k, &(i, side)) in marks.iter().enumerate() {
+            match (side, open) {
+                (QuoteSide::Opening, None) => open = Some(i),
+                (QuoteSide::Closing, Some(start)) => {
+                    // `„Kúpil 24" monitor“`: inches inside the quoted words.
+                    if source[i] == '"'
+                        && source[start] != '"'
+                        && source[i - 1].is_ascii_digit()
+                        && marks
+                            .get(k + 1)
+                            .is_some_and(|(_, next)| *next == QuoteSide::Closing)
+                    {
+                        continue;
+                    }
+                    if source[start + 1..i].iter().any(|c| c.is_alphanumeric()) {
+                        pairs.push((start, i));
+                    }
+                    open = None;
+                }
+                // A quotation inside another one, or a mark that cannot be told: start again.
+                _ => open = None,
+            }
+        }
+        pairs
+    }
+
+    fn message(&self, fix: char, written: char) -> String {
+        match (self.language, fix) {
+            (MessageLanguage::Slovak, '„') => {
+                format!("Slovenské úvodzovky sú „…“: na začiatku sa píše znak „, nie {written}.")
+            }
+            (MessageLanguage::Slovak, _) => {
+                format!("Slovenské úvodzovky sú „…“: na konci sa píše znak “, nie {written}.")
+            }
+            (MessageLanguage::English, '„') => {
+                format!("Slovak quotation marks are „…“: the opening mark is „, not {written}.")
+            }
+            (MessageLanguage::English, _) => {
+                format!("Slovak quotation marks are „…“: the closing mark is “, not {written}.")
+            }
+        }
+    }
+}
+
+impl<T: Dictionary> Linter for SlovakQuotationMarks<T> {
+    fn lint(&mut self, document: &Document) -> Vec<Lint> {
+        let source = document.get_source();
+        let mut lints = Vec::new();
+        let mut foreign = None;
+
+        for paragraph in document.iter_paragraphs() {
+            let Some(span) = paragraph.span() else {
+                continue;
+            };
+            for (start, end) in Self::pairs(source, span) {
+                // Right already, or straight marks, which have a rule of their own.
+                if matches!((source[start], source[end]), ('„', '“') | ('"', '"')) {
+                    continue;
+                }
+                let foreign =
+                    foreign.get_or_insert_with(|| foreign_sentences(&self.dictionary, document));
+                if foreign.iter().any(|s| s.start <= end && start < s.end) {
+                    continue;
+                }
+                for (at, fix) in [(start, '„'), (end, '“')] {
+                    if source[at] != fix {
+                        lints.push(lint(
+                            Span::new(at, at + 1),
+                            LintKind::Formatting,
+                            self.message(fix, source[at]),
+                            replace(&fix.to_string()),
+                        ));
+                    }
+                }
+            }
+        }
+
+        lints
+    }
+
+    fn description(&self) -> &str {
+        self.language.pick(
+            "Hľadá dvojicu úvodzoviek, ktorá nie je slovenská, napríklad “áno” alebo „áno” namiesto „áno“.",
+            "Checks for a pair of quotation marks that is not Slovak, such as “áno” or „áno” instead of „áno“",
         )
     }
 }
@@ -1887,6 +2023,57 @@ mod tests {
             vec![pair("\"", "„"), pair("\"", "“")]
         );
         assert_eq!(run(&mut r, "Povedal „áno“ a odišiel."), vec![]);
+    }
+
+    #[test]
+    fn quotation_marks() {
+        let mut r = SlovakQuotationMarks::in_language(slovak_dictionary(), SK);
+        let opening = |c| pair(c, "„");
+        let closing = |c| pair(c, "“");
+        for (text, found) in [
+            ("Povedal “áno” a odišiel.", vec![opening("“"), closing("”")]),
+            ("Povedal „áno” a odišiel.", vec![closing("”")]),
+            ("Povedal „áno\" a odišiel.", vec![closing("\"")]),
+            ("Povedal “áno“ a odišiel.", vec![opening("“")]),
+            ("Povedal ”áno” a odišiel.", vec![opening("”"), closing("”")]),
+            ("Povedal \"áno“ a odišiel.", vec![opening("\"")]),
+            (
+                "Povedal “áno\" a odišiel.",
+                vec![opening("“"), closing("\"")],
+            ),
+            ("Povedal „áno„ a odišiel.", vec![closing("„")]),
+            // Next to brackets, punctuation and an ending.
+            ("Kniha („Zima”) je tu.", vec![closing("”")]),
+            (
+                "„Volala mama,” hlási Jana. „Už idem!”",
+                vec![closing("”"); 2],
+            ),
+            // Over two sentences.
+            ("„Prídem zajtra. Počkaj ma” povedal.", vec![closing("”")]),
+            // Inches do not end the quoted words.
+            ("Písal „mám 24\" monitor” a odišiel.", vec![closing("”")]),
+            ("Vraj „od roku 1990\" tam býva.", vec![closing("\"")]),
+        ] {
+            assert_eq!(run(&mut r, text), found, "{text}");
+        }
+        for text in [
+            "Povedal „áno“ a odišiel.",
+            "„Volala mama,“ hlási Jana, „vraj ‚kúp chlieb‘ a zložila.“",
+            // Two straight marks are the matter of another rule.
+            "Povedal \"áno\" a odišiel.",
+            // One mark only: a sentence cut out of a longer quotation.
+            "Prídeme až zajtra,” povedal.",
+            "„Prídeme až zajtra. Počkajte nás.",
+            "Písal „mám 24\" monitor“ a odišiel.",
+            "Dostal 24\" monitor a 27\" televízor.",
+            "Kniha »Zima« a kniha «Leto».",
+            "Znaky „ ” a “ ” a „”.",
+            // The pair does not reach over a paragraph.
+            "Napísal „toto.\n\nA potom odišiel” domov.",
+            "He said that “this is the way” and he left.",
+        ] {
+            assert_eq!(run(&mut r, text), vec![], "{text}");
+        }
     }
 
     #[test]
