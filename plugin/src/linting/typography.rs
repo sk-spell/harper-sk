@@ -32,6 +32,11 @@
 //!   `3,5 km` (Pravidlá slovenského pravopisu, VIII.2.4.4 item 2; sk-spell/harper-sk#145). Only
 //!   with one or two decimals, because three digits are mostly thousands (`300.000 eur`), and not
 //!   before hours, where the full stop belongs to the time (`19.00 hod.`).
+//! - `SlovakThousandsSpace`: thousands separated by a point: `300.000 eur` → `300 000 eur`,
+//!   `1.977,80 €` → `1 977,80 €` (Pravidlá slovenského pravopisu, IV, note on numerals;
+//!   sk-spell/harper-sk#156). Only where the number is a quantity, because `372.007` can also be
+//!   a type of a locomotive and `23.100.123` a version: before money, a word in the plural
+//!   (`82.919 prípadov`) or a unit after a round number, and with decimals after a comma.
 //! - `SlovakOrdinalSpace`: no space after a numeral with a full stop: `6.storočie` →
 //!   `6. storočie`, `27.septembra` → `27. septembra` (sk-spell/harper-sk#145). Only before a
 //!   Slovak word of three letters or more, so that addresses, file names and classes (`8.A`) are
@@ -56,6 +61,7 @@ use harper_core::{Document, Punctuation, Span, Token, TokenKind, TokenStringExt}
 
 use crate::linting::written_forms::{CARDINAL_ENDINGS, ORDINAL_ENDINGS};
 use crate::messages::MessageLanguage;
+use crate::morphology::{GENITIVE, NOMINATIVE, PLURAL, SINGULAR};
 
 fn lint(span: Span<char>, kind: LintKind, message: String, fix: Suggestion) -> Lint {
     Lint {
@@ -1032,15 +1038,17 @@ fn point_number(source: &[char], end: usize) -> Option<(usize, usize)> {
     if source[point] != '.' || whole.is_empty() || !decimals {
         return None;
     }
-    // `1.2.3`, `A2.5`, `v2.5`, `10:15.5` are something else.
-    let before = start.checked_sub(1).map(|i| source[i]);
-    let clean = match before {
+    starts_number(source, start).then_some((start, point))
+}
+
+/// Whether a number starts at `start`: `1.2.3`, `A2.5`, `v2.5`, `10:15.5` are something else.
+fn starts_number(source: &[char], start: usize) -> bool {
+    match start.checked_sub(1).map(|i| source[i]) {
         None => true,
         // A minus sign or a range, not a code (`MS-2.5`).
         Some('-') => start < 2 || !source[start - 2].is_alphabetic(),
         Some(c) => c.is_whitespace() || "([„“\"'‚–−+±~≈<>=×$€£".contains(c),
-    };
-    clean.then_some((start, point))
+    }
 }
 
 pub struct SlovakDecimalComma<T: Dictionary> {
@@ -1119,6 +1127,225 @@ impl<T: Dictionary> Linter for SlovakDecimalComma<T> {
         self.language.pick(
             "Hľadá desatinnú bodku pred %, jednotkou alebo menou, napríklad 3.5 km namiesto 3,5 km.",
             "Checks for a decimal point before %, a unit or a currency, such as 3.5 km instead of 3,5 km",
+        )
+    }
+}
+
+/// Money after thousands. The words (`dolárov`, `korún`) are known by their grammar.
+const MONEY: &[&str] = &["€", "EUR", "eur", "Kč", "CZK", "Sk", "$", "USD"];
+
+/// Units after a round number of thousands (`10.000 km`). Tonnes, litres and cubic metres are
+/// left out, because `25.000 t` can be a weight with three decimals.
+const THOUSANDS_UNITS: &[&str] = &["km", "kg", "ha", "m2", "m²", "kWh"];
+
+/// Words in the plural after a number that is more likely a decimal one: `12.345 sekúnd`.
+const DECIMAL_WORDS: &[&str] = &[
+    "bodov",
+    "miliárd",
+    "miliónov",
+    "percent",
+    "promile",
+    "sekúnd",
+    "stupňov",
+];
+
+/// Common genitives of the plural with a changed stem. The dictionary has them as words without a
+/// case.
+const COUNTED_WORDS: &[&str] = &[
+    "adries", "áut", "deťmi", "detí", "firiem", "fliaš", "kariet", "kíl", "libier", "lôžok",
+    "medailí", "míľ", "minút", "obyv", "oviec", "párov", "pokút", "rubľov", "rúšok", "sestier",
+    "sezón", "stôp", "strán", "striel", "ton", "tried", "väzňov", "videí", "vozňov", "zmlúv",
+];
+
+/// What joins the two numbers of a range or a choice: `50.000 až 70.000 eur`.
+const RANGE_WORDS: &[&str] = &["-", "–", "a", "alebo", "až", "či", "do"];
+
+/// A number with points between its groups of three digits.
+struct PointedNumber {
+    start: usize,
+    /// The end with the decimals after a comma, `1.977,80`.
+    end: usize,
+    points: usize,
+    /// How many digits there are before the first point.
+    first: usize,
+    decimals: bool,
+}
+
+impl PointedNumber {
+    /// The number that starts at `start`: `300.000`, `1.250.000`, `1.977,80`.
+    fn at(source: &[char], start: usize) -> Option<Self> {
+        let digits = |at: usize| {
+            source[at.min(source.len())..]
+                .iter()
+                .take_while(|c| c.is_ascii_digit())
+                .count()
+        };
+        let first = digits(start);
+        if !(1..=3).contains(&first) || source[start] == '0' || !starts_number(source, start) {
+            return None;
+        }
+        let mut end = start + first;
+        let mut points = 0;
+        while source.get(end) == Some(&'.') && digits(end + 1) == 3 {
+            end += 4;
+            points += 1;
+        }
+        let decimals = source.get(end) == Some(&',') && digits(end + 1) > 0;
+        if decimals {
+            end += 1 + digits(end + 1);
+        }
+        // `1.234.5`, `12.345:6`, `802.110g` are something else.
+        let goes_on = match source.get(end) {
+            None => false,
+            Some('.' | ',' | ':' | '/') => digits(end + 1) > 0,
+            Some(c) => c.is_alphanumeric(),
+        };
+        (points > 0 && !goes_on).then_some(Self {
+            start,
+            end,
+            points,
+            first,
+            decimals,
+        })
+    }
+}
+
+pub struct SlovakThousandsSpace<T: Dictionary> {
+    dictionary: T,
+    language: MessageLanguage,
+}
+
+impl<T: Dictionary> SlovakThousandsSpace<T> {
+    pub fn in_language(dictionary: T, language: MessageLanguage) -> Self {
+        Self {
+            dictionary,
+            language,
+        }
+    }
+
+    fn message(&self, fixed: &str) -> String {
+        match self.language {
+            MessageLanguage::Slovak => {
+                format!("Tisíce sa oddeľujú medzerou, nie bodkou: „{fixed}“.")
+            }
+            MessageLanguage::English => {
+                format!("Slovak separates thousands with a space, not a point: “{fixed}”.")
+            }
+        }
+    }
+
+    /// Whether `word` names what is counted. After thousands it is in the plural and never in the
+    /// nominative (`prípadov`, `ľuďmi`, `nových`); after a decimal number it is in the singular
+    /// (`1.459 eura`, `1.459 koruny`). `úmrtí` is a genitive of the plural and also a locative of
+    /// the singular.
+    fn is_counted(&self, word: &[char]) -> bool {
+        let lower: String = word.iter().flat_map(|c| c.to_lowercase()).collect();
+        if DECIMAL_WORDS.contains(&lower.as_str()) {
+            return false;
+        }
+        if COUNTED_WORDS.contains(&lower.as_str()) {
+            return true;
+        }
+        let Some(metadata) = self.dictionary.get_word_metadata(word) else {
+            return false;
+        };
+        let m = crate::morphology::of(&metadata);
+        let plural = |a: crate::morphology::Agreement| {
+            a.has_number(PLURAL)
+                && !a.has_case(NOMINATIVE)
+                && (a.has_case(GENITIVE) || !a.has_number(SINGULAR))
+        };
+        // `rušeň 381.002 Českých dráh`: an adjective with a capital starts a name.
+        plural(m.noun) || (plural(m.adjective) && !word[0].is_uppercase())
+    }
+
+    /// Whether the points of `number` can only separate thousands.
+    fn is_quantity(&self, source: &[char], number: &PointedNumber) -> bool {
+        let rest = &source[number.end..];
+        // `1.977,80`, `3.000,-`
+        if number.decimals || matches!(rest, [',', '-' | '–', ..]) {
+            return true;
+        }
+        let spaced = rest.first().copied().is_some_and(is_space);
+        let after = &rest[usize::from(spaced)..];
+        let is_any = |symbols: &[&str]| {
+            symbols.iter().any(|symbol| {
+                let symbol: Vec<char> = symbol.chars().collect();
+                after.starts_with(&symbol) && ends_unit(after, symbol.len())
+            })
+        };
+        let zeros = |n: usize| source[..number.end].ends_with(&['0', '0', '0'][..n]);
+        if is_any(MONEY) {
+            // `1.459 €` is what a litre of petrol costs.
+            return number.first > 1 || number.points > 1 || zeros(2);
+        }
+        if is_any(THOUSANDS_UNITS) {
+            return zeros(3);
+        }
+        let len = after.iter().take_while(|c| c.is_alphabetic()).count();
+        spaced && len > 2 && self.is_counted(&after[..len])
+    }
+}
+
+impl<T: Dictionary> Linter for SlovakThousandsSpace<T> {
+    fn lint(&mut self, document: &Document) -> Vec<Lint> {
+        let source = document.get_source();
+        let mut numbers = Vec::new();
+        let mut at = 0;
+        while at < source.len() {
+            if !source[at].is_ascii_digit() || at > 0 && source[at - 1].is_ascii_digit() {
+                at += 1;
+            } else if let Some(number) = PointedNumber::at(source, at) {
+                at = number.end;
+                let quantity = self.is_quantity(source, &number);
+                numbers.push((number, quantity));
+            } else {
+                at += 1;
+            }
+        }
+        // `50.000 až 70.000 eur`: what follows belongs to both numbers.
+        for i in (1..numbers.len()).rev() {
+            let between: String = source[numbers[i - 1].0.end..numbers[i].0.start]
+                .iter()
+                .map(|&c| if is_space(c) { ' ' } else { c })
+                .collect();
+            if numbers[i].1 && RANGE_WORDS.contains(&between.trim()) {
+                numbers[i - 1].1 = true;
+            }
+        }
+        numbers.retain(|(_, quantity)| *quantity);
+        if numbers.is_empty() {
+            return Vec::new();
+        }
+
+        let foreign = foreign_sentences(&self.dictionary, document);
+        numbers
+            .into_iter()
+            .map(|(number, _)| Span::new(number.start, number.end))
+            .filter(|span| {
+                !foreign
+                    .iter()
+                    .any(|s| s.start <= span.start && span.start < s.end)
+            })
+            .map(|span| {
+                let fixed: String = source[span.start..span.end]
+                    .iter()
+                    .map(|&c| if c == '.' { ' ' } else { c })
+                    .collect();
+                lint(
+                    span,
+                    LintKind::Formatting,
+                    self.message(&fixed),
+                    replace(&fixed),
+                )
+            })
+            .collect()
+    }
+
+    fn description(&self) -> &str {
+        self.language.pick(
+            "Hľadá bodku medzi tisícami, napríklad 300.000 eur namiesto 300 000 eur.",
+            "Checks for a point between thousands, such as 300.000 eur instead of 300 000 eur",
         )
     }
 }
@@ -2339,6 +2566,58 @@ mod tests {
             "Bolo to 2.5 t. j. málo.",
             "Kapitola 3.5 hovorí o cene.",
             "The price is 5.5 % of the total and it will be paid.",
+        ] {
+            assert_eq!(run(&mut r, text), vec![], "{text}");
+        }
+    }
+
+    #[test]
+    fn thousands_space() {
+        let mut r = SlovakThousandsSpace::in_language(slovak_dictionary(), SK);
+        for (text, written, fixed) in [
+            ("Oprava stála 300.000 eur.", "300.000", "300 000"),
+            ("Dom kúpil za 85.500€ vlani.", "85.500", "85 500"),
+            ("Pokuta je 2.000 € ročne.", "2.000", "2 000"),
+            ("Prišlo 82.919 divákov.", "82.919", "82 919"),
+            ("Zápas sledovalo 3.245 ľudí.", "3.245", "3 245"),
+            ("Pribudlo 11.742 nových bytov.", "11.742", "11 742"),
+            ("Pomohli 14.393 rodinám.", "14.393", "14 393"),
+            ("Evidujú 17.172 úmrtí.", "17.172", "17 172"),
+            ("Predali 65.800 áut.", "65.800", "65 800"),
+            ("Zaplatil 1.977,80 eura.", "1.977,80", "1 977,80"),
+            ("Cena: 3.000,- Sk", "3.000", "3 000"),
+            ("Spolu je to 1.206.072 testov.", "1.206.072", "1 206 072"),
+            ("Najazdil 20.000 km za rok.", "20.000", "20 000"),
+            ("Mesto má (430.000 obyvateľov).", "430.000", "430 000"),
+        ] {
+            assert_eq!(run(&mut r, text), vec![pair(written, fixed)], "{text}");
+        }
+        for text in [
+            "Oprava stojí 50.000 až 70.000 eur.",
+            "Oprava stojí 50.000-70.000 eur.",
+            "Oprava stojí 50.000 – 70.000 €.",
+        ] {
+            assert_eq!(
+                run(&mut r, text),
+                vec![pair("50.000", "50 000"), pair("70.000", "70 000")],
+                "{text}"
+            );
+        }
+        for text in [
+            "Oprava stála 300 000 eur.",
+            // Types and codes.
+            "Rušeň 372.007 sa pokazil.",
+            "Rušne 380.007 a 380.008, obe modré, stoja.",
+            "Rušeň 381.002 Českých dráh stojí.",
+            "Kód A12.345 kusov a verzia v12.345 kusov.",
+            "Volajte 905.123.456 alebo 192.168.100.200 hneď.",
+            "Nainštalovali verziu 23.100.123.",
+            // Decimal numbers.
+            "Liter stojí 1.459 € alebo 1.459 eura, teda 43.956 koruny.",
+            "Skončil s časom 58.123 sekúnd a ziskom 66.692 percent.",
+            "Váha ukázala 25.340 t a 25.000 t.",
+            "Obsah je 0.125 litra.",
+            "It will cost 300.000 eur and that is the price.",
         ] {
             assert_eq!(run(&mut r, text), vec![], "{text}");
         }

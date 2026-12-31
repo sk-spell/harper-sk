@@ -59,8 +59,10 @@ const SLOTS: &[(&str, u32)] = &[("noun", 0), ("adjective", 18), ("verb", 36)];
 const IMPERATIVE: u32 = 54;
 
 pub const NOMINATIVE: usize = 0;
+pub const GENITIVE: usize = 1;
 pub const VOCATIVE: usize = 4;
 pub const SINGULAR: usize = 0;
+pub const PLURAL: usize = 1;
 pub const SECOND: usize = 1;
 pub const FEMININE: usize = 1;
 pub const NEUTER: usize = 2;
