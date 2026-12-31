@@ -19,8 +19,8 @@ use preposition_case::SlovakPrepositionCase;
 use relative_clause::SlovakCommaAfterRelativeClause;
 use slovak_spell_check::SlovakSpellCheck;
 use typography::{
-    SlovakDash, SlovakGreetingComma, SlovakNumberUnit, SlovakSentenceStart, SlovakSpacing,
-    SlovakStraightQuotes, SlovakVocativeComma,
+    SlovakDash, SlovakGreetingComma, SlovakNumberUnit, SlovakOrdinalSpace, SlovakSentenceStart,
+    SlovakSpacing, SlovakStraightQuotes, SlovakVocativeComma,
 };
 use vocalization::SlovakVocalization;
 use written_forms::{SlovakCommaBeforeListEnding, SlovakNumeralEnding};
@@ -84,6 +84,10 @@ pub fn new_curated_slovak(
         "SlovakNumberUnit",
         SlovakNumberUnit::in_language(dictionary.clone(), language),
     );
+    group.add(
+        "SlovakOrdinalSpace",
+        SlovakOrdinalSpace::in_language(dictionary.clone(), language),
+    );
     group.add("SlovakDash", SlovakDash::in_language(language));
     group.add(
         "SlovakGreetingComma",
@@ -139,7 +143,11 @@ pub const RULE_GROUPS: &[(&str, &str, &[&str])] = &[
     (
         "Čísla a dátumy",
         "Zápis čísel, jednotiek a dátumov.",
-        &["SlovakNumeralEnding", "SlovakNumberUnit"],
+        &[
+            "SlovakNumeralEnding",
+            "SlovakNumberUnit",
+            "SlovakOrdinalSpace",
+        ],
     ),
     (
         "Medzery a typografia",
@@ -182,6 +190,7 @@ pub const RULE_LABELS: &[(&str, &str)] = &[
     ("SlovakVocativeComma", "Čiarka za oslovením"),
     ("SlovakNumeralEnding", "Číslovky s koncovkou (20-tich)"),
     ("SlovakNumberUnit", "Medzera pred %, °C a jednotkou"),
+    ("SlovakOrdinalSpace", "Medzera za radovou číslovkou"),
     ("SlovakSpacing", "Medzery medzi slovami a pri interpunkcii"),
     ("SlovakStraightQuotes", "Rovné úvodzovky"),
     ("SlovakDash", "Pomlčka namiesto spojovníka"),

@@ -15,10 +15,10 @@ use crate::messages::MessageLanguage;
 const LIST_ENDINGS: &[&str] = &["atď.", "a pod.", "a i.", "a podobne"];
 
 /// Endings that make a numeral a cardinal (`20-tich` → `20`).
-const CARDINAL_ENDINGS: &[&str] = &["ti", "tich", "tim", "timi"];
+pub(crate) const CARDINAL_ENDINGS: &[&str] = &["ti", "tich", "tim", "timi"];
 
 /// Endings that make a numeral an ordinal (`6-tej` → `6.`).
-const ORDINAL_ENDINGS: &[&str] = &[
+pub(crate) const ORDINAL_ENDINGS: &[&str] = &[
     "ho", "teho", "tej", "tom", "ty", "tý", "tá", "té", "tí", "hý", "há", "hé",
 ];
 

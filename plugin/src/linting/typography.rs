@@ -24,6 +24,10 @@
 //!   sentence: `15 kg. jabĺk` → `15 kg jabĺk`, `113 m. n. m.` → `113 m n. m.` (Pravidlá
 //!   slovenského pravopisu, VIII.2.1, full stop not written, item 6a). Only when a small letter
 //!   follows; before a capital the full stop ends the sentence.
+//! - `SlovakOrdinalSpace`: no space after a numeral with a full stop: `6.storočie` →
+//!   `6. storočie`, `27.septembra` → `27. septembra` (sk-spell/harper-sk#145). Only before a
+//!   Slovak word of three letters or more, so that addresses, file names and classes (`8.A`) are
+//!   left alone.
 //! - `SlovakGreetingComma`: a greeting followed by a name without a comma: `Ahoj Peter` →
 //!   `Ahoj, Peter` (sk-spell/harper-sk#57).
 //! - `SlovakVocativeComma`: no comma after a name that addresses someone, when the sentence goes
@@ -41,6 +45,7 @@ use harper_core::linting::{Lint, LintKind, Linter, Suggestion};
 use harper_core::spell::Dictionary;
 use harper_core::{Document, Punctuation, Span, Token, TokenKind, TokenStringExt};
 
+use crate::linting::written_forms::{CARDINAL_ENDINGS, ORDINAL_ENDINGS};
 use crate::messages::MessageLanguage;
 
 fn lint(span: Span<char>, kind: LintKind, message: String, fix: Suggestion) -> Lint {
@@ -622,6 +627,51 @@ const ENGLISH_WORDS: &[&str] = &[
     "not", "can", "which", "price", "please",
 ];
 
+/// The sentences of `document` written in English: among their words (three or more) is a
+/// common English word (`ENGLISH_WORDS`), and such words make a fifth of them or most of
+/// the words are missing from the Slovak dictionary. Missing words alone would not do:
+/// Slovak typed without diacritics has as many. `Cr 65% min` in an English specification inside
+/// a Slovak mail follows English rules, not the Slovak space before `%`.
+fn foreign_sentences<T: Dictionary>(dictionary: &T, document: &Document) -> Vec<Span<char>> {
+    let mut out = Vec::new();
+    for paragraph in document.iter_paragraphs() {
+        for sentence in paragraph.iter_sentences() {
+            let words: Vec<&[char]> = sentence
+                .iter()
+                .filter(|t| matches!(t.kind, TokenKind::Word(_)))
+                .map(|t| document.get_span_content(&t.span))
+                .filter(|w| w.iter().filter(|c| c.is_alphabetic()).count() >= 2)
+                .collect();
+            if words.len() < 3 {
+                continue;
+            }
+            // Exact spelling: case-insensitive lookup would take "Cr" for the
+            // abbreviation "CR".
+            let unknown = words
+                .iter()
+                .filter(|w| {
+                    let lower: Vec<char> = w.iter().flat_map(|c| c.to_lowercase()).collect();
+                    !dictionary.contains_exact_word(w) && !dictionary.contains_exact_word(&lower)
+                })
+                .count();
+            let english = words
+                .iter()
+                .filter(|w| {
+                    let lower: String = w.iter().flat_map(|c| c.to_lowercase()).collect();
+                    ENGLISH_WORDS.contains(&lower.as_str())
+                })
+                .count();
+            if english >= 1
+                && (english * 5 >= words.len() || unknown * 2 > words.len())
+                && let (Some(first), Some(last)) = (sentence.first(), sentence.last())
+            {
+                out.push(Span::new(first.span.start, last.span.end));
+            }
+        }
+    }
+    out
+}
+
 pub struct SlovakNumberUnit<T: Dictionary> {
     dictionary: T,
     language: MessageLanguage,
@@ -633,52 +683,6 @@ impl<T: Dictionary> SlovakNumberUnit<T> {
             dictionary,
             language,
         }
-    }
-
-    /// The sentences of `document` written in English: among their words (three or more) is a
-    /// common English word (`ENGLISH_WORDS`), and such words make a fifth of them or most of
-    /// the words are missing from the Slovak dictionary. Missing words alone would not do:
-    /// Slovak typed without diacritics has as many. `Cr 65% min` in an English specification inside
-    /// a Slovak mail follows English rules, not the Slovak space before `%`.
-    fn foreign_sentences(&self, document: &Document) -> Vec<Span<char>> {
-        let mut out = Vec::new();
-        for paragraph in document.iter_paragraphs() {
-            for sentence in paragraph.iter_sentences() {
-                let words: Vec<&[char]> = sentence
-                    .iter()
-                    .filter(|t| matches!(t.kind, TokenKind::Word(_)))
-                    .map(|t| document.get_span_content(&t.span))
-                    .filter(|w| w.iter().filter(|c| c.is_alphabetic()).count() >= 2)
-                    .collect();
-                if words.len() < 3 {
-                    continue;
-                }
-                // Exact spelling: case-insensitive lookup would take "Cr" for the
-                // abbreviation "CR".
-                let unknown = words
-                    .iter()
-                    .filter(|w| {
-                        let lower: Vec<char> = w.iter().flat_map(|c| c.to_lowercase()).collect();
-                        !self.dictionary.contains_exact_word(w)
-                            && !self.dictionary.contains_exact_word(&lower)
-                    })
-                    .count();
-                let english = words
-                    .iter()
-                    .filter(|w| {
-                        let lower: String = w.iter().flat_map(|c| c.to_lowercase()).collect();
-                        ENGLISH_WORDS.contains(&lower.as_str())
-                    })
-                    .count();
-                if english >= 1
-                    && (english * 5 >= words.len() || unknown * 2 > words.len())
-                    && let (Some(first), Some(last)) = (sentence.first(), sentence.last())
-                {
-                    out.push(Span::new(first.span.start, last.span.end));
-                }
-            }
-        }
-        out
     }
 
     fn message(&self, fixed: &str) -> String {
@@ -706,7 +710,7 @@ impl<T: Dictionary> Linter for SlovakNumberUnit<T> {
     fn lint(&mut self, document: &Document) -> Vec<Lint> {
         let source = document.get_source();
         let mut lints = Vec::new();
-        let foreign = self.foreign_sentences(document);
+        let foreign = foreign_sentences(&self.dictionary, document);
 
         for i in 0..source.len() {
             if foreign.iter().any(|s| s.start <= i && i < s.end) {
@@ -775,6 +779,124 @@ impl<T: Dictionary> Linter for SlovakNumberUnit<T> {
         self.language.pick(
             "Hľadá číslo napísané spolu so značkou %, °C, jednotkou alebo so znakom § a bodku za značkou jednotky uprostred vety.",
             "Checks for a number written together with %, °C, a unit or §, and a full stop after a unit symbol inside a sentence",
+        )
+    }
+}
+
+/// Words of the dictionary that end a file name or an address: `1.doc`, `360.info`.
+const NAME_ENDINGS: &[&str] = &["com", "doc", "info", "net", "org", "pdf", "txt"];
+
+pub struct SlovakOrdinalSpace<T: Dictionary> {
+    dictionary: T,
+    language: MessageLanguage,
+}
+
+impl<T: Dictionary> SlovakOrdinalSpace<T> {
+    pub fn in_language(dictionary: T, language: MessageLanguage) -> Self {
+        Self {
+            dictionary,
+            language,
+        }
+    }
+
+    /// The end of the Slovak word that starts at `at`, when a space may be put before it.
+    fn word_end(&self, source: &[char], at: usize) -> Option<usize> {
+        let rest = &source[at..];
+        let len = rest
+            .iter()
+            .position(|c| !c.is_alphabetic())
+            .unwrap_or(rest.len());
+        // `1.a`, `8.A`, `24.sk`: a letter of a class or an address.
+        if len < 3 {
+            return None;
+        }
+        // `83.poslancov,ktorí` is fine; `1.mája/2` and `2.doc.sk` are something else.
+        let after = rest.get(len);
+        let ends = match after {
+            None => true,
+            Some('.') => rest.get(len + 1).is_none_or(|c| !c.is_alphanumeric()),
+            Some(c) => c.is_whitespace() || ",;:!?)]“”\"'…".contains(*c),
+        };
+        let word = &rest[..len];
+        let lower: Vec<char> = word.iter().flat_map(|c| c.to_lowercase()).collect();
+        let text: String = lower.iter().collect();
+        let text = text.as_str();
+        (ends
+            && !NAME_ENDINGS.contains(&text)
+            // `15.min`: the full stop is the mistake there.
+            && !DOT_UNITS.contains(&text)
+            // `70.tych rokoch`, `3.krát`: an ending, not a word.
+            && !CARDINAL_ENDINGS.contains(&text)
+            && !ORDINAL_ENDINGS.contains(&text)
+            && !matches!(text, "tych" | "tých" | "krát" | "krat")
+            && (self.dictionary.contains_exact_word(word)
+                || self.dictionary.contains_exact_word(&lower)))
+        .then_some(at + len)
+    }
+
+    fn message(&self, fixed: &str) -> String {
+        match self.language {
+            MessageLanguage::Slovak => {
+                format!("Za číslovkou s bodkou sa píše medzera: „{fixed}“.")
+            }
+            MessageLanguage::English => {
+                format!("Put a space after a numeral with a full stop: “{fixed}”.")
+            }
+        }
+    }
+}
+
+impl<T: Dictionary> Linter for SlovakOrdinalSpace<T> {
+    fn lint(&mut self, document: &Document) -> Vec<Lint> {
+        let source = document.get_source();
+        let mut lints = Vec::new();
+        let mut foreign = None;
+
+        for dot in 1..source.len() {
+            if source[dot] != '.' || !source[dot - 1].is_ascii_digit() {
+                continue;
+            }
+            let start = source[..dot]
+                .iter()
+                .rposition(|c| !c.is_ascii_digit())
+                .map_or(0, |p| p + 1);
+            // `v roku 2005.potom` ends a sentence.
+            if dot - start > 3 {
+                continue;
+            }
+            // Before the number only numbers of a date or a range (`18.12.večer`, `1.-3.ročník`).
+            let before = source[..start]
+                .iter()
+                .rfind(|c| !(c.is_ascii_digit() || matches!(c, '.' | '-' | '–')));
+            if before.is_some_and(|c| !(c.is_whitespace() || "([„“\"'‚".contains(*c))) {
+                continue;
+            }
+            let Some(end) = self.word_end(source, dot + 1) else {
+                continue;
+            };
+            let foreign =
+                foreign.get_or_insert_with(|| foreign_sentences(&self.dictionary, document));
+            if foreign.iter().any(|s| s.start <= dot && dot < s.end) {
+                continue;
+            }
+            let number: String = source[start..=dot].iter().collect();
+            let word: String = source[dot + 1..end].iter().collect();
+            let fixed = format!("{number} {word}");
+            lints.push(lint(
+                Span::new(start, end),
+                LintKind::Formatting,
+                self.message(&fixed),
+                replace(&fixed),
+            ));
+        }
+
+        lints
+    }
+
+    fn description(&self) -> &str {
+        self.language.pick(
+            "Hľadá chýbajúcu medzeru za číslovkou s bodkou, napríklad 6.storočie alebo 27.septembra.",
+            "Checks for a missing space after a numeral with a full stop, such as 6.storočie or 27.septembra",
         )
     }
 }
@@ -1677,6 +1799,35 @@ mod tests {
             "Podľa § 12 zákona.",
             // An English sentence inside a Slovak text.
             "The price is 5% more or less in the owner's option.",
+        ] {
+            assert_eq!(run(&mut r, text), vec![], "{text}");
+        }
+    }
+
+    #[test]
+    fn ordinal_space() {
+        let mut r = SlovakOrdinalSpace::in_language(slovak_dictionary(), SK);
+        for (text, written, fixed) in [
+            ("Hrad je zo 14.storočia.", "14.storočia", "14. storočia"),
+            ("Prídem 27.septembra ráno.", "27.septembra", "27. septembra"),
+            ("Skončili na 5.mieste, vraj.", "5.mieste", "5. mieste"),
+            ("Koncert (2.časť) sa začína.", "2.časť", "2. časť"),
+            ("Prídem 18.12.večer.", "12.večer", "12. večer"),
+            ("Súťaž pre 1.-3.ročník.", "3.ročník", "3. ročník"),
+            ("Stretneme sa 7.Januára.", "7.Januára", "7. Januára"),
+        ] {
+            assert_eq!(run(&mut r, text), vec![pair(written, fixed)], "{text}");
+        }
+        for text in [
+            "Hrad je zo 14. storočia.",
+            "Stránka 24.sk a portál 360.info.",
+            "Súbor 1.doc a obrázok foto2.mesto.jpg.",
+            "Trieda 8.A a písmeno 1.a zákona.",
+            "V 70.tych rokoch a 3.krát.",
+            "Čakal 15.min pred dverami.",
+            "Bolo to v roku 2005.potom odišiel.",
+            "Verzia v2.nová a adresa mesto.sk/2.časť/obsah.",
+            "This is the 2.rad of our price list.",
         ] {
             assert_eq!(run(&mut r, text), vec![], "{text}");
         }
