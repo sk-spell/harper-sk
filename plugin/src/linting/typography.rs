@@ -8,7 +8,11 @@
 //! - `SlovakSentenceStart`: a sentence that starts with a small letter. On by default since
 //!   about nine findings in ten are right, in news as in letters (sk-spell/harper-sk#82, #84);
 //!   abbreviations that are also words (`tzn`, `zdrav`, `orig`) and a `!` in a name
-//!   (`Joomla!`) are left alone (sk-spell/harper-sk#54).
+//!   (`Joomla!`) are left alone (sk-spell/harper-sk#54). A letter goes on with a small letter
+//!   after the greeting and its comma, and with a capital one after an exclamation mark
+//!   (Pravidlá slovenského pravopisu, VIII.2.2 item 1b note 1, VI.2 item 1b). A host that sends
+//!   each paragraph on its own hides the greeting, so the first word of a longer text of one
+//!   paragraph is left alone.
 //! - `SlovakStraightQuotes`: straight quotation marks `"…"` for Slovak `„…“`. Off by default,
 //!   because code and technical text use them on purpose (sk-spell/harper-sk#55).
 //! - `SlovakNumberUnit`: a number written together with `%`, `°C`, a unit or after `§`:
@@ -182,6 +186,13 @@ const ABBREVIATIONS: &[&str] = &[
 /// Slovak words of one letter; any other lone small letter is a list bullet (`záves. l Na`).
 const ONE_LETTER_WORDS: &[char] = &['a', 'i', 'k', 'o', 's', 'u', 'v', 'z'];
 
+/// The longest text of one paragraph whose first word is checked, in words. Browser editors that
+/// put every paragraph in a block of its own, and LibreOffice, send the paragraphs one by one, so
+/// the one after `Ahoj, Peter,` arrives without the greeting. In 2 775 letters such paragraphs
+/// have more than eight words in 539 cases of 565; a whole answer that starts with a small
+/// letter (`áno, pošli to`) has at most eight in 142 of 155.
+const MAX_LONE_PARAGRAPH_WORDS: usize = 8;
+
 /// Words that join items: before a capital they continue a list of names or titles
 /// (`Nie násiliu! a Už žiadne mučenie!`, `(1603–1613). in K. Novák`).
 const JOINING_WORDS: &[&str] = &["a", "i", "aj", "alebo", "či", "ani", "in"];
@@ -280,6 +291,23 @@ impl<T: Dictionary> SlovakSentenceStart<T> {
     }
 }
 
+/// Does the sentence start like the greeting of a letter: `Ahoj, Peter`, `Vážený pán Novák`?
+fn starts_with_greeting(document: &Document, sentence: &[Token]) -> bool {
+    let words: Vec<String> = sentence
+        .iter()
+        .filter(|t| !is_blank(document, t))
+        .take(2)
+        .map(|t| document.get_span_content(&t.span).iter().collect())
+        .collect();
+    let Some(first) = words.first() else {
+        return false;
+    };
+    ADDRESS_ADJECTIVES.contains(&first.to_lowercase().as_str())
+        || GREETINGS
+            .iter()
+            .any(|g| words.len() >= g.len() && g.iter().zip(&words).all(|(g, w)| g == w))
+}
+
 impl<T: Dictionary> Linter for SlovakSentenceStart<T> {
     fn lint(&mut self, document: &Document) -> Vec<Lint> {
         let source = document.get_source();
@@ -287,7 +315,16 @@ impl<T: Dictionary> Linter for SlovakSentenceStart<T> {
 
         // `Dobrý deň,` + an empty line + `posielam…`: a letter goes on after the greeting, and
         // `tento príkaz:` + an empty line + `update …` after a colon.
-        let mut after_greeting = false;
+        // A lone paragraph may be a part of a letter as well.
+        let mut paragraphs = document
+            .iter_paragraphs()
+            .filter(|p| p.iter().any(|t| !is_blank(document, t)));
+        let mut after_greeting = paragraphs.next().is_some_and(|p| {
+            p.iter()
+                .filter(|t| matches!(t.kind, TokenKind::Word(_)))
+                .count()
+                > MAX_LONE_PARAGRAPH_WORDS
+        }) && paragraphs.next().is_none();
         for paragraph in document.iter_paragraphs() {
             let mut previous_ended = !after_greeting;
             after_greeting = paragraph
@@ -322,9 +359,11 @@ impl<T: Dictionary> Linter for SlovakSentenceStart<T> {
                                 _ => false,
                             });
                     // `Yahoo!`, `Joomla!`, `Drop It!`: an exclamation mark after a capitalized
-                    // word inside the sentence is part of a name.
+                    // word inside the sentence is part of a name. In `Ahoj, Peter!` it ends the
+                    // greeting.
                     let named =
                         matches!(terminator.kind, TokenKind::Punctuation(Punctuation::Bang))
+                            && !starts_with_greeting(document, sentence)
                             && before.is_some_and(|t| {
                                 let word = document.get_span_content(&t.span);
                                 matches!(t.kind, TokenKind::Word(_))
@@ -1540,6 +1579,27 @@ mod tests {
             run(&mut r, "Prišiel domov.\n\nposielam faktúru."),
             vec![pair("posielam", "Posielam")]
         );
+        // So does the text after a greeting with an exclamation mark.
+        for text in [
+            "Ahoj, Peter!\n\nposielam faktúru na schválenie.",
+            "Ahoj, Peter!\nposielam faktúru na schválenie.",
+            "Vážený pán Novák!\nposielam faktúru na schválenie.",
+            "Dobrý deň, Jana! posielam faktúru na schválenie.",
+        ] {
+            assert_eq!(
+                run(&mut r, text),
+                vec![pair("posielam", "Posielam")],
+                "{text}"
+            );
+        }
+        // The first word of a longer text is checked when more paragraphs show that it is whole.
+        assert_eq!(
+            run(
+                &mut r,
+                "posielam vám faktúru za november, prosím o jej schválenie do piatka.\n\nPeter"
+            ),
+            vec![pair("posielam", "Posielam")]
+        );
         for text in [
             "Prišiel. Potom odišiel.",
             "Kúpil napr. jablká a hrušky.",
@@ -1567,6 +1627,10 @@ mod tests {
             "Biely zahral Dd4! a čierny získa výhodu.",
             "Dobrý deň,\n\nposielam faktúru na schválenie.",
             "Ahoj Peter,\n\nv týždni budem na ceste.",
+            "Ahoj, Peter,\nv týždni budem na ceste.",
+            // The paragraph after the greeting, sent on its own.
+            "posielam vám faktúru za november, prosím o jej schválenie do piatka.",
+            "posielam vám faktúru za november, prosím o jej schválenie do piatka.\n\n",
             "Pripravil tento príkaz:\n\nupdate tabulka set a = 1",
             "Dohodli sme sa. p. Novák to vybaví.",
             "Pozri súbor. moj-subor-v2 je hotový.",
