@@ -15,9 +15,9 @@
 //!   paragraph is left alone.
 //! - `SlovakStraightQuotes`: straight quotation marks `"…"` for Slovak `„…“`. Off by default,
 //!   because code and technical text use them on purpose (sk-spell/harper-sk#55).
-//! - `SlovakNumberUnit`: a number written together with `%`, `°C`, a unit or after `§`:
-//!   `11%` → `11 %`, `12°C` → `12 °C`, `500MHz` → `500 MHz`, `§12` → `§ 12`
-//!   (sk-spell/harper-sk#56). The space belongs there also when the number and the sign stand for
+//! - `SlovakNumberUnit`: a number written together with `%`, `°C`, a unit, a currency or after
+//!   `§`: `11%` → `11 %`, `12°C` → `12 °C`, `500MHz` → `500 MHz`, `100€` → `100 €`, `§12` →
+//!   `§ 12` (sk-spell/harper-sk#56, #145). The space belongs there also when the number and the sign stand for
 //!   an adjective (`5 % roztok`) and before a suffix (`20%-ný` → `20 %-ný`): STN 01 6910 as the
 //!   language advice of the Ľ. Štúr Institute of Linguistics (JÚĽŠ SAV) explains it. Other units
 //!   with a suffix (`5km-ový`) are left alone. A unit symbol takes no full stop inside a
@@ -577,10 +577,11 @@ impl Linter for SlovakStraightQuotes {
     }
 }
 
-/// Units written after a number with a space: `500 MHz`, `5 km`, `11 %`, `12 °C`.
+/// Units and currencies written after a number with a space: `500 MHz`, `5 km`, `11 %`, `12 °C`,
+/// `100 €`.
 const UNITS: &[&str] = &[
     "%", "‰", "°C", "°F", "mm", "cm", "dm", "km", "mg", "kg", "ml", "MB", "GB", "TB", "kB", "Hz",
-    "kHz", "MHz", "GHz", "kW", "MW", "kWh", "MWh", "mAh", "km/h",
+    "kHz", "MHz", "GHz", "kW", "MW", "kWh", "MWh", "mAh", "km/h", "€", "EUR", "eur", "Kč",
 ];
 
 /// Unit symbols that take no full stop after a number (`15 kg jabĺk`): the units above and the
@@ -611,6 +612,33 @@ fn unit_full_stop(source: &[char], i: usize) -> Option<usize> {
     }
     let next = source[dot + 1..].iter().position(|c| !is_space(*c))?;
     (next > 0 && source[dot + 1 + next].is_lowercase()).then_some(dot)
+}
+
+/// The start of the number that ends at `end`, with its groups of three digits: `30 000`.
+fn number_start(source: &[char], end: usize) -> usize {
+    let run_start = |end: usize| {
+        source[..=end]
+            .iter()
+            .rposition(|c| !(c.is_ascii_digit() || matches!(c, ',' | '.')))
+            .map_or(0, |p| p + 1)
+    };
+    let mut start = run_start(end);
+    loop {
+        // `000`, `000,50` after a space and one to three digits.
+        let whole = source[start..=end]
+            .iter()
+            .take_while(|c| c.is_ascii_digit())
+            .count();
+        if whole != 3 || start < 2 || !is_space(source[start - 1]) {
+            return start;
+        }
+        let before = run_start(start - 2);
+        let group = &source[before..start - 1];
+        if !(1..=3).contains(&group.len()) || !group.iter().all(char::is_ascii_digit) {
+            return start;
+        }
+        start = before;
+    }
 }
 
 /// What may follow a unit: a word ends there.
@@ -759,10 +787,7 @@ impl<T: Dictionary> Linter for SlovakNumberUnit<T> {
             if source.get(after) == Some(&'-') && !matches!(*unit, "%" | "‰") {
                 continue;
             }
-            let number_start = source[..=i]
-                .iter()
-                .rposition(|c| !(c.is_ascii_digit() || *c == ',' || *c == '.'))
-                .map_or(0, |p| p + 1);
+            let number_start = number_start(source, i);
             let number: String = source[number_start..=i].iter().collect();
             lints.push(lint(
                 Span::new(number_start, after),
@@ -777,8 +802,8 @@ impl<T: Dictionary> Linter for SlovakNumberUnit<T> {
 
     fn description(&self) -> &str {
         self.language.pick(
-            "Hľadá číslo napísané spolu so značkou %, °C, jednotkou alebo so znakom § a bodku za značkou jednotky uprostred vety.",
-            "Checks for a number written together with %, °C, a unit or §, and a full stop after a unit symbol inside a sentence",
+            "Hľadá číslo napísané spolu so značkou %, °C, €, jednotkou alebo so znakom § a bodku za značkou jednotky uprostred vety.",
+            "Checks for a number written together with %, °C, €, a unit or §, and a full stop after a unit symbol inside a sentence",
         )
     }
 }
@@ -1791,7 +1816,24 @@ mod tests {
             vec![pair("20%", "20 %")]
         );
         assert_eq!(run(&mut r, "Obsah 3‰-ný."), vec![pair("3‰", "3 ‰")]);
+        for (text, written, fixed) in [
+            ("Cena je 100€ za kus.", "100€", "100 €"),
+            ("Stojí to 2,50€.", "2,50€", "2,50 €"),
+            ("Vyjde to na 30 000€ ročne.", "30 000€", "30 000 €"),
+            ("Dlh je 1 250 000,50€.", "1 250 000,50€", "1 250 000,50 €"),
+            ("Zaplatil 28€/m2.", "28€", "28 €"),
+            ("Dostal 50-80€ mesačne.", "80€", "80 €"),
+            ("Dostal 500EUR a 20 bonusov.", "500EUR", "500 EUR"),
+            ("Lístok za 10eur kúpil.", "10eur", "10 eur"),
+            ("Pivo za 45Kč.", "45Kč", "45 Kč"),
+            // Not a group of the number: a year has four digits.
+            ("V roku 2005 100€ stačilo.", "100€", "100 €"),
+        ] {
+            assert_eq!(run(&mut r, text), vec![pair(written, fixed)], "{text}");
+        }
         for text in [
+            "Cena je 100 € za kus, teda 30 000 € ročne.",
+            "Dlh je 3500,- EUR a 5europalet.",
             "Rast bol 11 % a 20 %-ný podiel.",
             "Trasa 5km-ová.",
             "Model A4 a cesta D1 a 3D tlač.",
