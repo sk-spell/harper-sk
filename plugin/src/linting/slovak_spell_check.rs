@@ -857,6 +857,17 @@ mod tests {
         assert_eq!(flagged_words("Je to modro-ný."), ["ný"]);
     }
 
+    /// `data/trimmed/` had "editovateľný" without its declension (#143).
+    #[test]
+    fn a_rare_adjective_is_known_in_every_case() {
+        let text = "Editovateľný text, editovateľná tabuľka, editovateľné pole. \
+                    V editovateľnej podobe, editovateľného, editovateľnému, editovateľnú, \
+                    editovateľnom, editovateľnou, editovateľným, editovateľní, editovateľných, \
+                    editovateľnými.";
+        assert_eq!(flagged_words(text), Vec::<String>::new());
+        assert_eq!(flagged_words("V editovatelnej podobe."), ["editovatelnej"]);
+    }
+
     #[test]
     fn words_with_digits_are_accepted() {
         assert!(

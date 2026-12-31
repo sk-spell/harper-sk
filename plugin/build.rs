@@ -1,11 +1,10 @@
 //! Prepares three things the crate includes:
 //!
-//! - the dictionary data: `../data/trimmed/dictionary.dict` (or `../data/dictionary.dict` with
-//!   the `full` feature) and `../data/annotations.json`, the files the generator in this
-//!   repository writes from hunspell-sk;
-//! - the dictionary pack slot: `pack/slovak.pack` (or `pack/slovak-full.pack`) if it exists and
-//!   was baked from exactly these data and this code, else an empty file, in which case the
-//!   dictionary is expanded from the word list at first use (see `just bake-pack`);
+//! - the dictionary data: `../data/dictionary.dict` and `../data/annotations.json`, the files the
+//!   generator in this repository writes from hunspell-sk;
+//! - the dictionary pack slot: `pack/slovak.pack` if it exists and was baked from exactly these
+//!   data and this code, else an empty file, in which case the dictionary is expanded from the
+//!   word list at first use (see `just bake-pack`);
 //! - the frequency classes: `../data/frequency/classes.tsv` built into an FST map
 //!   (`OUT_DIR/frequency.fst`), used to order spelling suggestions;
 //! - the Weir rule module (`src/linting/weir_rules/*.weir`, one rule per file, with one test per
@@ -20,28 +19,22 @@ use std::path::{Path, PathBuf};
 
 fn main() {
     let out_dir = PathBuf::from(std::env::var_os("OUT_DIR").unwrap());
-    let stamp = data(&out_dir);
+    let stamp = data();
     pack(&out_dir, stamp);
     frequency(&out_dir);
     weir_rules(&out_dir);
 }
 
-/// Where the data are, which word list is used, and the stamp a pack must carry to be used.
-fn data(out_dir: &Path) -> u64 {
+/// Where the data are, and the stamp a pack must carry to be used.
+fn data() -> u64 {
     println!("cargo:rerun-if-env-changed=SK_DATA_DIR");
     let dir = std::env::var_os("SK_DATA_DIR")
         .map(PathBuf::from)
         .unwrap_or_else(|| PathBuf::from("../data"));
-    let full = std::env::var_os("CARGO_FEATURE_FULL").is_some();
-    let dict = if full {
-        dir.join("dictionary.dict")
-    } else {
-        dir.join("trimmed/dictionary.dict")
-    };
+    let dict = dir.join("dictionary.dict");
     let annotations = dir.join("annotations.json");
 
     let mut stamp = Fnv::new();
-    stamp.write(if full { b"full" } else { b"trimmed" });
     for path in [&dict, &annotations] {
         println!("cargo:rerun-if-changed={}", path.display());
         let bytes =
@@ -67,29 +60,15 @@ fn data(out_dir: &Path) -> u64 {
     println!("cargo:rustc-env=SK_DICT_FILE={}", abs(&dict));
     println!("cargo:rustc-env=SK_ANNOTATIONS_FILE={}", abs(&annotations));
     println!("cargo:rustc-env=SK_PACK_STAMP={}", stamp.0);
-    println!(
-        "cargo:rustc-env=SK_PACK_NAME={}",
-        if full {
-            "slovak-full.pack"
-        } else {
-            "slovak.pack"
-        }
-    );
-    let _ = out_dir;
     stamp.0
 }
 
-/// Bakes `pack/<name>` in if it carries `stamp`, else an empty slot.
+/// Bakes `pack/slovak.pack` in if it carries `stamp`, else an empty slot.
 fn pack(out_dir: &Path, stamp: u64) {
-    let name = if std::env::var_os("CARGO_FEATURE_FULL").is_some() {
-        "slovak-full.pack"
-    } else {
-        "slovak.pack"
-    };
-    let source = Path::new("pack").join(name);
+    let source = Path::new("pack/slovak.pack");
     println!("cargo:rerun-if-changed={}", source.display());
-    let dest = out_dir.join(name);
-    let bytes = fs::read(&source).unwrap_or_default();
+    let dest = out_dir.join("slovak.pack");
+    let bytes = fs::read(source).unwrap_or_default();
     // A pack starts with a magic, its format and its stamp (see `PackBuilder::finish`);
     // one baked from other data is left out rather than rejected at run time.
     let current = bytes.len() >= 16 && bytes[8..16] == stamp.to_le_bytes();

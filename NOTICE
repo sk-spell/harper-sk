@@ -110,7 +110,7 @@ plugin/src/spell/expand.rs and plugin/src/wasm_support.rs are copied
 from Dronakurl/harper-german <https://github.com/Dronakurl/harper-german>,
 Apache-2.0; the plugin as a whole follows that project's structure.
 
-The built module (harper-sk.wasm) embeds data/trimmed/dictionary.dict and
+The built module (harper-sk.wasm) embeds data/dictionary.dict and
 data/annotations.json, so the MPL-2.0 terms above apply to that part of it.
 It also embeds the frequency classes of data/frequency/classes.tsv, to which
 the CC BY-SA 4.0 terms above apply.

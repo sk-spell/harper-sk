@@ -42,9 +42,9 @@ just test-plugin   # build the module and load it through harper-plugin-host
 just release-files 0.3.0
 ```
 
-`build.rs` reads `../data/trimmed/dictionary.dict` (the `full` feature: `../data/dictionary.dict`)
-and `../data/annotations.json`, or the directory in `SK_DATA_DIR`. A pack is used only if it was
-baked from exactly these data and this code; otherwise the dictionary is expanded at first use.
+`build.rs` reads `../data/dictionary.dict` and `../data/annotations.json`, or the same files from
+the directory in `SK_DATA_DIR`. A pack is used only if it was baked from exactly these data and
+this code; otherwise the dictionary is expanded at first use.
 
 The pack holds the dictionary as one automaton (`src/spell/automaton_dict.rs`): it leads from a
 form in lowercase to the capitalizations the form has and to their metadata. The forms of a word
@@ -53,11 +53,11 @@ the module reads the automaton where it is. In a host that maps the compiled mod
 (`harper-ls`, `harper-cli`, the Sonnet plugin, all through wasmtime with its cache on disk) those
 pages belong to the file and are shared by every process that loads the module.
 
-Measured on 31 December 2026 (trimmed list, 902,297 word forms, `harper-plugin-host` with a warm
-cache): the module is 10.9 MB, and 9.7 MB (4.0 MB compressed) after `wasm-opt`; the first load
-compiles it in about 2.6 s (then cached), loading it from the cache takes about 5 ms and the first
-check after that about 21 ms. After 3,000 sentences the process has 34 MB in memory, 19 MB of it
-its own. With the text of every form in the pack the module was 57.1 MB and the process had 77 MB.
+Measured on 31 December 2026 (2,894,157 word forms, `harper-plugin-host` with a warm cache): the
+module is 11.3 MB, and 10.0 MB (4.3 MB compressed) after `wasm-opt`; the first load compiles it in
+about 2.5 s (then cached), loading it from the cache takes about 4 ms and the first check after
+that about 22 ms. After 3,000 sentences the process has 36 MB in memory, 18 MB of it its own. With
+a list trimmed to 902,297 forms the pack was only 0.4 MB smaller.
 
 ## Known differences from the built-in module
 
