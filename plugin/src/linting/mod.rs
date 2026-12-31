@@ -19,8 +19,8 @@ use preposition_case::SlovakPrepositionCase;
 use relative_clause::SlovakCommaAfterRelativeClause;
 use slovak_spell_check::SlovakSpellCheck;
 use typography::{
-    SlovakDash, SlovakGreetingComma, SlovakNumberUnit, SlovakOrdinalSpace, SlovakSentenceStart,
-    SlovakSpacing, SlovakStraightQuotes, SlovakVocativeComma,
+    SlovakDash, SlovakGreetingComma, SlovakNumberUnit, SlovakOrdinalSpace, SlovakQuotationMarks,
+    SlovakSentenceStart, SlovakSpacing, SlovakStraightQuotes, SlovakVocativeComma,
 };
 use vocalization::SlovakVocalization;
 use written_forms::{SlovakCommaBeforeListEnding, SlovakNumeralEnding};
@@ -75,6 +75,10 @@ pub fn new_curated_slovak(
     group.add(
         "SlovakSentenceStart",
         SlovakSentenceStart::in_language(dictionary.clone(), language),
+    );
+    group.add(
+        "SlovakQuotationMarks",
+        SlovakQuotationMarks::in_language(dictionary.clone(), language),
     );
     group.add(
         "SlovakStraightQuotes",
@@ -155,7 +159,12 @@ pub const RULE_GROUPS: &[(&str, &str, &[&str])] = &[
     (
         "Medzery a typografia",
         "Medzery medzi slovami a pri interpunkcii, úvodzovky, pomlčka.",
-        &["SlovakSpacing", "SlovakStraightQuotes", "SlovakDash"],
+        &[
+            "SlovakSpacing",
+            "SlovakQuotationMarks",
+            "SlovakStraightQuotes",
+            "SlovakDash",
+        ],
     ),
     (
         "Veľké písmená",
@@ -195,6 +204,7 @@ pub const RULE_LABELS: &[(&str, &str)] = &[
     ("SlovakNumberUnit", "Medzera pred %, °C, € a jednotkou"),
     ("SlovakOrdinalSpace", "Medzera za radovou číslovkou"),
     ("SlovakSpacing", "Medzery medzi slovami a pri interpunkcii"),
+    ("SlovakQuotationMarks", "Nesprávne úvodzovky (“…”, „…”)"),
     ("SlovakStraightQuotes", "Rovné úvodzovky"),
     ("SlovakDash", "Pomlčka namiesto spojovníka"),
     ("SlovakSentenceStart", "Veľké písmeno na začiatku vety"),
