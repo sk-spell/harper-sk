@@ -74,7 +74,10 @@ fn main() {
             "vocative",
             Box::new(SlovakVocativeComma::in_language(dictionary.clone(), l)),
         ),
-        ("dash", Box::new(SlovakDash::in_language(l))),
+        (
+            "dash",
+            Box::new(SlovakDash::in_language(dictionary.clone(), l)),
+        ),
         (
             "relative_end",
             Box::new(SlovakCommaAfterRelativeClause::in_language(
