@@ -7,8 +7,9 @@ use harper_sk::linting::missing_comma::SlovakMissingComma;
 use harper_sk::linting::preposition_case::SlovakPrepositionCase;
 use harper_sk::linting::relative_clause::SlovakCommaAfterRelativeClause;
 use harper_sk::linting::typography::{
-    SlovakDash, SlovakGreetingComma, SlovakNumberUnit, SlovakOrdinalSpace, SlovakQuotationMarks,
-    SlovakSentenceStart, SlovakSpacing, SlovakStraightQuotes, SlovakVocativeComma,
+    SlovakDash, SlovakDecimalComma, SlovakGreetingComma, SlovakNumberUnit, SlovakOrdinalSpace,
+    SlovakQuotationMarks, SlovakSentenceStart, SlovakSpacing, SlovakStraightQuotes,
+    SlovakVocativeComma,
 };
 use harper_sk::linting::vocalization::SlovakVocalization;
 use harper_sk::linting::written_forms::{SlovakCommaBeforeListEnding, SlovakNumeralEnding};
@@ -68,6 +69,10 @@ fn main() {
         (
             "number_unit",
             Box::new(SlovakNumberUnit::in_language(dictionary.clone(), l)),
+        ),
+        (
+            "decimal_comma",
+            Box::new(SlovakDecimalComma::in_language(dictionary.clone(), l)),
         ),
         (
             "ordinal_space",

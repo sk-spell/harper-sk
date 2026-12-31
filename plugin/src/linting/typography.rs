@@ -28,6 +28,10 @@
 //!   sentence: `15 kg. jabĺk` → `15 kg jabĺk`, `113 m. n. m.` → `113 m n. m.` (Pravidlá
 //!   slovenského pravopisu, VIII.2.1, full stop not written, item 6a). Only when a small letter
 //!   follows; before a capital the full stop ends the sentence.
+//! - `SlovakDecimalComma`: a decimal point before `%`, a unit or a currency: `3.5 km` →
+//!   `3,5 km` (Pravidlá slovenského pravopisu, VIII.2.4.4 item 2; sk-spell/harper-sk#145). Only
+//!   with one or two decimals, because three digits are mostly thousands (`300.000 eur`), and not
+//!   before hours, where the full stop belongs to the time (`19.00 hod.`).
 //! - `SlovakOrdinalSpace`: no space after a numeral with a full stop: `6.storočie` →
 //!   `6. storočie`, `27.septembra` → `27. septembra` (sk-spell/harper-sk#145). Only before a
 //!   Slovak word of three letters or more, so that addresses, file names and classes (`8.A`) are
@@ -941,6 +945,180 @@ impl<T: Dictionary> Linter for SlovakNumberUnit<T> {
         self.language.pick(
             "Hľadá číslo napísané spolu so značkou %, °C, €, jednotkou alebo so znakom § a bodku za značkou jednotky uprostred vety.",
             "Checks for a number written together with %, °C, €, a unit or §, and a full stop after a unit symbol inside a sentence",
+        )
+    }
+}
+
+/// Units and currencies after a decimal number, besides [`UNITS`]. Hours, minutes and `s` are left
+/// out: `19.00 h` is a time and `s` is also a preposition.
+const DECIMAL_UNITS: &[&str] = &[
+    "m", "g", "l", "t", "dl", "hl", "ha", "dB", "m2", "m²", "m3", "m³", "$", "USD", "CZK", "Sk",
+    "mil", "mld",
+];
+
+/// Words after a decimal number: `8.5 sekundy`, `1.2 milióna`.
+const DECIMAL_UNIT_WORDS: &[&str] = &[
+    "percenta",
+    "percent",
+    "promile",
+    "milióna",
+    "miliónov",
+    "miliardy",
+    "miliárd",
+    "eura",
+    "koruny",
+    "korún",
+    "dolára",
+    "dolárov",
+    "milimetra",
+    "milimetrov",
+    "centimetra",
+    "centimetrov",
+    "metra",
+    "metrov",
+    "kilometra",
+    "kilometrov",
+    "litra",
+    "litrov",
+    "gramu",
+    "gramov",
+    "kilogramu",
+    "kilogramov",
+    "tony",
+    "ton",
+    "hektára",
+    "hektárov",
+    "stupňa",
+    "stupňov",
+    "sekundy",
+    "sekúnd",
+];
+
+/// `%`, a unit or a currency right at `at` or after one space.
+fn unit_follows(source: &[char], at: usize) -> bool {
+    let spaced = source.get(at).copied().is_some_and(is_space);
+    let from = at + usize::from(spaced);
+    let rest = &source[from.min(source.len())..];
+    UNITS
+        .iter()
+        .chain(DECIMAL_UNITS)
+        .chain(DECIMAL_UNIT_WORDS)
+        .any(|unit| {
+            let unit: Vec<char> = unit.chars().collect();
+            let end = from + unit.len();
+            rest.starts_with(&unit)
+                && ends_unit(source, end)
+                // `802.11g`: a letter right after the number belongs to a name.
+                && (spaced || unit.len() > 1 || !unit[0].is_alphabetic())
+                // `2.5 t. j.`
+                && !(unit == ['t'] && source.get(end) == Some(&'.'))
+        })
+}
+
+/// The decimal number with a point that ends right before `end`: `3.5`, `0.125`. Returns its start
+/// and the position of the point.
+fn point_number(source: &[char], end: usize) -> Option<(usize, usize)> {
+    let digits_from = |end: usize| {
+        source[..end]
+            .iter()
+            .rposition(|c| !c.is_ascii_digit())
+            .map_or(0, |p| p + 1)
+    };
+    let point = digits_from(end).checked_sub(1)?;
+    let start = digits_from(point);
+    let whole = &source[start..point];
+    // `300.000 eur` are thousands, `0.125 %` is not.
+    let decimals = matches!(end - point - 1, 1 | 2) || (whole == ['0'] && end - point > 1);
+    if source[point] != '.' || whole.is_empty() || !decimals {
+        return None;
+    }
+    // `1.2.3`, `A2.5`, `v2.5`, `10:15.5` are something else.
+    let before = start.checked_sub(1).map(|i| source[i]);
+    let clean = match before {
+        None => true,
+        // A minus sign or a range, not a code (`MS-2.5`).
+        Some('-') => start < 2 || !source[start - 2].is_alphabetic(),
+        Some(c) => c.is_whitespace() || "([„“\"'‚–−+±~≈<>=×$€£".contains(c),
+    };
+    clean.then_some((start, point))
+}
+
+pub struct SlovakDecimalComma<T: Dictionary> {
+    dictionary: T,
+    language: MessageLanguage,
+}
+
+impl<T: Dictionary> SlovakDecimalComma<T> {
+    pub fn in_language(dictionary: T, language: MessageLanguage) -> Self {
+        Self {
+            dictionary,
+            language,
+        }
+    }
+
+    fn message(&self, fixed: &str) -> String {
+        match self.language {
+            MessageLanguage::Slovak => {
+                format!("Desatinné miesta sa oddeľujú čiarkou, nie bodkou: „{fixed}“.")
+            }
+            MessageLanguage::English => {
+                format!("Slovak separates decimals with a comma, not a point: “{fixed}”.")
+            }
+        }
+    }
+}
+
+impl<T: Dictionary> Linter for SlovakDecimalComma<T> {
+    fn lint(&mut self, document: &Document) -> Vec<Lint> {
+        let source = document.get_source();
+        let mut lints = Vec::new();
+        let mut foreign = None;
+
+        for end in 1..=source.len() {
+            if !source[end - 1].is_ascii_digit()
+                || source.get(end).is_some_and(char::is_ascii_digit)
+                || !unit_follows(source, end)
+            {
+                continue;
+            }
+            let Some((start, point)) = point_number(source, end) else {
+                continue;
+            };
+            let foreign =
+                foreign.get_or_insert_with(|| foreign_sentences(&self.dictionary, document));
+            if foreign.iter().any(|s| s.start <= start && start < s.end) {
+                continue;
+            }
+            // `1.5 – 2.5 %`: the unit belongs to both numbers of a range.
+            let dash = source[..start].iter().rposition(|c| !is_space(*c));
+            let first = dash
+                .filter(|&i| matches!(source[i], '-' | '–'))
+                .and_then(|i| source[..i].iter().rposition(|c| !is_space(*c)))
+                .and_then(|i| Some((point_number(source, i + 1)?, i + 1)));
+            for ((_, point), end) in first.into_iter().chain([((start, point), end)]) {
+                // `6 223.20 €` as a whole.
+                let start = number_start(source, end - 1);
+                let fixed: String = source[start..end]
+                    .iter()
+                    .enumerate()
+                    .map(|(i, &c)| if start + i == point { ',' } else { c })
+                    .collect();
+                lints.push(lint(
+                    Span::new(start, end),
+                    LintKind::Formatting,
+                    self.message(&fixed),
+                    replace(&fixed),
+                ));
+            }
+        }
+
+        lints
+    }
+
+    fn description(&self) -> &str {
+        self.language.pick(
+            "Hľadá desatinnú bodku pred %, jednotkou alebo menou, napríklad 3.5 km namiesto 3,5 km.",
+            "Checks for a decimal point before %, a unit or a currency, such as 3.5 km instead of 3,5 km",
         )
     }
 }
@@ -2120,6 +2298,47 @@ mod tests {
             "Podľa § 12 zákona.",
             // An English sentence inside a Slovak text.
             "The price is 5% more or less in the owner's option.",
+        ] {
+            assert_eq!(run(&mut r, text), vec![], "{text}");
+        }
+    }
+
+    #[test]
+    fn decimal_comma() {
+        let mut r = SlovakDecimalComma::in_language(slovak_dictionary(), SK);
+        for (text, written, fixed) in [
+            ("Prešiel 3.5 km pešo.", "3.5", "3,5"),
+            ("Rast bol 2.75% za rok.", "2.75", "2,75"),
+            ("Kaviareň pýta 1.80€ za šálku.", "1.80", "1,80"),
+            ("Vonku je -2.5 °C.", "2.5", "2,5"),
+            ("Obsah je 0.125 % hmotnosti.", "0.125", "0,125"),
+            ("Predali 1.2 milióna kusov.", "1.2", "1,2"),
+            ("Zaplatil 6 223.20 € vopred.", "6 223.20", "6 223,20"),
+            ("Motor (2.3 l) je nový.", "2.3", "2,3"),
+            ("Dostal $34.9 miliardy.", "34.9", "34,9"),
+            ("Rúrka má 12.7\u{a0}mm.", "12.7", "12,7"),
+        ] {
+            assert_eq!(run(&mut r, text), vec![pair(written, fixed)], "{text}");
+        }
+        for text in ["Podiel 1.5 – 2.5 % stačí.", "Podiel 1.5-2.5% stačí."] {
+            assert_eq!(
+                run(&mut r, text),
+                vec![pair("1.5", "1,5"), pair("2.5", "2,5")],
+                "{text}"
+            );
+        }
+        for text in [
+            "Prešiel 3,5 km pešo.",
+            // Thousands.
+            "Škoda je 300.000 eur a 1.250.000 €.",
+            // Times and dates.
+            "Začíname o 19.00 hod. a končíme o 22.30 h.",
+            "Prišiel 12.5. s otcom a 24.12 mal voľno.",
+            "Norma 802.11g a verzia v2.5 MB.",
+            "Kód MS-2.5 mm a bod 1.2.3 m.",
+            "Bolo to 2.5 t. j. málo.",
+            "Kapitola 3.5 hovorí o cene.",
+            "The price is 5.5 % of the total and it will be paid.",
         ] {
             assert_eq!(run(&mut r, text), vec![], "{text}");
         }
