@@ -189,7 +189,7 @@ pub const RULE_LABELS: &[(&str, &str)] = &[
     ("SlovakGreetingComma", "Čiarka za pozdravom pred oslovením"),
     ("SlovakVocativeComma", "Čiarka za oslovením"),
     ("SlovakNumeralEnding", "Číslovky s koncovkou (20-tich)"),
-    ("SlovakNumberUnit", "Medzera pred %, °C a jednotkou"),
+    ("SlovakNumberUnit", "Medzera pred %, °C, € a jednotkou"),
     ("SlovakOrdinalSpace", "Medzera za radovou číslovkou"),
     ("SlovakSpacing", "Medzery medzi slovami a pri interpunkcii"),
     ("SlovakStraightQuotes", "Rovné úvodzovky"),
