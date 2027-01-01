@@ -21,7 +21,7 @@ use slovak_spell_check::SlovakSpellCheck;
 use typography::{
     SlovakDash, SlovakDateSpace, SlovakDecimalComma, SlovakGreetingComma, SlovakNumberUnit,
     SlovakOrdinalSpace, SlovakQuotationMarks, SlovakSentenceStart, SlovakSpacing,
-    SlovakStraightQuotes, SlovakThousandsSpace, SlovakVocativeComma,
+    SlovakStraightQuotes, SlovakThousandsSpace, SlovakTimePoint, SlovakVocativeComma,
 };
 use vocalization::SlovakVocalization;
 use written_forms::{SlovakCommaBeforeListEnding, SlovakNumeralEnding};
@@ -106,6 +106,10 @@ pub fn new_curated_slovak(
         SlovakDateSpace::in_language(dictionary.clone(), language),
     );
     group.add(
+        "SlovakTimePoint",
+        SlovakTimePoint::in_language(dictionary.clone(), language),
+    );
+    group.add(
         "SlovakDash",
         SlovakDash::in_language(dictionary.clone(), language),
     );
@@ -129,8 +133,8 @@ pub fn new_curated_slovak(
 }
 
 /// Rules that are off until the user switches them on: straight quotation marks are often
-/// meant (code, technical text), and so are dates without spaces (forms, tables).
-pub const DEFAULT_OFF: &[&str] = &["SlovakStraightQuotes", "SlovakDateSpace"];
+/// meant (code, technical text), and so are dates without spaces (forms, tables) and times with a colon.
+pub const DEFAULT_OFF: &[&str] = &["SlovakStraightQuotes", "SlovakDateSpace", "SlovakTimePoint"];
 
 /// The themes the rules are listed under in a host's settings, like the categories of the
 /// English rules: `(label, description, rules)`. The labels are Slovak, the language of the
@@ -170,6 +174,7 @@ pub const RULE_GROUPS: &[(&str, &str, &[&str])] = &[
             "SlovakThousandsSpace",
             "SlovakOrdinalSpace",
             "SlovakDateSpace",
+            "SlovakTimePoint",
         ],
     ),
     (
@@ -222,6 +227,7 @@ pub const RULE_LABELS: &[(&str, &str)] = &[
     ("SlovakThousandsSpace", "Medzera v tisícoch namiesto bodky"),
     ("SlovakOrdinalSpace", "Medzera za radovou číslovkou"),
     ("SlovakDateSpace", "Medzery v dátume (1. 5. 2026)"),
+    ("SlovakTimePoint", "Bodka v zápise času (15.30 hod.)"),
     ("SlovakSpacing", "Medzery medzi slovami a pri interpunkcii"),
     ("SlovakQuotationMarks", "Nesprávne úvodzovky (“…”, „…”)"),
     ("SlovakStraightQuotes", "Rovné úvodzovky"),

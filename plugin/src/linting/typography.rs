@@ -46,6 +46,9 @@
 //!   6910, as the language advice of JÚĽŠ SAV explains it, wants the spaces in a sentence and lets
 //!   forms and tables leave them out. A date without a year (`1.5.`) is left alone, because it can
 //!   be the number of a chapter.
+//! - `SlovakTimePoint`: a colon in the time of day in a sentence: `o 15:30 hod.` → `o 15.30 hod.`
+//!   (PSP 2000, VIII.2.1, sk-spell/harper-sk#162). Off by default, because the colon is common. A
+//!   time on its own (`07:45 h` in a table) keeps the colon, as STN 01 6910 has it.
 //! - `SlovakGreetingComma`: a greeting followed by a name without a comma: `Ahoj Peter` →
 //!   `Ahoj, Peter` (sk-spell/harper-sk#57).
 //! - `SlovakVocativeComma`: no comma after a name that addresses someone, when the sentence goes
@@ -1585,6 +1588,193 @@ impl<T: Dictionary> Linter for SlovakDateSpace<T> {
     }
 }
 
+/// The prepositions before a time of day: `o 15:30`, `od 8:00 do 16:00`.
+const TIME_PREPOSITIONS: &[&str] = &["o", "od", "do", "pred", "po"];
+
+/// The abbreviation and the symbol of the hour after a time: `15:30 hod.`, `15:30 h`.
+const HOUR_UNITS: &[&str] = &["hod", "h"];
+
+/// After one of these, `9:18` is minutes and seconds: `zaostal o 9:18 min`.
+const MINUTE_WORDS: &[&str] = &[
+    "min", "minút", "minúty", "minútu", "sek", "sekúnd", "sekundy", "sekundu",
+];
+
+/// The word that starts at `at` or after one space, in lower case.
+fn word_after(source: &[char], at: usize) -> String {
+    let at = at + usize::from(source.get(at).is_some_and(|&c| is_space(c)));
+    source
+        .iter()
+        .skip(at)
+        .take_while(|c| c.is_alphanumeric())
+        .flat_map(|c| c.to_lowercase())
+        .collect()
+}
+
+/// The end of the time with a colon that starts at `start`: `15:30`. With seconds (`15:30:10`),
+/// decimals or a letter other than the symbol of the hour it is something else.
+fn colon_time(source: &[char], start: usize) -> Option<usize> {
+    let digits = |at: usize| {
+        source
+            .iter()
+            .skip(at)
+            .take_while(|c| c.is_ascii_digit())
+            .count()
+    };
+    let colon = start + digits(start);
+    if colon == start || colon > start + 2 || source.get(colon) != Some(&':') {
+        return None;
+    }
+    let end = colon + 3;
+    if digits(colon + 1) != 2 {
+        return None;
+    }
+    let number = |from: usize, to: usize| source[from..to].iter().collect::<String>().parse();
+    let (Ok(hours), Ok(minutes)): (Result<u8, _>, Result<u8, _>) =
+        (number(start, colon), number(colon + 1, end))
+    else {
+        return None;
+    };
+    let ends = match source.get(end) {
+        Some('.' | ',' | ':') => !source.get(end + 1).is_some_and(|c| c.is_ascii_digit()),
+        Some(c) if c.is_alphanumeric() => HOUR_UNITS.contains(&word_after(source, end).as_str()),
+        Some(c) => !matches!(c, '/' | '_'),
+        None => true,
+    };
+    (ends && minutes < 60 && (hours < 24 || (hours, minutes) == (24, 0))).then_some(end)
+}
+
+/// The start of the time that `end` is joined to: `8:00 – 16:00`, `8:00, 10:00 a 12:00`.
+fn next_time(source: &[char], end: usize) -> Option<usize> {
+    ["-", "–", " - ", " – ", ", ", " a ", " alebo "]
+        .iter()
+        .map(|joint| (joint, end + joint.chars().count()))
+        .find(|(joint, next)| {
+            source.get(end..*next).is_some_and(|found| {
+                joint
+                    .chars()
+                    .zip(found)
+                    .all(|(j, &c)| j == c || (j == ' ' && is_space(c)))
+            }) && source.get(*next).is_some_and(|c| c.is_ascii_digit())
+        })
+        .map(|(_, next)| next)
+}
+
+pub struct SlovakTimePoint<T: Dictionary> {
+    dictionary: T,
+    language: MessageLanguage,
+}
+
+impl<T: Dictionary> SlovakTimePoint<T> {
+    pub fn in_language(dictionary: T, language: MessageLanguage) -> Self {
+        Self {
+            dictionary,
+            language,
+        }
+    }
+
+    fn message(&self, fixed: &str) -> String {
+        match self.language {
+            MessageLanguage::Slovak => {
+                format!("Vo vete sa medzi hodinami a minútami píše bodka: „{fixed}“.")
+            }
+            MessageLanguage::English => {
+                format!("In a sentence, put a full stop between hours and minutes: “{fixed}”.")
+            }
+        }
+    }
+
+    /// Whether the times from `start` to `end` are the time of day in a sentence: after a
+    /// preposition, or before `hod.` or `h` on a line with another word. A time on its own
+    /// (`07:45 h` in a table) keeps the colon.
+    fn in_sentence(source: &[char], start: usize, end: usize) -> bool {
+        let after = word_after(source, end);
+        if MINUTE_WORDS.contains(&after.as_str()) {
+            return false;
+        }
+        if start > 0 && is_space(source[start - 1]) {
+            let mut before: Vec<char> = source[..start - 1]
+                .iter()
+                .rev()
+                .take_while(|c| c.is_alphanumeric())
+                .flat_map(|c| c.to_lowercase())
+                .collect();
+            before.reverse();
+            let before: String = before.into_iter().collect();
+            if TIME_PREPOSITIONS.contains(&before.as_str()) {
+                return true;
+            }
+        }
+        if !HOUR_UNITS.contains(&after.as_str()) {
+            return false;
+        }
+        let line_start = source[..start]
+            .iter()
+            .rposition(|&c| c == '\n')
+            .map_or(0, |i| i + 1);
+        source[line_start..]
+            .split(|&c| c == '\n')
+            .next()
+            .unwrap_or_default()
+            .split(|c| !c.is_alphabetic())
+            .map(|word| word.iter().collect::<String>())
+            .any(|word| !word.is_empty() && !HOUR_UNITS.contains(&word.as_str()))
+    }
+}
+
+impl<T: Dictionary> Linter for SlovakTimePoint<T> {
+    fn lint(&mut self, document: &Document) -> Vec<Lint> {
+        let source = document.get_source();
+        let mut lints = Vec::new();
+        let mut foreign = None;
+        let mut start = 0;
+
+        while start < source.len() {
+            let Some(mut end) = (source[start].is_ascii_digit() && starts_number(source, start))
+                .then(|| colon_time(source, start))
+                .flatten()
+            else {
+                start += 1;
+                continue;
+            };
+            let mut times = vec![(start, end)];
+            while let Some((next, next_end)) =
+                next_time(source, end).and_then(|next| Some((next, colon_time(source, next)?)))
+            {
+                times.push((next, next_end));
+                end = next_end;
+            }
+            if Self::in_sentence(source, start, end) {
+                let foreign =
+                    foreign.get_or_insert_with(|| foreign_sentences(&self.dictionary, document));
+                if !foreign.iter().any(|s| s.start <= start && start < s.end) {
+                    for (from, to) in times {
+                        let fixed = source[from..to]
+                            .iter()
+                            .map(|&c| if c == ':' { '.' } else { c })
+                            .collect::<String>();
+                        lints.push(lint(
+                            Span::new(from, to),
+                            LintKind::Formatting,
+                            self.message(&fixed),
+                            replace(&fixed),
+                        ));
+                    }
+                }
+            }
+            start = end;
+        }
+
+        lints
+    }
+
+    fn description(&self) -> &str {
+        self.language.pick(
+            "Hľadá dvojbodku v čase vo vete, napríklad o 15:30 namiesto o 15.30.",
+            "Checks for a colon in the time of day in a sentence, such as 15:30 instead of 15.30",
+        )
+    }
+}
+
 /// Greetings that are followed by a comma before the name: `Ahoj, Peter`.
 const GREETINGS: &[&[&str]] = &[
     &["Ahoj"],
@@ -2807,6 +2997,52 @@ mod tests {
             "Súbor 1.5.2026.pdf a číslo 1.5.2026/2 chýbajú.",
             "Pokazil sa rozvod 0.5.2026 a 32.5.2026 včera.",
             "The meeting will take place on 1.5.2026 in the town.",
+        ] {
+            assert_eq!(run(&mut r, text), vec![], "{text}");
+        }
+    }
+
+    #[test]
+    fn time_point() {
+        let mut r = SlovakTimePoint::in_language(slovak_dictionary(), SK);
+        for (text, written, fixed) in [
+            ("Porada bude o 15:30 hod.", "15:30", "15.30"),
+            ("O 7:45 otvoria bránu.", "7:45", "7.45"),
+            ("Vlak mešká, príde po 09:05.", "09:05", "09.05"),
+            ("Príď pred\u{a0}18:00, prosím.", "18:00", "18.00"),
+            ("Obchod zatvoria do 24:00.", "24:00", "24.00"),
+            ("Stretneme sa zajtra 15:30h pri fontáne.", "15:30", "15.30"),
+            ("Začiatok je v piatok 17:15 h.", "17:15", "17.15"),
+            ("Plán na stredu (od 8:20): upratať.", "8:20", "8.20"),
+        ] {
+            assert_eq!(run(&mut r, text), vec![pair(written, fixed)], "{text}");
+        }
+        for text in [
+            "Máme otvorené od 8:00 do 16:00.",
+            "Máme otvorené 8:00 – 16:00 hod.",
+            "Máme otvorené od 8:00-16:00.",
+            "Prehliadky sú o 8:00 a 16:00.",
+        ] {
+            assert_eq!(
+                run(&mut r, text),
+                vec![pair("8:00", "8.00"), pair("16:00", "16.00")],
+                "{text}"
+            );
+        }
+        for text in [
+            "Porada bude o 15.30 hod.",
+            // On its own the time keeps the colon.
+            "07:45 h",
+            "Odchod\n07:45 h; 12:10 hod.\nPríchod",
+            "Príchod: 12:10",
+            // Minutes and seconds, a time with seconds.
+            "Brankár zaostal o 9:18 min za víťazom.",
+            "Záznam sa začína o 10:15:42 a končí sa skoro.",
+            "Domáci vyhrali 3:10 a zmiešali to v pomere 1:20.",
+            "Prečítaj si Ján 3:16 ešte dnes.",
+            "Pracuje do 25:00 alebo o 12:75, čo neexistuje.",
+            "Na adrese o 10:30/a nič nie je.",
+            "The meeting will start at 15:30 h in the town.",
         ] {
             assert_eq!(run(&mut r, text), vec![], "{text}");
         }

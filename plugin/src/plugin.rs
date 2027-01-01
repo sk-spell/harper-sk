@@ -377,6 +377,7 @@ mod tests {
         let config = Slovak::new().default_config();
         assert_eq!(config.get("SlovakStraightQuotes"), Some(&Some(false)));
         assert_eq!(config.get("SlovakDateSpace"), Some(&Some(false)));
+        assert_eq!(config.get("SlovakTimePoint"), Some(&Some(false)));
         assert_eq!(config.get("SlovakSentenceStart"), Some(&Some(true)));
         assert_eq!(config.get("SlovakSpacing"), Some(&Some(true)));
         let mut plugin = Slovak::new();
