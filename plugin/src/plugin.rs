@@ -10,10 +10,11 @@ use harper_core::spell::{Dictionary, MergedDictionary, MutableDictionary};
 use harper_core::{DictWordMetadata, Document, remove_overlaps_map};
 use harper_plugin_api::{
     ABI_VERSION, DialectInfo, LanguagePlugin, LintRequest, PluginConfig, PluginInfo, PluginLint,
-    Region, RuleGroup, export_plugin, lint_to_plugin,
+    Region, RuleGroup, UnknownWord, UnknownWords, export_plugin, lint_to_plugin,
 };
 
 use crate::language_detection::{slovak_confidence, slovak_confidence_given_english};
+use crate::linting::slovak_spell_check::{base_letter, for_each_word};
 use crate::linting::{DEFAULT_OFF, RULE_GROUPS, RULE_LABELS, new_curated_slovak};
 use crate::messages::MessageLanguage;
 use crate::parsers::PlainSlovak;
@@ -231,6 +232,30 @@ impl LanguagePlugin for Slovak {
         Some(slovak_dictionary().spellings(offset..offset.saturating_add(limit)))
     }
 
+    /// The words the spell check would underline, without the cost of its suggestions and of
+    /// the other rules.
+    fn unknown_words(&mut self, text: &str, user_words: Option<&[String]>) -> Option<UnknownWords> {
+        if let Some(words) = user_words {
+            self.use_user_words(words.to_vec());
+        }
+        let chars: Vec<char> = text.chars().collect();
+        let document = Document::new_from_chars(chars.into(), &PlainSlovak, &*self.dictionary);
+        let slovak = slovak_dictionary();
+        let mut answer = UnknownWords::default();
+        for_each_word(&document, &*self.dictionary, |span, _, known| {
+            answer.words += 1;
+            if !known {
+                let word = document.get_span_content(&span);
+                answer.unknown.push(UnknownWord {
+                    start: span.start,
+                    end: span.end,
+                    only_diacritics_missing: slovak.has_word_but_for_diacritics(word, base_letter),
+                });
+            }
+        });
+        Some(answer)
+    }
+
     fn detect(text: &str, english_ratio: Option<f32>) -> Option<f32> {
         match english_ratio {
             Some(ratio) => slovak_confidence_given_english(text, ratio),
@@ -243,6 +268,69 @@ export_plugin!(Slovak);
 
 #[cfg(test)]
 mod tests {
+    use harper_plugin_api::UnknownWords;
+
+    fn unknown(plugin: &mut Slovak, text: &str) -> (usize, Vec<(String, bool)>) {
+        let UnknownWords { words, unknown } = plugin.unknown_words(text, None).unwrap();
+        let chars: Vec<char> = text.chars().collect();
+        let listed = unknown
+            .iter()
+            .map(|w| {
+                (
+                    chars[w.start..w.end].iter().collect(),
+                    w.only_diacritics_missing,
+                )
+            })
+            .collect();
+        (words, listed)
+    }
+
+    #[test]
+    fn unknown_words_are_the_words_the_spell_check_underlines() {
+        let mut plugin = Slovak::new();
+        let text = "Dakujem za správu, zajtra ti xyzq pošlem. This is not Slovak at all.";
+        let (words, listed) = unknown(&mut plugin, text);
+        assert_eq!(words, 13);
+
+        let mut spelling: Vec<(usize, usize)> = plugin
+            .lint(LintRequest::plain(text))
+            .iter()
+            .filter(|lint| lint.kind == "Spelling")
+            .map(|lint| lint.span)
+            .collect();
+        spelling.sort_unstable();
+        let answer = plugin.unknown_words(text, None).unwrap();
+        let spans: Vec<(usize, usize)> = answer.unknown.iter().map(|w| (w.start, w.end)).collect();
+        assert_eq!(spans, spelling);
+        assert!(listed.contains(&("xyzq".to_owned(), false)), "{listed:?}");
+        assert!(listed.contains(&("This".to_owned(), false)), "{listed:?}");
+    }
+
+    #[test]
+    fn unknown_words_tell_missing_diacritics_from_other_words() {
+        let mut plugin = Slovak::new();
+        let (words, listed) = unknown(&mut plugin, "Dakujem, uz to mam, zltucky kon nice.");
+        assert_eq!(words, 7);
+        for word in ["Dakujem", "uz", "zltucky"] {
+            assert!(
+                listed.contains(&(word.to_owned(), true)),
+                "{word}: {listed:?}"
+            );
+        }
+        assert!(listed.contains(&("nice".to_owned(), false)), "{listed:?}");
+        // Correct Slovak has no unknown word.
+        assert_eq!(unknown(&mut plugin, "Ďakujem, už to mám.").1, []);
+    }
+
+    #[test]
+    fn unknown_words_know_the_words_of_the_user() {
+        let mut plugin = Slovak::new();
+        assert_eq!(unknown(&mut plugin, "Volá sa Xyzq.").1.len(), 1);
+        let words = ["Xyzq".to_owned()];
+        let answer = plugin.unknown_words("Volá sa Xyzq.", Some(&words)).unwrap();
+        assert!(answer.unknown.is_empty());
+    }
+
     /// `HARPER_CORE_VERSION` is the `harper-core` version locked in `Cargo.lock`.
     #[test]
     fn core_version_matches_the_lock_file() {

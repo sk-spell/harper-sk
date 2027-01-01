@@ -152,6 +152,76 @@ impl AutomatonDictionary {
     pub fn is_empty(&self) -> bool {
         self.len == 0
     }
+
+    /// Whether the dictionary has a word with the letters of `word`, whatever their diacritics
+    /// and case: "dakujem" finds "ďakujem". `letter` gives a character without its diacritic,
+    /// in lower case. One walk through the dictionary's index, no suggestions are worked out.
+    pub fn has_word_but_for_diacritics(&self, word: &[char], letter: fn(char) -> char) -> bool {
+        let word: Vec<char> = word.iter().map(|c| letter(*c)).collect();
+        let automaton = SameLetters {
+            word: &word,
+            letter,
+        };
+        self.fst.search(automaton).into_stream().next().is_some()
+    }
+}
+
+/// Accepts the spellings that have the letters of `word`, whatever their diacritics and case.
+struct SameLetters<'a> {
+    /// The word as [`letter`](Self::letter)s.
+    word: &'a [char],
+    letter: fn(char) -> char,
+}
+
+/// How far into the word a spelling has got, and the bytes of its character being read.
+#[derive(Clone)]
+struct LettersRead {
+    letters: usize,
+    partial: [u8; 4],
+    len: usize,
+    differs: bool,
+}
+
+impl fst::Automaton for SameLetters<'_> {
+    type State = LettersRead;
+
+    fn start(&self) -> LettersRead {
+        LettersRead {
+            letters: 0,
+            partial: [0; 4],
+            len: 0,
+            differs: false,
+        }
+    }
+
+    fn is_match(&self, state: &LettersRead) -> bool {
+        !state.differs && state.len == 0 && state.letters == self.word.len()
+    }
+
+    fn can_match(&self, state: &LettersRead) -> bool {
+        !state.differs
+    }
+
+    fn accept(&self, state: &LettersRead, byte: u8) -> LettersRead {
+        let mut next = state.clone();
+        if next.differs || next.len == 4 {
+            next.differs = true;
+            return next;
+        }
+        next.partial[next.len] = byte;
+        next.len += 1;
+        // A character is complete once its bytes are valid UTF-8.
+        if let Ok(read) = std::str::from_utf8(&next.partial[..next.len]) {
+            let c = read.chars().next().unwrap();
+            if self.word.get(next.letters) == Some(&(self.letter)(c)) {
+                next.letters += 1;
+                next.len = 0;
+            } else {
+                next.differs = true;
+            }
+        }
+        next
+    }
 }
 
 impl Dictionary for AutomatonDictionary {
@@ -706,6 +776,40 @@ mod tests {
         assert_eq!(dictionary.get_correct_capitalization_of(&lower), None);
         let spellings: Vec<&[char]> = dictionary.get_correct_capitalizations_of(&lower).collect();
         assert_eq!(spellings, [&upper[..], &lower[..]]);
+    }
+
+    #[test]
+    fn a_word_is_found_whatever_its_diacritics() {
+        use crate::linting::slovak_spell_check::base_letter;
+        let dictionary = slovak_dictionary();
+        let letters = |word: &str| word.chars().map(base_letter).collect::<String>();
+        let known: HashSet<String> = dictionary
+            .spellings(0..usize::MAX)
+            .iter()
+            .map(|word| letters(word))
+            .collect();
+        for word in [
+            "Dakujem",
+            "ďakujem",
+            "uz",
+            "zltucky",
+            "stastni",
+            "BRATISLAVA",
+        ] {
+            assert!(dictionary.has_word_but_for_diacritics(&chars(word), base_letter));
+        }
+        // Every 500th word as it is written without diacritics, and with a letter missing.
+        for word in dictionary.spellings(0..usize::MAX).iter().step_by(500) {
+            let plain = letters(word);
+            let shorter: String = plain.chars().skip(1).collect();
+            for word in [plain, shorter] {
+                assert_eq!(
+                    dictionary.has_word_but_for_diacritics(&chars(&word), base_letter),
+                    known.contains(&word),
+                    "{word}"
+                );
+            }
+        }
     }
 
     #[test]

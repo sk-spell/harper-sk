@@ -1,6 +1,6 @@
 [package]
 name = "harper-sk"
-version = "0.5.0"
+version = "0.6.0"
 edition = "2024"
 description = "Slovak language plugin for Harper, built as a WebAssembly module."
 license = "Apache-2.0"
@@ -14,8 +14,8 @@ crate-type = ["cdylib", "rlib"]
 [dependencies]
 # Pinned to a revision of the feature/language-plugins branch of Dronakurl/harper, which holds the
 # plugin API (Dronakurl/harper#14) and the harper-core this plugin is built against.
-harper-core = { git = "https://github.com/Dronakurl/harper", rev = "5a2f0a9956d9289b61cd75d3f4f6543cc8b91113", default-features = false, features = ["concurrent", "language-bits"] }
-harper-plugin-api = { git = "https://github.com/Dronakurl/harper", rev = "5a2f0a9956d9289b61cd75d3f4f6543cc8b91113", features = ["core"] }
+harper-core = { git = "https://github.com/Dronakurl/harper", rev = "4a93a1f3459edcaf842d5f6bbe20cca0e64a8262", default-features = false, features = ["concurrent", "language-bits"] }
+harper-plugin-api = { git = "https://github.com/Dronakurl/harper", rev = "4a93a1f3459edcaf842d5f6bbe20cca0e64a8262", features = ["core"] }
 fst = "0.4.7"
 hashbrown = { version = "0.16.1", features = ["serde"] }
 serde_json = "1.0.150"
@@ -27,7 +27,7 @@ getrandom03 = { package = "getrandom", version = "0.3" }
 fst = "0.4.7"
 
 [dev-dependencies]
-harper-plugin-host = { git = "https://github.com/Dronakurl/harper", rev = "5a2f0a9956d9289b61cd75d3f4f6543cc8b91113" }
+harper-plugin-host = { git = "https://github.com/Dronakurl/harper", rev = "4a93a1f3459edcaf842d5f6bbe20cca0e64a8262" }
 
 [profile.release]
 opt-level = 3
