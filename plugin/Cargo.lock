@@ -2537,7 +2537,7 @@ dependencies = [
 
 [[package]]
 name = "harper-sk"
-version = "0.5.0"
+version = "0.6.0"
 dependencies = [
  "fst",
  "getrandom 0.2.17",
