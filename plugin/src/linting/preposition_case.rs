@@ -5,7 +5,9 @@
 //! The case comes from the morphology of the next word (sk-spell/harper-sk#31). The rule flags
 //! only a form that can be in the wrong case alone: `s` before a form that can be genitive but
 //! neither instrumental nor accusative (`s hodinu` means "about an hour"), `z` before a form that
-//! can be instrumental but not genitive.
+//! can be instrumental but not genitive. A form that ends with `-ho` or `-ch` (`toho`, `cenného`,
+//! `tých`, also `tohto`) is accusative only for a living being, which gives no amount, so there
+//! the genitive decides.
 
 use harper_core::linting::{Lint, LintKind, Linter, Suggestion};
 use harper_core::spell::Dictionary;
@@ -23,7 +25,49 @@ const INSTRUMENTAL_PRONOUNS: &[&str] = &[
 ];
 
 /// Personal pronouns in the genitive (and accusative, which `s` does not take with them).
-const GENITIVE_PRONOUNS: &[&str] = &["neho", "nej", "nich", "mňa", "teba", "seba"];
+const GENITIVE_PRONOUNS: &[&str] = &["neho", "nej", "nich", "mňa", "teba", "seba", "nás", "vás"];
+
+/// Possessives that do not decline (`s jeho deťmi`), so their form says nothing about the case.
+const FIXED_POSSESSIVES: &[&str] = &["jeho", "jej", "ich"];
+
+/// Numerals that make an amount with the word before them: `s dobrých päť hodín`.
+const NUMERALS: &[&str] = &[
+    "pol",
+    "pár",
+    "niekoľko",
+    "dva",
+    "dve",
+    "tri",
+    "štyri",
+    "päť",
+    "šesť",
+    "sedem",
+    "osem",
+    "deväť",
+    "desať",
+    "jedenásť",
+    "dvanásť",
+    "trinásť",
+    "štrnásť",
+    "pätnásť",
+    "dvadsať",
+    "tridsať",
+    "štyridsať",
+    "päťdesiat",
+    "sto",
+    "dvesto",
+    "tristo",
+    "tisíc",
+];
+
+/// Does `word` end like the genitive of a pronoun or an adjective that is also the accusative of
+/// a living being?
+fn has_living_ending(word: &[char]) -> bool {
+    matches!(
+        word,
+        [.., 'h', 'o'] | [.., 'c', 'h'] | [.., 'h', 't', 'o'] | [.., 'h', 'o', 't', 'o']
+    )
+}
 
 pub struct SlovakPrepositionCase<T: Dictionary> {
     dictionary: T,
@@ -48,6 +92,9 @@ impl<T: Dictionary> SlovakPrepositionCase<T> {
         if GENITIVE_PRONOUNS.contains(&lower.as_str()) {
             return Some(true);
         }
+        if FIXED_POSSESSIVES.contains(&lower.as_str()) {
+            return None;
+        }
         let metadata = self.dictionary.get_word_metadata(word)?;
         let m = crate::morphology::of(&metadata);
         if !m.verb.is_empty() {
@@ -63,7 +110,8 @@ impl<T: Dictionary> SlovakPrepositionCase<T> {
         }
         let genitive = cases.has_case(GENITIVE);
         let instrumental = cases.has_case(INSTRUMENTAL);
-        if genitive && !instrumental && !cases.has_case(ACCUSATIVE) {
+        let amount = cases.has_case(ACCUSATIVE) && !has_living_ending(word);
+        if genitive && !instrumental && !amount {
             Some(true)
         } else if instrumental && !genitive {
             Some(false)
@@ -132,10 +180,27 @@ impl<T: Dictionary> Linter for SlovakPrepositionCase<T> {
                 if next.iter().all(|c| !c.is_lowercase()) {
                     continue;
                 }
+                let after = words.get(i + 2);
+                // An amount with a numeral: `s dobrých päť hodín`, `s celých 10 km`.
+                if with
+                    && has_living_ending(next)
+                    && after.is_some_and(|t| {
+                        matches!(t.kind, TokenKind::Number(_)) || {
+                            let word: String = document
+                                .get_span_content(&t.span)
+                                .iter()
+                                .flat_map(|c| c.to_lowercase())
+                                .collect();
+                            NUMERALS.contains(&word.as_str())
+                        }
+                    })
+                {
+                    continue;
+                }
                 // A genitive that belongs to the next noun: `s ktorých zachovaním`, `s jej
                 // bratom`. The noun after it then carries the case of `s`.
                 if with
-                    && words.get(i + 2).is_some_and(|t| {
+                    && after.is_some_and(|t| {
                         matches!(t.kind, TokenKind::Word(_))
                             && self.can_be_instrumental(document.get_span_content(&t.span))
                     })
@@ -210,6 +275,11 @@ mod tests {
         assert_eq!(fixes("Vrátil sa so Slovenska."), ["zo"]);
         assert_eq!(fixes("Zober to zo sebou."), ["so"]);
         assert_eq!(fixes("Človek, z ktorým hovorím."), ["s"]);
+        assert_eq!(fixes("Nič dobré s toho nebude."), ["z"]);
+        assert_eq!(fixes("Jeden s tých domov je starý."), ["z"]);
+        assert_eq!(fixes("Odišiel s tohto štátu."), ["z"]);
+        assert_eq!(fixes("Príde aspoň jeden s nás."), ["z"]);
+        assert_eq!(fixes("Vrátili sa s futbalového ihriska."), ["z"]);
     }
 
     #[test]
@@ -227,6 +297,13 @@ mod tests {
             "Väzba s DNA je silná.",
             "Anna, ktorá aj s jej bratom poberá dôchodok.",
             "Podpísali memorandum s U. S. Steelom.",
+            "Prišla s jeho tromi deťmi.",
+            "Nesúhlasím s ich návrhom.",
+            "Skončilo sa to s jej súhlasom.",
+            "Uvidíme, kto s koho.",
+            "Čakal s dobrú hodinu.",
+            "Čakal s dobrých päť hodín.",
+            "Prešli s celých 10 kilometrov.",
         ] {
             assert_eq!(fixes(text), Vec::<String>::new(), "{text}");
         }
