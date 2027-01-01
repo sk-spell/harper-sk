@@ -178,7 +178,7 @@ below the table):
 
 | Check | Question | Current |
 |---|---|---|
-| precision | is every form we generate a word hunspell accepts? | 84 are not, 0.003 % |
+| precision | is every form we generate a word hunspell accepts? | 631 are not, 0.022 % |
 | coverage | of the running text hunspell covers, how much do we lose? | 0.05 % |
 
 Coverage is weighted by frequency on purpose: losing `už` and losing
