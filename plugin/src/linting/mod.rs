@@ -19,9 +19,9 @@ use preposition_case::SlovakPrepositionCase;
 use relative_clause::SlovakCommaAfterRelativeClause;
 use slovak_spell_check::SlovakSpellCheck;
 use typography::{
-    SlovakDash, SlovakDecimalComma, SlovakGreetingComma, SlovakNumberUnit, SlovakOrdinalSpace,
-    SlovakQuotationMarks, SlovakSentenceStart, SlovakSpacing, SlovakStraightQuotes,
-    SlovakThousandsSpace, SlovakVocativeComma,
+    SlovakDash, SlovakDateSpace, SlovakDecimalComma, SlovakGreetingComma, SlovakNumberUnit,
+    SlovakOrdinalSpace, SlovakQuotationMarks, SlovakSentenceStart, SlovakSpacing,
+    SlovakStraightQuotes, SlovakThousandsSpace, SlovakVocativeComma,
 };
 use vocalization::SlovakVocalization;
 use written_forms::{SlovakCommaBeforeListEnding, SlovakNumeralEnding};
@@ -102,6 +102,10 @@ pub fn new_curated_slovak(
         SlovakOrdinalSpace::in_language(dictionary.clone(), language),
     );
     group.add(
+        "SlovakDateSpace",
+        SlovakDateSpace::in_language(dictionary.clone(), language),
+    );
+    group.add(
         "SlovakDash",
         SlovakDash::in_language(dictionary.clone(), language),
     );
@@ -125,8 +129,8 @@ pub fn new_curated_slovak(
 }
 
 /// Rules that are off until the user switches them on: straight quotation marks are often
-/// meant (code, technical text).
-pub const DEFAULT_OFF: &[&str] = &["SlovakStraightQuotes"];
+/// meant (code, technical text), and so are dates without spaces (forms, tables).
+pub const DEFAULT_OFF: &[&str] = &["SlovakStraightQuotes", "SlovakDateSpace"];
 
 /// The themes the rules are listed under in a host's settings, like the categories of the
 /// English rules: `(label, description, rules)`. The labels are Slovak, the language of the
@@ -165,6 +169,7 @@ pub const RULE_GROUPS: &[(&str, &str, &[&str])] = &[
             "SlovakDecimalComma",
             "SlovakThousandsSpace",
             "SlovakOrdinalSpace",
+            "SlovakDateSpace",
         ],
     ),
     (
@@ -216,6 +221,7 @@ pub const RULE_LABELS: &[(&str, &str)] = &[
     ("SlovakDecimalComma", "Desatinná čiarka namiesto bodky"),
     ("SlovakThousandsSpace", "Medzera v tisícoch namiesto bodky"),
     ("SlovakOrdinalSpace", "Medzera za radovou číslovkou"),
+    ("SlovakDateSpace", "Medzery v dátume (1. 5. 2026)"),
     ("SlovakSpacing", "Medzery medzi slovami a pri interpunkcii"),
     ("SlovakQuotationMarks", "Nesprávne úvodzovky (“…”, „…”)"),
     ("SlovakStraightQuotes", "Rovné úvodzovky"),

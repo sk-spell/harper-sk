@@ -41,6 +41,11 @@
 //!   `6. storočie`, `27.septembra` → `27. septembra` (sk-spell/harper-sk#145). Only before a
 //!   Slovak word of three letters or more, so that addresses, file names and classes (`8.A`) are
 //!   left alone.
+//! - `SlovakDateSpace`: a date with a year and no space after the day or the month: `1.5.2026` →
+//!   `1. 5. 2026`, `01.05.2026` → `01. 05. 2026` (sk-spell/harper-sk#145). Off by default: STN 01
+//!   6910, as the language advice of JÚĽŠ SAV explains it, wants the spaces in a sentence and lets
+//!   forms and tables leave them out. A date without a year (`1.5.`) is left alone, because it can
+//!   be the number of a chapter.
 //! - `SlovakGreetingComma`: a greeting followed by a name without a comma: `Ahoj Peter` →
 //!   `Ahoj, Peter` (sk-spell/harper-sk#57).
 //! - `SlovakVocativeComma`: no comma after a name that addresses someone, when the sentence goes
@@ -1468,6 +1473,118 @@ impl<T: Dictionary> Linter for SlovakOrdinalSpace<T> {
     }
 }
 
+/// The date that starts at `start` and lacks a space after the day or the month: its end and the
+/// date with the spaces.
+fn date_without_space(source: &[char], start: usize) -> Option<(usize, String)> {
+    let digits = |at: usize| {
+        source[at..]
+            .iter()
+            .take_while(|c| c.is_ascii_digit())
+            .count()
+    };
+    let mut at = start;
+    let mut fixed = String::new();
+    let mut lacks_space = false;
+    for range in [1..=31, 1..=12] {
+        let len = digits(at);
+        let number: String = source[at..at + len].iter().collect();
+        if len > 2
+            || source.get(at + len) != Some(&'.')
+            || !number.parse().is_ok_and(|n: u8| range.contains(&n))
+        {
+            return None;
+        }
+        at += len + 1;
+        fixed.push_str(&number);
+        fixed.push('.');
+        match source.get(at) {
+            Some(&c) if is_space(c) => {
+                fixed.push(c);
+                at += 1;
+            }
+            _ => {
+                fixed.push(' ');
+                lacks_space = true;
+            }
+        }
+    }
+    let end = at + 4;
+    if !lacks_space || digits(at) != 4 || !matches!(source[at], '1' | '2') {
+        return None;
+    }
+    // `1.5.2026/2`, `1.5.2026.pdf` and `1.5.2026.3` are something else.
+    let ends = match source.get(end) {
+        Some('.') => source.get(end + 1).is_none_or(|c| !c.is_alphanumeric()),
+        Some(c) => !(c.is_alphanumeric() || matches!(c, '/' | '_')),
+        None => true,
+    };
+    fixed.extend(&source[at..end]);
+    (ends && starts_number(source, start)).then_some((end, fixed))
+}
+
+pub struct SlovakDateSpace<T: Dictionary> {
+    dictionary: T,
+    language: MessageLanguage,
+}
+
+impl<T: Dictionary> SlovakDateSpace<T> {
+    pub fn in_language(dictionary: T, language: MessageLanguage) -> Self {
+        Self {
+            dictionary,
+            language,
+        }
+    }
+
+    fn message(&self, fixed: &str) -> String {
+        match self.language {
+            MessageLanguage::Slovak => {
+                format!("V dátume sa za dňom aj mesiacom píše medzera: „{fixed}“.")
+            }
+            MessageLanguage::English => {
+                format!("Put a space after the day and the month of a date: “{fixed}”.")
+            }
+        }
+    }
+}
+
+impl<T: Dictionary> Linter for SlovakDateSpace<T> {
+    fn lint(&mut self, document: &Document) -> Vec<Lint> {
+        let source = document.get_source();
+        let mut lints = Vec::new();
+        let mut foreign = None;
+
+        for start in 0..source.len() {
+            if !source[start].is_ascii_digit() || (start > 0 && source[start - 1].is_ascii_digit())
+            {
+                continue;
+            }
+            let Some((end, fixed)) = date_without_space(source, start) else {
+                continue;
+            };
+            let foreign =
+                foreign.get_or_insert_with(|| foreign_sentences(&self.dictionary, document));
+            if foreign.iter().any(|s| s.start <= start && start < s.end) {
+                continue;
+            }
+            lints.push(lint(
+                Span::new(start, end),
+                LintKind::Formatting,
+                self.message(&fixed),
+                replace(&fixed),
+            ));
+        }
+
+        lints
+    }
+
+    fn description(&self) -> &str {
+        self.language.pick(
+            "Hľadá dátum bez medzier, napríklad 1.5.2026 namiesto 1. 5. 2026.",
+            "Checks for a date without spaces, such as 1.5.2026 instead of 1. 5. 2026",
+        )
+    }
+}
+
 /// Greetings that are followed by a comma before the name: `Ahoj, Peter`.
 const GREETINGS: &[&[&str]] = &[
     &["Ahoj"],
@@ -2647,6 +2764,49 @@ mod tests {
             "Bolo to v roku 2005.potom odišiel.",
             "Verzia v2.nová a adresa mesto.sk/2.časť/obsah.",
             "This is the 2.rad of our price list.",
+        ] {
+            assert_eq!(run(&mut r, text), vec![], "{text}");
+        }
+    }
+
+    #[test]
+    fn date_space() {
+        let mut r = SlovakDateSpace::in_language(slovak_dictionary(), SK);
+        for (text, written, fixed) in [
+            ("Stretneme sa 1.5.2026 ráno.", "1.5.2026", "1. 5. 2026"),
+            ("Platí od 01.05.2026.", "01.05.2026", "01. 05. 2026"),
+            ("Platí od 1. 5.2026, vraj.", "1. 5.2026", "1. 5. 2026"),
+            ("Platí od 1.5. 2026 (streda).", "1.5. 2026", "1. 5. 2026"),
+            (
+                "Narodil sa v meste (31.12.1987).",
+                "31.12.1987",
+                "31. 12. 1987",
+            ),
+            (
+                "Platí do 1.\u{a0}5.2026.",
+                "1.\u{a0}5.2026",
+                "1.\u{a0}5. 2026",
+            ),
+        ] {
+            assert_eq!(run(&mut r, text), vec![pair(written, fixed)], "{text}");
+        }
+        assert_eq!(
+            run(&mut r, "Výstava potrvá 1.5.2026-3.6.2026 denne."),
+            vec![
+                pair("1.5.2026", "1. 5. 2026"),
+                pair("3.6.2026", "3. 6. 2026")
+            ]
+        );
+        for text in [
+            "Stretneme sa 1. 5. 2026 ráno.",
+            "Stretneme sa 1. mája 2026 ráno.",
+            // Without a year it can be a chapter.
+            "Opísané je to v časti 4.2. a 1.5. nižšie.",
+            "Verzia 1.5.202 a verzia 1.13.2026 nestačia.",
+            "Adresa 10.1.5.2026 a kód v1.5.2026 nefungujú.",
+            "Súbor 1.5.2026.pdf a číslo 1.5.2026/2 chýbajú.",
+            "Pokazil sa rozvod 0.5.2026 a 32.5.2026 včera.",
+            "The meeting will take place on 1.5.2026 in the town.",
         ] {
             assert_eq!(run(&mut r, text), vec![], "{text}");
         }
