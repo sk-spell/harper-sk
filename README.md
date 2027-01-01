@@ -86,19 +86,19 @@ Actions tab.
 
 The releases of this repository come in three kinds, each with its own tag:
 
-- `v…`: the Harper add-ons for Firefox, Thunderbird and Chrome, with the Slovak module bundled.
-- `tools-v…`: harper-ls and harper-cli for Linux (x86_64 and aarch64) and Windows (x86_64), built to load language plugins. There are no macOS builds. They come without a language, so install the Slovak module from the plugin release.
+- `v…`: the Harper add-ons for Firefox, Thunderbird and Chrome, in two sets: `harper-modules` with English only, to which you add language modules, and `harper-sk`, a special build for Slovak users with the Slovak module inside.
+- `tools-v…`: harper-ls and harper-cli for Linux (x86_64 and aarch64) and Windows (x86_64), built to load language plugins. There are no macOS builds. English is built in, every other language is a module that you install.
 - `plugin-v…`: the Slovak module itself, `harper-sk.wasm`, for any Harper build with the plugin host.
 
 For KDE applications that use Sonnet (KWrite, Kate and others) there is a separate Sonnet plugin, [braklo/harper-sonnet](https://github.com/braklo/harper-sonnet). It has no prebuilt downloads and is built from source as its README describes.
 
-## Trying Slovak in the browser and in Thunderbird
+## Installing the browser and Thunderbird add-ons
 
-The releases of this repository carry unofficial builds of Harper's browser extensions with Slovak support. They are for trying the Slovak data out until Slovak is part of an official Harper release.
+The releases of this repository carry unofficial builds of Harper's browser extensions that check English and, with language modules, other languages. A module is a file `harper-<language>.wasm`; the [list of modules](https://github.com/sk-spell/harper-languages) says where to get them. Take `harper-modules` to add the languages you need yourself, or `harper-sk` if you want Slovak ready from the start. The two are separate add-ons with separate settings.
 
-The Firefox add-on needs Firefox 146 or later, the Thunderbird add-on Thunderbird 128 or later. Text is checked on your computer and the add-ons send nothing anywhere.
+The Firefox add-on needs Firefox 146 or later, the Thunderbird add-on Thunderbird 140 or later. Text is checked on your computer and the add-ons send nothing anywhere.
 
-Thunderbird: open Add-ons and Themes, choose Install Add-on From File from the gear menu and pick the .xpi. Open a new message and write some Slovak.
+Thunderbird: open Add-ons and Themes, choose Install Add-on From File from the gear menu and pick the .xpi. Open a new message and write something.
 
 Firefox: open the signed .xpi from the release page in Firefox and confirm the installation. Harper only checks the sites it is enabled on, so allow the extension on the pages you want it for in the add-on permissions.
 
@@ -106,24 +106,30 @@ Chrome: unzip the .zip, open chrome://extensions, turn on developer mode, choose
 
 To update the Thunderbird or Firefox add-on, install the new .xpi the same way. It replaces the old version and keeps its settings and your own words.
 
+If you use both sets in Chrome, unzip each into its own folder.
+
 To update the Chrome extension, unzip the new .zip over the same folder (or load the new folder and remove the old extension), then open chrome://extensions and click the reload button on the Harper card. Without the reload Chrome keeps running the old background page of the extension.
 
 After an update, open the settings once, choose Slovak and click Reset to Defaults in the rules. Builds before v3.4.0-sk.1 saved a value for every Slovak rule, so a rule whose default has changed keeps the old value until you do that. Reset to Defaults also undoes rules you turned on or off yourself; your own words are kept.
 
-The Slovak module is bundled with the extensions, so a new installation starts in Slovak and the badge next to the text field shows SK. An existing profile keeps the language it had saved. To change the language, click the Harper button in the toolbar, choose Settings and, under Languages, add or pick a language, then put the cursor in a text field and press Ctrl+Shift+Space, which moves between the chosen languages. The first switch can take several seconds while a dictionary loads.
+**Automatic language detection.** Turn on "Detect the language automatically" in the settings and you do not have to switch languages: each sentence is checked in its own language. The label next to the text field shows a globe.
+
+**Adding a language.** Click the Harper button in the toolbar, choose Settings and, under Add a language plugin, select the `.wasm` file.
+
+`harper-modules` starts in English. `harper-sk` starts in Slovak on a new installation, and the badge next to the text field shows SK. An existing profile keeps the language it had saved. To choose a language yourself, pick it in the settings, then put the cursor in a text field and press Ctrl+Shift+Space, which moves between the chosen languages. The first switch can take several seconds while a dictionary loads.
 
 Each add-on keeps the words you add in its own storage. To remove an add-on, remove it in the add-on manager of the browser or of Thunderbird.
 
-## Using Slovak in editors and on the command line
+## Editors and the command line
 
-Unpack harper-ls and harper-cli from a `tools-v…` release, put them on your PATH and install the module from the latest `plugin-v…` release:
+Unpack harper-ls and harper-cli from a `tools-v…` release, put them on your PATH and install the modules you need. For Slovak, take `harper-sk.wasm` from the latest `plugin-v…` release:
 
 ```sh
 harper-cli plugin install harper-sk.wasm
 harper-cli plugin list
 ```
 
-`harper-cli lint --language sk file.txt` checks a file, and `harper-cli plugin remove sk` removes the module again. harper-ls detects the language of a document with at least ten words; shorter documents are checked in the language of its `fallbackLanguage` setting, which is English unless you set it to "sk". Any editor that can run a language server works. In Kate, add harper-ls under Settings, Configure Kate, LSP Client, User Server Settings with `"settings": { "harper-ls": { "language": "auto", "fallbackLanguage": "sk" } }`. harper-ls, harper-cli and the Sonnet plugin share the words you add, in `~/.config/harper-ls/`.
+`harper-cli lint --language sk file.txt` checks a file, and `harper-cli plugin remove sk` removes the module again. With the language setting `auto`, harper-ls checks each sentence in its own language; text too short to tell is checked in the language of its `fallbackLanguage` setting, which is English unless you set it to another one. Any editor that can run a language server works. In Kate, add harper-ls under Settings, Configure Kate, LSP Client, User Server Settings with `"settings": { "harper-ls": { "language": "auto", "fallbackLanguage": "sk" } }`. harper-ls, harper-cli and the Sonnet plugin share the words you add, in `~/.config/harper-ls/`.
 
 ## Harper language plugin
 
