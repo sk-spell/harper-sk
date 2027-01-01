@@ -9,7 +9,7 @@ use harper_sk::linting::relative_clause::SlovakCommaAfterRelativeClause;
 use harper_sk::linting::typography::{
     SlovakDash, SlovakDateSpace, SlovakDecimalComma, SlovakGreetingComma, SlovakNumberUnit,
     SlovakOrdinalSpace, SlovakQuotationMarks, SlovakSentenceStart, SlovakSpacing,
-    SlovakStraightQuotes, SlovakThousandsSpace, SlovakVocativeComma,
+    SlovakStraightQuotes, SlovakThousandsSpace, SlovakTimePoint, SlovakVocativeComma,
 };
 use harper_sk::linting::vocalization::SlovakVocalization;
 use harper_sk::linting::written_forms::{SlovakCommaBeforeListEnding, SlovakNumeralEnding};
@@ -85,6 +85,10 @@ fn main() {
         (
             "date_space",
             Box::new(SlovakDateSpace::in_language(dictionary.clone(), l)),
+        ),
+        (
+            "time_point",
+            Box::new(SlovakTimePoint::in_language(dictionary.clone(), l)),
         ),
         ("greeting", Box::new(SlovakGreetingComma::in_language(l))),
         (
