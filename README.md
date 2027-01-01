@@ -18,7 +18,7 @@ A guide in Slovak on installing and using Harper with Slovak is in
 | Path | What it is |
 |---|---|
 | `data/dictionary.dict` | word list — 782 688 entries, expanding to 2 862 360 word forms |
-| `data/annotations.json` | affix classes — 384 classes, 3 653 rules; suggestion hints (REP, MAP, KEY, TRY) |
+| `data/annotations.json` | affix classes — 300 classes, 2 970 rules; suggestion hints (REP, MAP, KEY, TRY) |
 | `scripts/dic2dict.py` | `sk_SK.dic` → `dictionary.dict` |
 | `scripts/aff2annotations.py` | `sk_SK.aff` → `annotations.json` |
 | `scripts/gen_superlatives.py` | the `naj-` forms Harper's format cannot express |
@@ -51,6 +51,10 @@ splitting each class into one sub-class per tag signature:
 make build MORPHOLOGY=verbs   # person, number, mood and past-tense gender of verbs
 make build MORPHOLOGY=full    # plus case, number, gender and animacy of nouns and adjectives
 ```
+
+hunspell-sk gives most forms one case, but many forms have several ("roku" is genitive,
+dative and locative). `full` adds the others: for nouns from the class and the ending, rule
+by rule; for adjectives the ending alone decides case, number and gender.
 
 The word forms stay exactly the same; only the flags on each entry change. `verbs`
 works with Harper today. `full` needs the Locative, Instrumental and Vocative cases,
