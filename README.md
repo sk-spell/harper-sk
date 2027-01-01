@@ -17,8 +17,8 @@ A guide in Slovak on installing and using Harper with Slovak is in
 
 | Path | What it is |
 |---|---|
-| `data/dictionary.dict` | word list — 802 516 entries, expanding to 2 894 157 word forms |
-| `data/annotations.json` | affix classes — 30 classes, 3 458 rules; suggestion hints (REP, MAP, KEY, TRY) |
+| `data/dictionary.dict` | word list — 782 688 entries, expanding to 2 862 360 word forms |
+| `data/annotations.json` | affix classes — 384 classes, 3 653 rules; suggestion hints (REP, MAP, KEY, TRY) |
 | `scripts/dic2dict.py` | `sk_SK.dic` → `dictionary.dict` |
 | `scripts/aff2annotations.py` | `sk_SK.aff` → `annotations.json` |
 | `scripts/gen_superlatives.py` | the `naj-` forms Harper's format cannot express |
@@ -178,7 +178,7 @@ below the table):
 
 | Check | Question | Current |
 |---|---|---|
-| precision | is every form we generate a word hunspell accepts? | 752 are not, 0.026 % |
+| precision | is every form we generate a word hunspell accepts? | 84 are not, 0.003 % |
 | coverage | of the running text hunspell covers, how much do we lose? | 0.05 % |
 
 Coverage is weighted by frequency on purpose: losing `už` and losing
@@ -186,7 +186,7 @@ Coverage is weighted by frequency on purpose: losing `už` and losing
 
 Because coverage asks hunspell which words exist, it cannot see a word
 hunspell-sk deletes by mistake, as happened to `ten`. `check_data.py mustkeep`
-therefore holds the data to a committed list of the 4 606 most common forms
+therefore holds the data to a committed list of the 4 605 most common forms
 ([`data/must_keep.txt`](data/must_keep.txt), written by
 `scripts/gen_must_keep.py`); it runs in CI and in the weekly rebuild, whose pull
 request then says "common words missing" in its title. Such words belong in
@@ -201,8 +201,8 @@ correctness.
 One known gap is not ours: Harper folds case when building its dictionary, so
 when the source holds both a lower-case word and a capitalised spelling of it —
 `kde` and the acronym `KDE`, `urán` and the planet `Urán` — only one survives,
-taking every inflected form of the other with it. Of the 2 894 157 forms this
-data expands to, Harper therefore builds 2 886 445: the 7 712 it drops all have
+taking every inflected form of the other with it. Of the 2 862 360 forms this
+data expands to, Harper therefore builds 2 854 571: the 7 789 it drops all have
 a case twin in the build, and they include words as common as `už` and `kde`.
 It is tracked upstream in
 [Automattic/harper#2411](https://github.com/Automattic/harper/issues/2411).

@@ -1,7 +1,7 @@
 # The most common Slovak word forms, which the data must always have
 # (scripts/check_data.py mustkeep). Written by scripts/gen_must_keep.py: the 5000 most frequent
 # forms of the OpenSubtitles list that hunspell-sk 355193c accepts, plus data/supplement.tsv.
-# 4606 forms, in order of frequency.
+# 4605 forms, in order of frequency.
 #
 # Derived from the Slovak OpenSubtitles frequency list of hermitdave/FrequencyWords
 # (https://github.com/hermitdave/FrequencyWords), content CC BY-SA 4.0.
@@ -3690,7 +3690,6 @@ pacienta
 väčšia
 slova
 vyše
-ci
 služba
 farbu
 slzy

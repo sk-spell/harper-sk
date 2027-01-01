@@ -8,7 +8,7 @@
     "v. 2.0. If a copy of the MPL was not distributed with this file, You can",
     "obtain one at <https://mozilla.org/MPL/2.0/>.",
     "GENERATED FILE — do not edit by hand. Rebuild with scripts/aff2annotations.py.",
-    "Source revision: de404c3 (2026-12-27)"
+    "Source revision: 9c2942b (2027-01-01)"
   ],
   "affixes": {
     "N": {
@@ -28,6 +28,26 @@
     },
     "F": {
       "#": "predpona naj- pre 3 stupeň prídavných mien",
+      "kind": "prefix",
+      "cross_product": true,
+      "replacements": [
+        {
+          "remove": "",
+          "add": "naj",
+          "condition": "."
+        },
+        {
+          "remove": "",
+          "add": "najne",
+          "condition": "."
+        }
+      ],
+      "target": [],
+      "base_metadata": {},
+      "rename_ok": true
+    },
+    "x": {
+      "#": "predpona naj- pri slovách, ktoré sú 2. stupňom už v základe (bez CIRCUMFIX)",
       "kind": "prefix",
       "cross_product": true,
       "replacements": [
@@ -17632,26 +17652,27 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "I": {
-      "#": "61+37",
+    "": {
+      "#": "sk affix class I — case: Nominative, number: Singular, gender: Feminine",
       "kind": "suffix",
       "cross_product": true,
       "replacements": [
         {
           "remove": "í",
-          "add": "o",
+          "add": "ia",
           "condition": "í"
-        },
-        {
-          "remove": "o",
-          "add": "ejšie",
-          "condition": "o"
         }
       ],
       "target": [
         {
           "metadata": {
-            "adverb": {}
+            "morphology": {
+              "adjective": {
+                "case": "Nominative",
+                "number": "Singular",
+                "gender": "Feminine"
+              }
+            }
           }
         }
       ],
@@ -17669,24 +17690,14 @@
       },
       "rename_ok": true
     },
-    "": {
-      "#": "sk affix class I — case: Nominative, number: Singular, gender: Feminine",
+    "": {
+      "#": "sk affix class I — case: Nominative, number: Singular, gender: Neuter",
       "kind": "suffix",
       "cross_product": true,
       "replacements": [
         {
           "remove": "í",
-          "add": "ia",
-          "condition": "í"
-        },
-        {
-          "remove": "í",
-          "add": "ejšia",
-          "condition": "í"
-        },
-        {
-          "remove": "í",
-          "add": "ejšia",
+          "add": "ie",
           "condition": "í"
         }
       ],
@@ -17695,9 +17706,12 @@
           "metadata": {
             "morphology": {
               "adjective": {
-                "case": "Nominative",
+                "case": [
+                  "Nominative",
+                  "Accusative"
+                ],
                 "number": "Singular",
-                "gender": "Feminine"
+                "gender": "Neuter"
               }
             }
           }
@@ -17706,8 +17720,8 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
-      "#": "sk affix class I — case: Nominative, number: Plural, gender: Feminine",
+    "": {
+      "#": "sk affix class I — case: Accusative, number: Singular, gender: Neuter",
       "kind": "suffix",
       "cross_product": true,
       "replacements": [
@@ -17715,15 +17729,62 @@
           "remove": "í",
           "add": "ie",
           "condition": "í"
-        },
+        }
+      ],
+      "target": [
+        {
+          "metadata": {
+            "morphology": {
+              "adjective": {
+                "case": "Accusative",
+                "number": "Singular",
+                "gender": "Neuter"
+              }
+            }
+          }
+        }
+      ],
+      "base_metadata": {},
+      "rename_ok": true
+    },
+    "": {
+      "#": "sk affix class I — case: Nominative, number: Plural, gender: Masculine",
+      "kind": "suffix",
+      "cross_product": true,
+      "replacements": [
         {
           "remove": "í",
-          "add": "ejšie",
+          "add": "ie",
           "condition": "í"
-        },
+        }
+      ],
+      "target": [
+        {
+          "metadata": {
+            "morphology": {
+              "adjective": {
+                "case": [
+                  "Nominative",
+                  "Accusative"
+                ],
+                "number": "Plural",
+                "gender": "Masculine"
+              }
+            }
+          }
+        }
+      ],
+      "base_metadata": {},
+      "rename_ok": true
+    },
+    "": {
+      "#": "sk affix class I — case: Nominative, number: Plural, gender: Feminine",
+      "kind": "suffix",
+      "cross_product": true,
+      "replacements": [
         {
           "remove": "í",
-          "add": "ejšie",
+          "add": "ie",
           "condition": "í"
         }
       ],
@@ -17746,7 +17807,132 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
+    "": {
+      "#": "sk affix class I — case: Nominative, number: Plural, gender: Neuter",
+      "kind": "suffix",
+      "cross_product": true,
+      "replacements": [
+        {
+          "remove": "í",
+          "add": "ie",
+          "condition": "í"
+        }
+      ],
+      "target": [
+        {
+          "metadata": {
+            "morphology": {
+              "adjective": {
+                "case": [
+                  "Nominative",
+                  "Accusative"
+                ],
+                "number": "Plural",
+                "gender": "Neuter"
+              }
+            }
+          }
+        }
+      ],
+      "base_metadata": {},
+      "rename_ok": true
+    },
+    "": {
+      "#": "sk affix class I — case: Accusative, number: Plural, gender: Masculine",
+      "kind": "suffix",
+      "cross_product": true,
+      "replacements": [
+        {
+          "remove": "í",
+          "add": "ie",
+          "condition": "í"
+        },
+        {
+          "remove": "",
+          "add": "ch",
+          "condition": "í"
+        }
+      ],
+      "target": [
+        {
+          "metadata": {
+            "morphology": {
+              "adjective": {
+                "case": [
+                  "Nominative",
+                  "Accusative"
+                ],
+                "number": "Plural",
+                "gender": "Masculine"
+              }
+            }
+          }
+        }
+      ],
+      "base_metadata": {},
+      "rename_ok": true
+    },
+    "": {
+      "#": "sk affix class I — case: Accusative, number: Plural, gender: Feminine",
+      "kind": "suffix",
+      "cross_product": true,
+      "replacements": [
+        {
+          "remove": "í",
+          "add": "ie",
+          "condition": "í"
+        }
+      ],
+      "target": [
+        {
+          "metadata": {
+            "morphology": {
+              "adjective": {
+                "case": [
+                  "Nominative",
+                  "Accusative"
+                ],
+                "number": "Plural",
+                "gender": "Feminine"
+              }
+            }
+          }
+        }
+      ],
+      "base_metadata": {},
+      "rename_ok": true
+    },
+    "": {
+      "#": "sk affix class I — case: Accusative, number: Plural, gender: Neuter",
+      "kind": "suffix",
+      "cross_product": true,
+      "replacements": [
+        {
+          "remove": "í",
+          "add": "ie",
+          "condition": "í"
+        }
+      ],
+      "target": [
+        {
+          "metadata": {
+            "morphology": {
+              "adjective": {
+                "case": [
+                  "Nominative",
+                  "Accusative"
+                ],
+                "number": "Plural",
+                "gender": "Neuter"
+              }
+            }
+          }
+        }
+      ],
+      "base_metadata": {},
+      "rename_ok": true
+    },
+    "": {
       "#": "sk affix class I — case: Genitive, number: Singular, gender: Masculine",
       "kind": "suffix",
       "cross_product": true,
@@ -17754,16 +17940,6 @@
         {
           "remove": "í",
           "add": "ieho",
-          "condition": "í"
-        },
-        {
-          "remove": "í",
-          "add": "ejšieho",
-          "condition": "í"
-        },
-        {
-          "remove": "í",
-          "add": "ejšieho",
           "condition": "í"
         }
       ],
@@ -17786,7 +17962,7 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
+    "": {
       "#": "sk affix class I — case: Genitive, number: Singular, gender: Neuter",
       "kind": "suffix",
       "cross_product": true,
@@ -17794,16 +17970,6 @@
         {
           "remove": "í",
           "add": "ieho",
-          "condition": "í"
-        },
-        {
-          "remove": "í",
-          "add": "ejšieho",
-          "condition": "í"
-        },
-        {
-          "remove": "í",
-          "add": "ejšieho",
           "condition": "í"
         }
       ],
@@ -17823,7 +17989,7 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
+    "": {
       "#": "sk affix class I — case: Accusative, number: Singular, gender: Masculine",
       "kind": "suffix",
       "cross_product": true,
@@ -17832,16 +17998,6 @@
           "remove": "í",
           "add": "ieho",
           "condition": "í"
-        },
-        {
-          "remove": "í",
-          "add": "ejšieho",
-          "condition": "í"
-        },
-        {
-          "remove": "í",
-          "add": "ejšieho",
-          "condition": "í"
         }
       ],
       "target": [
@@ -17851,290 +18007,6 @@
               "adjective": {
                 "case": "Accusative",
                 "number": "Singular",
-                "gender": "Masculine"
-              }
-            }
-          }
-        }
-      ],
-      "base_metadata": {},
-      "rename_ok": true
-    },
-    "": {
-      "#": "sk affix class I — case: Accusative, number: Singular, gender: Neuter",
-      "kind": "suffix",
-      "cross_product": true,
-      "replacements": [
-        {
-          "remove": "í",
-          "add": "ieho",
-          "condition": "í"
-        },
-        {
-          "remove": "í",
-          "add": "ejšieho",
-          "condition": "í"
-        },
-        {
-          "remove": "í",
-          "add": "ejšieho",
-          "condition": "í"
-        }
-      ],
-      "target": [
-        {
-          "metadata": {
-            "morphology": {
-              "adjective": {
-                "case": "Accusative",
-                "number": "Singular",
-                "gender": "Neuter"
-              }
-            }
-          }
-        }
-      ],
-      "base_metadata": {},
-      "rename_ok": true
-    },
-    "": {
-      "#": "sk affix class I — case: Genitive, number: Singular, gender: Feminine",
-      "kind": "suffix",
-      "cross_product": true,
-      "replacements": [
-        {
-          "remove": "í",
-          "add": "ej",
-          "condition": "í"
-        },
-        {
-          "remove": "í",
-          "add": "ejšej",
-          "condition": "í"
-        },
-        {
-          "remove": "í",
-          "add": "ejšej",
-          "condition": "í"
-        }
-      ],
-      "target": [
-        {
-          "metadata": {
-            "morphology": {
-              "adjective": {
-                "case": [
-                  "Genitive",
-                  "Dative",
-                  "Locative"
-                ],
-                "number": "Singular",
-                "gender": "Feminine"
-              }
-            }
-          }
-        }
-      ],
-      "base_metadata": {},
-      "rename_ok": true
-    },
-    "": {
-      "#": "sk affix class I — case: Dative, number: Singular, gender: Feminine",
-      "kind": "suffix",
-      "cross_product": true,
-      "replacements": [
-        {
-          "remove": "í",
-          "add": "ej",
-          "condition": "í"
-        },
-        {
-          "remove": "í",
-          "add": "ejšej",
-          "condition": "í"
-        },
-        {
-          "remove": "í",
-          "add": "ejšej",
-          "condition": "í"
-        }
-      ],
-      "target": [
-        {
-          "metadata": {
-            "morphology": {
-              "adjective": {
-                "case": [
-                  "Genitive",
-                  "Dative",
-                  "Locative"
-                ],
-                "number": "Singular",
-                "gender": "Feminine"
-              }
-            }
-          }
-        }
-      ],
-      "base_metadata": {},
-      "rename_ok": true
-    },
-    "": {
-      "#": "sk affix class I — case: Genitive, number: Plural, gender: Masculine",
-      "kind": "suffix",
-      "cross_product": true,
-      "replacements": [
-        {
-          "remove": "",
-          "add": "ch",
-          "condition": "í"
-        },
-        {
-          "remove": "í",
-          "add": "ejších",
-          "condition": "í"
-        },
-        {
-          "remove": "í",
-          "add": "ejších",
-          "condition": "í"
-        }
-      ],
-      "target": [
-        {
-          "metadata": {
-            "morphology": {
-              "adjective": {
-                "case": [
-                  "Genitive",
-                  "Accusative",
-                  "Locative"
-                ],
-                "number": "Plural",
-                "gender": "Masculine"
-              }
-            }
-          }
-        }
-      ],
-      "base_metadata": {},
-      "rename_ok": true
-    },
-    "": {
-      "#": "sk affix class I — case: Genitive, number: Plural, gender: Feminine",
-      "kind": "suffix",
-      "cross_product": true,
-      "replacements": [
-        {
-          "remove": "",
-          "add": "ch",
-          "condition": "í"
-        },
-        {
-          "remove": "í",
-          "add": "ejších",
-          "condition": "í"
-        },
-        {
-          "remove": "í",
-          "add": "ejších",
-          "condition": "í"
-        }
-      ],
-      "target": [
-        {
-          "metadata": {
-            "morphology": {
-              "adjective": {
-                "case": [
-                  "Genitive",
-                  "Accusative",
-                  "Locative"
-                ],
-                "number": "Plural",
-                "gender": "Feminine"
-              }
-            }
-          }
-        }
-      ],
-      "base_metadata": {},
-      "rename_ok": true
-    },
-    "": {
-      "#": "sk affix class I — case: Genitive, number: Plural, gender: Neuter",
-      "kind": "suffix",
-      "cross_product": true,
-      "replacements": [
-        {
-          "remove": "",
-          "add": "ch",
-          "condition": "í"
-        },
-        {
-          "remove": "í",
-          "add": "ejších",
-          "condition": "í"
-        },
-        {
-          "remove": "í",
-          "add": "ejších",
-          "condition": "í"
-        }
-      ],
-      "target": [
-        {
-          "metadata": {
-            "morphology": {
-              "adjective": {
-                "case": [
-                  "Genitive",
-                  "Accusative",
-                  "Locative"
-                ],
-                "number": "Plural",
-                "gender": "Neuter"
-              }
-            }
-          }
-        }
-      ],
-      "base_metadata": {},
-      "rename_ok": true
-    },
-    "": {
-      "#": "sk affix class I — case: Accusative, number: Plural, gender: Masculine",
-      "kind": "suffix",
-      "cross_product": true,
-      "replacements": [
-        {
-          "remove": "",
-          "add": "ch",
-          "condition": "í"
-        },
-        {
-          "remove": "í",
-          "add": "ejších",
-          "condition": "í"
-        },
-        {
-          "remove": "í",
-          "add": "ejších",
-          "condition": "í"
-        }
-      ],
-      "target": [
-        {
-          "metadata": {
-            "morphology": {
-              "adjective": {
-                "case": [
-                  "Nominative",
-                  "Genitive",
-                  "Accusative",
-                  "Locative"
-                ],
-                "number": "Plural",
                 "gender": "Masculine"
               }
             }
@@ -18145,23 +18017,13 @@
       "rename_ok": true
     },
     "": {
-      "#": "sk affix class I — case: Dative, number: Singular, gender: Masculine",
+      "#": "sk affix class I — case: Genitive, number: Singular, gender: Feminine",
       "kind": "suffix",
       "cross_product": true,
       "replacements": [
         {
           "remove": "í",
-          "add": "iemu",
-          "condition": "í"
-        },
-        {
-          "remove": "í",
-          "add": "ejšiemu",
-          "condition": "í"
-        },
-        {
-          "remove": "í",
-          "add": "ejšiemu",
+          "add": "ej",
           "condition": "í"
         }
       ],
@@ -18170,9 +18032,13 @@
           "metadata": {
             "morphology": {
               "adjective": {
-                "case": "Dative",
+                "case": [
+                  "Genitive",
+                  "Dative",
+                  "Locative"
+                ],
                 "number": "Singular",
-                "gender": "Masculine"
+                "gender": "Feminine"
               }
             }
           }
@@ -18182,23 +18048,13 @@
       "rename_ok": true
     },
     "": {
-      "#": "sk affix class I — case: Dative, number: Singular, gender: Neuter",
+      "#": "sk affix class I — case: Dative, number: Singular, gender: Feminine",
       "kind": "suffix",
       "cross_product": true,
       "replacements": [
         {
           "remove": "í",
-          "add": "iemu",
-          "condition": "í"
-        },
-        {
-          "remove": "í",
-          "add": "ejšiemu",
-          "condition": "í"
-        },
-        {
-          "remove": "í",
-          "add": "ejšiemu",
+          "add": "ej",
           "condition": "í"
         }
       ],
@@ -18207,9 +18063,13 @@
           "metadata": {
             "morphology": {
               "adjective": {
-                "case": "Dative",
+                "case": [
+                  "Genitive",
+                  "Dative",
+                  "Locative"
+                ],
                 "number": "Singular",
-                "gender": "Neuter"
+                "gender": "Feminine"
               }
             }
           }
@@ -18219,23 +18079,13 @@
       "rename_ok": true
     },
     "": {
-      "#": "sk affix class I — case: Dative, number: Plural, gender: Masculine",
+      "#": "sk affix class I — case: Locative, number: Singular, gender: Feminine",
       "kind": "suffix",
       "cross_product": true,
       "replacements": [
         {
-          "remove": "",
-          "add": "m",
-          "condition": "í"
-        },
-        {
           "remove": "í",
-          "add": "ejším",
-          "condition": "í"
-        },
-        {
-          "remove": "í",
-          "add": "ejším",
+          "add": "ej",
           "condition": "í"
         }
       ],
@@ -18245,14 +18095,12 @@
             "morphology": {
               "adjective": {
                 "case": [
+                  "Genitive",
                   "Dative",
-                  "Instrumental"
+                  "Locative"
                 ],
-                "number": [
-                  "Singular",
-                  "Plural"
-                ],
-                "gender": "Masculine"
+                "number": "Singular",
+                "gender": "Feminine"
               }
             }
           }
@@ -18262,23 +18110,13 @@
       "rename_ok": true
     },
     "": {
-      "#": "sk affix class I — case: Dative, number: Plural, gender: Feminine",
+      "#": "sk affix class I — case: Genitive, number: Plural, gender: Masculine",
       "kind": "suffix",
       "cross_product": true,
       "replacements": [
         {
           "remove": "",
-          "add": "m",
-          "condition": "í"
-        },
-        {
-          "remove": "í",
-          "add": "ejším",
-          "condition": "í"
-        },
-        {
-          "remove": "í",
-          "add": "ejším",
+          "add": "ch",
           "condition": "í"
         }
       ],
@@ -18287,15 +18125,9 @@
           "metadata": {
             "morphology": {
               "adjective": {
-                "case": [
-                  "Dative",
-                  "Instrumental"
-                ],
-                "number": [
-                  "Singular",
-                  "Plural"
-                ],
-                "gender": "Feminine"
+                "case": "Genitive",
+                "number": "Plural",
+                "gender": "Masculine"
               }
             }
           }
@@ -18305,23 +18137,13 @@
       "rename_ok": true
     },
     "": {
-      "#": "sk affix class I — case: Dative, number: Plural, gender: Neuter",
+      "#": "sk affix class I — case: Genitive, number: Plural, gender: Feminine",
       "kind": "suffix",
       "cross_product": true,
       "replacements": [
         {
           "remove": "",
-          "add": "m",
-          "condition": "í"
-        },
-        {
-          "remove": "í",
-          "add": "ejším",
-          "condition": "í"
-        },
-        {
-          "remove": "í",
-          "add": "ejším",
+          "add": "ch",
           "condition": "í"
         }
       ],
@@ -18330,51 +18152,8 @@
           "metadata": {
             "morphology": {
               "adjective": {
-                "case": [
-                  "Dative",
-                  "Instrumental"
-                ],
-                "number": [
-                  "Singular",
-                  "Plural"
-                ],
-                "gender": "Neuter"
-              }
-            }
-          }
-        }
-      ],
-      "base_metadata": {},
-      "rename_ok": true
-    },
-    "": {
-      "#": "sk affix class I — case: Accusative, number: Singular, gender: Feminine",
-      "kind": "suffix",
-      "cross_product": true,
-      "replacements": [
-        {
-          "remove": "í",
-          "add": "iu",
-          "condition": "í"
-        },
-        {
-          "remove": "í",
-          "add": "ejšiu",
-          "condition": "í"
-        },
-        {
-          "remove": "í",
-          "add": "ejšiu",
-          "condition": "í"
-        }
-      ],
-      "target": [
-        {
-          "metadata": {
-            "morphology": {
-              "adjective": {
-                "case": "Accusative",
-                "number": "Singular",
+                "case": "Genitive",
+                "number": "Plural",
                 "gender": "Feminine"
               }
             }
@@ -18384,24 +18163,41 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
-      "#": "sk affix class I — case: Locative, number: Singular, gender: Masculine",
+    "": {
+      "#": "sk affix class I — case: Genitive, number: Plural, gender: Neuter",
       "kind": "suffix",
       "cross_product": true,
       "replacements": [
         {
-          "remove": "í",
-          "add": "om",
+          "remove": "",
+          "add": "ch",
           "condition": "í"
-        },
+        }
+      ],
+      "target": [
         {
-          "remove": "í",
-          "add": "ejšom",
-          "condition": "í"
-        },
+          "metadata": {
+            "morphology": {
+              "adjective": {
+                "case": "Genitive",
+                "number": "Plural",
+                "gender": "Neuter"
+              }
+            }
+          }
+        }
+      ],
+      "base_metadata": {},
+      "rename_ok": true
+    },
+    "": {
+      "#": "sk affix class I — case: Locative, number: Plural, gender: Masculine",
+      "kind": "suffix",
+      "cross_product": true,
+      "replacements": [
         {
-          "remove": "í",
-          "add": "ejšom",
+          "remove": "",
+          "add": "ch",
           "condition": "í"
         }
       ],
@@ -18411,7 +18207,7 @@
             "morphology": {
               "adjective": {
                 "case": "Locative",
-                "number": "Singular",
+                "number": "Plural",
                 "gender": "Masculine"
               }
             }
@@ -18422,23 +18218,13 @@
       "rename_ok": true
     },
     "": {
-      "#": "sk affix class I — case: Locative, number: Singular, gender: Neuter",
+      "#": "sk affix class I — case: Locative, number: Plural, gender: Feminine",
       "kind": "suffix",
       "cross_product": true,
       "replacements": [
         {
-          "remove": "í",
-          "add": "om",
-          "condition": "í"
-        },
-        {
-          "remove": "í",
-          "add": "ejšom",
-          "condition": "í"
-        },
-        {
-          "remove": "í",
-          "add": "ejšom",
+          "remove": "",
+          "add": "ch",
           "condition": "í"
         }
       ],
@@ -18448,44 +18234,7 @@
             "morphology": {
               "adjective": {
                 "case": "Locative",
-                "number": "Singular",
-                "gender": "Neuter"
-              }
-            }
-          }
-        }
-      ],
-      "base_metadata": {},
-      "rename_ok": true
-    },
-    "": {
-      "#": "sk affix class I — case: Instrumental, number: Singular, gender: Feminine",
-      "kind": "suffix",
-      "cross_product": true,
-      "replacements": [
-        {
-          "remove": "í",
-          "add": "ou",
-          "condition": "í"
-        },
-        {
-          "remove": "í",
-          "add": "ejšou",
-          "condition": "í"
-        },
-        {
-          "remove": "í",
-          "add": "ejšou",
-          "condition": "í"
-        }
-      ],
-      "target": [
-        {
-          "metadata": {
-            "morphology": {
-              "adjective": {
-                "case": "Instrumental",
-                "number": "Singular",
+                "number": "Plural",
                 "gender": "Feminine"
               }
             }
@@ -18495,24 +18244,14 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
-      "#": "sk affix class I — case: Instrumental, number: Plural, gender: Masculine",
+    "": {
+      "#": "sk affix class I — case: Locative, number: Plural, gender: Neuter",
       "kind": "suffix",
       "cross_product": true,
       "replacements": [
         {
           "remove": "",
-          "add": "mi",
-          "condition": "í"
-        },
-        {
-          "remove": "í",
-          "add": "ejšími",
-          "condition": "í"
-        },
-        {
-          "remove": "í",
-          "add": "ejšími",
+          "add": "ch",
           "condition": "í"
         }
       ],
@@ -18521,8 +18260,35 @@
           "metadata": {
             "morphology": {
               "adjective": {
-                "case": "Instrumental",
+                "case": "Locative",
                 "number": "Plural",
+                "gender": "Neuter"
+              }
+            }
+          }
+        }
+      ],
+      "base_metadata": {},
+      "rename_ok": true
+    },
+    "": {
+      "#": "sk affix class I — case: Dative, number: Singular, gender: Masculine",
+      "kind": "suffix",
+      "cross_product": true,
+      "replacements": [
+        {
+          "remove": "í",
+          "add": "iemu",
+          "condition": "í"
+        }
+      ],
+      "target": [
+        {
+          "metadata": {
+            "morphology": {
+              "adjective": {
+                "case": "Dative",
+                "number": "Singular",
                 "gender": "Masculine"
               }
             }
@@ -18533,23 +18299,13 @@
       "rename_ok": true
     },
     "": {
-      "#": "sk affix class I — case: Instrumental, number: Plural, gender: Feminine",
+      "#": "sk affix class I — case: Dative, number: Singular, gender: Neuter",
       "kind": "suffix",
       "cross_product": true,
       "replacements": [
         {
-          "remove": "",
-          "add": "mi",
-          "condition": "í"
-        },
-        {
           "remove": "í",
-          "add": "ejšími",
-          "condition": "í"
-        },
-        {
-          "remove": "í",
-          "add": "ejšími",
+          "add": "iemu",
           "condition": "í"
         }
       ],
@@ -18558,9 +18314,9 @@
           "metadata": {
             "morphology": {
               "adjective": {
-                "case": "Instrumental",
-                "number": "Plural",
-                "gender": "Feminine"
+                "case": "Dative",
+                "number": "Singular",
+                "gender": "Neuter"
               }
             }
           }
@@ -18570,23 +18326,13 @@
       "rename_ok": true
     },
     "": {
-      "#": "sk affix class I — case: Instrumental, number: Plural, gender: Neuter",
+      "#": "sk affix class I — case: Dative, number: Plural, gender: Masculine",
       "kind": "suffix",
       "cross_product": true,
       "replacements": [
         {
           "remove": "",
-          "add": "mi",
-          "condition": "í"
-        },
-        {
-          "remove": "í",
-          "add": "ejšími",
-          "condition": "í"
-        },
-        {
-          "remove": "í",
-          "add": "ejšími",
+          "add": "m",
           "condition": "í"
         }
       ],
@@ -18595,9 +18341,9 @@
           "metadata": {
             "morphology": {
               "adjective": {
-                "case": "Instrumental",
+                "case": "Dative",
                 "number": "Plural",
-                "gender": "Neuter"
+                "gender": "Masculine"
               }
             }
           }
@@ -18607,18 +18353,13 @@
       "rename_ok": true
     },
     "": {
-      "#": "sk affix class I — case: Nominative, number: Plural, gender: Neuter",
+      "#": "sk affix class I — case: Dative, number: Plural, gender: Feminine",
       "kind": "suffix",
       "cross_product": true,
       "replacements": [
         {
-          "remove": "í",
-          "add": "ejšie",
-          "condition": "í"
-        },
-        {
-          "remove": "í",
-          "add": "ejšie",
+          "remove": "",
+          "add": "m",
           "condition": "í"
         }
       ],
@@ -18627,57 +18368,7 @@
           "metadata": {
             "morphology": {
               "adjective": {
-                "case": [
-                  "Nominative",
-                  "Accusative"
-                ],
-                "number": "Plural",
-                "gender": "Neuter"
-              }
-            }
-          }
-        }
-      ],
-      "base_metadata": {},
-      "rename_ok": true
-    },
-    "": {
-      "#": "sk affix class I — case: Accusative, number: Plural, gender: Feminine",
-      "kind": "suffix",
-      "cross_product": true,
-      "replacements": [
-        {
-          "remove": "í",
-          "add": "ejšie",
-          "condition": "í"
-        },
-        {
-          "remove": "í",
-          "add": "ejších",
-          "condition": "í"
-        },
-        {
-          "remove": "í",
-          "add": "ejšie",
-          "condition": "í"
-        },
-        {
-          "remove": "í",
-          "add": "ejších",
-          "condition": "í"
-        }
-      ],
-      "target": [
-        {
-          "metadata": {
-            "morphology": {
-              "adjective": {
-                "case": [
-                  "Nominative",
-                  "Genitive",
-                  "Accusative",
-                  "Locative"
-                ],
+                "case": "Dative",
                 "number": "Plural",
                 "gender": "Feminine"
               }
@@ -18688,29 +18379,14 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
-      "#": "sk affix class I — case: Accusative, number: Plural, gender: Neuter",
+    "": {
+      "#": "sk affix class I — case: Dative, number: Plural, gender: Neuter",
       "kind": "suffix",
       "cross_product": true,
       "replacements": [
         {
-          "remove": "í",
-          "add": "ejšie",
-          "condition": "í"
-        },
-        {
-          "remove": "í",
-          "add": "ejších",
-          "condition": "í"
-        },
-        {
-          "remove": "í",
-          "add": "ejšie",
-          "condition": "í"
-        },
-        {
-          "remove": "í",
-          "add": "ejších",
+          "remove": "",
+          "add": "m",
           "condition": "í"
         }
       ],
@@ -18719,12 +18395,7 @@
           "metadata": {
             "morphology": {
               "adjective": {
-                "case": [
-                  "Nominative",
-                  "Genitive",
-                  "Accusative",
-                  "Locative"
-                ],
+                "case": "Dative",
                 "number": "Plural",
                 "gender": "Neuter"
               }
@@ -18735,19 +18406,14 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
-      "#": "sk affix class I — case: Nominative, number: Singular, gender: Masculine",
+    "": {
+      "#": "sk affix class I — case: Instrumental, number: Singular, gender: Masculine",
       "kind": "suffix",
       "cross_product": true,
       "replacements": [
         {
-          "remove": "í",
-          "add": "ejší",
-          "condition": "í"
-        },
-        {
-          "remove": "í",
-          "add": "ejší",
+          "remove": "",
+          "add": "m",
           "condition": "í"
         }
       ],
@@ -18756,10 +18422,7 @@
           "metadata": {
             "morphology": {
               "adjective": {
-                "case": [
-                  "Nominative",
-                  "Accusative"
-                ],
+                "case": "Instrumental",
                 "number": "Singular",
                 "gender": "Masculine"
               }
@@ -18770,19 +18433,14 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
-      "#": "sk affix class I — case: Locative, number: Singular, gender: Feminine",
+    "": {
+      "#": "sk affix class I — case: Instrumental, number: Singular, gender: Neuter",
       "kind": "suffix",
       "cross_product": true,
       "replacements": [
         {
-          "remove": "í",
-          "add": "ejšej",
-          "condition": "í"
-        },
-        {
-          "remove": "í",
-          "add": "ejšej",
+          "remove": "",
+          "add": "m",
           "condition": "í"
         }
       ],
@@ -18791,11 +18449,34 @@
           "metadata": {
             "morphology": {
               "adjective": {
-                "case": [
-                  "Genitive",
-                  "Dative",
-                  "Locative"
-                ],
+                "case": "Instrumental",
+                "number": "Singular",
+                "gender": "Neuter"
+              }
+            }
+          }
+        }
+      ],
+      "base_metadata": {},
+      "rename_ok": true
+    },
+    "": {
+      "#": "sk affix class I — case: Accusative, number: Singular, gender: Feminine",
+      "kind": "suffix",
+      "cross_product": true,
+      "replacements": [
+        {
+          "remove": "í",
+          "add": "iu",
+          "condition": "í"
+        }
+      ],
+      "target": [
+        {
+          "metadata": {
+            "morphology": {
+              "adjective": {
+                "case": "Accusative",
                 "number": "Singular",
                 "gender": "Feminine"
               }
@@ -18807,18 +18488,13 @@
       "rename_ok": true
     },
     "": {
-      "#": "sk affix class I — case: Instrumental, number: Singular, gender: Masculine",
+      "#": "sk affix class I — case: Locative, number: Singular, gender: Masculine",
       "kind": "suffix",
       "cross_product": true,
       "replacements": [
         {
           "remove": "í",
-          "add": "ejším",
-          "condition": "í"
-        },
-        {
-          "remove": "í",
-          "add": "ejším",
+          "add": "om",
           "condition": "í"
         }
       ],
@@ -18827,14 +18503,8 @@
           "metadata": {
             "morphology": {
               "adjective": {
-                "case": [
-                  "Dative",
-                  "Instrumental"
-                ],
-                "number": [
-                  "Singular",
-                  "Plural"
-                ],
+                "case": "Locative",
+                "number": "Singular",
                 "gender": "Masculine"
               }
             }
@@ -18845,18 +18515,13 @@
       "rename_ok": true
     },
     "": {
-      "#": "sk affix class I — case: Instrumental, number: Singular, gender: Neuter",
+      "#": "sk affix class I — case: Locative, number: Singular, gender: Neuter",
       "kind": "suffix",
       "cross_product": true,
       "replacements": [
         {
           "remove": "í",
-          "add": "ejším",
-          "condition": "í"
-        },
-        {
-          "remove": "í",
-          "add": "ejším",
+          "add": "om",
           "condition": "í"
         }
       ],
@@ -18865,14 +18530,8 @@
           "metadata": {
             "morphology": {
               "adjective": {
-                "case": [
-                  "Dative",
-                  "Instrumental"
-                ],
-                "number": [
-                  "Singular",
-                  "Plural"
-                ],
+                "case": "Locative",
+                "number": "Singular",
                 "gender": "Neuter"
               }
             }
@@ -18883,18 +18542,13 @@
       "rename_ok": true
     },
     "": {
-      "#": "sk affix class I — case: Locative, number: Plural, gender: Masculine",
+      "#": "sk affix class I — case: Instrumental, number: Singular, gender: Feminine",
       "kind": "suffix",
       "cross_product": true,
       "replacements": [
         {
           "remove": "í",
-          "add": "ejších",
-          "condition": "í"
-        },
-        {
-          "remove": "í",
-          "add": "ejších",
+          "add": "ou",
           "condition": "í"
         }
       ],
@@ -18903,11 +18557,34 @@
           "metadata": {
             "morphology": {
               "adjective": {
-                "case": [
-                  "Genitive",
-                  "Accusative",
-                  "Locative"
-                ],
+                "case": "Instrumental",
+                "number": "Singular",
+                "gender": "Feminine"
+              }
+            }
+          }
+        }
+      ],
+      "base_metadata": {},
+      "rename_ok": true
+    },
+    "": {
+      "#": "sk affix class I — case: Instrumental, number: Plural, gender: Masculine",
+      "kind": "suffix",
+      "cross_product": true,
+      "replacements": [
+        {
+          "remove": "",
+          "add": "mi",
+          "condition": "í"
+        }
+      ],
+      "target": [
+        {
+          "metadata": {
+            "morphology": {
+              "adjective": {
+                "case": "Instrumental",
                 "number": "Plural",
                 "gender": "Masculine"
               }
@@ -18918,19 +18595,14 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
-      "#": "sk affix class I — case: Locative, number: Plural, gender: Feminine",
+    "": {
+      "#": "sk affix class I — case: Instrumental, number: Plural, gender: Feminine",
       "kind": "suffix",
       "cross_product": true,
       "replacements": [
         {
-          "remove": "í",
-          "add": "ejších",
-          "condition": "í"
-        },
-        {
-          "remove": "í",
-          "add": "ejších",
+          "remove": "",
+          "add": "mi",
           "condition": "í"
         }
       ],
@@ -18939,11 +18611,7 @@
           "metadata": {
             "morphology": {
               "adjective": {
-                "case": [
-                  "Genitive",
-                  "Accusative",
-                  "Locative"
-                ],
+                "case": "Instrumental",
                 "number": "Plural",
                 "gender": "Feminine"
               }
@@ -18954,19 +18622,14 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
-      "#": "sk affix class I — case: Locative, number: Plural, gender: Neuter",
+    "": {
+      "#": "sk affix class I — case: Instrumental, number: Plural, gender: Neuter",
       "kind": "suffix",
       "cross_product": true,
       "replacements": [
         {
-          "remove": "í",
-          "add": "ejších",
-          "condition": "í"
-        },
-        {
-          "remove": "í",
-          "add": "ejších",
+          "remove": "",
+          "add": "mi",
           "condition": "í"
         }
       ],
@@ -18975,11 +18638,7 @@
           "metadata": {
             "morphology": {
               "adjective": {
-                "case": [
-                  "Genitive",
-                  "Accusative",
-                  "Locative"
-                ],
+                "case": "Instrumental",
                 "number": "Plural",
                 "gender": "Neuter"
               }
@@ -18991,7 +18650,7 @@
       "rename_ok": true
     },
     "P": {
-      "#": "29+29",
+      "#": "39+39",
       "kind": "suffix",
       "cross_product": true,
       "replacements": [
@@ -19027,7 +18686,7 @@
       },
       "rename_ok": true
     },
-    "": {
+    "": {
       "#": "sk affix class P — case: Nominative, number: Plural, gender: Feminine",
       "kind": "suffix",
       "cross_product": true,
@@ -19072,7 +18731,7 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
+    "": {
       "#": "sk affix class P — case: Accusative, number: Plural, gender: Feminine",
       "kind": "suffix",
       "cross_product": true,
@@ -19117,7 +18776,7 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
+    "": {
       "#": "sk affix class P — case: Nominative, number: Singular, gender: Feminine",
       "kind": "suffix",
       "cross_product": true,
@@ -19149,7 +18808,109 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
+    "": {
+      "#": "sk affix class P — case: Nominative, number: Singular, gender: Neuter",
+      "kind": "suffix",
+      "cross_product": true,
+      "replacements": [
+        {
+          "remove": "í",
+          "add": "ie",
+          "condition": "í"
+        },
+        {
+          "remove": "í",
+          "add": "ie",
+          "condition": "í"
+        }
+      ],
+      "target": [
+        {
+          "metadata": {
+            "morphology": {
+              "adjective": {
+                "case": [
+                  "Nominative",
+                  "Accusative"
+                ],
+                "number": "Singular",
+                "gender": "Neuter"
+              }
+            }
+          }
+        }
+      ],
+      "base_metadata": {},
+      "rename_ok": true
+    },
+    "": {
+      "#": "sk affix class P — case: Accusative, number: Singular, gender: Neuter",
+      "kind": "suffix",
+      "cross_product": true,
+      "replacements": [
+        {
+          "remove": "í",
+          "add": "ie",
+          "condition": "í"
+        },
+        {
+          "remove": "í",
+          "add": "ie",
+          "condition": "í"
+        }
+      ],
+      "target": [
+        {
+          "metadata": {
+            "morphology": {
+              "adjective": {
+                "case": "Accusative",
+                "number": "Singular",
+                "gender": "Neuter"
+              }
+            }
+          }
+        }
+      ],
+      "base_metadata": {},
+      "rename_ok": true
+    },
+    "": {
+      "#": "sk affix class P — case: Nominative, number: Plural, gender: Masculine",
+      "kind": "suffix",
+      "cross_product": true,
+      "replacements": [
+        {
+          "remove": "í",
+          "add": "ie",
+          "condition": "í"
+        },
+        {
+          "remove": "í",
+          "add": "ie",
+          "condition": "í"
+        }
+      ],
+      "target": [
+        {
+          "metadata": {
+            "morphology": {
+              "adjective": {
+                "case": [
+                  "Nominative",
+                  "Accusative"
+                ],
+                "number": "Plural",
+                "gender": "Masculine"
+              }
+            }
+          }
+        }
+      ],
+      "base_metadata": {},
+      "rename_ok": true
+    },
+    "": {
       "#": "sk affix class P — case: Nominative, number: Plural, gender: Neuter",
       "kind": "suffix",
       "cross_product": true,
@@ -19184,7 +18945,52 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
+    "": {
+      "#": "sk affix class P — case: Accusative, number: Plural, gender: Masculine",
+      "kind": "suffix",
+      "cross_product": true,
+      "replacements": [
+        {
+          "remove": "í",
+          "add": "ie",
+          "condition": "í"
+        },
+        {
+          "remove": "",
+          "add": "ch",
+          "condition": "í"
+        },
+        {
+          "remove": "í",
+          "add": "ie",
+          "condition": "í"
+        },
+        {
+          "remove": "",
+          "add": "ch",
+          "condition": "í"
+        }
+      ],
+      "target": [
+        {
+          "metadata": {
+            "morphology": {
+              "adjective": {
+                "case": [
+                  "Nominative",
+                  "Accusative"
+                ],
+                "number": "Plural",
+                "gender": "Masculine"
+              }
+            }
+          }
+        }
+      ],
+      "base_metadata": {},
+      "rename_ok": true
+    },
+    "": {
       "#": "sk affix class P — case: Accusative, number: Plural, gender: Neuter",
       "kind": "suffix",
       "cross_product": true,
@@ -19219,7 +19025,7 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
+    "": {
       "#": "sk affix class P — case: Genitive, number: Singular, gender: Masculine",
       "kind": "suffix",
       "cross_product": true,
@@ -19254,7 +19060,7 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
+    "": {
       "#": "sk affix class P — case: Genitive, number: Singular, gender: Neuter",
       "kind": "suffix",
       "cross_product": true,
@@ -19286,7 +19092,39 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
+    "": {
+      "#": "sk affix class P — case: Accusative, number: Singular, gender: Masculine",
+      "kind": "suffix",
+      "cross_product": true,
+      "replacements": [
+        {
+          "remove": "í",
+          "add": "ieho",
+          "condition": "í"
+        },
+        {
+          "remove": "í",
+          "add": "ieho",
+          "condition": "í"
+        }
+      ],
+      "target": [
+        {
+          "metadata": {
+            "morphology": {
+              "adjective": {
+                "case": "Accusative",
+                "number": "Singular",
+                "gender": "Masculine"
+              }
+            }
+          }
+        }
+      ],
+      "base_metadata": {},
+      "rename_ok": true
+    },
+    "": {
       "#": "sk affix class P — case: Genitive, number: Singular, gender: Feminine",
       "kind": "suffix",
       "cross_product": true,
@@ -19322,7 +19160,43 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
+    "": {
+      "#": "sk affix class P — case: Dative, number: Singular, gender: Feminine",
+      "kind": "suffix",
+      "cross_product": true,
+      "replacements": [
+        {
+          "remove": "í",
+          "add": "ej",
+          "condition": "í"
+        },
+        {
+          "remove": "í",
+          "add": "ej",
+          "condition": "í"
+        }
+      ],
+      "target": [
+        {
+          "metadata": {
+            "morphology": {
+              "adjective": {
+                "case": [
+                  "Genitive",
+                  "Dative",
+                  "Locative"
+                ],
+                "number": "Singular",
+                "gender": "Feminine"
+              }
+            }
+          }
+        }
+      ],
+      "base_metadata": {},
+      "rename_ok": true
+    },
+    "": {
       "#": "sk affix class P — case: Locative, number: Singular, gender: Feminine",
       "kind": "suffix",
       "cross_product": true,
@@ -19358,7 +19232,7 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
+    "": {
       "#": "sk affix class P — case: Genitive, number: Plural, gender: Masculine",
       "kind": "suffix",
       "cross_product": true,
@@ -19390,7 +19264,7 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
+    "": {
       "#": "sk affix class P — case: Genitive, number: Plural, gender: Feminine",
       "kind": "suffix",
       "cross_product": true,
@@ -19422,7 +19296,7 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
+    "": {
       "#": "sk affix class P — case: Genitive, number: Plural, gender: Neuter",
       "kind": "suffix",
       "cross_product": true,
@@ -19454,7 +19328,103 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
+    "": {
+      "#": "sk affix class P — case: Locative, number: Plural, gender: Masculine",
+      "kind": "suffix",
+      "cross_product": true,
+      "replacements": [
+        {
+          "remove": "",
+          "add": "ch",
+          "condition": "í"
+        },
+        {
+          "remove": "",
+          "add": "ch",
+          "condition": "í"
+        }
+      ],
+      "target": [
+        {
+          "metadata": {
+            "morphology": {
+              "adjective": {
+                "case": "Locative",
+                "number": "Plural",
+                "gender": "Masculine"
+              }
+            }
+          }
+        }
+      ],
+      "base_metadata": {},
+      "rename_ok": true
+    },
+    "": {
+      "#": "sk affix class P — case: Locative, number: Plural, gender: Feminine",
+      "kind": "suffix",
+      "cross_product": true,
+      "replacements": [
+        {
+          "remove": "",
+          "add": "ch",
+          "condition": "í"
+        },
+        {
+          "remove": "",
+          "add": "ch",
+          "condition": "í"
+        }
+      ],
+      "target": [
+        {
+          "metadata": {
+            "morphology": {
+              "adjective": {
+                "case": "Locative",
+                "number": "Plural",
+                "gender": "Feminine"
+              }
+            }
+          }
+        }
+      ],
+      "base_metadata": {},
+      "rename_ok": true
+    },
+    "": {
+      "#": "sk affix class P — case: Locative, number: Plural, gender: Neuter",
+      "kind": "suffix",
+      "cross_product": true,
+      "replacements": [
+        {
+          "remove": "",
+          "add": "ch",
+          "condition": "í"
+        },
+        {
+          "remove": "",
+          "add": "ch",
+          "condition": "í"
+        }
+      ],
+      "target": [
+        {
+          "metadata": {
+            "morphology": {
+              "adjective": {
+                "case": "Locative",
+                "number": "Plural",
+                "gender": "Neuter"
+              }
+            }
+          }
+        }
+      ],
+      "base_metadata": {},
+      "rename_ok": true
+    },
+    "": {
       "#": "sk affix class P — case: Dative, number: Singular, gender: Masculine",
       "kind": "suffix",
       "cross_product": true,
@@ -19486,7 +19456,7 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
+    "": {
       "#": "sk affix class P — case: Dative, number: Singular, gender: Neuter",
       "kind": "suffix",
       "cross_product": true,
@@ -19518,7 +19488,7 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
+    "": {
       "#": "sk affix class P — case: Dative, number: Plural, gender: Masculine",
       "kind": "suffix",
       "cross_product": true,
@@ -19550,7 +19520,7 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
+    "": {
       "#": "sk affix class P — case: Dative, number: Plural, gender: Feminine",
       "kind": "suffix",
       "cross_product": true,
@@ -19582,7 +19552,7 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
+    "": {
       "#": "sk affix class P — case: Dative, number: Plural, gender: Neuter",
       "kind": "suffix",
       "cross_product": true,
@@ -19614,7 +19584,7 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
+    "": {
       "#": "sk affix class P — case: Instrumental, number: Singular, gender: Masculine",
       "kind": "suffix",
       "cross_product": true,
@@ -19646,7 +19616,7 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
+    "": {
       "#": "sk affix class P — case: Instrumental, number: Singular, gender: Neuter",
       "kind": "suffix",
       "cross_product": true,
@@ -19678,7 +19648,7 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
+    "": {
       "#": "sk affix class P — case: Accusative, number: Singular, gender: Feminine",
       "kind": "suffix",
       "cross_product": true,
@@ -19710,7 +19680,7 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
+    "": {
       "#": "sk affix class P — case: Locative, number: Singular, gender: Masculine",
       "kind": "suffix",
       "cross_product": true,
@@ -19742,7 +19712,7 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
+    "": {
       "#": "sk affix class P — case: Locative, number: Singular, gender: Neuter",
       "kind": "suffix",
       "cross_product": true,
@@ -19774,7 +19744,7 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
+    "": {
       "#": "sk affix class P — case: Instrumental, number: Singular, gender: Feminine",
       "kind": "suffix",
       "cross_product": true,
@@ -19806,7 +19776,7 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
+    "": {
       "#": "sk affix class P — case: Instrumental, number: Plural, gender: Masculine",
       "kind": "suffix",
       "cross_product": true,
@@ -19838,7 +19808,7 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
+    "": {
       "#": "sk affix class P — case: Instrumental, number: Plural, gender: Feminine",
       "kind": "suffix",
       "cross_product": true,
@@ -19870,7 +19840,7 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
+    "": {
       "#": "sk affix class P — case: Instrumental, number: Plural, gender: Neuter",
       "kind": "suffix",
       "cross_product": true,
@@ -19972,7 +19942,7 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
+    "": {
       "#": "sk affix class X — person: First, number: Singular",
       "kind": "suffix",
       "cross_product": true,
@@ -20048,7 +20018,7 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
+    "": {
       "#": "sk affix class X — person: Second, number: Singular",
       "kind": "suffix",
       "cross_product": true,
@@ -20119,7 +20089,7 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
+    "": {
       "#": "sk affix class X — person: Third, number: Singular",
       "kind": "suffix",
       "cross_product": true,
@@ -20200,7 +20170,7 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
+    "": {
       "#": "sk affix class X — person: First, number: Plural",
       "kind": "suffix",
       "cross_product": true,
@@ -20276,7 +20246,7 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
+    "": {
       "#": "sk affix class X — person: Second, number: Plural",
       "kind": "suffix",
       "cross_product": true,
@@ -20352,7 +20322,7 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
+    "": {
       "#": "sk affix class X — person: Third, number: Plural",
       "kind": "suffix",
       "cross_product": true,
@@ -20433,7 +20403,7 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
+    "": {
       "#": "sk affix class X — person: Second, number: Singular, mood: Imperative",
       "kind": "suffix",
       "cross_product": true,
@@ -20605,7 +20575,7 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
+    "": {
       "#": "sk affix class X — person: First, number: Plural, mood: Imperative",
       "kind": "suffix",
       "cross_product": true,
@@ -20697,7 +20667,7 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
+    "": {
       "#": "sk affix class X — person: Second, number: Plural, mood: Imperative",
       "kind": "suffix",
       "cross_product": true,
@@ -20789,7 +20759,7 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
+    "": {
       "#": "sk affix class X — number: Singular",
       "kind": "suffix",
       "cross_product": true,
@@ -20834,7 +20804,7 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
+    "": {
       "#": "sk affix class X — number: Singular, gender: Feminine",
       "kind": "suffix",
       "cross_product": true,
@@ -20885,7 +20855,7 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
+    "": {
       "#": "sk affix class X — number: Singular, gender: Neuter",
       "kind": "suffix",
       "cross_product": true,
@@ -20936,7 +20906,7 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
+    "": {
       "#": "sk affix class X — number: Singular, gender: Masculine",
       "kind": "suffix",
       "cross_product": true,
@@ -20982,7 +20952,7 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
+    "": {
       "#": "sk affix class X — number: Plural",
       "kind": "suffix",
       "cross_product": true,
@@ -21037,7 +21007,7 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
+    "": {
       "#": "sk affix class X — person: First, number: Singular, mood: Imperative",
       "kind": "suffix",
       "cross_product": true,
@@ -21089,7 +21059,7 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
+    "": {
       "#": "sk affix class E — person: First, number: Singular",
       "kind": "suffix",
       "cross_product": true,
@@ -21125,7 +21095,7 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
+    "": {
       "#": "sk affix class E — person: Second, number: Singular",
       "kind": "suffix",
       "cross_product": true,
@@ -21161,7 +21131,7 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
+    "": {
       "#": "sk affix class E — person: Third, number: Singular",
       "kind": "suffix",
       "cross_product": true,
@@ -21192,7 +21162,7 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
+    "": {
       "#": "sk affix class E — person: First, number: Plural",
       "kind": "suffix",
       "cross_product": true,
@@ -21223,7 +21193,7 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
+    "": {
       "#": "sk affix class E — person: Second, number: Plural",
       "kind": "suffix",
       "cross_product": true,
@@ -21259,7 +21229,7 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
+    "": {
       "#": "sk affix class E — person: Third, number: Plural",
       "kind": "suffix",
       "cross_product": true,
@@ -21300,7 +21270,7 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
+    "": {
       "#": "sk affix class E — person: Second, number: Singular, mood: Imperative",
       "kind": "suffix",
       "cross_product": true,
@@ -21427,7 +21397,7 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
+    "": {
       "#": "sk affix class E — person: First, number: Plural, mood: Imperative",
       "kind": "suffix",
       "cross_product": true,
@@ -21489,7 +21459,7 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
+    "": {
       "#": "sk affix class E — person: Second, number: Plural, mood: Imperative",
       "kind": "suffix",
       "cross_product": true,
@@ -21551,7 +21521,7 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
+    "": {
       "#": "sk affix class E — number: Singular, gender: Masculine",
       "kind": "suffix",
       "cross_product": true,
@@ -21582,7 +21552,7 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
+    "": {
       "#": "sk affix class E — number: Singular, gender: Feminine",
       "kind": "suffix",
       "cross_product": true,
@@ -21613,7 +21583,7 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
+    "": {
       "#": "sk affix class E — number: Singular, gender: Neuter",
       "kind": "suffix",
       "cross_product": true,
@@ -21644,7 +21614,7 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
+    "": {
       "#": "sk affix class E — number: Plural",
       "kind": "suffix",
       "cross_product": true,
@@ -21674,7 +21644,7 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
+    "": {
       "#": "sk affix class E — number: Singular",
       "kind": "suffix",
       "cross_product": true,
@@ -21799,7 +21769,7 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
+    "": {
       "#": "sk affix class W — person: First, number: Singular",
       "kind": "suffix",
       "cross_product": true,
@@ -21910,7 +21880,7 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
+    "": {
       "#": "sk affix class W — person: Second, number: Singular",
       "kind": "suffix",
       "cross_product": true,
@@ -22021,7 +21991,7 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
+    "": {
       "#": "sk affix class W — person: Third, number: Singular",
       "kind": "suffix",
       "cross_product": true,
@@ -22127,7 +22097,7 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
+    "": {
       "#": "sk affix class W — person: First, number: Plural",
       "kind": "suffix",
       "cross_product": true,
@@ -22233,7 +22203,7 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
+    "": {
       "#": "sk affix class W — person: Second, number: Plural",
       "kind": "suffix",
       "cross_product": true,
@@ -22339,7 +22309,7 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
+    "": {
       "#": "sk affix class W — person: Third, number: Plural",
       "kind": "suffix",
       "cross_product": true,
@@ -22445,7 +22415,7 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
+    "": {
       "#": "sk affix class W — person: Second, number: Singular, mood: Imperative",
       "kind": "suffix",
       "cross_product": true,
@@ -22557,7 +22527,7 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
+    "": {
       "#": "sk affix class W — person: First, number: Plural, mood: Imperative",
       "kind": "suffix",
       "cross_product": true,
@@ -22664,7 +22634,7 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
+    "": {
       "#": "sk affix class W — person: Second, number: Plural, mood: Imperative",
       "kind": "suffix",
       "cross_product": true,
@@ -22771,7 +22741,7 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
+    "": {
       "#": "sk affix class W — number: Singular",
       "kind": "suffix",
       "cross_product": true,
@@ -22876,7 +22846,7 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
+    "": {
       "#": "sk affix class W — number: Singular, gender: Masculine",
       "kind": "suffix",
       "cross_product": true,
@@ -22952,7 +22922,7 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
+    "": {
       "#": "sk affix class W — number: Singular, gender: Neuter",
       "kind": "suffix",
       "cross_product": true,
@@ -23023,7 +22993,7 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
+    "": {
       "#": "sk affix class W — number: Plural",
       "kind": "suffix",
       "cross_product": true,
@@ -23088,7 +23058,7 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
+    "": {
       "#": "sk affix class W — number: Singular, gender: Feminine",
       "kind": "suffix",
       "cross_product": true,
@@ -23284,7 +23254,7 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
+    "": {
       "#": "sk affix class T — person: First, number: Singular",
       "kind": "suffix",
       "cross_product": true,
@@ -23390,7 +23360,7 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
+    "": {
       "#": "sk affix class T — person: Second, number: Singular",
       "kind": "suffix",
       "cross_product": true,
@@ -23496,7 +23466,7 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
+    "": {
       "#": "sk affix class T — person: Third, number: Singular",
       "kind": "suffix",
       "cross_product": true,
@@ -23602,7 +23572,7 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
+    "": {
       "#": "sk affix class T — person: First, number: Plural",
       "kind": "suffix",
       "cross_product": true,
@@ -23708,7 +23678,7 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
+    "": {
       "#": "sk affix class T — person: Second, number: Plural",
       "kind": "suffix",
       "cross_product": true,
@@ -23814,7 +23784,7 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
+    "": {
       "#": "sk affix class T — person: Third, number: Plural",
       "kind": "suffix",
       "cross_product": true,
@@ -23955,7 +23925,7 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
+    "": {
       "#": "sk affix class T — person: Second, number: Singular, mood: Imperative",
       "kind": "suffix",
       "cross_product": true,
@@ -24031,11 +24001,6 @@
           "condition": "avať"
         },
         {
-          "remove": "",
-          "add": "i",
-          "condition": "[^a]vať"
-        },
-        {
           "remove": "zať",
           "add": "ž",
           "condition": "[z]ať"
@@ -24072,7 +24037,7 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
+    "": {
       "#": "sk affix class T — person: First, number: Plural, mood: Imperative",
       "kind": "suffix",
       "cross_product": true,
@@ -24143,11 +24108,6 @@
           "condition": "avať"
         },
         {
-          "remove": "",
-          "add": "ime",
-          "condition": "[^a]vať"
-        },
-        {
           "remove": "zať",
           "add": "žme",
           "condition": "[z]ať"
@@ -24184,7 +24144,7 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
+    "": {
       "#": "sk affix class T — person: Second, number: Plural, mood: Imperative",
       "kind": "suffix",
       "cross_product": true,
@@ -24260,11 +24220,6 @@
           "condition": "avať"
         },
         {
-          "remove": "",
-          "add": "ite",
-          "condition": "[^a]vať"
-        },
-        {
           "remove": "zať",
           "add": "žte",
           "condition": "[z]ať"
@@ -24301,7 +24256,7 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
+    "": {
       "#": "sk affix class T — number: Singular",
       "kind": "suffix",
       "cross_product": true,
@@ -24331,7 +24286,7 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
+    "": {
       "#": "sk affix class T — number: Singular, gender: Masculine",
       "kind": "suffix",
       "cross_product": true,
@@ -24357,7 +24312,7 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
+    "": {
       "#": "sk affix class T — number: Singular, gender: Feminine",
       "kind": "suffix",
       "cross_product": true,
@@ -24383,7 +24338,7 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
+    "": {
       "#": "sk affix class T — number: Singular, gender: Neuter",
       "kind": "suffix",
       "cross_product": true,
@@ -24409,7 +24364,7 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
+    "": {
       "#": "sk affix class T — number: Plural",
       "kind": "suffix",
       "cross_product": true,
@@ -24584,7 +24539,7 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
+    "": {
       "#": "sk affix class R — person: First, number: Singular",
       "kind": "suffix",
       "cross_product": true,
@@ -24750,7 +24705,7 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
+    "": {
       "#": "sk affix class R — person: Second, number: Singular",
       "kind": "suffix",
       "cross_product": true,
@@ -24916,7 +24871,7 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
+    "": {
       "#": "sk affix class R — person: Third, number: Singular",
       "kind": "suffix",
       "cross_product": true,
@@ -25082,7 +25037,7 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
+    "": {
       "#": "sk affix class R — person: First, number: Plural",
       "kind": "suffix",
       "cross_product": true,
@@ -25253,7 +25208,7 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
+    "": {
       "#": "sk affix class R — person: Second, number: Plural",
       "kind": "suffix",
       "cross_product": true,
@@ -25424,7 +25379,7 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
+    "": {
       "#": "sk affix class R — person: Third, number: Plural",
       "kind": "suffix",
       "cross_product": true,
@@ -25590,7 +25545,7 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
+    "": {
       "#": "sk affix class R — person: Second, number: Singular, mood: Imperative",
       "kind": "suffix",
       "cross_product": true,
@@ -25757,7 +25712,7 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
+    "": {
       "#": "sk affix class R — person: First, number: Plural, mood: Imperative",
       "kind": "suffix",
       "cross_product": true,
@@ -25944,7 +25899,7 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
+    "": {
       "#": "sk affix class R — person: Second, number: Plural, mood: Imperative",
       "kind": "suffix",
       "cross_product": true,
@@ -26131,7 +26086,7 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
+    "": {
       "#": "sk affix class R — number: Singular",
       "kind": "suffix",
       "cross_product": true,
@@ -26401,7 +26356,7 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
+    "": {
       "#": "sk affix class R — number: Singular, gender: Masculine",
       "kind": "suffix",
       "cross_product": true,
@@ -26547,7 +26502,7 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
+    "": {
       "#": "sk affix class R — number: Singular, gender: Feminine",
       "kind": "suffix",
       "cross_product": true,
@@ -26693,7 +26648,7 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
+    "": {
       "#": "sk affix class R — number: Singular, gender: Neuter",
       "kind": "suffix",
       "cross_product": true,
@@ -26839,7 +26794,7 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
+    "": {
       "#": "sk affix class R — number: Plural",
       "kind": "suffix",
       "cross_product": true,
@@ -26984,7 +26939,7 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
+    "": {
       "#": "sk affix class b — case: Genitive, number: Singular, gender: Masculine, animacy: Inanimate",
       "kind": "suffix",
       "cross_product": true,
@@ -27028,7 +26983,7 @@
       },
       "rename_ok": true
     },
-    "": {
+    "": {
       "#": "sk affix class b — case: Dative, number: Singular, gender: Masculine, animacy: Inanimate",
       "kind": "suffix",
       "cross_product": true,
@@ -27060,7 +27015,7 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
+    "": {
       "#": "sk affix class b — case: Accusative, number: Singular, gender: Masculine, animacy: Inanimate",
       "kind": "suffix",
       "cross_product": true,
@@ -27091,7 +27046,7 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
+    "": {
       "#": "sk affix class b — case: Locative, number: Singular, gender: Masculine, animacy: Inanimate",
       "kind": "suffix",
       "cross_product": true,
@@ -27119,7 +27074,7 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
+    "": {
       "#": "sk affix class b — case: Instrumental, number: Singular, gender: Masculine, animacy: Inanimate",
       "kind": "suffix",
       "cross_product": true,
@@ -27153,7 +27108,7 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
+    "": {
       "#": "sk affix class b — case: Nominative, number: Plural, gender: Masculine, animacy: Inanimate",
       "kind": "suffix",
       "cross_product": true,
@@ -27184,7 +27139,7 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
+    "": {
       "#": "sk affix class b — case: Genitive, number: Plural, gender: Masculine, animacy: Inanimate",
       "kind": "suffix",
       "cross_product": true,
@@ -27212,7 +27167,7 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
+    "": {
       "#": "sk affix class b — case: Dative, number: Plural, gender: Masculine, animacy: Inanimate",
       "kind": "suffix",
       "cross_product": true,
@@ -27246,7 +27201,7 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
+    "": {
       "#": "sk affix class b — case: Accusative, number: Plural, gender: Masculine, animacy: Inanimate",
       "kind": "suffix",
       "cross_product": true,
@@ -27277,7 +27232,7 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
+    "": {
       "#": "sk affix class b — case: Locative, number: Plural, gender: Masculine, animacy: Inanimate",
       "kind": "suffix",
       "cross_product": true,
@@ -27305,7 +27260,7 @@
       "base_metadata": {},
       "rename_ok": true
     },
-    "": {
+    "": {
       "#": "sk affix class b — case: Instrumental, number: Plural, gender: Masculine, animacy: Inanimate",
       "kind": "suffix",
       "cross_product": true,
