@@ -51,9 +51,29 @@ class Syncretism(unittest.TestCase):
         new = split("B", [rule("u", "dative")])
         sub = [v for k, v in new.items() if v.get("morphology")][0]
         self.assertEqual(cases(sub["morphology"]), {"Genitive", "Dative", "Locative"})
-        # The description keeps hunspell-sk's case.
-        self.assertIn("case: Dative,", sub["comment"])
-        self.assertNotIn("Genitive", sub["comment"])
+        # The description says what the sub-class carries.
+        self.assertIn("case: Genitive/Dative/Locative,", sub["comment"])
+
+    def test_each_rule_gets_only_the_cases_of_its_own_ending(self):
+        # "hradu" is G, D and L, "hrade" only L: one tag, two sub-classes.
+        new = split("B", [rule("u", "locative"), rule("e", "locative")])
+        got = {v["rules"][0]["add"]: cases(v["morphology"])
+               for v in new.values() if v.get("morphology")}
+        self.assertEqual(got, {"u": {"Genitive", "Dative", "Locative"}, "e": {"Locative"}})
+
+    def test_rules_that_make_the_same_form_are_merged(self):
+        # hunspell-sk has one rule per case for "roku".
+        subs = [v for v in split("B", [rule("u", "genitive"), rule("u", "dative"),
+                                       rule("u", "locative")]).values() if v.get("morphology")]
+        self.assertEqual([len(v["rules"]) for v in subs], [1])
+
+    def test_slips_in_the_tags_of_nouns(self):
+        # "politikmi" without is:plural, "pôrode" as a dative.
+        sub = [v for v in split("C", [rule("mi", "instrumental")]).values()
+               if v.get("morphology")][0]
+        self.assertEqual(sub["morphology"]["noun"]["number"], "Plural")
+        sub = [v for v in split("B", [rule("e", "dative")]).values() if v.get("morphology")][0]
+        self.assertEqual(cases(sub["morphology"]), {"Locative"})
 
     def test_genitive_a_stays_genitive(self):
         sub = [v for v in split("B", [rule("a", "genitive")]).values() if v.get("morphology")][0]
@@ -76,6 +96,35 @@ class Syncretism(unittest.TestCase):
                if v.get("morphology")][0]
         self.assertEqual(cases(sub["morphology"], "adjective"),
                          {"Genitive", "Dative", "Locative"})
+
+    def test_the_ending_of_an_adjective_decides_not_the_tag(self):
+        def adjective(add, *tags, **r):
+            sub = [v for v in split("Y", [dict(rule(add, *tags), **r)]).values()
+                   if v.get("morphology")][0]
+            agr = sub["morphology"]["adjective"]
+            return [set(x if isinstance(x, list) else [x])
+                    for x in (agr["case"], agr["number"], agr["gender"])]
+        both, every = {"Singular", "Plural"}, {"Masculine", "Feminine", "Neuter"}
+        nom_acc = {"Nominative", "Accusative"}
+        # "veľké": hunspell-sk has only the plural.
+        self.assertEqual(adjective("é", "feminine", "nominative", "plural",
+                                   remove="ý", condition="ý"), [nom_acc, both, every])
+        # "otcovej" tagged as an accusative.
+        self.assertEqual(adjective("ej", "feminine", "accusative", condition="ov"),
+                         [{"Genitive", "Dative", "Locative"}, {"Singular"}, {"Feminine"}])
+        # "otcove" is plural only; its neuter singular is "otcovo".
+        self.assertEqual(adjective("e", "neuter", "nominative", "plural", condition="ov"),
+                         [nom_acc, {"Plural"}, every])
+        # "cudzích": the rule adds "ch" to the "í" it keeps.
+        self.assertEqual(adjective("ch", "masculine", "genitive", "plural", condition="í"),
+                         [{"Genitive", "Accusative", "Locative"}, {"Plural"}, every])
+        # "dobrú"
+        self.assertEqual(adjective("ú", "feminine", "accusative", remove="ý", condition="ý"),
+                         [{"Accusative"}, {"Singular"}, {"Feminine"}])
+
+    def test_adverbs_of_the_adjective_class_have_no_case(self):
+        r = dict(rule("ejšie"), tags=[("po", "adverb")])
+        self.assertEqual([v for v in split("Y", [r]).values() if v.get("morphology")], [])
 
     def test_feminine_genitive_singular_is_nominative_accusative_plural(self):
         # "ulice": genitive singular and nominative/accusative plural, but not the dative
